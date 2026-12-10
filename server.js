@@ -11,7 +11,10 @@ const {
 } = require("./lib/questionEngine");
 const { LAB_MISSIONS, evaluateCliCommand } = require("./lib/labSimulator");
 
-const PORT = Number(process.env.PORT || 3000);
+const portArgIdx = process.argv.indexOf("--port");
+const PORT = Number(
+  (portArgIdx !== -1 && process.argv[portArgIdx + 1]) || process.env.PORT || 3000
+);
 const HOST = process.env.HOST || "0.0.0.0";
 const PUBLIC_DIR = path.join(__dirname, "public");
 const DATA_DIR = path.join(__dirname, "data");
