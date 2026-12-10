@@ -1,0 +1,281 @@
+{
+  "courseCode": "CSE306",
+  "courseTitle": "Computer Networks",
+  "credits": {
+    "L": 2,
+    "T": 0,
+    "P": 2,
+    "Credits": 3
+  },
+  "session": "2026-27",
+  "textbooks": [
+    "Data Communications and Networking with TCP/IP Protocol Suite by Behrouz A. Forouzan, 6th Edition, McGraw Hill"
+  ],
+  "references": [
+    "Computer Networks by Andrew S. Tanenbaum, Pearson"
+  ],
+  "courseOutcomes": [
+    {
+      "id": "CO1",
+      "text": "Define network topologies, models and functionalities of different layers"
+    },
+    {
+      "id": "CO2",
+      "text": "Explain data communication and error handling in network"
+    },
+    {
+      "id": "CO3",
+      "text": "Utilize IP addressing in network setup and use of multiple access protocols in network"
+    },
+    {
+      "id": "CO4",
+      "text": "Examine different routing algorithms and identify IPv4/IPv6 headers and NAT techniques in network"
+    },
+    {
+      "id": "CO5",
+      "text": "Discuss transport layer protocols and congestion control concepts"
+    },
+    {
+      "id": "CO6",
+      "text": "Identify application layer protocols and wireless network standards"
+    }
+  ],
+  "units": [
+    {
+      "id": "unit-1",
+      "number": "Unit I",
+      "title": "Introduction & Network Models",
+      "co": [
+        "CO1"
+      ],
+      "chapters": [
+        1,
+        6
+      ],
+      "sections": [
+        {
+          "name": "INTRODUCTION",
+          "topics": [
+            "Introduction to Computer Networks",
+            "Networks and Types (LAN, WAN, MAN, Internet)",
+            "Network hardware architecture & topologies (Mesh, Star, Bus, Ring, Tree, Hybrid)",
+            "Connecting devices: Hub, Switch, and Routers",
+            "Network software architecture, layers, and protocols"
+          ]
+        },
+        {
+          "name": "NETWORK MODELS",
+          "topics": [
+            "OSI Reference Model (7 Layers & responsibilities)",
+            "TCP/IP Protocol Suite (5 Layers & comparison with OSI)",
+            "Encapsulation, Decapsulation, and 4 levels of addressing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-2",
+      "number": "Unit II",
+      "title": "Physical Layer & Data Link Layer",
+      "co": [
+        "CO2"
+      ],
+      "chapters": [
+        2,
+        3
+      ],
+      "sections": [
+        {
+          "name": "PHYSICAL LAYER",
+          "topics": [
+            "Basics for Data Communications (Analog & Digital signals, Bit rate, Baud rate)",
+            "Transmission Media \u2014 Guided (Twisted-Pair, Coaxial, Fiber-Optic) and Unguided (Radio, Microwave, Infrared)",
+            "Transmission Impairments (Attenuation, Distortion, Noise) and Performance (Nyquist, Shannon, Latency, Throughput)"
+          ]
+        },
+        {
+          "name": "DATA LINK LAYER",
+          "topics": [
+            "Elementary Data-Link Protocols (Framing, Flow & Error Control, Stop-and-Wait, Piggybacking)",
+            "Error Detection and Correction: Hamming Code",
+            "Cyclic Redundancy Check (CRC)",
+            "Parity (Simple & Two-Dimensional) and Checksum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-3",
+      "number": "Unit III",
+      "title": "MAC Sublayer & IP Addressing",
+      "co": [
+        "CO3"
+      ],
+      "chapters": [
+        3,
+        4,
+        7
+      ],
+      "sections": [
+        {
+          "name": "MAC SUBLAYER",
+          "topics": [
+            "Multiple Access Protocols: Pure ALOHA & Slotted ALOHA",
+            "CSMA (1-persistent, non-persistent, p-persistent) and CSMA/CD",
+            "Ethernet Protocol (IEEE 802.3 frame format, MAC addressing, Standard/Fast/Gigabit Ethernet)"
+          ]
+        },
+        {
+          "name": "NETWORK LAYER: IP ADDRESSING",
+          "topics": [
+            "Classful IPv4 Addressing (Classes A, B, C, D, E, default masks, special addresses)",
+            "Classless Addressing (CIDR) & Prefix Notation",
+            "Subnetting Examples (FLSM & VLSM, network/broadcast/usable host ranges)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-4",
+      "number": "Unit IV",
+      "title": "Network Layer Routing, IP Headers & NAT",
+      "co": [
+        "CO4"
+      ],
+      "chapters": [
+        7,
+        8
+      ],
+      "sections": [
+        {
+          "name": "NETWORK LAYER: ROUTING",
+          "topics": [
+            "Shortest Path Algorithm (Dijkstra)",
+            "Distance Vector Routing (Bellman-Ford, Count-to-Infinity, RIP)",
+            "Link State Routing (LSA flooding, SPF tree, OSPF)"
+          ]
+        },
+        {
+          "name": "NETWORK LAYER: IP HEADER & NAT",
+          "topics": [
+            "IPv4 Header Format (HLEN, Total Length, Identification, Flags, Fragment Offset, TTL, Protocol, Checksum)",
+            "IPv6 Header Format (40-byte fixed header, Next Header, Hop Limit, Flow Label)",
+            "IPv6 Addressing (Hexadecimal colon notation, Zero Compression, Unicast/Multicast/Anycast)",
+            "Network Address Translation (NAT, Static/Dynamic NAT, PAT/NAPT)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-5",
+      "number": "Unit V",
+      "title": "Transport Layer & Congestion Control",
+      "co": [
+        "CO5"
+      ],
+      "chapters": [
+        9
+      ],
+      "sections": [
+        {
+          "name": "TRANSPORT LAYER",
+          "topics": [
+            "Relationship between Transport and Network Layer",
+            "Transport Layer Services (Process-to-process delivery, Port numbers, Multiplexing/Demultiplexing)",
+            "Performance Issues (RTT, Window sizing, Silly Window Syndrome)",
+            "TCP Header Format and 3-Way Handshaking Operation (SYN, SYN+ACK, ACK, FIN)",
+            "UDP Header Format (8-byte header, checksum, stateless applications)"
+          ]
+        },
+        {
+          "name": "TRANSPORT LAYER: CONGESTION CONTROL",
+          "topics": [
+            "Network-Assisted Congestion Control Algorithms (Choke packets, ECN, Backpressure)",
+            "Open-loop vs Closed-loop & Leaky Bucket / Token Bucket traffic shaping",
+            "TCP Congestion Control (Slow Start, Congestion Avoidance, Fast Retransmit, Fast Recovery, AIMD)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-6",
+      "number": "Unit VI",
+      "title": "Application Layer & Wireless Networks",
+      "co": [
+        "CO6"
+      ],
+      "chapters": [
+        4,
+        10
+      ],
+      "sections": [
+        {
+          "name": "APPLICATION LAYER",
+          "topics": [
+            "Domain Name System (DNS hierarchy, Iterative vs Recursive queries, Resource Records)",
+            "Electronic Mail (SMTP, POP3, IMAP4, MIME)",
+            "File Transfer Protocol (FTP control port 21 vs data port 20, Active/Passive modes)"
+          ]
+        },
+        {
+          "name": "WIRELESS NETWORKS",
+          "topics": [
+            "Introduction to Wireless Networks & CSMA/CA (Hidden/Exposed terminal problems)",
+            "IEEE 802.11 Standards: 802.11a, 802.11b, 802.11g, 802.11n (Frequency, Bandwidth, Modulation, Data Rates)",
+            "Bluetooth: Architecture (Piconet, Scatternet) & Protocol Layers (Radio, Baseband, L2CAP, RFCOMM)"
+          ]
+        }
+      ]
+    }
+  ],
+  "practicals": [
+    {
+      "id": "lab-1",
+      "title": "Network Hardware & Basics of IP Addressing",
+      "topics": [
+        "Cisco Packet Tracer usage",
+        "Working of Hub, Switch, and Router & adding interfaces (ports)",
+        "Straight-through vs Crossover cables (T568A/T568B)",
+        "IP addressing basics & implementing Bus, Star, Ring, Mesh, Tree, Hybrid topologies",
+        "Device configuration using Command Line Interface (CLI)"
+      ]
+    },
+    {
+      "id": "lab-2",
+      "title": "Network Commands",
+      "topics": [
+        "DOS & scenario commands: ipconfig, ping, tracert, arp, netstat, nslookup",
+        "Cisco Switch CLI commands (show mac-address-table, vlan, interface)",
+        "Cisco Router CLI commands (enable, conf t, show ip route, show ip interface brief)"
+      ]
+    },
+    {
+      "id": "lab-3",
+      "title": "Network Layer Routing Protocols",
+      "topics": [
+        "Static routing using Classful addressing (ip route)",
+        "Dynamic routing using Classful addressing with RIP v1",
+        "Static routing using Classless addressing (FLSM and VLSM)",
+        "Dynamic routing using Classless addressing with RIP v2 (no auto-summary)"
+      ]
+    },
+    {
+      "id": "lab-4",
+      "title": "Server Configuration and LAN Setup",
+      "topics": [
+        "LAN implementation with DHCP server/pool configuration",
+        "DNS server configuration (A, CNAME, MX records)",
+        "FTP, HTTP, and Email (SMTP/POP3) server configuration"
+      ]
+    },
+    {
+      "id": "lab-5",
+      "title": "IPv6 Addressing and Routing",
+      "topics": [
+        "IPv6 address assignment on router interfaces (ipv6 unicast-routing)",
+        "IPv6 static routing (ipv6 route)",
+        "IPv6 dynamic routing (RIPng / OSPFv3)"
+      ]
+    }
+  ]
+}

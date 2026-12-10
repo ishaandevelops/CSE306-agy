@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSE306 NetLab Arena — Computer Networks Practice & Live Leaderboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">CSE306</div>
+        <div>
+          <div class="brand-title">NetLab Arena</div>
+          <div class="brand-sub">Forouzan 6e • Syllabus Practice &amp; Live Scores</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Primary">
+        <button class="nav-btn active" data-tab="generator">Question Generator &amp; Quiz</button>
+        <button class="nav-btn" data-tab="syllabus">Syllabus &amp; Study</button>
+        <button class="nav-btn" data-tab="textbook">Textbook Bank (817)</button>
+        <button class="nav-btn" data-tab="labs">CLI Lab &amp; Tools</button>
+        <button class="nav-btn" data-tab="leaderboard">Live Leaderboard</button>
+      </nav>
+
+      <div class="user-bar">
+        <div class="live-pill" title="Real-time Server-Sent Events connection">
+          <span class="pulse-dot" id="sse-dot"></span>
+          <span id="online-count">1 online</span>
+        </div>
+        <div class="player-pill" id="player-pill">
+          <span class="player-avatar" id="player-avatar">?</span>
+          <div class="player-meta">
+            <span id="player-name-display">Guest</span>
+            <small id="player-score-display">0 pts • 🔥0</small>
+          </div>
+          <button class="btn-ghost-sm" id="change-name-btn" title="Change display name">Edit</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Live Score Ticker Banner -->
+    <section class="ticker-bar" aria-live="polite">
+      <span class="ticker-label">LIVE FEED</span>
+      <div class="ticker-content" id="live-ticker">Connecting to real-time score stream...</div>
+    </section>
+
+    <!-- TAB 1: QUESTION SET GENERATOR & INTERACTIVE QUIZ -->
+    <section id="tab-generator" class="tab-panel active">
+      <div class="grid-2-1">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Custom Question Set Generator</h2>
+              <p class="muted">Generate randomized or seeded exam sets across CSE306 Units I–VI &amp; Practicals. Share the Set Code so others take the exact same questions and compete live.</p>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <label class="field-label">Select Units to Include</label>
+            <div class="unit-chips" id="gen-units">
+              <label class="chip-check"><input type="checkbox" value="unit-1" checked /> Unit I: Models &amp; Topologies</label>
+              <label class="chip-check"><input type="checkbox" value="unit-2" checked /> Unit II: Physical, Hamming, CRC</label>
+              <label class="chip-check"><input type="checkbox" value="unit-3" checked /> Unit III: MAC, ALOHA, Subnetting</label>
+              <label class="chip-check"><input type="checkbox" value="unit-4" checked /> Unit IV: Routing, IPv4/v6, NAT</label>
+              <label class="chip-check"><input type="checkbox" value="unit-5" checked /> Unit V: TCP/UDP &amp; Congestion</label>
+              <label class="chip-check"><input type="checkbox" value="unit-6" checked /> Unit VI: DNS, Mail, FTP, Wi-Fi/BT</label>
+              <label class="chip-check"><input type="checkbox" value="practicals" checked /> Practicals: Cisco IOS &amp; CLI</label>
+            </div>
+          </div>
+
+          <div class="form-row-4">
+            <div>
+              <label class="field-label" for="gen-count">Questions</label>
+              <select id="gen-count" class="input">
+                <option value="5">5 Questions (Quick Sprint)</option>
+                <option value="10" selected>10 Questions (Standard)</option>
+                <option value="15">15 Questions (Unit Test)</option>
+                <option value="25">25 Questions (Mock Mid-Term)</option>
+                <option value="40">40 Questions (Full Exam)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="gen-difficulty">Difficulty</label>
+              <select id="gen-difficulty" class="input">
+                <option value="mixed" selected>Mixed</option>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="gen-mode">Question Style</label>
+              <select id="gen-mode" class="input">
+                <option value="mixed" selected>Balanced (MCQs + Numericals)</option>
+                <option value="numerical">Pure Numerical / Subnetting / Coding</option>
+                <option value="conceptual">Conceptual &amp; Protocol Theory</option>
+                <option value="cli">Practicals &amp; Cisco CLI</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="gen-eval-mode">Grading Mode</label>
+              <select id="gen-eval-mode" class="input">
+                <option value="instant" selected>Practice (Instant Check + Hints)</option>
+                <option value="exam">Timed Exam (Submit at End)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div>
+              <label class="field-label" for="gen-seed">Optional Challenge Set Code (Leave blank for random)</label>
+              <div class="inline-group">
+                <input type="text" id="gen-seed" class="input" placeholder="e.g. CN-4F8A12" />
+                <button class="btn-secondary" id="load-seed-btn" type="button">Join Existing Set</button>
+              </div>
+            </div>
+            <div class="action-align">
+              <button class="btn-primary btn-lg" id="generate-btn" type="button">Generate &amp; Start Set</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div class="card-header">
+            <h3>Top Live Scores</h3>
+            <span class="badge-live">REAL-TIME</span>
+          </div>
+          <div id="mini-leaderboard" class="mini-board"></div>
+          <button class="btn-ghost full-width" data-jump-tab="leaderboard">View Full Leaderboard &amp; Live Feed →</button>
+        </aside>
+      </div>
+
+      <!-- Active Quiz Arena -->
+      <div id="quiz-arena" class="card hidden">
+        <div class="quiz-topbar">
+          <div>
+            <span class="badge-seed" id="active-seed-badge">SET: ---</span>
+            <button class="btn-ghost-sm" id="copy-seed-btn">Copy Set Code</button>
+            <span class="muted" id="quiz-progress-text">Question 1 of 10</span>
+          </div>
+          <div class="quiz-stats">
+            <span class="timer-pill" id="quiz-timer">00:00</span>
+            <span class="score-pill" id="quiz-session-score">Session: 0 pts</span>
+          </div>
+        </div>
+
+        <div class="progress-track"><div class="progress-fill" id="quiz-progress-bar"></div></div>
+
+        <div id="quiz-question-card" class="question-stage"></div>
+
+        <div class="quiz-nav">
+          <button class="btn-secondary" id="prev-q-btn">← Previous</button>
+          <div class="quiz-nav-center">
+            <button class="btn-ghost" id="hint-btn">Show Hint</button>
+            <button class="btn-primary" id="check-q-btn">Check Answer</button>
+            <button class="btn-primary hidden" id="submit-exam-btn">Submit Entire Exam</button>
+          </div>
+          <button class="btn-secondary" id="next-q-btn">Next →</button>
+        </div>
+
+        <div id="quiz-summary" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SYLLABUS & STUDY HUB -->
+    <section id="tab-syllabus" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>CSE306: Computer Networks — Syllabus Mastery Tracker</h2>
+            <p class="muted" id="course-meta-line">L:2 T:0 P:2 Credits:3 • Session 2026-27 • Forouzan 6th Edition</p>
+          </div>
+          <div class="mastery-summary">
+            <span id="syllabus-progress-label">0 / 0 topics mastered</span>
+            <div class="progress-track small"><div class="progress-fill" id="syllabus-progress-bar"></div></div>
+          </div>
+        </div>
+        <div id="co-pills" class="co-grid"></div>
+      </div>
+
+      <div id="units-container" class="units-grid"></div>
+    </section>
+
+    <!-- TAB 3: TEXTBOOK BANK (817) & FLASHCARDS (1,052) -->
+    <section id="tab-textbook" class="tab-panel">
+      <div class="subtabs">
+        <button class="subtab-btn active" data-subtab="tb-questions">Forouzan Practice Sets (817 Qs &amp; Problems)</button>
+        <button class="subtab-btn" data-subtab="tb-flashcards">Interactive Glossary Flashcards (1,052 Terms)</button>
+      </div>
+
+      <div id="subtab-tb-questions" class="card">
+        <div class="filter-bar">
+          <select id="tb-unit" class="input">
+            <option value="all">All CSE306 Units</option>
+            <option value="unit-1">Unit I</option>
+            <option value="unit-2">Unit II</option>
+            <option value="unit-3">Unit III</option>
+            <option value="unit-4">Unit IV</option>
+            <option value="unit-5">Unit V</option>
+            <option value="unit-6">Unit VI</option>
+          </select>
+          <select id="tb-chapter" class="input">
+            <option value="all">All Chapters (1–13)</option>
+          </select>
+          <select id="tb-kind" class="input">
+            <option value="all">Questions &amp; Problems</option>
+            <option value="question">Review Questions (Q)</option>
+            <option value="problem">Numerical/Design Problems (P)</option>
+          </select>
+          <input type="text" id="tb-search" class="input" placeholder="Search Hamming, subnet, TCP, RIP..." />
+        </div>
+        <div class="muted" id="tb-count-label" style="margin: 10px 0;">Loading textbook questions...</div>
+        <div id="tb-list" class="tb-list"></div>
+        <div class="pagination">
+          <button class="btn-secondary" id="tb-prev">← Prev</button>
+          <span id="tb-page-info" class="muted"></span>
+          <button class="btn-secondary" id="tb-next">Next →</button>
+        </div>
+      </div>
+
+      <div id="subtab-tb-flashcards" class="card hidden">
+        <div class="filter-bar">
+          <select id="fc-unit" class="input">
+            <option value="all">All Units (1,052 Terms)</option>
+            <option value="unit-1">Unit I</option>
+            <option value="unit-2">Unit II</option>
+            <option value="unit-3">Unit III</option>
+            <option value="unit-4">Unit IV</option>
+            <option value="unit-5">Unit V</option>
+            <option value="unit-6">Unit VI</option>
+          </select>
+          <input type="text" id="fc-search" class="input" placeholder="Filter terms..." />
+          <button class="btn-secondary" id="fc-shuffle">Shuffle Deck</button>
+        </div>
+
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcard-box" tabindex="0">
+            <div class="fc-badge" id="fc-meta">Term 1 of 100</div>
+            <div class="fc-term" id="fc-term">Loading...</div>
+            <div class="fc-def hidden" id="fc-def"></div>
+            <div class="fc-hint">Click card or press Space to flip definition</div>
+          </div>
+          <div class="fc-controls">
+            <button class="btn-secondary" id="fc-prev">← Prev Term</button>
+            <button class="btn-primary" id="fc-flip">Flip Card</button>
+            <button class="btn-secondary" id="fc-next">Next Term →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PRACTICALS CLI LAB & SUBNET/ERROR CALCULATORS -->
+    <section id="tab-labs" class="tab-panel">
+      <div class="grid-2-1">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Cisco IOS &amp; Network Diagnostics CLI Simulator</h2>
+              <p class="muted">Practice CSE306 Practicals: DOS commands (`ipconfig`, `ping`, `tracert`, `arp`, `nslookup`) and Cisco Router CLI (`RIPv2`, `DHCP`, `IPv6`).</p>
+            </div>
+          </div>
+
+          <div class="missions-strip" id="lab-missions-list"></div>
+
+          <div class="mission-brief" id="active-mission-brief"></div>
+
+          <div class="terminal-box">
+            <div class="terminal-output" id="terminal-output">CSE306 Virtual Lab Terminal v1.0 — Type "help" for commands.
+</div>
+            <form id="terminal-form" class="terminal-input-row">
+              <span class="prompt-label">Lab&gt;</span>
+              <input type="text" id="terminal-input" class="terminal-input" placeholder="Enter command (e.g. ipconfig, router rip, ipv6 unicast-routing)..." autocomplete="off" />
+              <button type="submit" class="btn-primary">Run</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Interactive Subnet &amp; Error-Code Sandbox</h3>
+          <p class="muted">Verify your Unit II &amp; Unit III hand calculations live.</p>
+
+          <div class="tool-block">
+            <h4>CIDR / Subnet Calculator</h4>
+            <input type="text" id="calc-cidr-input" class="input" value="192.168.45.77/26" placeholder="e.g. 172.16.83.140/21" />
+            <button class="btn-secondary full-width" id="calc-cidr-btn" style="margin-top:8px;">Calculate Subnet</button>
+            <pre class="calc-out" id="calc-cidr-out"></pre>
+          </div>
+
+          <div class="tool-block">
+            <h4>CRC Modulo-2 Calculator</h4>
+            <div class="inline-group">
+              <input type="text" id="calc-crc-data" class="input" value="110101" placeholder="Data bits" />
+              <input type="text" id="calc-crc-gen" class="input" value="1011" placeholder="Generator" />
+            </div>
+            <button class="btn-secondary full-width" id="calc-crc-btn" style="margin-top:8px;">Compute CRC Remainder</button>
+            <pre class="calc-out" id="calc-crc-out"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: REAL-TIME LIVE LEADERBOARD -->
+    <section id="tab-leaderboard" class="tab-panel">
+      <div class="grid-2-1">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Live Global Leaderboard</h2>
+              <p class="muted">Scores update automatically across all connected users in real time.</p>
+            </div>
+            <div class="stats-row" id="global-stats-row"></div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="lb-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>User</th>
+                  <th>Total Score</th>
+                  <th>Solved</th>
+                  <th>Accuracy</th>
+                  <th>Best Streak</th>
+                  <th>Sets Done</th>
+                </tr>
+              </thead>
+              <tbody id="full-leaderboard-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Live Activity &amp; Presence</h3>
+            <span class="badge-live">SSE STREAM</span>
+          </div>
+          <div class="presence-list" id="presence-users"></div>
+          <h4 style="margin-top:16px;">Recent Score Events</h4>
+          <div class="feed-list" id="live-feed-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Name Change Modal -->
+  <div class="modal-backdrop hidden" id="name-modal">
+    <div class="modal-card">
+      <h3>Set Your Live Leaderboard Name</h3>
+      <p class="muted">Your scores, streaks, and completed sets appear live under this name.</p>
+      <input type="text" id="name-modal-input" class="input" maxlength="28" placeholder="Enter username (e.g. Ishaan)" />
+      <div class="modal-actions">
+        <button class="btn-secondary" id="name-modal-cancel">Cancel</button>
+        <button class="btn-primary" id="name-modal-save">Save Name</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,471 @@
+const http = require("node:http");
+const fs = require("node:fs");
+const path = require("node:path");
+const { URL } = require("node:url");
+
+const db = require("./lib/db");
+const {
+  generateQuestionSet,
+  sanitizeQuestionForClient,
+  gradeAnswer,
+} = require("./lib/questionEngine");
+const { LAB_MISSIONS, evaluateCliCommand } = require("./lib/labSimulator");
+
+const PORT = Number(process.env.PORT || 3000);
+const HOST = process.env.HOST || "0.0.0.0";
+const PUBLIC_DIR = path.join(__dirname, "public");
+const DATA_DIR = path.join(__dirname, "data");
+
+// Load extracted syllabus, chapters, glossary, and textbook practice questions once at boot
+const syllabusData = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "syllabus.json"), "utf8"));
+const chaptersData = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "chapters.json"), "utf8"));
+const glossaryData = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "glossary.json"), "utf8"));
+const textbookQuestionsData = JSON.parse(
+  fs.readFileSync(path.join(DATA_DIR, "textbook_questions.json"), "utf8")
+);
+
+// Real-time SSE clients and live presence map
+const sseClients = new Set();
+const activePresence = new Map(); // clientId -> { name, activity, lastSeen }
+
+function prunePresence() {
+  const cutoff = Date.now() - 45000;
+  for (const [id, info] of activePresence.entries()) {
+    if (info.lastSeen < cutoff) activePresence.delete(id);
+  }
+}
+
+function getPresenceSnapshot() {
+  prunePresence();
+  return {
+    onlineCount: Math.max(activePresence.size, sseClients.size),
+    users: Array.from(activePresence.values()).slice(0, 20),
+  };
+}
+
+function broadcastEvent(eventName, payload) {
+  const msg = `event: ${eventName}\ndata: ${JSON.stringify(payload)}\n\n`;
+  for (const res of sseClients) {
+    try {
+      res.write(msg);
+    } catch {
+      sseClients.delete(res);
+    }
+  }
+}
+
+// Keep SSE connections alive & sync presence periodically
+setInterval(() => {
+  broadcastEvent("presence", getPresenceSnapshot());
+}, 15000);
+
+const MIME_TYPES = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".ico": "image/x-icon",
+};
+
+function sendJson(res, status, data) {
+  const body = JSON.stringify(data);
+  res.writeHead(status, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+    "Access-Control-Allow-Origin": "*",
+  });
+  res.end(body);
+}
+
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let raw = "";
+    req.on("data", (chunk) => {
+      raw += chunk;
+      if (raw.length > 1e6) {
+        reject(new Error("Payload too large"));
+        req.destroy();
+      }
+    });
+    req.on("end", () => {
+      if (!raw) return resolve({});
+      try {
+        resolve(JSON.parse(raw));
+      } catch {
+        reject(new Error("Invalid JSON body"));
+      }
+    });
+    req.on("error", reject);
+  });
+}
+
+function serveStatic(reqPath, res) {
+  let rel = reqPath === "/" ? "/index.html" : reqPath;
+  const safePath = path.normalize(rel).replace(/^(\.\.[/\\])+/, "");
+  const fullPath = path.join(PUBLIC_DIR, safePath);
+  if (!fullPath.startsWith(PUBLIC_DIR) || !fs.existsSync(fullPath) || fs.statSync(fullPath).isDirectory()) {
+    // Fallback to index.html for SPA routes
+    const idxPath = path.join(PUBLIC_DIR, "index.html");
+    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+    fs.createReadStream(idxPath).pipe(res);
+    return;
+  }
+  const ext = path.extname(fullPath);
+  res.writeHead(200, { "Content-Type": MIME_TYPES[ext] || "application/octet-stream" });
+  fs.createReadStream(fullPath).pipe(res);
+}
+
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
+  const pathname = url.pathname;
+
+  if (req.method === "OPTIONS") {
+    res.writeHead(204, {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+    });
+    res.end();
+    return;
+  }
+
+  try {
+    // -------- Health --------
+    if (req.method === "GET" && pathname === "/api/health") {
+      return sendJson(res, 200, {
+        ok: true,
+        course: syllabusData.courseCode,
+        stats: db.getGlobalStats(),
+        presence: getPresenceSnapshot(),
+      });
+    }
+
+    // -------- SSE Live Stream --------
+    if (req.method === "GET" && pathname === "/api/stream") {
+      res.writeHead(200, {
+        "Content-Type": "text/event-stream",
+        "Cache-Control": "no-cache, no-transform",
+        Connection: "keep-alive",
+        "Access-Control-Allow-Origin": "*",
+      });
+      res.write(`event: init\ndata: ${JSON.stringify({
+        leaderboard: db.getLeaderboard(30),
+        events: db.getRecentEvents(25),
+        presence: getPresenceSnapshot(),
+        stats: db.getGlobalStats(),
+      })}\n\n`);
+      sseClients.add(res);
+      req.on("close", () => {
+        sseClients.delete(res);
+      });
+      return;
+    }
+
+    // -------- Syllabus & Chapters --------
+    if (req.method === "GET" && pathname === "/api/syllabus") {
+      return sendJson(res, 200, {
+        syllabus: syllabusData,
+        chapters: chaptersData,
+      });
+    }
+
+    // -------- Glossary / Flashcards --------
+    if (req.method === "GET" && pathname === "/api/glossary") {
+      const unit = url.searchParams.get("unit");
+      const q = (url.searchParams.get("q") || "").trim().toLowerCase();
+      const limit = Math.min(200, Number(url.searchParams.get("limit") || 100));
+      let items = glossaryData;
+      if (unit && unit !== "all") {
+        items = items.filter((g) => g.units.includes(unit));
+      }
+      if (q) {
+        items = items.filter(
+          (g) => g.term.toLowerCase().includes(q) || g.definition.toLowerCase().includes(q)
+        );
+      }
+      return sendJson(res, 200, {
+        total: items.length,
+        items: items.slice(0, limit),
+      });
+    }
+
+    // -------- Textbook Practice Set Questions & Problems (Forouzan 6e) --------
+    if (req.method === "GET" && pathname === "/api/textbook-questions") {
+      const unit = url.searchParams.get("unit");
+      const chapter = url.searchParams.get("chapter");
+      const kind = url.searchParams.get("kind");
+      const q = (url.searchParams.get("q") || "").trim().toLowerCase();
+      const offset = Math.max(0, Number(url.searchParams.get("offset") || 0));
+      const limit = Math.min(100, Math.max(1, Number(url.searchParams.get("limit") || 40)));
+
+      let items = textbookQuestionsData;
+      if (unit && unit !== "all") {
+        items = items.filter((item) => item.units.includes(unit));
+      }
+      if (chapter && chapter !== "all") {
+        items = items.filter((item) => item.chapter === Number(chapter));
+      }
+      if (kind && kind !== "all") {
+        items = items.filter((item) => item.kind === kind);
+      }
+      if (q) {
+        items = items.filter(
+          (item) =>
+            item.prompt.toLowerCase().includes(q) ||
+            item.id.toLowerCase().includes(q) ||
+            item.subparts.some((s) => s.toLowerCase().includes(q))
+        );
+      }
+
+      return sendJson(res, 200, {
+        total: items.length,
+        offset,
+        limit,
+        items: items.slice(offset, offset + limit),
+      });
+    }
+
+    // -------- Generate a Question Set --------
+    if (req.method === "POST" && pathname === "/api/sets/generate") {
+      const body = await readBody(req);
+      // If user asks to load an existing shared seed without overrides, check DB first
+      if (body.loadExisting && body.seed) {
+        const existing = db.getGeneratedSet(String(body.seed).trim().toUpperCase());
+        if (existing) {
+          return sendJson(res, 200, {
+            setId: existing.setId,
+            seed: existing.seed,
+            params: existing.params,
+            questions: existing.questions.map(sanitizeQuestionForClient),
+            attempts: db.getRecentAttemptsForSeed(existing.seed),
+          });
+        }
+      }
+
+      const generated = generateQuestionSet({
+        units: body.units,
+        difficulty: body.difficulty || "mixed",
+        count: body.count || 10,
+        mode: body.mode || "mixed",
+        seed: body.seed || null,
+      });
+
+      db.saveGeneratedSet(generated);
+
+      return sendJson(res, 200, {
+        setId: generated.setId,
+        seed: generated.seed,
+        params: generated.params,
+        questions: generated.questions.map(sanitizeQuestionForClient),
+        attempts: db.getRecentAttemptsForSeed(generated.seed),
+      });
+    }
+
+    // -------- Fetch Existing Set by Seed/ID --------
+    if (req.method === "GET" && pathname.startsWith("/api/sets/")) {
+      const idOrSeed = decodeURIComponent(pathname.slice("/api/sets/".length));
+      const existing = db.getGeneratedSet(idOrSeed);
+      if (!existing) return sendJson(res, 404, { error: "Question set not found" });
+      return sendJson(res, 200, {
+        setId: existing.setId,
+        seed: existing.seed,
+        params: existing.params,
+        questions: existing.questions.map(sanitizeQuestionForClient),
+        attempts: db.getRecentAttemptsForSeed(existing.seed),
+      });
+    }
+
+    // -------- Check Single Answer (Practice Mode + Live Score Update) --------
+    if (req.method === "POST" && pathname === "/api/sets/check-answer") {
+      const body = await readBody(req);
+      const { setId, seed, questionId, answer, playerName, elapsedMs = 0, recordScore = true } = body;
+      const setObj = db.getGeneratedSet(setId || seed);
+      if (!setObj) return sendJson(res, 404, { error: "Question set not found" });
+
+      const question = setObj.questions.find((q) => q.id === questionId);
+      if (!question) return sendJson(res, 404, { error: "Question not found in set" });
+
+      const correct = gradeAnswer(question, answer);
+      let pointsAwarded = 0;
+      if (correct) {
+        const speedBonus = elapsedMs > 0 && elapsedMs < 12000 ? 5 : 0;
+        pointsAwarded = (question.points || 15) + speedBonus;
+      }
+
+      let liveUpdate = null;
+      if (recordScore && playerName) {
+        liveUpdate = db.recordAnswer({
+          playerName,
+          points: pointsAwarded,
+          isCorrect: correct,
+          unitId: question.unit,
+          elapsedMs,
+          summary: correct
+            ? `solved ${question.topic} (+${pointsAwarded} pts)`
+            : `missed ${question.topic}`,
+        });
+        broadcastEvent("leaderboard", {
+          leaderboard: db.getLeaderboard(30),
+          event: liveUpdate.event,
+          stats: db.getGlobalStats(),
+        });
+      }
+
+      return sendJson(res, 200, {
+        questionId,
+        correct,
+        correctAnswer: question.answer,
+        explanation: question.explanation,
+        pointsAwarded,
+        player: liveUpdate ? liveUpdate.player : null,
+      });
+    }
+
+    // -------- Submit Full Exam / Challenge Set --------
+    if (req.method === "POST" && pathname === "/api/sets/submit") {
+      const body = await readBody(req);
+      const { setId, seed, answers = {}, playerName = "Anonymous", elapsedMs = 0 } = body;
+      const setObj = db.getGeneratedSet(setId || seed);
+      if (!setObj) return sendJson(res, 404, { error: "Question set not found" });
+
+      let totalScore = 0;
+      let maxScore = 0;
+      let correctCount = 0;
+      const results = [];
+
+      for (const q of setObj.questions) {
+        const userAns = answers[q.id];
+        const isCorrect = gradeAnswer(q, userAns);
+        const pts = q.points || 15;
+        maxScore += pts;
+        if (isCorrect) {
+          correctCount += 1;
+          totalScore += pts;
+        }
+        // Record per-question stats if not already individually recorded
+        if (!body.alreadyCheckedPerQuestion) {
+          db.recordAnswer({
+            playerName,
+            points: isCorrect ? pts : 0,
+            isCorrect,
+            unitId: q.unit,
+            elapsedMs: setObj.questions.length > 0 ? elapsedMs / setObj.questions.length : 0,
+            summary: isCorrect ? `solved ${q.topic} (+${pts} pts)` : `missed ${q.topic}`,
+          });
+        }
+        results.push({
+          id: q.id,
+          topic: q.topic,
+          unit: q.unit,
+          userAnswer: userAns || "",
+          correctAnswer: q.answer,
+          correct: isCorrect,
+          pointsEarned: isCorrect ? pts : 0,
+          explanation: q.explanation,
+        });
+      }
+
+      const completionBonus = correctCount === setObj.questions.length && setObj.questions.length >= 5 ? 25 : 10;
+      const update = db.recordSetCompletion({
+        setId: setObj.setId,
+        seed: setObj.seed,
+        playerName,
+        bonusPoints: completionBonus,
+        score: totalScore,
+        maxScore,
+        correctCount,
+        totalCount: setObj.questions.length,
+        elapsedMs,
+      });
+
+      broadcastEvent("leaderboard", {
+        leaderboard: db.getLeaderboard(30),
+        event: update.event,
+        stats: db.getGlobalStats(),
+      });
+
+      return sendJson(res, 200, {
+        setId: setObj.setId,
+        seed: setObj.seed,
+        score: totalScore,
+        maxScore,
+        completionBonus,
+        correctCount,
+        totalCount: setObj.questions.length,
+        elapsedMs,
+        results,
+        player: update.player,
+        setLeaderboard: db.getRecentAttemptsForSeed(setObj.seed),
+      });
+    }
+
+    // -------- Leaderboard & Presence --------
+    if (req.method === "GET" && pathname === "/api/leaderboard") {
+      return sendJson(res, 200, {
+        leaderboard: db.getLeaderboard(50),
+        events: db.getRecentEvents(30),
+        stats: db.getGlobalStats(),
+        presence: getPresenceSnapshot(),
+      });
+    }
+
+    if (req.method === "POST" && pathname === "/api/presence") {
+      const body = await readBody(req);
+      const clientId = String(body.clientId || "anon").slice(0, 64);
+      const name = String(body.playerName || "Guest").trim().slice(0, 28) || "Guest";
+      const activity = String(body.activity || "Browsing CSE306 Syllabus").slice(0, 64);
+      activePresence.set(clientId, { name, activity, lastSeen: Date.now() });
+      const snap = getPresenceSnapshot();
+      broadcastEvent("presence", snap);
+      return sendJson(res, 200, snap);
+    }
+
+    // -------- Practicals Lab Simulator --------
+    if (req.method === "GET" && pathname === "/api/lab/missions") {
+      return sendJson(res, 200, { missions: LAB_MISSIONS });
+    }
+
+    if (req.method === "POST" && pathname === "/api/lab/exec") {
+      const body = await readBody(req);
+      const result = evaluateCliCommand(body.command);
+      return sendJson(res, 200, result);
+    }
+
+    if (req.method === "POST" && pathname === "/api/lab/complete") {
+      const body = await readBody(req);
+      const mission = LAB_MISSIONS.find((m) => m.id === body.missionId);
+      if (!mission) return sendJson(res, 404, { error: "Mission not found" });
+      const playerName = body.playerName || "Anonymous";
+      const update = db.recordAnswer({
+        playerName,
+        points: mission.points,
+        isCorrect: true,
+        unitId: "practicals",
+        elapsedMs: 0,
+        summary: `completed Lab: ${mission.title} (+${mission.points} pts)`,
+      });
+      broadcastEvent("leaderboard", {
+        leaderboard: db.getLeaderboard(30),
+        event: update.event,
+        stats: db.getGlobalStats(),
+      });
+      return sendJson(res, 200, { ok: true, pointsAwarded: mission.points, player: update.player });
+    }
+
+    // Static assets
+    if (req.method === "GET") {
+      return serveStatic(pathname, res);
+    }
+
+    sendJson(res, 404, { error: "Not found" });
+  } catch (err) {
+    console.error(err);
+    sendJson(res, 500, { error: err.message || "Internal server error" });
+  }
+});
+
+server.listen(PORT, HOST, () => {
+  console.log(`CSE306 Computer Networks Arena running at http://${HOST}:${PORT}`);
+});

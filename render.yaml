@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: cse306-netlab-arena
+    runtime: node
+    plan: free
+    buildCommand: "node -v"
+    startCommand: "node server.js"
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DB_DIR
+        value: "/tmp/cse306-storage"

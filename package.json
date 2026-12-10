@@ -1,0 +1,23 @@
+{
+  "name": "cse306-network-lab",
+  "version": "1.0.0",
+  "description": "CSE306 Computer Networks interactive syllabus practice, dynamic question set generator, Cisco/CLI lab simulator, and real-time live leaderboard.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node scripts/test_engine.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "keywords": [
+    "computer-networks",
+    "cse306",
+    "forouzan",
+    "subnetting",
+    "quiz-generator",
+    "leaderboard"
+  ],
+  "license": "MIT"
+}
