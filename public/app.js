@@ -50,8 +50,11 @@ function relTime(ts) {
   return `${Math.floor(diff / 3600)}h ago`;
 }
 
+const API_BASE = String(window.NETLAB_API_BASE || "").replace(/\/+$/, "");
+
 async function api(url, opts = {}) {
-  const res = await fetch(url, {
+  const fullUrl = url.startsWith("http") ? url : `${API_BASE}${url}`;
+  const res = await fetch(fullUrl, {
     headers: { "Content-Type": "application/json" },
     ...opts,
   });
@@ -118,7 +121,7 @@ async function sendPresence(activity = "Practicing CSE306") {
 
 function connectSSE() {
   const dot = document.getElementById("sse-dot");
-  const es = new EventSource("/api/stream");
+  const es = new EventSource(`${API_BASE}/api/stream`);
 
   es.onopen = () => {
     dot.classList.remove("offline");
