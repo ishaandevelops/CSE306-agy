@@ -133,11 +133,11 @@ sfxBtn.addEventListener("click", () => {
 });
 
 function getTierInfo(elo = 1000) {
-  if (elo >= 1600) return { level: 5, name: "Cyber Architect", badge: "👑", min: 1600, next: 2000 };
-  if (elo >= 1400) return { level: 4, name: "Platinum BGP", badge: "💎", min: 1400, next: 1600 };
-  if (elo >= 1200) return { level: 3, name: "Gold Router", badge: "⚡", min: 1200, next: 1400 };
-  if (elo >= 1050) return { level: 2, name: "Silver Switch", badge: "🛡️", min: 1050, next: 1200 };
-  return { level: 1, name: "Bronze Node", badge: "🔰", min: 800, next: 1050 };
+  if (elo >= 1600) return { level: 5, name: "Champion", badge: "👑", min: 1600, next: 2000 };
+  if (elo >= 1400) return { level: 4, name: "Expert", badge: "💎", min: 1400, next: 1600 };
+  if (elo >= 1200) return { level: 3, name: "Pro", badge: "⚡", min: 1200, next: 1400 };
+  if (elo >= 1050) return { level: 2, name: "Contender", badge: "🛡️", min: 1050, next: 1200 };
+  return { level: 1, name: "Rookie", badge: "🌱", min: 800, next: 1050 };
 }
 
 function getActiveProfile() {
@@ -166,24 +166,24 @@ function renderPlayerHeaderAndProfile() {
 
   document.getElementById("player-name-display").textContent = name;
   document.getElementById("player-avatar").textContent = name.charAt(0).toUpperCase();
-  document.getElementById("player-score-display").textContent = `ELO ${elo} • ${prof.totalScore || 0} pts`;
+  document.getElementById("player-score-display").textContent = `${elo} Rating • ${prof.totalScore || 0} pts`;
   document.getElementById("auth-open-btn").textContent = state.user ? "Account" : "Sign In";
 
-  // Dashboard Profile Bento
+  // Dashboard Profile
   document.getElementById("dash-avatar").textContent = name.charAt(0).toUpperCase();
   document.getElementById("dash-name").textContent = state.user ? name : `${name} (Guest)`;
-  document.getElementById("dash-tier").textContent = `${tier.badge} Lvl ${tier.level} • ${tier.name}`;
-  document.getElementById("dash-elo-label").textContent = `ELO Rating: ${elo}`;
+  document.getElementById("dash-tier").textContent = `${tier.badge} Level ${tier.level} • ${tier.name}`;
+  document.getElementById("dash-elo-label").textContent = `Rating: ${elo}`;
   const tMeta = getTierInfo(elo);
   const pct = Math.max(8, Math.min(100, Math.round(((elo - tMeta.min) / (tMeta.next - tMeta.min)) * 100)));
-  document.getElementById("dash-next-tier").textContent = `Next tier: ${tMeta.next}`;
+  document.getElementById("dash-next-tier").textContent = `Next rank: ${tMeta.next}`;
   document.getElementById("dash-elo-bar").style.width = `${pct}%`;
   document.getElementById("dash-points").textContent = prof.totalScore || 0;
   document.getElementById("dash-acc").textContent = `${prof.accuracy || 0}%`;
   document.getElementById("dash-record").textContent = `${prof.wins || 0}W-${prof.losses || 0}L`;
 
   const cta = document.getElementById("dash-auth-cta");
-  cta.textContent = state.user ? `Signed in as ${name} • Manage Account` : "Sign In / Register to Save Rank";
+  cta.textContent = state.user ? `Signed in as ${name} • Manage Account` : "Sign In or Create Account";
 
   renderUnitRadar();
 }
@@ -405,12 +405,12 @@ function renderLeaderboard() {
             ? `<div class="podium-slot ${classes[idx]}">
                 <div class="podium-medal">${medals[idx]}</div>
                 <div class="podium-name">${escHtml(p.name)}</div>
-                <div class="podium-elo">${p.elo || 1000} ELO</div>
+                <div class="podium-elo">${p.elo || 1000} Rating</div>
               </div>`
             : `<div class="podium-slot ${classes[idx]}"><div class="podium-medal">${medals[idx]}</div><div class="podium-name muted">—</div></div>`
         )
         .join("")
-    : `<div class="muted" style="grid-column:1/4">No contenders yet — play a round!</div>`;
+    : `<div class="muted" style="grid-column:1/4">No scores yet — play a round!</div>`;
 
   // Mini board (ranks 1-5)
   const mini = document.getElementById("mini-leaderboard");
@@ -419,7 +419,7 @@ function renderLeaderboard() {
     .map((p) => {
       const isMe = p.name.toLowerCase() === state.playerName.toLowerCase();
       return `<div class="mini-row ${isMe ? "me" : ""}">
-        <span><strong>#${p.rank}</strong> ${p.tier?.badge || "🔰"} ${escHtml(p.name)}</span>
+        <span><strong>#${p.rank}</strong> ${p.tier?.badge || "🌱"} ${escHtml(p.name)}</span>
         <span><strong>${p.elo || 1000}</strong> <small class="muted">(${p.totalScore} pts)</small></span>
       </div>`;
     })
@@ -495,23 +495,23 @@ function renderUnitRadar() {
   let gridHtml = "";
   [0.33, 0.66, 1].forEach((f) => {
     const poly = units.map((_, i) => pt(i, rMax * f).map((v) => v.toFixed(1)).join(",")).join(" ");
-    gridHtml += `<polygon points="${poly}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>`;
+    gridHtml += `<polygon points="${poly}" fill="none" stroke="#e2e8f0" stroke-width="1.2"/>`;
   });
   units.forEach((u, i) => {
     const [x2, y2] = pt(i, rMax);
     const [lx, ly] = pt(i, rMax + 18);
-    gridHtml += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(255,255,255,0.1)"/>`;
-    gridHtml += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" fill="#8fa1c4" font-size="11" font-weight="700">${u.label}</text>`;
+    gridHtml += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#e2e8f0"/>`;
+    gridHtml += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">${u.label}</text>`;
   });
 
   const dataPoly = vals.map((v, i) => pt(i, rMax * v).map((n) => n.toFixed(1)).join(",")).join(" ");
   svg.innerHTML = `
     ${gridHtml}
-    <polygon points="${dataPoly}" fill="rgba(0, 240, 255, 0.22)" stroke="#00f0ff" stroke-width="2"/>
+    <polygon points="${dataPoly}" fill="rgba(37, 99, 235, 0.16)" stroke="#2563eb" stroke-width="2.2"/>
     ${vals
       .map((v, i) => {
         const [px, py] = pt(i, rMax * v);
-        return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="#a855f7" stroke="#fff" stroke-width="1.2"/>`;
+        return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.2" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>`;
       })
       .join("")}
   `;
@@ -528,26 +528,26 @@ function renderUnitRadar() {
     .join("");
 }
 
-// ==================== INTERACTIVE TOPOLOGY INSPECTOR ====================
+// ==================== INTERACTIVE NETWORK DIAGRAM ====================
 const TOPO_INFO = {
   host: {
-    title: "Host PC (TCP/IP Stack, Physical & Transport)",
-    desc: "Covers Units I, II & V: OSI encapsulation, Nyquist/Shannon, Hamming/CRC, TCP 3-way handshake & congestion control.",
+    title: "Your Laptop (Models, Error Control & Transport)",
+    desc: "Covers Units I, II & V: OSI vs TCP/IP, Nyquist & Shannon, Hamming/CRC, TCP 3-way handshake, and congestion control.",
     unit: "unit-5",
   },
   switch: {
-    title: "L2 Link-Layer Switch (MAC Sublayer & Framing)",
-    desc: "Covers Units II & III: Ethernet IEEE 802.3 frames, MAC table forwarding, Pure/Slotted ALOHA & CSMA/CD.",
+    title: "LAN Switch (Data-Link & MAC Sublayer)",
+    desc: "Covers Units II & III: Ethernet IEEE 802.3 frames, MAC forwarding, Pure/Slotted ALOHA & CSMA/CD.",
     unit: "unit-3",
   },
   router: {
-    title: "L3 Core Router (IPv4/IPv6, Subnetting & Routing)",
-    desc: "Covers Units III & IV: Classful/CIDR/VLSM subnetting, IPv4 fragmentation, NAT/PAT, Distance Vector & Dijkstra.",
+    title: "Router (IPv4/IPv6, Subnetting & Routing)",
+    desc: "Covers Units III & IV: Classful/CIDR/VLSM subnetting, IPv4 headers, NAT/PAT, Distance Vector & Link State routing.",
     unit: "unit-4",
   },
   server: {
-    title: "Application & Wireless Endpoint (DNS, Mail, FTP, Wi-Fi)",
-    desc: "Covers Unit VI: DNS recursive/iterative queries, SMTP/POP3/IMAP4, FTP active/passive, 802.11a/b/g/n & Bluetooth.",
+    title: "Web Server & Wi-Fi (Application & Wireless)",
+    desc: "Covers Unit VI: DNS queries, Email (SMTP/POP3/IMAP4), FTP, IEEE 802.11a/b/g/n & Bluetooth.",
     unit: "unit-6",
   },
 };
@@ -680,14 +680,14 @@ function renderOpenBattles() {
               <strong>${escHtml(b.roomCode)}</strong>
               <span class="q-tag">${escHtml((b.params?.mode || "lpu").toUpperCase())}</span>
               <div class="muted" style="font-size:0.75rem">
-                ${b.targetTier?.badge || "🔰"} ~${b.targetElo} ELO • ${b.participants.length}/${b.maxPlayers} • ${b.status.toUpperCase()}
+                ${b.targetTier?.badge || "🌱"} ~${b.targetElo} Rating • ${b.participants.length}/${b.maxPlayers} • ${b.status.toUpperCase()}
               </div>
             </div>
             <div class="lobby-actions">
               ${
                 isMember
-                  ? `<button class="btn-neon-sm reenter-lobby-btn" data-room="${escHtml(b.roomCode)}">Open</button>`
-                  : `<button class="btn-neon-sm join-lobby-btn" data-room="${escHtml(b.roomCode)}">Join</button>`
+                  ? `<button class="btn-soft-sm reenter-lobby-btn" data-room="${escHtml(b.roomCode)}">Open</button>`
+                  : `<button class="btn-soft-sm join-lobby-btn" data-room="${escHtml(b.roomCode)}">Join</button>`
               }
               ${
                 canCancel
@@ -862,13 +862,13 @@ function renderBattleStage() {
       const prog = Math.round((p.answeredCount / Math.max(1, totalQ)) * 100);
       return `<div class="clash-player-card ${isMe ? "me" : ""}">
         <div class="clash-player-top">
-          <strong>${p.tier?.badge || "🔰"} ${escHtml(p.name)} ${isMe ? "(YOU)" : ""}</strong>
-          <span style="font-family:var(--mono);color:var(--cyan)">${p.score} pts</span>
+          <strong>${p.tier?.badge || "🌱"} ${escHtml(p.name)} ${isMe ? "(You)" : ""}</strong>
+          <span style="font-family:var(--mono);color:var(--blue);font-weight:700">${p.score} pts</span>
         </div>
         <div class="progress-track" style="height:7px;margin:0 0 4px">
-          <div class="progress-fill ${isMe ? "" : "neon-lime"}" style="width:${prog}%"></div>
+          <div class="progress-fill ${isMe ? "" : "green"}" style="width:${prog}%"></div>
         </div>
-        <div class="muted" style="font-size:0.75rem">${p.answeredCount}/${totalQ} answered • ${p.correctCount} correct • ELO ${p.eloAfter ?? p.eloBefore}</div>
+        <div class="muted" style="font-size:0.75rem">${p.answeredCount}/${totalQ} answered • ${p.correctCount} correct • Rating ${p.eloAfter ?? p.eloBefore}</div>
       </div>`;
     })
     .join("");
@@ -880,9 +880,9 @@ function renderBattleStage() {
     resArea.classList.add("hidden");
     qArea.innerHTML = `
       <div style="text-align:center;padding:20px">
-        <h3>Waiting for Opponent to Join Room <code>${escHtml(b.roomCode)}</code>...</h3>
-        <p class="muted">Target Match Level: ${b.targetTier?.badge || "🔰"} ~${b.targetElo} ELO • Track: ${escHtml(b.params?.mode || "lpu-exam")} • ${totalQ} Questions</p>
-        <p class="muted">Share room code <strong>${escHtml(b.roomCode)}</strong> — battle auto-starts when the 2nd player joins a 1v1!</p>
+        <h3>Waiting for another player to join room <code>${escHtml(b.roomCode)}</code>...</h3>
+        <p class="muted">Match Level: ${b.targetTier?.badge || "🌱"} ~${b.targetElo} Rating • Mode: ${escHtml(b.params?.mode || "lpu-exam")} • ${totalQ} Questions</p>
+        <p class="muted">Share room code <strong>${escHtml(b.roomCode)}</strong> — the 1v1 starts automatically when a second player joins.</p>
       </div>
     `;
     return;
@@ -894,7 +894,7 @@ function renderBattleStage() {
     const winner = b.participants[0];
     resArea.innerHTML = `
       <div class="feedback-box ok">
-        <h3>🏆 Battle Complete! Winner: ${escHtml(winner?.name || "—")} (${winner?.score || 0} pts)</h3>
+        <h3>🏆 Match Complete! Winner: ${escHtml(winner?.name || "—")} (${winner?.score || 0} pts)</h3>
         <div style="margin-top:10px">
           ${b.participants
             .map((p, idx) => {
@@ -902,7 +902,7 @@ function renderBattleStage() {
               const deltaStr = delta >= 0 ? `+${delta}` : `${delta}`;
               return `<div class="mini-row">
                 <span><strong>#${idx + 1}</strong> ${escHtml(p.name)} (${p.correctCount}/${totalQ} correct)</span>
-                <span><strong>${p.score} pts</strong> • ELO ${p.eloBefore} → <strong>${p.eloAfter ?? p.eloBefore}</strong> (${deltaStr})</span>
+                <span><strong>${p.score} pts</strong> • Rating ${p.eloBefore} → <strong>${p.eloAfter ?? p.eloBefore}</strong> (${deltaStr})</span>
               </div>`;
             })
             .join("")}
@@ -1298,7 +1298,7 @@ function renderSyllabusUnits() {
     const chSummaries = state.chapters.filter((c) => u.chapters.includes(c.chapter));
     const sectionsHtml = u.sections
       .map(
-        (sec) => `<h4 style="margin:10px 0 4px;color:var(--cyan)">${escHtml(sec.name)}</h4>
+        (sec) => `<h4 style="margin:10px 0 4px;color:var(--blue)">${escHtml(sec.name)}</h4>
       ${sec.topics
         .map((topic, idx) => {
           const key = `${u.id}:${sec.name}:${idx}`;
@@ -1336,7 +1336,7 @@ function renderSyllabusUnits() {
   const labsHtml = state.syllabus.practicals
     .map(
       (lab) => `<div style="margin-bottom:10px">
-      <strong style="color:var(--cyan)">${escHtml(lab.title)}</strong>
+      <strong style="color:var(--blue)">${escHtml(lab.title)}</strong>
       ${lab.topics
         .map((t, i) => {
           const key = `lab:${lab.id}:${i}`;
@@ -1515,7 +1515,7 @@ function renderLabMissions() {
       <div class="muted">Checklist: ${active.requiredCommands
         .map((c) => {
           const hit = progress.has(c.toLowerCase());
-          return `<code style="color:${hit ? "var(--lime)" : "var(--muted)"};margin-right:8px">${hit ? "✓" : "○"} ${escHtml(c)}</code>`;
+          return `<code style="color:${hit ? "var(--green)" : "var(--muted)"};margin-right:8px">${hit ? "✓" : "○"} ${escHtml(c)}</code>`;
         })
         .join("")}</div>
     `;
