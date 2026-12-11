@@ -304,6 +304,16 @@ async function runHttpTests() {
   );
   assert.strictEqual(subRes.status, 200);
 
+  // Public live feed must show major milestones (set_completed) and suppress per-question solves/misses
+  const lbFeedCheck = await reqJson("GET", "/api/leaderboard");
+  assert.strictEqual(lbFeedCheck.status, 200);
+  const feedTypes = new Set((lbFeedCheck.data.events || []).map((ev) => ev.eventType));
+  assert.ok(!feedTypes.has("answer_correct") && !feedTypes.has("answer_wrong"), "Per-question solves/misses must not spam public live feed");
+  assert.ok(
+    (lbFeedCheck.data.events || []).some((ev) => ev.eventType === "set_completed" && ev.playerName === "ishaan_p1"),
+    "Completed set milestone must appear in public live feed"
+  );
+
   // Verify Admin Auth, Overview Analytics, Peak Hours, Recommendations, Password Reset, Ban & Delete
   const unauthAdm = await reqJson("GET", "/api/admin/overview", null, regA.data.token);
   assert.strictEqual(unauthAdm.status, 401, "Regular student token must not access admin overview");
@@ -495,12 +505,63 @@ async function runHttpTests() {
   const ishaanLb = lbCheck.data.leaderboard.find((p) => p.name === "ishaan_p1");
   assert.ok(ishaanLb && ishaanLb.scoresHidden === true && ishaanLb.totalScore === null);
 
+  // Owner /api/auth/me must keep real score & ELO even when public scores are hidden
+  const meCheck = await reqJson("GET", "/api/auth/me", null, regA.data.token);
+  assert.strictEqual(meCheck.status, 200);
+  assert.strictEqual(typeof meCheck.data.user.elo, "number");
+  assert.strictEqual(typeof meCheck.data.user.totalScore, "number");
+
   // Re-enable public scores
   const showAgain = await reqJson("POST", "/api/profile/settings", { showScoresPublic: true }, regA.data.token);
   assert.strictEqual(showAgain.status, 200);
   const pubVisible = await reqJson("GET", "/api/profile/ishaan_p1", null, regB.data.token);
   assert.strictEqual(pubVisible.data.profile.scoresHidden, false);
   assert.ok(pubVisible.data.profile.stats.elo >= 800);
+
+  // Live Feed opt-out hides user's new milestones from public feed while still recording their own stats
+  const optOutRes = await reqJson("POST", "/api/profile/settings", { showInLiveFeed: false }, regB.data.token);
+  assert.strictEqual(optOutRes.status, 200);
+  assert.strictEqual(optOutRes.data.user.showInLiveFeed, false);
+  const genB = await reqJson(
+    "POST",
+    "/api/sets/generate",
+    { units: ["unit-1"], mode: "lpu-exam", difficulty: "easy", count: 3 },
+    regB.data.token
+  );
+  const subHiddenRes = await reqJson(
+    "POST",
+    "/api/sets/submit",
+    {
+      setId: genB.data.setId,
+      answers: { [genB.data.questions[0].id]: genB.data.questions[0].options[0] },
+      playerName: "rohit_p2",
+      elapsedMs: 9000,
+      showInLiveFeed: false,
+    },
+    regB.data.token
+  );
+  assert.strictEqual(subHiddenRes.status, 200);
+  const lbAfterOptOut = await reqJson("GET", "/api/leaderboard");
+  assert.ok(
+    !(lbAfterOptOut.data.events || []).some((ev) => ev.playerName === "rohit_p2" && ev.eventType === "set_completed"),
+    "Opting out of live feed must keep submitted set out of public live feed"
+  );
+  await reqJson("POST", "/api/profile/settings", { showInLiveFeed: true }, regB.data.token);
+
+  // Live online guest who has not scored yet still resolves cleanly on GET /api/profile/:username
+  const liveGuestPres = await reqJson(
+    "POST",
+    "/api/presence",
+    { clientId: "c-live-guest-prof", playerName: "LiveOnlyGuest", activity: "Reading Syllabus" },
+    null,
+    { "X-Device-Id": "fp-liveguest01" }
+  );
+  assert.strictEqual(liveGuestPres.status, 200);
+  const liveGuestProf = await reqJson("GET", "/api/profile/LiveOnlyGuest");
+  assert.strictEqual(liveGuestProf.status, 200);
+  assert.strictEqual(liveGuestProf.data.profile.name, "LiveOnlyGuest");
+  assert.strictEqual(liveGuestProf.data.profile.bio, "Currently active: Reading Syllabus");
+  assert.strictEqual(liveGuestProf.data.profile.isRegistered, false);
 
   // Student search & Friend requests flow
   const dirRes = await reqJson("GET", "/api/profiles/search?q=ishaan");

@@ -8,6 +8,7 @@ const state = {
   completedLabs: JSON.parse(localStorage.getItem("cse306_labs_done") || "{}"),
   sfxEnabled: localStorage.getItem("cse306_sfx") !== "off",
   memesEnabled: localStorage.getItem("cse306_memes") === "on",
+  showInLiveFeed: localStorage.getItem("cse306_live_feed") !== "off",
   theme: document.documentElement.getAttribute("data-theme") || "light",
   syllabus: null,
   chapters: [],
@@ -667,10 +668,13 @@ function renderPlayerHeaderAndProfile() {
   const tMeta = getTierInfo(elo);
 
   document.getElementById("player-name-display").textContent = name;
-  document.getElementById("player-avatar").innerHTML = renderAvatarContent(state.user?.avatarUrl || prof.avatarUrl, name);
+  const avatarEl = document.getElementById("player-avatar");
+  const nextAvatar = renderAvatarContent(state.user?.avatarUrl || prof.avatarUrl, name);
+  if (avatarEl && avatarEl.innerHTML !== nextAvatar) avatarEl.innerHTML = nextAvatar;
   document.getElementById("player-score-display").textContent = `${elo} Rating • ${prof.totalScore || 0} pts`;
   document.getElementById("auth-open-btn").textContent = state.user ? "Profile" : "Sign In";
   document.getElementById("header-logout-btn")?.classList.toggle("hidden", !state.user);
+  syncLiveFeedUi();
 
   const nameTxt = state.user ? name : `${name} (Guest)`;
   const nextTxt = `Next rank: ${tMeta.next}`;
@@ -724,7 +728,8 @@ document.getElementById("auth-open-btn").addEventListener("click", () => {
   openAuthModal();
 });
 document.getElementById("player-chip-open")?.addEventListener("click", () => {
-  if (state.user) return openProfileModal(state.user.name, "overview");
+  const target = state.user ? state.user.name : state.playerName;
+  if (target) return openProfileModal(target, "overview");
   openAuthModal();
 });
 document.getElementById("dash-auth-cta").addEventListener("click", () => {
@@ -769,6 +774,9 @@ document.getElementById("auth-form").addEventListener("submit", async (e) => {
     state.token = data.token;
     state.user = data.user;
     state.playerName = data.user.name;
+    state.showInLiveFeed = data.user.showInLiveFeed !== false;
+    localStorage.setItem("cse306_show_live_feed", state.showInLiveFeed ? "1" : "0");
+    syncLiveFeedUi();
     if (data.user.acceptedTermsAt || acceptedTerms) {
       state.termsAccepted = true;
       localStorage.setItem("cse306_terms", "yes");
@@ -805,6 +813,9 @@ async function restoreSession() {
     const data = await api("/api/auth/me");
     state.user = data.user;
     state.playerName = data.user.name;
+    state.showInLiveFeed = data.user.showInLiveFeed !== false;
+    localStorage.setItem("cse306_show_live_feed", state.showInLiveFeed ? "1" : "0");
+    syncLiveFeedUi();
     saveCachedProfile(data.user);
     if (data.user.acceptedTermsAt) {
       state.termsAccepted = true;
@@ -896,10 +907,20 @@ function connectSSE() {
     const data = JSON.parse(e.data);
     if (data.leaderboard) state.leaderboard = data.leaderboard;
     if (data.stats) state.stats = data.stats;
-    if (data.event) state.events = [data.event, ...state.events].slice(0, 30);
+    if (Array.isArray(data.events)) {
+      state.events = data.events;
+    } else if (data.event) {
+      state.events = [data.event, ...state.events].slice(0, 30);
+    }
     if (state.user) {
       const updatedMe = state.leaderboard.find((p) => p.name.toLowerCase() === state.user.name.toLowerCase());
-      if (updatedMe) state.user = { ...state.user, ...updatedMe };
+      if (updatedMe) {
+        if (!updatedMe.scoresHidden) {
+          state.user = { ...state.user, ...updatedMe };
+        } else {
+          state.user = { ...state.user, rank: updatedMe.rank, scoresHidden: true };
+        }
+      }
     }
     renderAllLiveViews();
   });
@@ -933,11 +954,46 @@ function connectSSE() {
   });
 }
 
+let lastPresenceSig = "";
+let lastTickerSig = "";
+let lastLbSig = "";
+let lastFeedSig = "";
+
+function syncLiveFeedUi() {
+  const feedChk = document.getElementById("live-feed-privacy-toggle");
+  if (feedChk) feedChk.checked = state.showInLiveFeed !== false;
+  const setChk = document.getElementById("set-show-live-feed");
+  if (setChk && document.activeElement !== setChk) setChk.checked = state.showInLiveFeed !== false;
+}
+
+document.getElementById("live-feed-privacy-toggle")?.addEventListener("change", async (e) => {
+  const checked = Boolean(e.target.checked);
+  state.showInLiveFeed = checked;
+  localStorage.setItem("cse306_live_feed", checked ? "on" : "off");
+  syncLiveFeedUi();
+  if (state.token && state.user) {
+    try {
+      const res = await api("/api/profile/settings", {
+        method: "POST",
+        body: JSON.stringify({ showInLiveFeed: checked }),
+      });
+      state.user = res.user;
+    } catch {
+      // ignore if offline
+    }
+  }
+});
+
 function renderPresence() {
-  document.getElementById("online-count").textContent = `${state.presence.onlineCount || 1} online`;
+  const countEl = document.getElementById("online-count");
+  const nextCount = `${state.presence.onlineCount || 1} online`;
+  if (countEl && countEl.textContent !== nextCount) countEl.textContent = nextCount;
   const box = document.getElementById("presence-users");
   if (!box) return;
   const users = state.presence.users || [];
+  const sig = JSON.stringify(users.map((u) => [u.name, u.activity]));
+  if (sig === lastPresenceSig) return;
+  lastPresenceSig = sig;
   box.innerHTML = users.length
     ? users
         .map(
@@ -957,70 +1013,81 @@ function renderAllLiveViews() {
 
 function renderTicker() {
   const el = document.getElementById("live-ticker");
+  if (!el) return;
   if (!state.events.length) {
-    el.textContent = "Class scoreboard ready — answer a question or challenge a friend!";
+    if (lastTickerSig !== "empty") {
+      lastTickerSig = "empty";
+      el.textContent = "Class scoreboard ready — finish a practice set or 1v1 match to appear here!";
+    }
     return;
   }
   const latest = state.events[0];
+  const sig = `${latest.id}:${latest.summary}`;
+  if (sig === lastTickerSig) return;
+  lastTickerSig = sig;
   el.innerHTML = `<strong>${escHtml(latest.playerName)}</strong> ${escHtml(latest.summary)} <span class="muted">(${relTime(latest.createdAt)})</span>`;
 }
 
 function renderLeaderboard() {
-  const podium = document.getElementById("dash-podium");
-  const top3 = state.leaderboard.slice(0, 3);
-  const ordered = [top3[1], top3[0], top3[2]];
-  const medals = ["🥈", "🥇", "🥉"];
-  const classes = ["p2", "p1", "p3"];
-  podium.innerHTML = top3.length
-    ? ordered
-        .map((p, idx) =>
-          p
-            ? `<div class="podium-slot ${classes[idx]}" style="cursor:pointer" data-view-profile="${escHtml(p.name)}">
-                <div class="podium-medal">${medals[idx]}</div>
-                <div class="podium-name">${escHtml(p.name)}</div>
-                <div class="podium-elo">${p.scoresHidden ? "🔒 Private" : `${p.elo || 1000} Rating`}</div>
-              </div>`
-            : `<div class="podium-slot ${classes[idx]}"><div class="podium-medal">${medals[idx]}</div><div class="podium-name muted">—</div></div>`
-        )
-        .join("")
-    : `<div class="muted" style="grid-column:1/4">No scores yet — play a round!</div>`;
+  const lbSig = JSON.stringify(state.leaderboard) + "|" + state.playerName;
+  if (lbSig !== lastLbSig) {
+    lastLbSig = lbSig;
+    const podium = document.getElementById("dash-podium");
+    const top3 = state.leaderboard.slice(0, 3);
+    const ordered = [top3[1], top3[0], top3[2]];
+    const medals = ["🥈", "🥇", "🥉"];
+    const classes = ["p2", "p1", "p3"];
+    podium.innerHTML = top3.length
+      ? ordered
+          .map((p, idx) =>
+            p
+              ? `<div class="podium-slot ${classes[idx]}" style="cursor:pointer" data-view-profile="${escHtml(p.name)}">
+                  <div class="podium-medal">${medals[idx]}</div>
+                  <div class="podium-name">${escHtml(p.name)}</div>
+                  <div class="podium-elo">${p.scoresHidden ? "🔒 Private" : `${p.elo || 1000} Rating`}</div>
+                </div>`
+              : `<div class="podium-slot ${classes[idx]}"><div class="podium-medal">${medals[idx]}</div><div class="podium-name muted">—</div></div>`
+          )
+          .join("")
+      : `<div class="muted" style="grid-column:1/4">No scores yet — play a round!</div>`;
 
-  const mini = document.getElementById("mini-leaderboard");
-  mini.innerHTML = state.leaderboard
-    .slice(0, 5)
-    .map((p) => {
-      const isMe = p.name.toLowerCase() === state.playerName.toLowerCase();
-      return `<div class="mini-row ${isMe ? "me" : ""}" style="cursor:pointer" data-view-profile="${escHtml(p.name)}">
-        <span><strong>#${p.rank}</strong> ${p.tier?.badge || "🌱"} ${escHtml(p.name)}</span>
-        <span>${p.scoresHidden ? `<small class="muted">🔒 Hidden</small>` : `<strong>${p.elo || 1000}</strong> <small class="muted">(${p.totalScore} pts)</small>`}</span>
-      </div>`;
-    })
-    .join("");
+    const mini = document.getElementById("mini-leaderboard");
+    mini.innerHTML = state.leaderboard
+      .slice(0, 5)
+      .map((p) => {
+        const isMe = p.name.toLowerCase() === state.playerName.toLowerCase();
+        return `<div class="mini-row ${isMe ? "me" : ""}" style="cursor:pointer" data-view-profile="${escHtml(p.name)}">
+          <span><strong>#${p.rank}</strong> ${p.tier?.badge || "🌱"} ${escHtml(p.name)}</span>
+          <span>${p.scoresHidden ? `<small class="muted">🔒 Hidden</small>` : `<strong>${p.elo || 1000}</strong> <small class="muted">(${p.totalScore} pts)</small>`}</span>
+        </div>`;
+      })
+      .join("");
 
-  const tbody = document.getElementById("full-leaderboard-body");
-  tbody.innerHTML = state.leaderboard.length
-    ? state.leaderboard
-        .map((p) => {
-          const isMe = p.name.toLowerCase() === state.playerName.toLowerCase();
-          const tier = p.tier || getTierInfo(p.elo || 1000);
-          return `<tr class="${isMe ? "me" : ""}">
-            <td>#${p.rank}</td>
-            <td>
-              <button type="button" class="profile-link-btn" data-view-profile="${escHtml(p.name)}">
-                <span class="avatar-sm" style="width:24px;height:24px;font-size:0.72rem">${renderAvatarContent(p.avatarUrl, p.name)}</span>
-                <span>${escHtml(p.name)}</span>
-              </button>
-              ${p.isRegistered ? "✓" : ""} ${isMe ? '<span class="q-tag">You</span>' : `<button type="button" class="chat-del-btn report-user-trigger" data-report-target="${escHtml(p.name)}" data-report-source="leaderboard" title="Report ${escHtml(p.name)}">🚩</button>`}
-            </td>
-            <td>${p.scoresHidden ? "🔒 Private" : `${tier.badge} ${tier.name} (<strong>${p.elo || 1000}</strong>)`}</td>
-            <td>${p.scoresHidden ? `<span class="muted">Hidden</span>` : `<strong>${p.totalScore}</strong>`}</td>
-            <td>${p.scoresHidden ? "—" : `${p.wins || 0}W / ${p.losses || 0}L`}</td>
-            <td>${p.scoresHidden ? "—" : `${p.accuracy}%`}</td>
-            <td>${p.scoresHidden ? "—" : `🔥 ${p.bestStreak}`}</td>
-          </tr>`;
-        })
-        .join("")
-    : `<tr><td colspan="7" class="muted">No scores recorded yet.</td></tr>`;
+    const tbody = document.getElementById("full-leaderboard-body");
+    tbody.innerHTML = state.leaderboard.length
+      ? state.leaderboard
+          .map((p) => {
+            const isMe = p.name.toLowerCase() === state.playerName.toLowerCase();
+            const tier = p.tier || getTierInfo(p.elo || 1000);
+            return `<tr class="${isMe ? "me" : ""}">
+              <td>#${p.rank}</td>
+              <td>
+                <button type="button" class="profile-link-btn" data-view-profile="${escHtml(p.name)}">
+                  <span class="avatar-sm" style="width:24px;height:24px;font-size:0.72rem">${renderAvatarContent(p.avatarUrl, p.name)}</span>
+                  <span>${escHtml(p.name)}</span>
+                </button>
+                ${p.isRegistered ? "✓" : ""} ${isMe ? '<span class="q-tag">You</span>' : `<button type="button" class="chat-del-btn report-user-trigger" data-report-target="${escHtml(p.name)}" data-report-source="leaderboard" title="Report ${escHtml(p.name)}">🚩</button>`}
+              </td>
+              <td>${p.scoresHidden ? "🔒 Private" : `${tier.badge} ${tier.name} (<strong>${p.elo || 1000}</strong>)`}</td>
+              <td>${p.scoresHidden ? `<span class="muted">Hidden</span>` : `<strong>${p.totalScore}</strong>`}</td>
+              <td>${p.scoresHidden ? "—" : `${p.wins || 0}W / ${p.losses || 0}L`}</td>
+              <td>${p.scoresHidden ? "—" : `${p.accuracy}%`}</td>
+              <td>${p.scoresHidden ? "—" : `🔥 ${p.bestStreak}`}</td>
+            </tr>`;
+          })
+          .join("")
+      : `<tr><td colspan="7" class="muted">No scores recorded yet.</td></tr>`;
+  }
 
   const s = state.stats || {};
   document.getElementById("global-stats-row").innerHTML = `
@@ -1029,14 +1096,23 @@ function renderLeaderboard() {
     <span class="stat-badge">Live Battles: <strong>${s.activeBattles || 0}</strong></span>
   `;
 
-  document.getElementById("live-feed-list").innerHTML = state.events
-    .map(
-      (ev) => `<div class="feed-item ${ev.eventType === "set_completed" || ev.eventType === "battle_finished" ? "set" : ""}">
-      <strong>${escHtml(ev.playerName)}</strong> ${escHtml(ev.summary)}
-      <div class="muted" style="font-size:0.74rem">${relTime(ev.createdAt)}</div>
-    </div>`
-    )
-    .join("");
+  const feedEl = document.getElementById("live-feed-list");
+  const feedSig = JSON.stringify(state.events.map((ev) => ev.id));
+  if (feedEl && feedSig !== lastFeedSig) {
+    lastFeedSig = feedSig;
+    const prevScroll = feedEl.scrollTop;
+    feedEl.innerHTML = state.events.length
+      ? state.events
+          .map(
+            (ev) => `<div class="feed-item ${ev.eventType === "set_completed" || ev.eventType === "battle_finished" || ev.eventType === "lab_completed" ? "set" : ""}">
+            <strong>${escHtml(ev.playerName)}</strong> ${escHtml(ev.summary)}
+            <div class="muted" style="font-size:0.74rem">${relTime(ev.createdAt)}</div>
+          </div>`
+          )
+          .join("")
+      : `<p class="muted" style="margin:6px 0">No finished practice sets or 1v1 matches yet.</p>`;
+    feedEl.scrollTop = prevScroll;
+  }
 }
 
 function renderUnitBars() {
@@ -1957,6 +2033,7 @@ document.getElementById("submit-exam-btn").addEventListener("click", async () =>
         playerName: state.playerName,
         elapsedMs,
         alreadyCheckedPerQuestion: alreadyChecked,
+        showInLiveFeed: state.showInLiveFeed,
       }),
     });
     quiz.submitted = true;
@@ -2290,7 +2367,7 @@ document.getElementById("terminal-form").addEventListener("submit", async (e) =>
       localStorage.setItem("cse306_labs_done", JSON.stringify(state.completedLabs));
       await api("/api/lab/complete", {
         method: "POST",
-        body: JSON.stringify({ missionId: active.id, playerName: state.playerName }),
+        body: JSON.stringify({ missionId: active.id, playerName: state.playerName, showInLiveFeed: state.showInLiveFeed }),
       });
       syncProgressToServer();
       playTone("win");
@@ -2691,6 +2768,8 @@ function populateSettingsForm(prof) {
   document.getElementById("set-linkedin").value = prof.linkedinUrl || "";
   document.getElementById("set-show-scores").checked = prof.showScoresPublic !== false;
   document.getElementById("set-show-activity").checked = prof.showActivityPublic !== false;
+  const feedEl = document.getElementById("set-show-live-feed");
+  if (feedEl) feedEl.checked = prof.showInLiveFeed !== false;
   document.getElementById("set-allow-friends").checked = prof.allowFriendRequests !== false;
   const st = document.getElementById("set-status-msg");
   if (st) st.className = "hidden";
@@ -2749,17 +2828,25 @@ document.getElementById("profile-settings-form")?.addEventListener("submit", asy
         linkedinUrl: document.getElementById("set-linkedin").value.trim(),
         showScoresPublic: document.getElementById("set-show-scores").checked,
         showActivityPublic: document.getElementById("set-show-activity").checked,
+        showInLiveFeed: document.getElementById("set-show-live-feed")?.checked !== false,
         allowFriendRequests: document.getElementById("set-allow-friends").checked,
       }),
     });
     state.user = res.user;
+    state.showInLiveFeed = res.user.showInLiveFeed !== false;
+    localStorage.setItem("cse306_live_feed", state.showInLiveFeed ? "on" : "off");
+    syncLiveFeedUi();
     renderPlayerHeaderAndProfile();
     if (st) {
       st.className = "feedback-box ok";
-      st.textContent = "Profile & privacy settings saved!";
+      st.textContent = "✓ Profile & privacy settings saved!";
     }
     playTone("ok");
-    if (activeViewedProfile) openProfileModal(activeViewedProfile.name, "settings");
+    if (activeViewedProfile && res.user) {
+      activeViewedProfile = { ...activeViewedProfile, ...res.user };
+      document.getElementById("prof-avatar-box").innerHTML = renderAvatarContent(res.user.avatarUrl, res.user.name);
+      document.getElementById("prof-bio-text").textContent = res.user.bio || "Add a short bio & GitHub/LinkedIn in Profile Settings.";
+    }
   } catch (err) {
     if (st) {
       st.className = "auth-error";
@@ -2786,6 +2873,15 @@ async function openProfileModal(username, initialTab = "overview") {
   modal.classList.remove("hidden");
   switchProfileTab("overview");
   document.getElementById("prof-display-name").textContent = "Loading...";
+  document.getElementById("prof-meta-pills").innerHTML = "";
+  document.getElementById("prof-bio-text").textContent = "";
+  document.getElementById("prof-social-links").innerHTML = "";
+  document.getElementById("prof-action-area").innerHTML = "";
+  document.getElementById("prof-friends-list").innerHTML = "";
+  document.getElementById("prof-stats-section").innerHTML = "";
+  document.getElementById("prof-heatmap-grid").innerHTML = "";
+  document.getElementById("prof-unit-bars").innerHTML = "";
+  document.getElementById("prof-recent-events").innerHTML = "";
 
   try {
     const data = await api(`/api/profile/${encodeURIComponent(username)}`);

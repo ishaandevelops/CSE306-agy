@@ -466,7 +466,59 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "GET" && pathname.startsWith("/api/profile/")) {
       const targetName = decodeURIComponent(pathname.slice("/api/profile/".length));
       const tok = getAuthPayload(req);
-      const profile = db.getPublicProfile(targetName, tok?.username || null);
+      let profile = db.getPublicProfile(targetName, tok?.username || null);
+      if (!profile) {
+        const tgtKey = String(targetName || "").trim().toLowerCase();
+        let liveUser = null;
+        for (const u of activePresence.values()) {
+          if (String(u.name || "").trim().toLowerCase() === tgtKey) {
+            liveUser = u;
+            break;
+          }
+        }
+        if (liveUser) {
+          profile = {
+            name: liveUser.name,
+            isRegistered: false,
+            isOwner: false,
+            avatarUrl: null,
+            bio: liveUser.activity ? `Currently active: ${liveUser.activity}` : "Live guest student",
+            section: "",
+            githubUrl: "",
+            linkedinUrl: "",
+            joinedAt: liveUser.lastSeen,
+            lastActiveAt: liveUser.lastSeen,
+            showScoresPublic: true,
+            showActivityPublic: true,
+            showInLiveFeed: true,
+            allowFriendRequests: false,
+            scoresHidden: false,
+            activityHidden: false,
+            friendshipStatus: "none",
+            friendsCount: 0,
+            friends: [],
+            stats: {
+              elo: 1000,
+              tier: { level: 1, name: "Rookie", badge: "🌱" },
+              totalScore: 0,
+              questionsSolved: 0,
+              questionsAttempted: 0,
+              accuracy: 0,
+              currentStreak: 0,
+              bestStreak: 0,
+              setsCompleted: 0,
+              wins: 0,
+              losses: 0,
+              draws: 0,
+              unitScores: {},
+              masteredCount: 0,
+              labsCount: 0,
+            },
+            heatmap: [],
+            recentEvents: [],
+          };
+        }
+      }
       if (!profile) return sendJson(res, 404, { error: "Student profile not found." });
       return sendJson(res, 200, { profile });
     }
@@ -480,6 +532,7 @@ const server = http.createServer(async (req, res) => {
         const user = db.updateProfileSettings(tok.username, body);
         broadcastEvent("leaderboard", {
           leaderboard: db.getLeaderboard(30),
+          events: db.getRecentEvents(25),
           stats: db.getGlobalStats(),
         });
         return sendJson(res, 200, { ok: true, user });
@@ -690,7 +743,6 @@ const server = http.createServer(async (req, res) => {
           });
           broadcastEvent("leaderboard", {
             leaderboard: db.getLeaderboard(30),
-            event: liveUpdate.event,
             stats: db.getGlobalStats(),
           });
         } else {
@@ -760,6 +812,7 @@ const server = http.createServer(async (req, res) => {
         });
       }
 
+      const allowFeed = db.isLiveFeedAllowed(resolvedName, body.showInLiveFeed);
       const completionBonus = correctCount === setObj.questions.length && setObj.questions.length >= 5 ? 25 : 10;
       const update = db.recordSetCompletion({
         setId: setObj.setId,
@@ -771,11 +824,13 @@ const server = http.createServer(async (req, res) => {
         correctCount,
         totalCount: setObj.questions.length,
         elapsedMs,
+        isPublic: allowFeed ? 1 : 0,
       });
 
       broadcastEvent("leaderboard", {
         leaderboard: db.getLeaderboard(30),
-        event: update.event,
+        events: db.getRecentEvents(25),
+        ...(allowFeed ? { event: update.event } : {}),
         stats: db.getGlobalStats(),
       });
 
@@ -878,17 +933,21 @@ const server = http.createServer(async (req, res) => {
       if (!firstLabClaim) {
         return sendJson(res, 200, { ok: true, pointsAwarded: 0, alreadyClaimed: true, player: db.getPlayer(actor.name) });
       }
+      const allowFeed = db.isLiveFeedAllowed(actor.name, body.showInLiveFeed);
       const update = db.recordAnswer({
         playerName: actor.name,
         points: mission.points,
         isCorrect: true,
         unitId: "practicals",
         elapsedMs: 0,
-        summary: `completed Lab: ${mission.title} (+${mission.points} pts)`,
+        eventType: "lab_completed",
+        isPublic: allowFeed ? 1 : 0,
+        summary: `completed CLI Lab: ${mission.title} (+${mission.points} pts)`,
       });
       broadcastEvent("leaderboard", {
         leaderboard: db.getLeaderboard(30),
-        event: update.event,
+        events: db.getRecentEvents(25),
+        ...(allowFeed ? { event: update.event } : {}),
         stats: db.getGlobalStats(),
       });
       return sendJson(res, 200, { ok: true, pointsAwarded: mission.points, player: update.player });
@@ -1005,15 +1064,13 @@ const server = http.createServer(async (req, res) => {
         elapsedMs: body.elapsedMs || 5000,
       });
       broadcastEvent("battle_update", { battle: resAns.battle });
-      if (resAns.event) {
-        broadcastEvent("leaderboard", {
-          leaderboard: db.getLeaderboard(30),
-          event: resAns.event,
-          stats: db.getGlobalStats(),
-        });
-      }
       if (resAns.finalized) {
         broadcastEvent("battles", { battles: battles.listOpenBattles() });
+        broadcastEvent("leaderboard", {
+          leaderboard: db.getLeaderboard(30),
+          events: db.getRecentEvents(25),
+          stats: db.getGlobalStats(),
+        });
       }
       return sendJson(res, 200, resAns);
     }

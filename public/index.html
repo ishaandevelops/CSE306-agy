@@ -815,7 +815,13 @@
             <span class="live-tag">LIVE</span>
           </div>
           <div class="presence-list" id="presence-users"></div>
-          <h4 style="margin:16px 0 8px">Recent Scores</h4>
+          <div class="panel-head" style="margin:16px 0 8px">
+            <h4 style="margin:0">Recent Tests &amp; 1v1 Results</h4>
+            <label class="feed-privacy-chip" title="Choose whether your completed tests and 1v1 results show in this live feed">
+              <input type="checkbox" id="live-feed-privacy-toggle" checked />
+              <span>Show my results</span>
+            </label>
+          </div>
           <div class="feed-list" id="live-feed-list"></div>
         </div>
       </div>
@@ -901,7 +907,7 @@
   </main>
 
   <footer class="site-footer">
-    <span>CSE306 Network Lab • LPU Computer Networks</span>
+    <span>Developed by <strong>Ishaan</strong> • CSE306 Network Lab</span>
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
       <button type="button" class="btn-text" id="footer-terms-btn" style="font-size:0.84rem">Terms &amp; Guidelines</button>
       <a href="/admin" class="btn-text" style="text-decoration:none;font-size:0.84rem">Admin Console</a>
@@ -1121,6 +1127,13 @@
               <div>
                 <strong>Show my practice heatmap &amp; recent activity publicly</strong>
                 <div class="muted" style="font-size:0.8rem">Controls whether other students can view your 10-week heatmap and recent solves.</div>
+              </div>
+            </label>
+            <label class="privacy-toggle-row">
+              <input type="checkbox" id="set-show-live-feed" checked />
+              <div>
+                <strong>Show my completed tests &amp; 1v1 results in Live Feed</strong>
+                <div class="muted" style="font-size:0.8rem">Controls whether your finished sets, CLI labs, and 1v1 match scores appear in the live ticker &amp; activity feed.</div>
               </div>
             </label>
             <label class="privacy-toggle-row">
