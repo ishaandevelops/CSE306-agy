@@ -264,7 +264,7 @@ const server = http.createServer(async (req, res) => {
   if (req.method === "POST" && pathname !== "/api/presence") {
     res.on("finish", () => {
       if (db && res.statusCode < 400) {
-        cloudBackup.scheduleUpload(db.checkpointWal, 4000);
+        cloudBackup.scheduleUpload(db.checkpointWal, db.getDbRowCounts, 2500);
       }
     });
   }
@@ -1108,7 +1108,7 @@ const server = http.createServer(async (req, res) => {
             userAgent: ua,
             details: `Restored ${r.restoredUsers} users, ${r.restoredPlayers} players, ${r.restoredChats} chats`,
           });
-          cloudBackup.scheduleUpload(db.checkpointWal, 500);
+          cloudBackup.scheduleUpload(db.checkpointWal, db.getDbRowCounts, 500);
           return sendJson(res, 200, r);
         } catch (err) {
           return sendJson(res, 400, { error: err.message });
@@ -1116,7 +1116,7 @@ const server = http.createServer(async (req, res) => {
       }
 
       if (req.method === "POST" && pathname === "/api/admin/backup/sync") {
-        const syncRes = await cloudBackup.uploadNow(db.checkpointWal);
+        const syncRes = await cloudBackup.uploadNow(db.checkpointWal, db.getDbRowCounts, { force: true });
         return sendJson(res, syncRes.ok ? 200 : 400, { ...syncRes, status: cloudBackup.getBackupStatus() });
       }
 
@@ -1251,9 +1251,15 @@ async function boot() {
   db = require("./lib/db");
   battles = require("./lib/battles");
 
+  setInterval(() => {
+    if (cloudBackup.isCloudEnabled() && cloudBackup.isDirty()) {
+      cloudBackup.uploadNow(db.checkpointWal, db.getDbRowCounts);
+    }
+  }, 45000);
+
   async function shutdownFlush() {
     try {
-      await cloudBackup.uploadNow(db.checkpointWal);
+      await cloudBackup.uploadNow(db.checkpointWal, db.getDbRowCounts);
     } finally {
       process.exit(0);
     }

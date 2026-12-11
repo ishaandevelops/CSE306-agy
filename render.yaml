@@ -14,3 +14,5 @@ services:
         generateValue: true
       - key: ADMIN_USERNAME
         value: "admin"
+      - key: BACKUP_GIST_ID
+        value: "8dae67e9895186504e4e1ad0f78672be"

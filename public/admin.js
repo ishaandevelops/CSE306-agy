@@ -101,8 +101,11 @@ document.getElementById("admin-refresh-btn").addEventListener("click", refreshAl
 function startAutoRefresh() {
   if (pollTimer) clearInterval(pollTimer);
   pollTimer = setInterval(() => {
-    if (adminToken) loadOverview();
-  }, 5000);
+    if (adminToken) {
+      loadOverview();
+      loadUsers();
+    }
+  }, 6000);
 }
 
 async function refreshAll() {
