@@ -30,7 +30,13 @@ async function api(url, opts = {}) {
   const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
   if (adminToken) headers.Authorization = `Bearer ${adminToken}`;
   const res = await fetch(`${API_BASE}${url}`, { ...opts, headers });
-  const data = await res.json();
+  const raw = await res.text();
+  let data = null;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    throw new Error(res.ok ? "Unexpected non-JSON response from backend (backend may still be deploying)." : `Backend error (${res.status})`);
+  }
   if (!res.ok) throw new Error(data.error || "Request failed");
   return data;
 }
@@ -257,6 +263,35 @@ async function loadOverview() {
         loadOverview();
       });
     });
+
+    // Chat Moderation list
+    const chatListEl = document.getElementById("adm-chat-list");
+    if (chatListEl) {
+      const msgs = data.chatMessages || [];
+      chatListEl.innerHTML = msgs.length
+        ? msgs
+            .map(
+              (m) => `<div class="mini-row" style="gap:10px">
+                <div style="flex:1">
+                  <strong>${esc(m.senderName)}</strong> <span class="badge blue">${esc(m.room)}</span>
+                  <span class="mono-sm muted">${esc(m.ip || "—")} • ${fmtDate(m.createdAt)}</span>
+                  <div style="margin-top:3px">${esc(m.message)}</div>
+                </div>
+                <button class="act-btn danger del-chat-btn" data-id="${m.id}">Delete</button>
+              </div>`
+            )
+            .join("")
+        : `<p class="muted">No chat messages yet.</p>`;
+      chatListEl.querySelectorAll(".del-chat-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await api("/api/admin/chat/delete", {
+            method: "POST",
+            body: JSON.stringify({ id: Number(btn.dataset.id) }),
+          });
+          loadOverview();
+        });
+      });
+    }
   } catch (err) {
     if (err.message.includes("authentication")) {
       adminToken = "";
@@ -298,6 +333,7 @@ async function loadUsers() {
                 <button class="act-btn u-inspect" data-key="${esc(u.nameKey)}">Inspect</button>
                 ${u.isRegistered ? `<button class="act-btn u-pw" data-key="${esc(u.nameKey)}" data-name="${esc(u.name)}">Reset Pass</button>` : ""}
                 <button class="act-btn u-stats" data-key="${esc(u.nameKey)}" data-name="${esc(u.name)}">Reset Stats</button>
+                ${u.isRegistered ? `<button class="act-btn u-mute" data-key="${esc(u.nameKey)}" data-mute="${u.isChatMuted ? "0" : "1"}">${u.isChatMuted ? "Unmute" : "Mute Chat"}</button>` : ""}
                 ${u.isRegistered ? `<button class="act-btn u-ban" data-key="${esc(u.nameKey)}" data-ban="${u.isBanned ? "0" : "1"}">${u.isBanned ? "Unban" : "Ban"}</button>` : ""}
                 <button class="act-btn danger u-del" data-key="${esc(u.nameKey)}" data-name="${esc(u.name)}">Delete</button>
               </div>
@@ -311,6 +347,7 @@ async function loadUsers() {
   document.querySelectorAll(".u-pw").forEach((b) => b.addEventListener("click", () => resetPasswordPrompt(b.dataset.key, b.dataset.name)));
   document.querySelectorAll(".u-stats").forEach((b) => b.addEventListener("click", () => resetStatsAction(b.dataset.key, b.dataset.name)));
   document.querySelectorAll(".u-ban").forEach((b) => b.addEventListener("click", () => toggleBanAction(b.dataset.key, b.dataset.ban === "1")));
+  document.querySelectorAll(".u-mute").forEach((b) => b.addEventListener("click", () => toggleMuteAction(b.dataset.key, b.dataset.mute === "1")));
   document.querySelectorAll(".u-del").forEach((b) => b.addEventListener("click", () => deleteUserAction(b.dataset.key, b.dataset.name)));
 }
 
@@ -398,6 +435,18 @@ async function resetStatsAction(key, name) {
     await api("/api/admin/users/reset-stats", {
       method: "POST",
       body: JSON.stringify({ nameKey: key }),
+    });
+    refreshAll();
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+async function toggleMuteAction(key, mute) {
+  try {
+    await api("/api/admin/users/mute-chat", {
+      method: "POST",
+      body: JSON.stringify({ nameKey: key, muted: mute }),
     });
     refreshAll();
   } catch (err) {

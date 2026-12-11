@@ -38,6 +38,7 @@
         <button class="nav-btn" data-tab="syllabus">Syllabus &amp; Book</button>
         <button class="nav-btn" data-tab="labs">CLI Lab</button>
         <button class="nav-btn" data-tab="leaderboard">Leaderboard</button>
+        <button class="nav-btn" id="nav-chat-btn" data-jump-chat="true">💬 Chat</button>
       </nav>
 
       <div class="header-actions">
@@ -731,9 +732,17 @@
       </div>
     </section>
 
-    <!-- ==================== LEADERBOARD TAB ==================== -->
+    <!-- ==================== LEADERBOARD & CHAT TAB ==================== -->
     <section id="tab-leaderboard" class="tab-panel">
-      <div class="grid-2-1">
+      <div class="subtabs" style="justify-content:space-between;align-items:center">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="subtab-btn lb-subtab-btn active" data-lbtab="board">🏆 Live Leaderboard</button>
+          <button class="subtab-btn lb-subtab-btn" data-lbtab="chat">💬 Class Chat Lounge</button>
+        </div>
+        <button type="button" class="btn-text" id="open-terms-btn">📜 Terms &amp; Guidelines</button>
+      </div>
+
+      <div id="lb-pane-board" class="grid-2-1">
         <div class="panel-card">
           <div class="panel-head">
             <div>
@@ -771,12 +780,63 @@
           <div class="feed-list" id="live-feed-list"></div>
         </div>
       </div>
+
+      <!-- Class Chat Lounge -->
+      <div id="lb-pane-chat" class="grid-2-1 hidden">
+        <div class="panel-card">
+          <div class="panel-head" style="flex-wrap:wrap;gap:10px">
+            <div>
+              <h2>💬 CSE306 Student Chat Lounge</h2>
+              <p class="muted">Discuss doubts, share subnetting tricks, or ask for a 1v1 match. Slurs &amp; spam are auto-blocked.</p>
+            </div>
+            <div class="chat-room-pills" id="chat-room-pills">
+              <button type="button" class="meme-filter-pill active" data-chat-room="all">All</button>
+              <button type="button" class="meme-filter-pill" data-chat-room="general">General</button>
+              <button type="button" class="meme-filter-pill" data-chat-room="doubts">CN Doubts</button>
+              <button type="button" class="meme-filter-pill" data-chat-room="1v1">1v1 LFG</button>
+            </div>
+          </div>
+
+          <div id="chat-terms-gate" class="chat-terms-banner">
+            <div>
+              <strong>📜 Terms &amp; Community Guidelines Required</strong>
+              <p class="muted" style="margin:4px 0 0;font-size:0.84rem">Before chatting, please agree to keep discussions respectful (zero slurs, profanity, or spam).</p>
+            </div>
+            <button type="button" class="btn-primary" id="chat-accept-terms-btn">Read &amp; Agree to Terms</button>
+          </div>
+
+          <div id="chat-messages-box" class="chat-messages-box">Loading live chat...</div>
+
+          <div id="chat-error" class="auth-error hidden" style="margin-bottom:10px"></div>
+
+          <form id="chat-form" class="chat-input-bar">
+            <select id="chat-send-room" class="input" style="width:auto;min-width:115px">
+              <option value="general">General</option>
+              <option value="doubts">CN Doubts</option>
+              <option value="1v1">1v1 LFG</option>
+            </select>
+            <input type="text" id="chat-input" class="input" maxlength="280" placeholder="Ask a CN doubt or challenge someone to 1v1..." autocomplete="off" />
+            <button type="submit" class="btn-primary" id="chat-send-btn">Send</button>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h3>Community Rules</h3>
+          <ul class="terms-list">
+            <li>Be helpful on Unit I–VI doubts, subnetting, and CLI lab questions.</li>
+            <li>Zero slurs, hate speech, or abusive language (English &amp; Hinglish filter active).</li>
+            <li>No spamming or account farming; repeat offenders are muted or suspended.</li>
+          </ul>
+          <button type="button" class="btn-outline full-width" id="chat-view-terms-btn" style="margin-top:10px">View Full Terms &amp; Privacy</button>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <span>CSE306 Study Hub • Built for LPU Computer Networks</span>
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <button type="button" class="btn-text" id="footer-terms-btn" style="font-size:0.82rem">Terms &amp; Guidelines</button>
       <a href="/admin" class="btn-text" style="text-decoration:none;font-size:0.82rem">Admin Console</a>
       <button type="button" class="btn-outline" id="footer-feedback-btn" style="padding:7px 14px;min-height:36px;font-size:0.84rem">🚩 Report Question / Send Feedback</button>
     </div>
@@ -789,7 +849,7 @@
     <button class="dock-btn" data-tab="generator"><span>📝</span><small>Quiz</small></button>
     <button class="dock-btn" data-tab="syllabus"><span>📚</span><small>Book</small></button>
     <button class="dock-btn" data-tab="labs"><span>💻</span><small>Labs</small></button>
-    <button class="dock-btn" data-tab="leaderboard"><span>🏆</span><small>Ranks</small></button>
+    <button class="dock-btn" data-tab="leaderboard"><span>💬</span><small>Ranks/Chat</small></button>
   </nav>
 
   <!-- Auth Modal -->
@@ -806,6 +866,10 @@
         <input type="text" id="auth-username" class="input" maxlength="24" placeholder="e.g. ishaan_lpu" required />
         <label class="field-label" for="auth-password" style="margin-top:10px">Password (6+ characters)</label>
         <input type="password" id="auth-password" class="input" minlength="6" maxlength="128" placeholder="Enter password" required />
+        <label class="auth-terms-row hidden" id="auth-terms-row">
+          <input type="checkbox" id="auth-terms-check" />
+          <span>I agree to the <button type="button" class="btn-text" id="auth-read-terms-link" style="padding:0 3px">Terms &amp; Community Guidelines</button> (no slurs, abuse, or cheating).</span>
+        </label>
         <div id="auth-error" class="auth-error hidden"></div>
         <div class="modal-actions">
           <button type="button" class="btn-outline" id="auth-cancel-btn">Stay Guest</button>
@@ -854,6 +918,32 @@
       <div class="feedback-recent-wrap">
         <div class="field-label" style="margin-top:14px">Recent Student Reports</div>
         <div id="feedback-recent-list" class="feedback-recent-list">Loading...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terms & Conditions Modal -->
+  <div class="modal-backdrop hidden" id="terms-modal">
+    <div class="modal-card modal-card-wide">
+      <div class="panel-head" style="margin-bottom:8px">
+        <div>
+          <h3 style="margin:0 0 3px">📜 Terms &amp; Community Guidelines</h3>
+          <p class="muted" style="margin:0;font-size:0.82rem">CSE306 Study Hub • Safe, fair academic community</p>
+        </div>
+        <button type="button" class="icon-btn" id="terms-close-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="terms-scroll-box">
+        <ol class="terms-list">
+          <li><strong>Respectful Conduct &amp; Zero Slurs:</strong> Slurs, hate speech, harassment, and abusive profanity (in English, Hindi, or Hinglish) are prohibited in usernames, chat messages, and feedback reports. Automated filters actively block violations.</li>
+          <li><strong>Academic Integrity &amp; Fair Play:</strong> Do not attempt SQL injection, automated bots, multi-account rating manipulation, or DDoS/flooding against quizzes or 1v1 rooms.</li>
+          <li><strong>Privacy &amp; Security Logging:</strong> For spam prevention and leaderboard fairness, registration/login timestamps, IP addresses, and chat/moderation events are recorded securely and visible only to authorized administrators.</li>
+          <li><strong>Moderation Rights:</strong> Administrators may remove violating chat messages, mute chat privileges, reset manipulated stats, or suspend offending accounts.</li>
+          <li><strong>Educational Use Only:</strong> Practice MCQs, summaries, and formulas support CSE306 preparation and do not replace official university grading.</li>
+        </ol>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" id="terms-dismiss-btn">Close</button>
+        <button type="button" class="btn-primary" id="terms-agree-btn">I Agree &amp; Continue</button>
       </div>
     </div>
   </div>

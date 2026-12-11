@@ -37,6 +37,9 @@ const state = {
   activeMissionId: null,
   missionProgress: {},
   authMode: "login",
+  termsAccepted: localStorage.getItem("cse306_terms") === "yes",
+  chatMessages: [],
+  chatRoom: "all",
 };
 localStorage.setItem("cse306_client_id", state.clientId);
 localStorage.setItem("cse306_player_name", state.playerName);
@@ -470,6 +473,7 @@ document.querySelectorAll(".modal-tab").forEach((tab) => {
     state.authMode = tab.dataset.authTab;
     document.querySelectorAll(".modal-tab").forEach((t) => t.classList.toggle("active", t === tab));
     document.getElementById("auth-submit-btn").textContent = state.authMode === "login" ? "Sign In" : "Create Account";
+    document.getElementById("auth-terms-row")?.classList.toggle("hidden", state.authMode !== "register");
     authError.classList.add("hidden");
   });
 });
@@ -479,12 +483,26 @@ document.getElementById("auth-form").addEventListener("submit", async (e) => {
   authError.classList.add("hidden");
   const username = document.getElementById("auth-username").value.trim();
   const password = document.getElementById("auth-password").value;
+  const acceptedTerms = Boolean(document.getElementById("auth-terms-check")?.checked);
+  if (state.authMode === "register" && !acceptedTerms) {
+    authError.textContent = "Please agree to the Terms & Community Guidelines before creating an account.";
+    authError.classList.remove("hidden");
+    return;
+  }
   try {
     const endpoint = state.authMode === "login" ? "/api/auth/login" : "/api/auth/register";
-    const data = await api(endpoint, { method: "POST", body: JSON.stringify({ username, password }) });
+    const data = await api(endpoint, {
+      method: "POST",
+      body: JSON.stringify({ username, password, acceptedTerms: state.authMode === "register" ? acceptedTerms : true }),
+    });
     state.token = data.token;
     state.user = data.user;
     state.playerName = data.user.name;
+    if (data.user.acceptedTermsAt || acceptedTerms) {
+      state.termsAccepted = true;
+      localStorage.setItem("cse306_terms", "yes");
+      syncTermsUi();
+    }
     localStorage.setItem("cse306_auth_token", data.token);
     localStorage.setItem("cse306_player_name", data.user.name);
     if (data.user.masteredTopics && Object.keys(data.user.masteredTopics).length) {
@@ -525,6 +543,11 @@ async function restoreSession() {
     const data = await api("/api/auth/me");
     state.user = data.user;
     state.playerName = data.user.name;
+    if (data.user.acceptedTermsAt) {
+      state.termsAccepted = true;
+      localStorage.setItem("cse306_terms", "yes");
+      syncTermsUi();
+    }
     localStorage.setItem("cse306_player_name", data.user.name);
     if (data.user.masteredTopics) {
       state.masteredTopics = { ...state.masteredTopics, ...data.user.masteredTopics };
@@ -577,7 +600,24 @@ function connectSSE() {
     state.presence = data.presence || { onlineCount: 1, users: [] };
     state.stats = data.stats || {};
     state.openBattles = data.battles || [];
+    state.chatMessages = data.chat || [];
+    renderChatMessages();
     renderAllLiveViews();
+  });
+
+  es.addEventListener("chat", (e) => {
+    const msg = JSON.parse(e.data);
+    if (!state.chatMessages.some((m) => m.id === msg.id)) {
+      state.chatMessages.push(msg);
+      if (state.chatMessages.length > 120) state.chatMessages.shift();
+      renderChatMessages();
+    }
+  });
+
+  es.addEventListener("chat_delete", (e) => {
+    const { id } = JSON.parse(e.data);
+    state.chatMessages = state.chatMessages.filter((m) => m.id !== id);
+    renderChatMessages();
   });
 
   es.addEventListener("leaderboard", (e) => {
@@ -2097,9 +2137,148 @@ document.getElementById("feedback-form")?.addEventListener("submit", async (e) =
   }
 });
 
+// ==================== CLASS CHAT LOUNGE & TERMS ====================
+function switchLbSubtab(tab) {
+  document.querySelectorAll(".lb-subtab-btn").forEach((b) => b.classList.toggle("active", b.dataset.lbtab === tab));
+  document.getElementById("lb-pane-board")?.classList.toggle("hidden", tab !== "board");
+  document.getElementById("lb-pane-chat")?.classList.toggle("hidden", tab !== "chat");
+  if (tab === "chat") loadChatMessages();
+}
+
+document.querySelectorAll(".lb-subtab-btn").forEach((b) => {
+  b.addEventListener("click", () => {
+    playTone("pop");
+    switchLbSubtab(b.dataset.lbtab);
+  });
+});
+
+document.getElementById("nav-chat-btn")?.addEventListener("click", () => {
+  playTone("pop");
+  switchTab("leaderboard");
+  switchLbSubtab("chat");
+});
+
+function syncTermsUi() {
+  const gate = document.getElementById("chat-terms-gate");
+  const inp = document.getElementById("chat-input");
+  const btn = document.getElementById("chat-send-btn");
+  if (gate) gate.classList.toggle("hidden", state.termsAccepted);
+  if (inp) inp.disabled = !state.termsAccepted;
+  if (btn) btn.disabled = !state.termsAccepted;
+}
+
+function openTermsModal() {
+  document.getElementById("terms-modal")?.classList.remove("hidden");
+}
+function closeTermsModal() {
+  document.getElementById("terms-modal")?.classList.add("hidden");
+}
+
+document.getElementById("open-terms-btn")?.addEventListener("click", openTermsModal);
+document.getElementById("footer-terms-btn")?.addEventListener("click", openTermsModal);
+document.getElementById("chat-view-terms-btn")?.addEventListener("click", openTermsModal);
+document.getElementById("chat-accept-terms-btn")?.addEventListener("click", openTermsModal);
+document.getElementById("auth-read-terms-link")?.addEventListener("click", openTermsModal);
+document.getElementById("terms-close-btn")?.addEventListener("click", closeTermsModal);
+document.getElementById("terms-dismiss-btn")?.addEventListener("click", closeTermsModal);
+
+document.getElementById("terms-agree-btn")?.addEventListener("click", async () => {
+  state.termsAccepted = true;
+  localStorage.setItem("cse306_terms", "yes");
+  const chk = document.getElementById("auth-terms-check");
+  if (chk) chk.checked = true;
+  syncTermsUi();
+  closeTermsModal();
+  playTone("ok");
+  try {
+    await api("/api/chat/accept-terms", { method: "POST", body: JSON.stringify({}) });
+  } catch {
+    // ignore guest local acceptance
+  }
+});
+
+async function loadChatMessages() {
+  try {
+    const data = await api(`/api/chat?room=${encodeURIComponent(state.chatRoom)}&limit=60`);
+    state.chatMessages = data.messages || [];
+    renderChatMessages();
+  } catch {
+    // ignore
+  }
+}
+
+function renderChatMessages() {
+  const box = document.getElementById("chat-messages-box");
+  if (!box) return;
+  const list = state.chatRoom === "all"
+    ? state.chatMessages
+    : state.chatMessages.filter((m) => m.room === state.chatRoom);
+  const myKey = state.playerName.trim().toLowerCase();
+  box.innerHTML = list.length
+    ? list
+        .map((m) => {
+          const isMe = m.senderKey === myKey;
+          return `<div class="chat-msg ${isMe ? "me" : ""}">
+            <div class="chat-msg-head">
+              <span><strong>${escHtml(m.senderName)}</strong> ${m.isRegistered ? "✅" : ""} <span class="q-tag">${escHtml(m.room || "general")}</span></span>
+              <span class="muted">${relTime(m.createdAt)}</span>
+            </div>
+            <div>${escHtml(m.message)}</div>
+          </div>`;
+        })
+        .join("")
+    : `<p class="muted" style="margin:auto">No messages in this room yet. Say hi or ask a CN doubt!</p>`;
+  box.scrollTop = box.scrollHeight;
+}
+
+document.querySelectorAll("#chat-room-pills .meme-filter-pill").forEach((pill) => {
+  pill.addEventListener("click", () => {
+    playTone("pop");
+    state.chatRoom = pill.dataset.chatRoom || "all";
+    document.querySelectorAll("#chat-room-pills .meme-filter-pill").forEach((b) => b.classList.toggle("active", b === pill));
+    if (state.chatRoom !== "all") {
+      document.getElementById("chat-send-room").value = state.chatRoom;
+    }
+    loadChatMessages();
+  });
+});
+
+document.getElementById("chat-form")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("chat-error");
+  errEl.classList.add("hidden");
+  if (!state.termsAccepted) return openTermsModal();
+  const inp = document.getElementById("chat-input");
+  const room = document.getElementById("chat-send-room").value || "general";
+  const msgText = inp.value.trim();
+  if (!msgText) return;
+  try {
+    const res = await api("/api/chat", {
+      method: "POST",
+      body: JSON.stringify({
+        playerName: state.playerName,
+        room,
+        message: msgText,
+        acceptedTerms: state.termsAccepted,
+      }),
+    });
+    inp.value = "";
+    if (res.message && !state.chatMessages.some((m) => m.id === res.message.id)) {
+      state.chatMessages.push(res.message);
+      renderChatMessages();
+    }
+    playTone("pop");
+  } catch (err) {
+    errEl.textContent = err.message;
+    errEl.classList.remove("hidden");
+    playTone("bad");
+  }
+});
+
 // ==================== BOOT ====================
 (async function init() {
   await restoreSession();
+  syncTermsUi();
   connectSSE();
   sendPresence("On Home Hub");
   setInterval(() => sendPresence("Active in CSE306 Hub"), 25000);
@@ -2111,6 +2290,7 @@ document.getElementById("feedback-form")?.addEventListener("submit", async (e) =
     loadFlashcards(),
     loadLabMissions(),
     loadFlashQuestion(),
+    loadChatMessages(),
   ]);
   runCidrCalc();
   runCrcCalc();

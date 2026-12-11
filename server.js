@@ -16,6 +16,7 @@ const db = require("./lib/db");
 const auth = require("./lib/auth");
 const battles = require("./lib/battles");
 const rateLimit = require("./lib/rateLimit");
+const { checkCleanText } = require("./lib/moderation");
 const {
   generateQuestionSet,
   sanitizeQuestionForClient,
@@ -63,6 +64,10 @@ function resolveActingPlayer(req, bodyPlayerName) {
     return { ok: true, name: tok.username, authenticated: true };
   }
   const candidate = String(bodyPlayerName || "Anonymous").trim().slice(0, 28) || "Anonymous";
+  const nameCheck = checkCleanText(candidate, { kind: "username" });
+  if (!nameCheck.ok) {
+    return { ok: false, error: nameCheck.reason };
+  }
   if (db.isRegisteredUser(candidate)) {
     return {
       ok: false,
@@ -310,6 +315,7 @@ const server = http.createServer(async (req, res) => {
         presence: getPresenceSnapshot(),
         stats: db.getGlobalStats(),
         battles: battles.listOpenBattles(),
+        chat: db.getRecentChatMessages("all", 50),
       })}\n\n`);
       sseClients.add(res);
       req.on("close", () => {
@@ -335,6 +341,7 @@ const server = http.createServer(async (req, res) => {
         const user = db.registerUser(body.username, body.password, {
           ip: clientIp,
           userAgent: req.headers["user-agent"] || "",
+          acceptedTerms: body.acceptedTerms !== false,
         });
         const token = auth.signToken({ username: user.name });
         return sendJson(res, 200, { token, user });
@@ -667,7 +674,9 @@ const server = http.createServer(async (req, res) => {
       const body = await readBody(req);
       const tok = getAuthPayload(req);
       const clientId = String(body.clientId || "anon").slice(0, 64);
-      const name = String(tok?.username || body.playerName || "Guest").trim().slice(0, 28) || "Guest";
+      const nameRaw = String(tok?.username || body.playerName || "Guest").trim().slice(0, 28) || "Guest";
+      const nameClean = checkCleanText(nameRaw, { kind: "username" }).ok ? nameRaw : "Guest";
+      const name = nameClean;
       const activity = String(body.activity || "Browsing CSE306 Syllabus").slice(0, 64);
       const ua = String(req.headers["user-agent"] || "").slice(0, 180);
       if (activePresence.size < 500 || activePresence.has(clientId)) {
@@ -846,6 +855,51 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { reports: db.getRecentFeedback(20) });
     }
 
+    // -------- Community Chat & Terms --------
+    if (req.method === "GET" && pathname === "/api/chat") {
+      const room = url.searchParams.get("room") || "all";
+      const limit = Number(url.searchParams.get("limit") || 60);
+      return sendJson(res, 200, { messages: db.getRecentChatMessages(room, limit) });
+    }
+
+    if (req.method === "POST" && pathname === "/api/chat/accept-terms") {
+      const tok = getAuthPayload(req);
+      if (tok && tok.username) {
+        return sendJson(res, 200, { ok: true, ...db.acceptUserTerms(tok.username) });
+      }
+      return sendJson(res, 200, { ok: true, acceptedAt: Date.now() });
+    }
+
+    if (req.method === "POST" && pathname === "/api/chat") {
+      const cLim = rateLimit.checkRateLimit("chat", clientIp, 12, 30 * 1000);
+      if (!cLim.allowed) {
+        return sendJson(res, 429, { error: `Slow down! Chat limit reached. Wait ${cLim.retryAfterSec}s.` });
+      }
+      const body = await readBody(req);
+      const actor = resolveActingPlayer(req, body.playerName);
+      if (!actor.ok) return sendJson(res, 403, { error: actor.error });
+      if (!body.acceptedTerms) {
+        return sendJson(res, 400, { error: "Please accept the Community Terms & Conditions before posting in chat." });
+      }
+      if (actor.authenticated) {
+        db.acceptUserTerms(actor.name);
+      }
+      try {
+        const msg = db.postChatMessage({
+          senderName: actor.name,
+          isRegistered: actor.authenticated,
+          room: body.room || "general",
+          message: body.message,
+          ip: clientIp,
+          userAgent: req.headers["user-agent"] || "",
+        });
+        broadcastEvent("chat", msg);
+        return sendJson(res, 200, { ok: true, message: msg });
+      } catch (err) {
+        return sendJson(res, 400, { error: err.message });
+      }
+    }
+
     if (req.method === "POST" && pathname === "/api/feedback") {
       const fLim = rateLimit.checkRateLimit("feedback", clientIp, 10, 60 * 60 * 1000);
       if (!fLim.allowed) return sendJson(res, 429, { error: "Too many reports submitted. Try again later." });
@@ -868,7 +922,7 @@ const server = http.createServer(async (req, res) => {
 
     // -------- Secure Admin Command APIs --------
     if (req.method === "POST" && pathname === "/api/admin/login") {
-      const aLim = rateLimit.checkRateLimit("admin_login", clientIp, 6, 15 * 60 * 1000);
+      const aLim = rateLimit.checkRateLimit("admin_login", clientIp, 15, 15 * 60 * 1000);
       if (!aLim.allowed) {
         return sendJson(
           res,
@@ -925,7 +979,25 @@ const server = http.createServer(async (req, res) => {
           recentAuthLogs: db.adminGetAuthLogs(60),
           feedback: db.getRecentFeedback(50),
           battles: battles.listOpenBattles(25),
+          chatMessages: db.adminGetChatMessages(80),
         });
+      }
+
+      if (req.method === "POST" && pathname === "/api/admin/chat/delete") {
+        const body = await readBody(req);
+        const r = db.adminDeleteChatMessage(body.id);
+        broadcastEvent("chat_delete", { id: Number(body.id) });
+        return sendJson(res, 200, r);
+      }
+
+      if (req.method === "POST" && pathname === "/api/admin/users/mute-chat") {
+        const body = await readBody(req);
+        try {
+          const r = db.adminSetChatMuted(body.nameKey, Boolean(body.muted), { admin: adminTok.username, ip: clientIp });
+          return sendJson(res, 200, r);
+        } catch (err) {
+          return sendJson(res, 400, { error: err.message });
+        }
       }
 
       if (req.method === "GET" && pathname === "/api/admin/users") {

@@ -149,7 +149,7 @@
     <section id="admin-login-view" class="panel-card admin-login-box">
       <span class="eyebrow-pill">Protected Admin Access</span>
       <h2 style="margin:6px 0 6px;font-family:var(--display)">CSE306 Command Console</h2>
-      <p class="muted" style="margin-bottom:16px">Sign in with your administrator credentials configured on the server (`ADMIN_USERNAME` / `ADMIN_PASSWORD`).</p>
+      <p class="muted" style="margin-bottom:16px">Sign in with your administrator credentials (`ADMIN_USERNAME` / `ADMIN_PASSWORD` in Render Environment or `[ADMIN]` log on first boot).</p>
       <form id="admin-login-form">
         <label class="field-label" for="adm-user">Admin Username</label>
         <input type="text" id="adm-user" class="input" value="admin" autocomplete="username" required />
@@ -310,8 +310,18 @@
         </div>
       </div>
 
-      <!-- Feedback & Battles -->
+      <!-- Feedback, Chat Moderation & Battles -->
       <div id="apane-feedback" class="admin-pane">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3>💬 Class Chat Moderation</h3>
+              <p class="muted">Inspect recent chat messages with sender IPs and delete abusive messages.</p>
+            </div>
+          </div>
+          <div id="adm-chat-list" class="mini-list" style="max-height:280px;overflow-y:auto"></div>
+        </div>
+
         <div class="two-col-home">
           <div class="panel-card">
             <div class="panel-head">

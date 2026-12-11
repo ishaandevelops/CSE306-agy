@@ -7,6 +7,15 @@ const { spawn } = require("node:child_process");
 const { generateQuestionSet, gradeAnswer } = require("../lib/questionEngine");
 const { evaluateCliCommand, LAB_MISSIONS } = require("../lib/labSimulator");
 
+const { checkCleanText } = require("../lib/moderation");
+
+// Moderation filter unit checks (block slurs/leet, allow CN technical words)
+assert.strictEqual(checkCleanText("ishaan_lpu", { kind: "username" }).ok, true);
+assert.strictEqual(checkCleanText("Dijkstra classful subnetting", { kind: "message" }).ok, true);
+assert.strictEqual(checkCleanText("f.u.c.k this", { kind: "message" }).ok, false);
+assert.strictEqual(checkCleanText("bhenchod_99", { kind: "username" }).ok, false);
+assert.strictEqual(checkCleanText("chut1ya", { kind: "message" }).ok, false);
+
 console.log("1. Testing Theory-only, Formula-only, LPU-Exam & Hardcore generators...");
 const units = ["unit-1", "unit-2", "unit-3", "unit-4", "unit-5", "unit-6", "practicals"];
 for (const u of units) {
@@ -319,7 +328,49 @@ async function runHttpTests() {
   const afterDel = await reqJson("GET", "/api/admin/users/neha_p3", null, admTok);
   assert.strictEqual(afterDel.status, 404);
 
-  console.log("   Auth, Formulas, Ranked Matchmaking, ELO, Feedback, Admin Console & SSE tests passed!");
+  // Verify Class Chat, Terms gate, Profanity/Slur filter & Admin chat moderation
+  const slurChat = await reqJson(
+    "POST",
+    "/api/chat",
+    { room: "general", message: "this f.u.c.k sucks", acceptedTerms: true },
+    regA.data.token
+  );
+  assert.strictEqual(slurChat.status, 400, "Slur/profanity filter must reject offensive chat");
+
+  const noTermsChat = await reqJson(
+    "POST",
+    "/api/chat",
+    { room: "general", message: "Anyone up for 1v1?", acceptedTerms: false },
+    regA.data.token
+  );
+  assert.strictEqual(noTermsChat.status, 400, "Chat must enforce Terms acceptance");
+
+  const okChat = await reqJson(
+    "POST",
+    "/api/chat",
+    { room: "doubts", message: "Dijkstra finds shortest path in OSPF cleanly!", acceptedTerms: true },
+    regA.data.token
+  );
+  assert.strictEqual(okChat.status, 200);
+
+  const chatList = await reqJson("GET", "/api/chat?room=doubts");
+  assert.strictEqual(chatList.status, 200);
+  assert.ok(chatList.data.messages.some((m) => m.id === okChat.data.message.id));
+
+  const muteRes = await reqJson("POST", "/api/admin/users/mute-chat", { nameKey: "ishaan_p1", muted: true }, admTok);
+  assert.strictEqual(muteRes.status, 200);
+  const mutedPost = await reqJson(
+    "POST",
+    "/api/chat",
+    { room: "general", message: "hello", acceptedTerms: true },
+    regA.data.token
+  );
+  assert.strictEqual(mutedPost.status, 400);
+
+  const delChat = await reqJson("POST", "/api/admin/chat/delete", { id: okChat.data.message.id }, admTok);
+  assert.strictEqual(delChat.status, 200);
+
+  console.log("   Auth, Formulas, Ranked Matchmaking, ELO, Feedback, Admin Console, Chat & Moderation tests passed!");
 }
 
 runHttpTests()
