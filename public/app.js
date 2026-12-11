@@ -2757,11 +2757,88 @@ document.getElementById("student-dir-search")?.addEventListener("keydown", (e) =
   if (e.key === "Enter") loadStudentDirectory();
 });
 
+// Global top search bar typeahead + jump to Students & Friends
+let gsTimer = null;
+const gsInput = document.getElementById("global-student-search");
+const gsDrop = document.getElementById("global-search-dropdown");
+
+async function runGlobalSearch(q) {
+  if (!gsDrop) return;
+  try {
+    const res = await api(`/api/profiles/search?q=${encodeURIComponent(q)}&limit=12`);
+    const list = res.profiles || [];
+    gsDrop.classList.remove("hidden");
+    gsDrop.innerHTML = list.length
+      ? list
+          .map(
+            (u) => `<button type="button" class="gs-item" data-view-profile="${escHtml(u.name)}">
+              <span class="gs-item-left">
+                <span class="avatar-sm" style="width:28px;height:28px;font-size:0.78rem">${renderAvatarContent(u.avatarUrl, u.name)}</span>
+                <span>
+                  <strong style="display:block;font-size:0.86rem">${escHtml(u.name)} ${u.isRegistered ? "✓" : ""}</strong>
+                  <small class="muted">${u.section ? escHtml(u.section) : u.isRegistered ? "Registered Student" : "Guest Player"}</small>
+                </span>
+              </span>
+              <span class="muted" style="font-size:0.78rem">${u.showScoresPublic ? `${u.tier?.badge || "🌱"} ${u.elo || 1000}` : "🔒 Private"}</span>
+            </button>`
+          )
+          .join("")
+      : `<div class="muted" style="padding:10px;font-size:0.84rem">No students matched "${escHtml(q)}". Ask them to create an account or play a quiz first!</div>`;
+  } catch {
+    gsDrop.classList.add("hidden");
+  }
+}
+
+gsInput?.addEventListener("input", () => {
+  clearTimeout(gsTimer);
+  const q = gsInput.value.trim();
+  if (!q) {
+    gsDrop?.classList.add("hidden");
+    return;
+  }
+  gsTimer = setTimeout(() => runGlobalSearch(q), 180);
+});
+
+gsInput?.addEventListener("focus", () => {
+  const q = gsInput.value.trim();
+  if (q || document.activeElement === gsInput) {
+    runGlobalSearch(q);
+  }
+});
+
+gsInput?.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    const first = gsDrop?.querySelector("[data-view-profile]");
+    if (first) {
+      openProfileModal(first.dataset.viewProfile, "overview");
+      gsDrop.classList.add("hidden");
+    } else {
+      runGlobalSearch(gsInput.value.trim());
+    }
+  } else if (e.key === "Escape") {
+    gsDrop?.classList.add("hidden");
+  }
+});
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#global-search-wrap")) {
+    gsDrop?.classList.add("hidden");
+  }
+});
+
+document.getElementById("global-friends-btn")?.addEventListener("click", () => {
+  playTone("pop");
+  switchTab("leaderboard");
+  switchLbSubtab("community");
+});
+
 document.addEventListener("click", (e) => {
   const trigger = e.target.closest("[data-view-profile]");
   if (!trigger) return;
   const targetName = trigger.dataset.viewProfile;
   if (targetName) {
+    gsDrop?.classList.add("hidden");
     playTone("pop");
     openProfileModal(targetName, "overview");
   }
