@@ -118,6 +118,19 @@ document.querySelectorAll(".admin-tab").forEach((btn) => {
   btn.addEventListener("click", () => switchAdminTab(btn.dataset.apane));
 });
 document.getElementById("adm-jump-alerts-btn")?.addEventListener("click", () => switchAdminTab("alerts"));
+document.getElementById("adm-goto-sec-btn")?.addEventListener("click", () => switchAdminTab("logs"));
+
+let secSettingsDirty = false;
+["cfg-auth-chat", "cfg-auth-battles", "cfg-autoban-slurs"].forEach((id) => {
+  document.getElementById(id)?.addEventListener("change", () => {
+    secSettingsDirty = true;
+    const msgEl = document.getElementById("adm-sec-save-msg");
+    if (msgEl) {
+      msgEl.style.color = "var(--amber)";
+      msgEl.textContent = "Unsaved changes — click Save Security Rules to apply.";
+    }
+  });
+});
 
 function setLoggedInUi(loggedIn) {
   document.getElementById("admin-login-view").classList.toggle("hidden", loggedIn);
@@ -372,9 +385,11 @@ async function loadOverview() {
     const cfgChat = document.getElementById("cfg-auth-chat");
     const cfgBat = document.getElementById("cfg-auth-battles");
     const cfgAuto = document.getElementById("cfg-autoban-slurs");
-    if (cfgChat && document.activeElement !== cfgChat) cfgChat.checked = Boolean(sec.requireAuthChat);
-    if (cfgBat && document.activeElement !== cfgBat) cfgBat.checked = Boolean(sec.requireAuthBattles);
-    if (cfgAuto && document.activeElement !== cfgAuto) cfgAuto.checked = Boolean(sec.autoBanSlurs);
+    if (!secSettingsDirty) {
+      if (cfgChat) cfgChat.checked = Boolean(sec.requireAuthChat);
+      if (cfgBat) cfgBat.checked = Boolean(sec.requireAuthBattles);
+      if (cfgAuto) cfgAuto.checked = Boolean(sec.autoBanSlurs);
+    }
     const secStatus = document.getElementById("adm-sec-status");
     if (secStatus) {
       const locks = [sec.requireAuthChat ? "Chat Auth" : "", sec.requireAuthBattles ? "1v1 Auth" : "", sec.autoBanSlurs ? "AutoBan Slurs" : ""].filter(Boolean);
@@ -797,44 +812,114 @@ document.getElementById("adm-user-search").addEventListener("keydown", (e) => {
 document.getElementById("adm-user-filter").addEventListener("change", loadUsers);
 
 document.getElementById("adm-sec-save-btn")?.addEventListener("click", async () => {
+  const btn = document.getElementById("adm-sec-save-btn");
+  const msgEl = document.getElementById("adm-sec-save-msg");
+  const payload = {
+    requireAuthChat: Boolean(document.getElementById("cfg-auth-chat")?.checked),
+    requireAuthBattles: Boolean(document.getElementById("cfg-auth-battles")?.checked),
+    autoBanSlurs: Boolean(document.getElementById("cfg-autoban-slurs")?.checked),
+  };
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "Saving...";
+  }
+  if (msgEl) {
+    msgEl.style.color = "var(--muted)";
+    msgEl.textContent = "Saving security rules to backend...";
+  }
   try {
-    await api("/api/admin/security-settings", {
+    const res = await api("/api/admin/security-settings", {
       method: "POST",
-      body: JSON.stringify({
-        requireAuthChat: Boolean(document.getElementById("cfg-auth-chat")?.checked),
-        requireAuthBattles: Boolean(document.getElementById("cfg-auth-battles")?.checked),
-        autoBanSlurs: Boolean(document.getElementById("cfg-autoban-slurs")?.checked),
-      }),
+      body: JSON.stringify(payload),
     });
+    const saved = res.securitySettings || payload;
+    secSettingsDirty = false;
+    const cfgChat = document.getElementById("cfg-auth-chat");
+    const cfgBat = document.getElementById("cfg-auth-battles");
+    const cfgAuto = document.getElementById("cfg-autoban-slurs");
+    if (cfgChat) cfgChat.checked = Boolean(saved.requireAuthChat);
+    if (cfgBat) cfgBat.checked = Boolean(saved.requireAuthBattles);
+    if (cfgAuto) cfgAuto.checked = Boolean(saved.autoBanSlurs);
+    const secStatus = document.getElementById("adm-sec-status");
+    if (secStatus) {
+      const locks = [saved.requireAuthChat ? "Chat Auth" : "", saved.requireAuthBattles ? "1v1 Auth" : "", saved.autoBanSlurs ? "AutoBan Slurs" : ""].filter(Boolean);
+      secStatus.textContent = locks.length ? locks.join(" • ") : "Open Defaults";
+    }
+    if (msgEl) {
+      msgEl.style.color = "var(--green)";
+      msgEl.textContent = `✓ Saved to backend (Chat Sign-In: ${saved.requireAuthChat ? "ON" : "OFF"}, 1v1 Sign-In: ${saved.requireAuthBattles ? "ON" : "OFF"}, Auto-Ban Slurs: ${saved.autoBanSlurs ? "ON" : "OFF"})`;
+    }
     refreshAll();
   } catch (err) {
-    alert(err.message);
+    if (msgEl) {
+      msgEl.style.color = "var(--red)";
+      msgEl.textContent = `Failed to save: ${err.message}`;
+    } else {
+      alert(err.message);
+    }
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "Save Security Rules";
+    }
   }
 });
 
 document.getElementById("adm-manual-ban-dev")?.addEventListener("click", async () => {
   const deviceId = document.getElementById("adm-manual-ban-val")?.value.trim();
   const reason = document.getElementById("adm-manual-ban-reason")?.value.trim() || "Banned manually by admin";
-  if (!deviceId) return;
+  const msgEl = document.getElementById("adm-manual-ban-msg");
+  if (!deviceId) {
+    if (msgEl) {
+      msgEl.style.color = "var(--amber)";
+      msgEl.textContent = "Enter a fp-... Device ID first.";
+    }
+    return;
+  }
   try {
     await api("/api/admin/bans/device", { method: "POST", body: JSON.stringify({ deviceId, banned: true, reason }) });
     document.getElementById("adm-manual-ban-val").value = "";
+    if (msgEl) {
+      msgEl.style.color = "var(--green)";
+      msgEl.textContent = `✓ Banned device ${deviceId}`;
+    }
     refreshAll();
   } catch (err) {
-    alert(err.message);
+    if (msgEl) {
+      msgEl.style.color = "var(--red)";
+      msgEl.textContent = err.message;
+    } else {
+      alert(err.message);
+    }
   }
 });
 
 document.getElementById("adm-manual-ban-ip")?.addEventListener("click", async () => {
   const ip = document.getElementById("adm-manual-ban-val")?.value.trim();
   const reason = document.getElementById("adm-manual-ban-reason")?.value.trim() || "Banned manually by admin";
-  if (!ip) return;
+  const msgEl = document.getElementById("adm-manual-ban-msg");
+  if (!ip) {
+    if (msgEl) {
+      msgEl.style.color = "var(--amber)";
+      msgEl.textContent = "Enter an IP address first.";
+    }
+    return;
+  }
   try {
     await api("/api/admin/bans/ip", { method: "POST", body: JSON.stringify({ ip, banned: true, reason }) });
     document.getElementById("adm-manual-ban-val").value = "";
+    if (msgEl) {
+      msgEl.style.color = "var(--green)";
+      msgEl.textContent = `✓ Banned IP ${ip}`;
+    }
     refreshAll();
   } catch (err) {
-    alert(err.message);
+    if (msgEl) {
+      msgEl.style.color = "var(--red)";
+      msgEl.textContent = err.message;
+    } else {
+      alert(err.message);
+    }
   }
 });
 

@@ -17,7 +17,7 @@
   <style>
     .admin-wrap { max-width: 1380px; margin: 0 auto; padding: 20px 18px 60px; }
     .admin-login-box { max-width: 440px; margin: 60px auto; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr)); gap: 12px; margin-bottom: 20px; }
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -29,7 +29,7 @@
     .kpi-val { font-family: var(--display); font-size: 1.75rem; font-weight: 800; margin: 4px 0 2px; color: var(--text); }
     .kpi-sub { font-size: 0.76rem; color: var(--muted); }
 
-    .rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; margin-bottom: 18px; }
     .rec-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -185,7 +185,7 @@
         <button class="admin-tab" data-apane="alerts" id="adm-tab-alerts">🚨 Troublemakers &amp; Flags <span class="badge bad hidden" id="adm-alert-pill">0</span></button>
         <button class="admin-tab" data-apane="live">🟢 Live Users Radar</button>
         <button class="admin-tab" data-apane="users">👥 All Users &amp; Accounts</button>
-        <button class="admin-tab" data-apane="logs">🛡️ Auth, Login Time &amp; IP Logs</button>
+        <button class="admin-tab" data-apane="logs">🛡️ Security, Bans &amp; IP Logs</button>
         <button class="admin-tab" data-apane="feedback">🚩 Feedback &amp; Battles</button>
       </div>
 
@@ -292,65 +292,22 @@
 
       <!-- Users Search & Management -->
       <div id="apane-users" class="admin-pane">
-        <div class="two-col-home">
-          <div class="panel-card">
-            <div class="panel-head">
-              <div>
-                <h3>🛡️ Security &amp; Guest-Lock Rules</h3>
-                <p class="muted">Stop nuisance guests &amp; repeat abusers instantly across chat and 1v1 battles.</p>
-              </div>
-              <span class="badge blue" id="adm-sec-status">Active</span>
-            </div>
-            <div style="display:grid;gap:10px;margin-bottom:12px">
-              <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
-                <input type="checkbox" id="cfg-auth-chat" />
-                <span><strong>Require Sign-In for Chat</strong> <span class="muted">(block unregistered guests from posting)</span></span>
-              </label>
-              <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
-                <input type="checkbox" id="cfg-auth-battles" />
-                <span><strong>Require Sign-In for 1v1 Battles</strong> <span class="muted">(block guests from rooms)</span></span>
-              </label>
-              <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
-                <input type="checkbox" id="cfg-autoban-slurs" />
-                <span><strong>Auto-Ban Repeat Slurs</strong> <span class="muted">(auto-ban device after 3 blocked slurs in 30m)</span></span>
-              </label>
-            </div>
-            <button type="button" class="btn-primary" id="adm-sec-save-btn">Save Security Rules</button>
-          </div>
-
-          <div class="panel-card">
-            <div class="panel-head">
-              <div>
-                <h3>🚫 Active Device &amp; IP Bans</h3>
-                <p class="muted">Device bans block clearing cookies/new accounts. Avoid IP-banning shared campus Wi-Fi unless needed.</p>
-              </div>
-              <span class="badge bad" id="adm-ban-count">0 BANNED</span>
-            </div>
-            <div class="inline-group" style="flex-wrap:wrap;margin-bottom:10px">
-              <input type="text" id="adm-manual-ban-val" class="input" style="flex:1;min-width:160px" placeholder="fp-... device ID or IP" />
-              <input type="text" id="adm-manual-ban-reason" class="input" style="flex:1;min-width:140px" placeholder="Reason (optional)" />
-              <button type="button" class="act-btn danger" id="adm-manual-ban-dev">Ban Device</button>
-              <button type="button" class="act-btn warn" id="adm-manual-ban-ip">Ban IP</button>
-            </div>
-            <div id="adm-bans-list" class="mini-list" style="max-height:200px;overflow-y:auto"></div>
-          </div>
-        </div>
-
         <div class="panel-card">
           <div class="panel-head" style="flex-wrap:wrap;gap:10px">
             <div>
               <h3>Users &amp; Players Directory</h3>
               <p class="muted">Search by username or IP address. Inspect full history, reset passwords/stats, ban, or delete accounts.</p>
             </div>
-            <div class="inline-group" style="flex-wrap:wrap">
-              <input type="text" id="adm-user-search" class="input" style="width:240px" placeholder="Search name or IP..." />
-              <select id="adm-user-filter" class="input" style="width:140px">
+            <div class="inline-group" style="flex-wrap:wrap;max-width:100%">
+              <input type="text" id="adm-user-search" class="input" style="width:min(240px,100%);flex:1" placeholder="Search name or IP..." />
+              <select id="adm-user-filter" class="input" style="width:145px">
                 <option value="all">All Users</option>
                 <option value="registered">Registered Only</option>
                 <option value="guests">Guests Only</option>
                 <option value="banned">Banned Only</option>
               </select>
               <button id="adm-search-btn" class="btn-primary">Search</button>
+              <button type="button" class="btn-outline" id="adm-goto-sec-btn">🛡️ Security &amp; Bans →</button>
             </div>
           </div>
 
@@ -373,7 +330,7 @@
         </div>
       </div>
 
-      <!-- Auth, IP Logs & Cloud Backup -->
+      <!-- Security Rules, Device/IP Bans, Auth Logs & Cloud Backup -->
       <div id="apane-logs" class="admin-pane">
         <div class="two-col-home">
           <div class="panel-card">
@@ -385,20 +342,21 @@
               <span class="badge blue" id="adm-sec-status">Active</span>
             </div>
             <div style="display:grid;gap:10px;margin-bottom:12px">
-              <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
-                <input type="checkbox" id="cfg-auth-chat" />
+              <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer">
+                <input type="checkbox" id="cfg-auth-chat" style="margin-top:4px;flex-shrink:0" />
                 <span><strong>Require Sign-In for Chat</strong> <span class="muted">(block unregistered guests from posting)</span></span>
               </label>
-              <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
-                <input type="checkbox" id="cfg-auth-battles" />
+              <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer">
+                <input type="checkbox" id="cfg-auth-battles" style="margin-top:4px;flex-shrink:0" />
                 <span><strong>Require Sign-In for 1v1 Battles</strong> <span class="muted">(block guests from rooms)</span></span>
               </label>
-              <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
-                <input type="checkbox" id="cfg-autoban-slurs" />
-                <span><strong>Auto-Ban Repeat Slurs</strong> <span class="muted">(auto-ban device after 3 blocked slurs in 30m)</span></span>
+              <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer">
+                <input type="checkbox" id="cfg-autoban-slurs" style="margin-top:4px;flex-shrink:0" />
+                <span><strong>Auto-Ban Repeat Slurs</strong> <span class="muted">(warn on strikes 1–2, auto-ban device on 3rd strike in 30m)</span></span>
               </label>
             </div>
             <button type="button" class="btn-primary" id="adm-sec-save-btn">Save Security Rules</button>
+            <div id="adm-sec-save-msg" class="muted" style="margin-top:8px;font-size:0.82rem;min-height:18px"></div>
           </div>
 
           <div class="panel-card">
@@ -410,11 +368,12 @@
               <span class="badge bad" id="adm-ban-count">0 BANNED</span>
             </div>
             <div class="inline-group" style="flex-wrap:wrap;margin-bottom:10px">
-              <input type="text" id="adm-manual-ban-val" class="input" style="flex:1;min-width:160px" placeholder="fp-... device ID or IP" />
-              <input type="text" id="adm-manual-ban-reason" class="input" style="flex:1;min-width:140px" placeholder="Reason (optional)" />
+              <input type="text" id="adm-manual-ban-val" class="input" style="flex:1;min-width:140px" placeholder="fp-... device ID or IP" />
+              <input type="text" id="adm-manual-ban-reason" class="input" style="flex:1;min-width:130px" placeholder="Reason (optional)" />
               <button type="button" class="act-btn danger" id="adm-manual-ban-dev">Ban Device</button>
               <button type="button" class="act-btn warn" id="adm-manual-ban-ip">Ban IP</button>
             </div>
+            <div id="adm-manual-ban-msg" class="muted" style="margin-bottom:8px;font-size:0.78rem"></div>
             <div id="adm-bans-list" class="mini-list" style="max-height:200px;overflow-y:auto"></div>
           </div>
         </div>

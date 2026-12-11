@@ -1106,7 +1106,12 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "GET" && pathname === "/api/chat") {
       const room = url.searchParams.get("room") || "all";
       const limit = Number(url.searchParams.get("limit") || 60);
-      return sendJson(res, 200, { messages: db.getRecentChatMessages(room, limit), securitySettings: db.getSecuritySettings() });
+      const devId = getRequestDeviceId(req);
+      return sendJson(res, 200, {
+        messages: db.getRecentChatMessages(room, limit),
+        securitySettings: db.getSecuritySettings(),
+        strikeStatus: db.getSlurStrikeStatus({ deviceId: devId, ip: clientIp }),
+      });
     }
 
     if (req.method === "POST" && pathname === "/api/chat/accept-terms") {
@@ -1164,9 +1169,20 @@ const server = http.createServer(async (req, res) => {
           userAgent: req.headers["user-agent"] || "",
         });
         broadcastEvent("chat", msg);
-        return sendJson(res, 200, { ok: true, message: msg });
+        return sendJson(res, 200, {
+          ok: true,
+          message: msg,
+          strikeStatus: db.getSlurStrikeStatus({ deviceId: devId, ip: clientIp }),
+        });
       } catch (err) {
-        return sendJson(res, err.statusCode || 400, { error: err.message });
+        return sendJson(res, err.statusCode || 400, {
+          error: err.message,
+          strikesUsed: err.strikesUsed,
+          maxStrikes: err.maxStrikes,
+          chancesRemaining: err.chancesRemaining,
+          autoBanned: err.autoBanned,
+          autoBanSlurs: err.autoBanSlurs,
+        });
       }
     }
 

@@ -442,6 +442,14 @@ async function api(url, opts = {}) {
   if (!res.ok) {
     const err = new Error(data.error || "Request failed");
     err.status = res.status;
+    err.data = data;
+    if (data && typeof data === "object") {
+      if (typeof data.strikesUsed === "number") err.strikesUsed = data.strikesUsed;
+      if (typeof data.maxStrikes === "number") err.maxStrikes = data.maxStrikes;
+      if (typeof data.chancesRemaining === "number") err.chancesRemaining = data.chancesRemaining;
+      if (typeof data.autoBanned === "boolean") err.autoBanned = data.autoBanned;
+      if (typeof data.autoBanSlurs === "boolean") err.autoBanSlurs = data.autoBanSlurs;
+    }
     throw err;
   }
   return data;
@@ -2553,9 +2561,35 @@ function syncTermsUi() {
   const gate = document.getElementById("chat-terms-gate");
   const inp = document.getElementById("chat-input");
   const btn = document.getElementById("chat-send-btn");
+  const slashBtn = document.getElementById("chat-slash-btn");
   if (gate) gate.classList.toggle("hidden", state.termsAccepted);
   if (inp) inp.disabled = !state.termsAccepted;
   if (btn) btn.disabled = !state.termsAccepted;
+  if (slashBtn) slashBtn.disabled = !state.termsAccepted;
+}
+
+function updateChatStrikeBanner(strikeStatus) {
+  const banner = document.getElementById("chat-strike-banner");
+  if (!banner) return;
+  if (!strikeStatus || !strikeStatus.strikesUsed) {
+    banner.classList.add("hidden");
+    banner.classList.remove("critical");
+    banner.textContent = "";
+    return;
+  }
+  const used = Number(strikeStatus.strikesUsed || 0);
+  const max = Number(strikeStatus.maxStrikes || 3);
+  const left = Number(strikeStatus.chancesRemaining ?? Math.max(0, max - used));
+  const autoOn = strikeStatus.autoBanSlurs !== false;
+  banner.classList.remove("hidden");
+  banner.classList.toggle("critical", autoOn && left <= 1);
+  if (autoOn && left <= 0) {
+    banner.textContent = `🚫 Strike limit (${used}/${max}) reached — this device/IP is blocked from chat.`;
+  } else if (autoOn) {
+    banner.textContent = `⚠️ Chat Warning (${used}/${max} strikes used): ${left} ${left === 1 ? "chance" : "chances"} remaining in 30m before automatic ban.`;
+  } else {
+    banner.textContent = `⚠️ Warning #${used} logged for abusive language. Repeated violations risk an admin ban.`;
+  }
 }
 
 function openTermsModal() {
@@ -2592,6 +2626,7 @@ async function loadChatMessages() {
   try {
     const data = await api(`/api/chat?room=${encodeURIComponent(state.chatRoom)}&limit=60`);
     state.chatMessages = data.messages || [];
+    updateChatStrikeBanner(data.strikeStatus);
     renderChatMessages();
   } catch {
     // ignore
@@ -2622,6 +2657,15 @@ function renderChatMessages() {
   box.innerHTML = list.length
     ? list
         .map((m) => {
+          if (m.isLocalNotice) {
+            return `<div class="chat-msg system-notice">
+              <div class="chat-msg-head">
+                <strong>${escHtml(m.senderName || "System")}</strong>
+                <span class="muted">${relTime(m.createdAt)}</span>
+              </div>
+              <div style="white-space:pre-line">${escHtml(m.message)}</div>
+            </div>`;
+          }
           const isMe = m.senderKey === myKey;
           const showDelete = canDeleteChatMessage(m);
           return `<div class="chat-msg ${isMe ? "me" : ""}">
@@ -2637,7 +2681,7 @@ function renderChatMessages() {
           </div>`;
         })
         .join("")
-    : `<p class="muted" style="margin:auto">No messages in this room yet. Say hi or ask a CN doubt!</p>`;
+    : `<p class="muted" style="margin:auto">No messages in this room yet. Say hi or type / for commands!</p>`;
 
   box.querySelectorAll(".chat-del-btn").forEach((btn) => {
     btn.addEventListener("click", async () => {
@@ -2681,10 +2725,286 @@ document.querySelectorAll("#chat-room-pills .meme-filter-pill").forEach((pill) =
 });
 
 let isSendingChat = false;
+let slashSelectedIndex = 0;
+
+const CHAT_SLASH_COMMANDS = [
+  { cmd: "/report", insert: "/report ", usage: "/report <username> [reason]", desc: "Report a student or guest right from chat" },
+  { cmd: "/profile", insert: "/profile ", usage: "/profile <username>", desc: "Open a student's public profile & stats" },
+  { cmd: "/chances", insert: "/chances", usage: "/chances", desc: "Check your remaining chat warnings before ban" },
+  { cmd: "/shrug", insert: "/shrug ", usage: "/shrug [text]", desc: "Send message with ¯\\_(ツ)_/¯" },
+  { cmd: "/gg", insert: "/gg ", usage: "/gg [text]", desc: "Send a GG WP challenge note" },
+  { cmd: "/clear", insert: "/clear", usage: "/clear", desc: "Clear your local chat window" },
+  { cmd: "/help", insert: "/help", usage: "/help", desc: "Show all slash commands" },
+];
+
+function pushLocalChatNotice(title, message) {
+  state.chatMessages.push({
+    id: `notice-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    isLocalNotice: true,
+    senderName: title,
+    room: state.chatRoom === "all" ? "general" : state.chatRoom,
+    message,
+    createdAt: Date.now(),
+  });
+  renderChatMessages();
+}
+
+function getRecentChatUsernames() {
+  const seen = new Map();
+  const meLower = state.playerName.trim().toLowerCase();
+  const addUser = (name, source) => {
+    const clean = String(name || "").trim();
+    if (!clean) return;
+    const key = clean.toLowerCase();
+    if (key === meLower || seen.has(key)) return;
+    seen.set(key, { name: clean, source });
+  };
+  for (let i = state.chatMessages.length - 1; i >= 0; i--) {
+    const m = state.chatMessages[i];
+    if (!m.isLocalNotice) addUser(m.senderName, "recent chat");
+  }
+  (state.presence || []).forEach((u) => addUser(u.name, "online now"));
+  (state.leaderboard || []).slice(0, 20).forEach((p) => addUser(p.name, "leaderboard"));
+  return [...seen.values()];
+}
+
+function getSlashSuggestions(rawValue) {
+  const val = String(rawValue || "");
+  if (!val.startsWith("/")) return [];
+  const lower = val.toLowerCase();
+  const spaceIdx = val.indexOf(" ");
+  if (spaceIdx === -1) {
+    return CHAT_SLASH_COMMANDS.filter((c) => c.cmd.startsWith(lower)).map((c) => ({
+      label: c.usage,
+      desc: c.desc,
+      insert: c.insert,
+      executeNow: !c.insert.endsWith(" ") && lower === c.cmd,
+    }));
+  }
+  const verb = val.slice(0, spaceIdx).toLowerCase();
+  const rest = val.slice(spaceIdx + 1);
+  if ((verb === "/report" || verb === "/profile") && !rest.includes(" ")) {
+    const prefix = rest.replace(/^@/, "").toLowerCase();
+    return getRecentChatUsernames()
+      .filter((u) => !prefix || u.name.toLowerCase().includes(prefix))
+      .slice(0, 8)
+      .map((u) => ({
+        label: `${verb} ${u.name}`,
+        desc: `${u.source} — tap to select`,
+        insert: `${verb} ${u.name}${verb === "/report" ? " " : ""}`,
+        executeNow: false,
+      }));
+  }
+  return [];
+}
+
+function hideSlashMenu() {
+  const menu = document.getElementById("chat-slash-menu");
+  if (menu) menu.classList.add("hidden");
+  slashSelectedIndex = 0;
+}
+
+function renderSlashMenu(rawValue) {
+  const menu = document.getElementById("chat-slash-menu");
+  const inp = document.getElementById("chat-input");
+  if (!menu || !inp) return;
+  const items = getSlashSuggestions(rawValue);
+  if (!items.length) {
+    hideSlashMenu();
+    return;
+  }
+  if (slashSelectedIndex >= items.length) slashSelectedIndex = 0;
+  menu.classList.remove("hidden");
+  menu.innerHTML = items
+    .map(
+      (item, idx) => `<button type="button" class="chat-slash-item ${idx === slashSelectedIndex ? "active" : ""}" data-slash-idx="${idx}" data-insert="${escHtml(item.insert)}">
+        <span class="chat-slash-cmd">${escHtml(item.label)}</span>
+        <span class="chat-slash-desc">${escHtml(item.desc)}</span>
+      </button>`
+    )
+    .join("");
+  menu.querySelectorAll(".chat-slash-item").forEach((btn) => {
+    btn.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      inp.value = btn.dataset.insert || "/";
+      inp.focus();
+      const idx = Number(btn.dataset.slashIdx || 0);
+      if (items[idx]?.executeNow) {
+        hideSlashMenu();
+        document.getElementById("chat-form")?.requestSubmit();
+      } else {
+        renderSlashMenu(inp.value);
+      }
+    });
+  });
+}
+
+function inferReportCategory(text) {
+  const s = String(text || "").toLowerCase();
+  if (/slur|abuse|bad|bc|mc|swear|harass|toxic/.test(s)) return "slurs-harassment";
+  if (/spam|flood|repeat/.test(s)) return "spam-flood";
+  if (/evad|alt|ban/.test(s)) return "ban-evasion";
+  if (/bot|cheat|script|hack/.test(s)) return "cheating-bot";
+  if (/name|username/.test(s)) return "inappropriate-name";
+  return "other";
+}
+
+function findLatestChatFrom(username) {
+  const key = String(username || "").trim().toLowerCase();
+  for (let i = state.chatMessages.length - 1; i >= 0; i--) {
+    const m = state.chatMessages[i];
+    if (!m.isLocalNotice && String(m.senderKey || m.senderName || "").toLowerCase() === key) {
+      return m;
+    }
+  }
+  return null;
+}
+
+async function handleChatSlashCommand(rawText) {
+  const trimmed = rawText.trim();
+  const parts = trimmed.split(/\s+/);
+  const cmd = parts[0].toLowerCase();
+  const rest = trimmed.slice(parts[0].length).trim();
+
+  if (cmd === "/help") {
+    pushLocalChatNotice(
+      "Chat Commands",
+      CHAT_SLASH_COMMANDS.map((c) => `${c.usage} — ${c.desc}`).join("\n")
+    );
+    return { handled: true };
+  }
+
+  if (cmd === "/clear") {
+    state.chatMessages = [];
+    pushLocalChatNotice("Local Chat Cleared", "Cleared your current view (server chat history remains intact).");
+    return { handled: true };
+  }
+
+  if (cmd === "/chances") {
+    const data = await api("/api/chat?room=general&limit=1");
+    updateChatStrikeBanner(data.strikeStatus);
+    const st = data.strikeStatus || { strikesUsed: 0, maxStrikes: 3, chancesRemaining: 3, autoBanSlurs: true };
+    pushLocalChatNotice(
+      "Moderation Status",
+      st.autoBanSlurs
+        ? `Strikes used in last 30m: ${st.strikesUsed}/${st.maxStrikes}. You have ${st.chancesRemaining} ${st.chancesRemaining === 1 ? "chance" : "chances"} left before automatic ban.`
+        : `Strikes logged in last 30m: ${st.strikesUsed}. Keep chat respectful!`
+    );
+    return { handled: true };
+  }
+
+  if (cmd === "/profile") {
+    const target = (parts[1] || "").replace(/^@/, "").trim();
+    if (!target) {
+      pushLocalChatNotice("Usage", "Type /profile <username> to view a student profile.");
+      return { handled: true };
+    }
+    openProfileModal(target, "overview");
+    return { handled: true };
+  }
+
+  if (cmd === "/report") {
+    const targetName = (parts[1] || "").replace(/^@/, "").trim();
+    const reasonText = parts.slice(2).join(" ").trim();
+    const lastMsg = targetName ? findLatestChatFrom(targetName) : null;
+    if (!targetName) {
+      openReportUserModal({ source: "chat" });
+      return { handled: true };
+    }
+    if (!reasonText) {
+      openReportUserModal({
+        targetName,
+        source: "chat",
+        evidenceSnippet: lastMsg ? lastMsg.message : "",
+        chatMessageId: lastMsg ? Number(lastMsg.id) : null,
+      });
+      return { handled: true };
+    }
+    await api("/api/report-user", {
+      method: "POST",
+      body: JSON.stringify({
+        reporterName: state.playerName,
+        targetName,
+        reason: inferReportCategory(reasonText),
+        details: reasonText,
+        source: "chat",
+        evidenceSnippet: lastMsg ? lastMsg.message : "",
+        chatMessageId: lastMsg ? Number(lastMsg.id) : null,
+      }),
+    });
+    playTone("ok");
+    pushLocalChatNotice("Report Submitted", `🚩 Reported "${targetName}" (${reasonText}). Admins have been alerted immediately.`);
+    return { handled: true };
+  }
+
+  if (cmd === "/shrug") {
+    return { handled: false, rewriteMessage: rest ? `${rest} ¯\\_(ツ)_/¯` : "¯\\_(ツ)_/¯" };
+  }
+
+  if (cmd === "/gg") {
+    return { handled: false, rewriteMessage: rest ? `GG WP! ${rest}` : "GG WP! Anyone up for a CSE306 1v1?" };
+  }
+
+  throw new Error(`Unknown command "${cmd}". Type /help or click "/" to see available commands.`);
+}
+
+document.getElementById("chat-slash-btn")?.addEventListener("click", () => {
+  const inp = document.getElementById("chat-input");
+  const menu = document.getElementById("chat-slash-menu");
+  if (!inp) return;
+  if (menu && !menu.classList.contains("hidden")) {
+    hideSlashMenu();
+    inp.focus();
+    return;
+  }
+  if (!inp.value.startsWith("/")) inp.value = "/";
+  inp.focus();
+  renderSlashMenu(inp.value);
+});
+
+document.getElementById("chat-input")?.addEventListener("input", (e) => {
+  slashSelectedIndex = 0;
+  renderSlashMenu(e.target.value);
+});
+
+document.getElementById("chat-input")?.addEventListener("blur", () => {
+  setTimeout(hideSlashMenu, 160);
+});
 
 document.getElementById("chat-input")?.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && e.repeat) {
     e.preventDefault();
+    return;
+  }
+  const menu = document.getElementById("chat-slash-menu");
+  const inp = e.target;
+  const menuOpen = menu && !menu.classList.contains("hidden");
+  if (!menuOpen) return;
+  const items = getSlashSuggestions(inp.value);
+  if (!items.length) return;
+  if (e.key === "ArrowDown") {
+    e.preventDefault();
+    slashSelectedIndex = (slashSelectedIndex + 1) % items.length;
+    renderSlashMenu(inp.value);
+  } else if (e.key === "ArrowUp") {
+    e.preventDefault();
+    slashSelectedIndex = (slashSelectedIndex - 1 + items.length) % items.length;
+    renderSlashMenu(inp.value);
+  } else if (e.key === "Escape") {
+    e.preventDefault();
+    hideSlashMenu();
+  } else if (e.key === "Tab" || (e.key === "Enter" && !items[slashSelectedIndex]?.executeNow && inp.value.trim().indexOf(" ") === -1)) {
+    e.preventDefault();
+    const chosen = items[slashSelectedIndex];
+    if (chosen) {
+      inp.value = chosen.insert;
+      renderSlashMenu(inp.value);
+    }
+  } else if (e.key === "Enter" && inp.value.trim().startsWith("/") && items[slashSelectedIndex] && !items[slashSelectedIndex].executeNow && inp.value.trim().split(/\s+/).length === 2 && inp.value.trim().indexOf(" ") > 0 && inp.value.slice(-1) !== " ") {
+    // When completing a username for "/report al", Tab/Enter completes the selected username
+    e.preventDefault();
+    inp.value = items[slashSelectedIndex].insert;
+    renderSlashMenu(inp.value);
   }
 });
 
@@ -2697,14 +3017,24 @@ document.getElementById("chat-form")?.addEventListener("submit", async (e) => {
   const inp = document.getElementById("chat-input");
   const sendBtn = document.getElementById("chat-send-btn");
   const room = document.getElementById("chat-send-room").value || "general";
-  const msgText = inp.value.trim();
+  let msgText = inp.value.trim();
   if (!msgText) return;
+  hideSlashMenu();
 
   isSendingChat = true;
   if (sendBtn) sendBtn.disabled = true;
   // Clear input immediately so rapid Enter presses cannot re-submit the same draft
   inp.value = "";
   try {
+    if (msgText.startsWith("/")) {
+      const cmdRes = await handleChatSlashCommand(msgText);
+      if (cmdRes.handled) {
+        return;
+      }
+      if (cmdRes.rewriteMessage) {
+        msgText = cmdRes.rewriteMessage;
+      }
+    }
     const res = await api("/api/chat", {
       method: "POST",
       body: JSON.stringify({
@@ -2715,6 +3045,7 @@ document.getElementById("chat-form")?.addEventListener("submit", async (e) => {
         acceptedTerms: state.termsAccepted,
       }),
     });
+    if (res.strikeStatus) updateChatStrikeBanner(res.strikeStatus);
     if (res.message) {
       saveMyChatId(res.message.id);
       if (!state.chatMessages.some((m) => m.id === res.message.id)) {
@@ -2724,6 +3055,14 @@ document.getElementById("chat-form")?.addEventListener("submit", async (e) => {
     }
     playTone("pop");
   } catch (err) {
+    if (typeof err.strikesUsed === "number") {
+      updateChatStrikeBanner({
+        strikesUsed: err.strikesUsed,
+        maxStrikes: err.maxStrikes,
+        chancesRemaining: err.chancesRemaining,
+        autoBanSlurs: err.autoBanSlurs,
+      });
+    }
     if (!inp.value.trim()) inp.value = msgText;
     errEl.textContent = err.message;
     errEl.classList.remove("hidden");

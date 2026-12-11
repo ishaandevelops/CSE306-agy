@@ -710,7 +710,7 @@ async function runHttpTests() {
   );
   assert.strictEqual(regChatOk.status, 200, "Signed-in student must still post when requireAuthChat is enabled");
 
-  // Auto-ban repeat slur offenders after 3 hits
+  // Auto-ban repeat slur offenders after 3 hits, warning with remaining chances on strikes 1 & 2
   await reqJson("POST", "/api/admin/security-settings", { requireAuthChat: false, requireAuthBattles: false, autoBanSlurs: true }, admTok);
   for (let i = 0; i < 3; i++) {
     const slurTry = await reqJson(
@@ -720,8 +720,21 @@ async function runHttpTests() {
       null,
       { "X-Device-Id": "fp-slurbot999" }
     );
-    assert.ok(slurTry.status === 400 || slurTry.status === 403);
+    if (i < 2) {
+      assert.strictEqual(slurTry.status, 400);
+      assert.strictEqual(slurTry.data.strikesUsed, i + 1);
+      assert.strictEqual(slurTry.data.chancesRemaining, 2 - i);
+      assert.ok(slurTry.data.error.includes(`${2 - i} more chance`), `Strike ${i + 1} error must mention remaining chances`);
+    } else {
+      assert.strictEqual(slurTry.status, 403);
+      assert.strictEqual(slurTry.data.autoBanned, true);
+      assert.strictEqual(slurTry.data.chancesRemaining, 0);
+    }
   }
+  const chatStrikeCheck = await reqJson("GET", "/api/chat?room=general&limit=5", null, null, { "X-Device-Id": "fp-slurbot999" });
+  assert.strictEqual(chatStrikeCheck.status, 200);
+  assert.strictEqual(chatStrikeCheck.data.strikeStatus.strikesUsed, 3);
+  assert.strictEqual(chatStrikeCheck.data.strikeStatus.chancesRemaining, 0);
   const afterAutoBan = await reqJson(
     "POST",
     "/api/chat",

@@ -852,17 +852,22 @@
 
           <div id="chat-messages-box" class="chat-messages-box">Loading live chat...</div>
 
+          <div id="chat-strike-banner" class="chat-strike-banner hidden"></div>
           <div id="chat-error" class="auth-error hidden" style="margin-bottom:10px"></div>
 
-          <form id="chat-form" class="chat-input-bar">
-            <select id="chat-send-room" class="input" style="width:auto;min-width:115px">
-              <option value="general">General</option>
-              <option value="doubts">CN Doubts</option>
-              <option value="1v1">1v1 LFG</option>
-            </select>
-            <input type="text" id="chat-input" class="input" maxlength="280" placeholder="Ask a CN doubt or challenge someone to 1v1..." autocomplete="off" />
-            <button type="submit" class="btn-primary" id="chat-send-btn">Send</button>
-          </form>
+          <div class="chat-compose-wrap">
+            <div id="chat-slash-menu" class="chat-slash-menu hidden" role="listbox" aria-label="Chat slash commands"></div>
+            <form id="chat-form" class="chat-input-bar">
+              <select id="chat-send-room" class="input chat-room-select">
+                <option value="general">General</option>
+                <option value="doubts">CN Doubts</option>
+                <option value="1v1">1v1 LFG</option>
+              </select>
+              <button type="button" class="btn-outline chat-slash-trigger" id="chat-slash-btn" title="Slash commands (/report, /profile, /chances, /help)">/</button>
+              <input type="text" id="chat-input" class="input" maxlength="280" placeholder="Ask a CN doubt or type / for commands (/report, /profile, /help)..." autocomplete="off" />
+              <button type="submit" class="btn-primary" id="chat-send-btn">Send</button>
+            </form>
+          </div>
         </div>
 
         <div class="panel-card">
