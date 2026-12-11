@@ -248,7 +248,7 @@ function renderMemeSideCard(memeObj) {
       <span>😂 CN Meme Mood</span>
       <button type="button" class="btn-text inline-meme-hide-btn" style="padding:2px 6px;font-size:0.74rem">Hide</button>
     </div>
-    <img src="${escHtml(memeObj.url)}" alt="Topic meme" class="question-meme-img" />
+    <img src="${escHtml(memeObj.url)}" alt="Topic meme" class="question-meme-img" onerror="this.onerror=null;this.src='/assets/memes/midwit-dns.png'" />
     <div class="question-meme-caption">${escHtml(memeObj.title)}</div>
   </aside>`;
 }
@@ -913,7 +913,13 @@ function renderCurrentMeme() {
   const img = document.getElementById("home-meme-img");
   const cap = document.getElementById("home-meme-caption");
   const cnt = document.getElementById("meme-deck-counter");
-  if (img) img.src = m.url;
+  if (img) {
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = "/assets/memes/always-dns.png";
+    };
+    img.src = m.url;
+  }
   if (cap) {
     cap.innerHTML = `${escHtml(m.title)} <div class="meme-meta">${escHtml(m.subreddit || "CN Memes")} • ▲ ${m.ups || 0}</div>`;
   }
@@ -925,7 +931,13 @@ function renderCurrentMeme() {
   const hImg = document.getElementById("hero-meme-img");
   const hCap = document.getElementById("hero-meme-caption");
   const hTag = document.getElementById("hero-meme-tag");
-  if (hImg) hImg.src = hm.url;
+  if (hImg) {
+    hImg.onerror = () => {
+      hImg.onerror = null;
+      hImg.src = "/assets/memes/midwit-dns.png";
+    };
+    hImg.src = hm.url;
+  }
   if (hCap) hCap.textContent = hm.title;
   if (hTag) hTag.textContent = `😂 ${hm.subreddit || "CN Memes"}`;
 }
@@ -1498,7 +1510,11 @@ function getSelectedGenUnits() {
 
 document.getElementById("toggle-formula-sheet-btn").addEventListener("click", () => {
   playTone("pop");
-  document.getElementById("formula-sheet-card").classList.toggle("hidden");
+  const card = document.getElementById("formula-sheet-card");
+  card.classList.toggle("hidden");
+  if (!card.classList.contains("hidden") && window.innerWidth <= 980) {
+    card.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 });
 
 async function loadFormulas() {
@@ -2240,6 +2256,13 @@ function switchLbSubtab(tab) {
   document.getElementById("lb-pane-board")?.classList.toggle("hidden", tab !== "board");
   document.getElementById("lb-pane-chat")?.classList.toggle("hidden", tab !== "chat");
   document.getElementById("lb-pane-community")?.classList.toggle("hidden", tab !== "community");
+  const lbActive = document.getElementById("tab-leaderboard")?.classList.contains("active");
+  if (lbActive) {
+    const lbNav = document.querySelector('.nav-btn[data-tab="leaderboard"]');
+    const chatNav = document.getElementById("nav-chat-btn");
+    if (lbNav) lbNav.classList.toggle("active", tab !== "chat");
+    if (chatNav) chatNav.classList.toggle("active", tab === "chat");
+  }
   if (tab === "chat") loadChatMessages();
   if (tab === "community") {
     loadStudentDirectory();

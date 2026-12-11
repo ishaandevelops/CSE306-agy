@@ -1,5 +1,593 @@
 [
   {
+    "url": "/assets/memes/fresh-networking-001.png",
+    "title": "No politics, just BGP (I giggled, don't ban me pls)",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "tags": [
+      "routing",
+      "cli"
+    ],
+    "ups": 523,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-networking-002.png",
+    "title": "Time to replace all your copper patches with fiber",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 232,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-networking-003.png",
+    "title": "Cisco's licensing fine print",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "tags": [
+      "routing",
+      "cli"
+    ],
+    "ups": 1128,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-networking-004.png",
+    "title": "Wake up, babe. NVIDIA just dropped a new line of switches",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "tags": [
+      "routing",
+      "cli"
+    ],
+    "ups": 1051,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-programmer-005.png",
+    "title": "userProblem",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 7289,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-programmer-006.png",
+    "title": "iLikeMoreWork",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 290,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-programmer-007.png",
+    "title": "iDidNotSignUpForThis",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 2372,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-programmer-008.png",
+    "title": "explainUdpToMe",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 9688,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-programmer-009.png",
+    "title": "asyncJavascript",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 16278,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-programmer-010.png",
+    "title": "ifAPathIsBrokenLetItFail",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 2031,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-programmer-011.png",
+    "title": "vibesortGGUF",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 77,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-programmer-012.png",
+    "title": "publicMisconception",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 2164,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-programmer-013.png",
+    "title": "sinceITriedRustISeeElectronAsRAMEatingSlop",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 788,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-programmer-014.png",
+    "title": "delegatedToHuman",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 1429,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-programmer-015.png",
+    "title": "postQuantumReadiness",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 10398,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-programmer-016.png",
+    "title": "codeQualityIsOptionalEmojiComplianceIsMandatory",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 691,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-sysadminhu-017.png",
+    "title": "When acronyms get hungry 😂",
+    "subreddit": "r/Sysadminhumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 214,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-sysadminhu-018.png",
+    "title": "Goat Farmer*",
+    "subreddit": "r/Sysadminhumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 334,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-sysadminhu-019.png",
+    "title": "M$ now downloads models straight to your disk!!!!",
+    "subreddit": "r/Sysadminhumor",
+    "kind": "niche",
+    "tags": [
+      "delay",
+      "latency"
+    ],
+    "ups": 183,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-sysadminhu-020.png",
+    "title": "Getting to know a newer tech, and dropped basically this when he asked about me being at an MSP for 15 years",
+    "subreddit": "r/Sysadminhumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 196,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-sysadminhu-021.png",
+    "title": "How to tell if your sysadmin is also a music nerd",
+    "subreddit": "r/Sysadminhumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 48,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-sysadminhu-022.png",
+    "title": "Cable management goals vs reality",
+    "subreddit": "r/Sysadminhumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 120,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-sysadminhu-023.png",
+    "title": "Me operating on any printer",
+    "subreddit": "r/Sysadminhumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 3756,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-sysadminhu-024.png",
+    "title": "Well…",
+    "subreddit": "r/Sysadminhumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 311,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-sysadminhu-025.png",
+    "title": "Another day, another CVE",
+    "subreddit": "r/Sysadminhumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 211,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-sysadminhu-026.png",
+    "title": "What could possibly go wrong",
+    "subreddit": "r/Sysadminhumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 48,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-sysadminhu-027.png",
+    "title": "When Recruiters Ask Me Why I Don't Have a LinkedIn",
+    "subreddit": "r/Sysadminhumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 152,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-iiiiiiittt-028.png",
+    "title": "\"Why doesn't IT remember our passwords for us?!\"",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 1419,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-iiiiiiittt-029.png",
+    "title": "Risk Taxonomy",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 280,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-iiiiiiittt-030.png",
+    "title": "Forecasting",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 668,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-iiiiiiittt-031.png",
+    "title": "So say we all!",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 2139,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-iiiiiiittt-032.png",
+    "title": "Validated Approach",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 284,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-iiiiiiittt-033.png",
+    "title": "Making printers that function correctly ❌ Creating a streaming service ✅",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 652,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-iiiiiiittt-034.png",
+    "title": "Simple But Not Easy: \"Helpful\" Email Suggestions [OC]",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 80,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-iiiiiiittt-035.png",
+    "title": "Milestones",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 235,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-iiiiiiittt-036.png",
+    "title": "Circular Reference",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 244,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-iiiiiiittt-037.png",
+    "title": "Our MS partner is asking for an email from the Outlook outage proving we were affected by the Outlook outage.",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "delay",
+      "latency"
+    ],
+    "ups": 151,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-iiiiiiittt-038.png",
+    "title": "Trusted Partner",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 150,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-iiiiiiittt-039.png",
+    "title": "Natural Language",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 985,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-iiiiiiittt-040.png",
+    "title": "At my old job I signed up my work email to get marketing from the band Phish. Every couple months I would get an email from Phish and then s",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 1104,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-linuxmemes-042.png",
+    "title": "What do you do?",
+    "subreddit": "r/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "routing",
+      "cli"
+    ],
+    "ups": 184,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-linuxmemes-043.png",
+    "title": "The last 24 hours in Linux gaming were like",
+    "subreddit": "r/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "routing",
+      "cli"
+    ],
+    "ups": 900,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-linuxmemes-044.png",
+    "title": "Made on vibecoded graphics editor too",
+    "subreddit": "r/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "routing",
+      "cli"
+    ],
+    "ups": 408,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-linuxmemes-045.gif",
+    "title": "Gotta keep those names flowing",
+    "subreddit": "r/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "routing",
+      "cli"
+    ],
+    "ups": 181,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-linuxmemes-046.png",
+    "title": "Use Nix, they said. Nix solves this issue, they said.",
+    "subreddit": "r/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "routing",
+      "cli"
+    ],
+    "ups": 73,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-linuxmemes-047.png",
+    "title": "MY BODY IS A MACHINE THAT TURNS WINDOWS INTO DEBIAN",
+    "subreddit": "r/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "routing",
+      "cli"
+    ],
+    "ups": 95,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-linuxmemes-048.png",
+    "title": "why not... why shouldn't i configure <insert thing here> in nix?",
+    "subreddit": "r/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "routing",
+      "cli"
+    ],
+    "ups": 141,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-linuxmemes-049.png",
+    "title": "Truee",
+    "subreddit": "r/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "routing",
+      "cli"
+    ],
+    "ups": 423,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-linuxmemes-050.png",
+    "title": "about this sub",
+    "subreddit": "r/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "routing",
+      "cli"
+    ],
+    "ups": 168,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-linuxmemes-051.png",
+    "title": "pc vs mac vs linux",
+    "subreddit": "r/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "routing",
+      "cli"
+    ],
+    "ups": 2180,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-linuxmemes-052.png",
+    "title": "Donating",
+    "subreddit": "r/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "routing",
+      "cli"
+    ],
+    "ups": 4170,
+    "source": "fresh-reddit"
+  },
+  {
+    "url": "/assets/memes/fresh-engineerin-053.png",
+    "title": "It finally happened, after 11 months of searching and over 4 years after graduation",
+    "subreddit": "r/EngineeringStudents",
+    "kind": "exam",
+    "tags": [
+      "general"
+    ],
+    "ups": 89,
+    "source": "fresh-reddit"
+  },
+  {
     "url": "/assets/memes/midwit-dns.png",
     "title": "Midwit bell curve: 'Maybe BGP flap or asymmetric MTU blackhole' vs 'Did you flush DNS?'",
     "subreddit": "Niche Networking",
@@ -215,7 +803,7 @@
   },
   {
     "url": "/assets/memes/always-dns.png",
-    "title": "'Lab PC me net kyun nahi chal raha?' \u2014 It's ALWAYS DNS.",
+    "title": "'Lab PC me net kyun nahi chal raha?' — It's ALWAYS DNS.",
     "subreddit": "Niche Networking",
     "kind": "niche",
     "tags": [
@@ -429,7 +1017,7 @@
   },
   {
     "url": "/assets/memes/niche-fiber.webp",
-    "title": "Twisted Pair Attenuating At 100 Meters \u2014 Optical Fiber Total Internal Reflection",
+    "title": "Twisted Pair Attenuating At 100 Meters — Optical Fiber Total Internal Reflection",
     "subreddit": "Niche CSE306",
     "kind": "niche",
     "tags": [
@@ -444,7 +1032,7 @@
   },
   {
     "url": "/assets/memes/niche-topology.webp",
-    "title": "I Heard You Like Redundancy In Mesh \u2014 So Here Is N*(N-1)/2 Links For 50 Routers",
+    "title": "I Heard You Like Redundancy In Mesh — So Here Is N*(N-1)/2 Links For 50 Routers",
     "subreddit": "Niche CSE306",
     "kind": "niche",
     "tags": [
@@ -459,7 +1047,7 @@
   },
   {
     "url": "/assets/memes/niche-duplex.webp",
-    "title": "Half-Duplex Walkie Talkie Collisions \u2014 Full-Duplex Simultaneous Send+Receive",
+    "title": "Half-Duplex Walkie Talkie Collisions — Full-Duplex Simultaneous Send+Receive",
     "subreddit": "Niche CSE306",
     "kind": "niche",
     "tags": [
@@ -473,7 +1061,7 @@
   },
   {
     "url": "/assets/memes/niche-aloha.webp",
-    "title": "Pure Aloha Efficiency Maxing Out At 18.4% \u2014 While Everyone Collides At Once",
+    "title": "Pure Aloha Efficiency Maxing Out At 18.4% — While Everyone Collides At Once",
     "subreddit": "Niche CSE306",
     "kind": "niche",
     "tags": [
@@ -486,7 +1074,7 @@
   },
   {
     "url": "/assets/memes/niche-csma.webp",
-    "title": "Csma/Ca Hidden Terminal Explained For The 4Th Time \u2014 And Station B Still Transmits",
+    "title": "Csma/Ca Hidden Terminal Explained For The 4Th Time — And Station B Still Transmits",
     "subreddit": "Niche CSE306",
     "kind": "niche",
     "tags": [
@@ -501,7 +1089,7 @@
   },
   {
     "url": "/assets/memes/niche-crc-hamming.webp",
-    "title": "One Does Not Simply \u2014 Do Crc Polynomial Long Division Without Dropping A Bit",
+    "title": "One Does Not Simply — Do Crc Polynomial Long Division Without Dropping A Bit",
     "subreddit": "Niche CSE306",
     "kind": "niche",
     "tags": [
@@ -516,7 +1104,7 @@
   },
   {
     "url": "/assets/memes/niche-stopwait.webp",
-    "title": "Stop-And-Wait Sender \u2014 Waiting 1 Full Rtt After Sending Every 1 Frame",
+    "title": "Stop-And-Wait Sender — Waiting 1 Full Rtt After Sending Every 1 Frame",
     "subreddit": "Niche CSE306",
     "kind": "niche",
     "tags": [
@@ -529,7 +1117,7 @@
   },
   {
     "url": "/assets/memes/niche-arp.webp",
-    "title": "Who Has 192.168.1.1? \u2014 Tell Everyone With Ff:Ff:Ff:Ff:Ff:Ff Mac Broadcast!",
+    "title": "Who Has 192.168.1.1? — Tell Everyone With Ff:Ff:Ff:Ff:Ff:Ff Mac Broadcast!",
     "subreddit": "Niche CSE306",
     "kind": "niche",
     "tags": [
@@ -543,7 +1131,7 @@
   },
   {
     "url": "/assets/memes/niche-rip-hops.webp",
-    "title": "Oh Your Packet Needs 16 Hops? \u2014 Rip Already Marked It Infinity / Unreachable",
+    "title": "Oh Your Packet Needs 16 Hops? — Rip Already Marked It Infinity / Unreachable",
     "subreddit": "Niche CSE306",
     "kind": "niche",
     "tags": [
@@ -557,7 +1145,7 @@
   },
   {
     "url": "/assets/memes/niche-ospf.webp",
-    "title": "No Count-To-Infinity Loops \u2014 If Every Router Runs Dijkstra Shortest Path On Full Lsa Graph",
+    "title": "No Count-To-Infinity Loops — If Every Router Runs Dijkstra Shortest Path On Full Lsa Graph",
     "subreddit": "Niche CSE306",
     "kind": "niche",
     "tags": [
@@ -571,7 +1159,7 @@
   },
   {
     "url": "/assets/memes/niche-bgp.webp",
-    "title": "Routing Packets Inside One Lab Lan \u2014 Exchanging Prefixes Across Autonomous Systems With Bgp",
+    "title": "Routing Packets Inside One Lab Lan — Exchanging Prefixes Across Autonomous Systems With Bgp",
     "subreddit": "Niche CSE306",
     "kind": "niche",
     "tags": [
@@ -585,7 +1173,7 @@
   },
   {
     "url": "/assets/memes/niche-ttl.webp",
-    "title": "Wait Ttl Decremented To 0? \u2014 Always Has Been Icmp Time Exceeded",
+    "title": "Wait Ttl Decremented To 0? — Always Has Been Icmp Time Exceeded",
     "subreddit": "Niche CSE306",
     "kind": "niche",
     "tags": [
@@ -600,7 +1188,7 @@
   },
   {
     "url": "/assets/memes/niche-ipv6.webp",
-    "title": "128 Bits Of Address Space + ::1 Loopback \u2014 Zero Compression Rules Everywhere",
+    "title": "128 Bits Of Address Space + ::1 Loopback — Zero Compression Rules Everywhere",
     "subreddit": "Niche CSE306",
     "kind": "niche",
     "tags": [
@@ -614,7 +1202,7 @@
   },
   {
     "url": "/assets/memes/niche-fragment.webp",
-    "title": "Let'S Take This 4000-Byte Datagram \u2014 And Slice Ident / Flags / Offset Into 3 Fragments",
+    "title": "Let'S Take This 4000-Byte Datagram — And Slice Ident / Flags / Offset Into 3 Fragments",
     "subreddit": "Niche CSE306",
     "kind": "niche",
     "tags": [
@@ -629,7 +1217,7 @@
   },
   {
     "url": "/assets/memes/niche-handshake.webp",
-    "title": "Client Sending Syn \u2014 Server Replying Syn-Ack",
+    "title": "Client Sending Syn — Server Replying Syn-Ack",
     "subreddit": "Niche CSE306",
     "kind": "niche",
     "tags": [
@@ -643,7 +1231,7 @@
   },
   {
     "url": "/assets/memes/niche-mail.webp",
-    "title": "Smtp Only Pushes Outbound Mail While Imap Syncs Server Folders \u2014 Change My Mind",
+    "title": "Smtp Only Pushes Outbound Mail While Imap Syncs Server Folders — Change My Mind",
     "subreddit": "Niche CSE306",
     "kind": "niche",
     "tags": [
@@ -657,7 +1245,7 @@
   },
   {
     "url": "/assets/memes/niche-ftp.webp",
-    "title": "Not Sure Why Control Used Port 21 \u2014 While Active Ftp Data Sneaked Out On Port 20",
+    "title": "Not Sure Why Control Used Port 21 — While Active Ftp Data Sneaked Out On Port 20",
     "subreddit": "Niche CSE306",
     "kind": "niche",
     "tags": [
@@ -672,7 +1260,7 @@
   },
   {
     "url": "/assets/memes/niche-bluetooth.webp",
-    "title": "Wi-Fi 802.11 Access Point At 5 Ghz \u2014 Tiny Bluetooth 802.15 Piconet Around 1 Master",
+    "title": "Wi-Fi 802.11 Access Point At 5 Ghz — Tiny Bluetooth 802.15 Piconet Around 1 Master",
     "subreddit": "Niche CSE306",
     "kind": "niche",
     "tags": [
@@ -686,7 +1274,7 @@
   },
   {
     "url": "/assets/memes/niche-cli-netstat.webp",
-    "title": "Typing Ipconfig / Arp -A / Route Print In Lab Viva \u2014 Instant Network Engineer Aura",
+    "title": "Typing Ipconfig / Arp -A / Route Print In Lab Viva — Instant Network Engineer Aura",
     "subreddit": "Niche CSE306",
     "kind": "niche",
     "tags": [
@@ -702,7 +1290,7 @@
   },
   {
     "url": "/assets/memes/niche-slowstart.webp",
-    "title": "Tcp Slow Start \u2014 Why You Doubling Cwnd Exponentially Until Packet Loss?!",
+    "title": "Tcp Slow Start — Why You Doubling Cwnd Exponentially Until Packet Loss?!",
     "subreddit": "Niche CSE306",
     "kind": "niche",
     "tags": [
@@ -849,7 +1437,7 @@
   },
   {
     "url": "/assets/memes/scrape-iiiiiiit-14.webp",
-    "title": "Making printers that function correctly \u274c Creating a streaming service \u2705",
+    "title": "Making printers that function correctly ❌ Creating a streaming service ✅",
     "subreddit": "r/iiiiiiitttttttttttt",
     "kind": "niche",
     "tags": [
@@ -1003,7 +1591,7 @@
   },
   {
     "url": "/assets/memes/scrape-sysadmin-28.webp",
-    "title": "Well\u2026",
+    "title": "Well…",
     "subreddit": "r/sysadminhumor",
     "kind": "niche",
     "tags": [
@@ -1058,7 +1646,7 @@
   },
   {
     "url": "/assets/memes/scrape-sysadmin-35.webp",
-    "title": "When acronyms get hungry \ud83d\ude02",
+    "title": "When acronyms get hungry 😂",
     "subreddit": "r/sysadminhumor",
     "kind": "niche",
     "tags": [
@@ -1201,7 +1789,7 @@
   },
   {
     "url": "/assets/memes/scrape-desimeme-51.webp",
-    "title": "\ud83d\ude02\ud83d\ude02\ud83d\ude02\ud83d\ude02\ud83d\ude02",
+    "title": "😂😂😂😂😂",
     "subreddit": "r/desimemes",
     "kind": "desi",
     "tags": [
@@ -1212,7 +1800,7 @@
   },
   {
     "url": "/assets/memes/scrape-desimeme-52.webp",
-    "title": "Technologia \ud83e\udd16\ud83d\ude05",
+    "title": "Technologia 🤖😅",
     "subreddit": "r/desimemes",
     "kind": "desi",
     "tags": [

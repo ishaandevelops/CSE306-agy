@@ -348,12 +348,6 @@ body {
 }
 .icon-btn:hover { border-color: var(--primary); }
 
-@media (max-width: 1120px) {
-  .brand-sub { display: none; }
-  .nav-btn { padding: 7px 9px; font-size: 0.8rem; }
-  .account-info { display: none; }
-}
-
 .online-badge {
   display: flex;
   align-items: center;
@@ -405,6 +399,15 @@ body {
   touch-action: manipulation;
 }
 .btn-chip:hover { background: var(--primary-hover); }
+
+@media (max-width: 1320px) {
+  .brand-sub { display: none; }
+  .nav-btn { padding: 6px 8px; font-size: 0.79rem; }
+  .mode-pill { padding: 6px 8px; font-size: 0.74rem; }
+  .account-info { display: none; }
+  .theme-label-text { display: none; }
+  .theme-btn { width: 35px; height: 35px; padding: 0; justify-content: center; }
+}
 
 /* ========== CONTAINER & TICKER ========== */
 .page-wrap { max-width: 1320px; margin: 0 auto; padding: 16px 18px 68px; }
@@ -547,7 +550,7 @@ body {
 
 .unit-launcher-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 11px;
 }
 .unit-launch-tile {
@@ -705,7 +708,7 @@ body {
   max-height: 310px;
   object-fit: contain;
   border-radius: 10px;
-  background: #fff;
+  background: #141620;
 }
 .meme-caption { margin-top: 8px; font-size: 0.88rem; font-weight: 600; color: var(--text); }
 .meme-meta { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
