@@ -46,7 +46,23 @@
           <button type="button" class="mode-pill" id="mode-btn-meme" data-ui-mode="meme">😂 Meme Mode</button>
         </div>
         <div class="icon-group">
-          <button class="icon-btn" id="theme-toggle" title="Switch Light / Dark mode" aria-label="Toggle theme">🌙</button>
+          <div class="theme-picker-wrap" id="theme-picker-wrap">
+            <button type="button" class="theme-btn" id="theme-toggle" title="Choose Mainstream Theme" aria-label="Choose theme" aria-expanded="false">
+              <span class="theme-swatch-dot"></span>
+              <span class="theme-label-text" id="theme-current-label">Light</span>
+              <span class="theme-label-text">▾</span>
+            </button>
+            <div class="theme-menu hidden" id="theme-menu" role="menu">
+              <button type="button" class="theme-opt" data-theme-id="light"><span>Crisp Light</span><span class="theme-dots"><span class="theme-dot" style="background:#faf8f5"></span><span class="theme-dot" style="background:#4f46e5"></span></span></button>
+              <button type="button" class="theme-opt" data-theme-id="dark"><span>Midnight Dark</span><span class="theme-dots"><span class="theme-dot" style="background:#0f111a"></span><span class="theme-dot" style="background:#818cf8"></span></span></button>
+              <button type="button" class="theme-opt" data-theme-id="dracula"><span>Dracula</span><span class="theme-dots"><span class="theme-dot" style="background:#282a36"></span><span class="theme-dot" style="background:#bd93f9"></span><span class="theme-dot" style="background:#ff79c6"></span></span></button>
+              <button type="button" class="theme-opt" data-theme-id="tokyo-night"><span>Tokyo Night</span><span class="theme-dots"><span class="theme-dot" style="background:#1a1b26"></span><span class="theme-dot" style="background:#7aa2f7"></span><span class="theme-dot" style="background:#9ece6a"></span></span></button>
+              <button type="button" class="theme-opt" data-theme-id="nord"><span>Nord Frost</span><span class="theme-dots"><span class="theme-dot" style="background:#2e3440"></span><span class="theme-dot" style="background:#88c0d0"></span><span class="theme-dot" style="background:#a3be8c"></span></span></button>
+              <button type="button" class="theme-opt" data-theme-id="catppuccin"><span>Catppuccin Mocha</span><span class="theme-dots"><span class="theme-dot" style="background:#1e1e2e"></span><span class="theme-dot" style="background:#cba6f7"></span><span class="theme-dot" style="background:#fab387"></span></span></button>
+              <button type="button" class="theme-opt" data-theme-id="gruvbox"><span>Gruvbox Dark</span><span class="theme-dots"><span class="theme-dot" style="background:#282828"></span><span class="theme-dot" style="background:#fe8019"></span><span class="theme-dot" style="background:#b8bb26"></span></span></button>
+              <button type="button" class="theme-opt" data-theme-id="solarized-light"><span>Solarized Light</span><span class="theme-dots"><span class="theme-dot" style="background:#fdf6e3"></span><span class="theme-dot" style="background:#268bd2"></span><span class="theme-dot" style="background:#859900"></span></span></button>
+            </div>
+          </div>
           <button class="icon-btn meme-only" id="sfx-toggle" title="Toggle sound effects" aria-label="Toggle sound">🔊</button>
           <button class="icon-btn" id="feedback-open-btn" title="Report a question issue or bug" aria-label="Report feedback">🚩</button>
         </div>

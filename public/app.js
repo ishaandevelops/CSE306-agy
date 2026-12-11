@@ -290,17 +290,50 @@ async function api(url, opts = {}) {
 }
 
 // ==================== THEME, NAVIGATION & AUTH ====================
+const THEME_LABELS = {
+  light: "Light",
+  dark: "Dark",
+  dracula: "Dracula",
+  "tokyo-night": "Tokyo Night",
+  nord: "Nord",
+  catppuccin: "Catppuccin",
+  gruvbox: "Gruvbox",
+  "solarized-light": "Solarized",
+};
 const themeBtn = document.getElementById("theme-toggle");
+const themeMenu = document.getElementById("theme-menu");
+const themeLabelEl = document.getElementById("theme-current-label");
+
 function applyTheme(t) {
-  state.theme = t;
-  document.documentElement.setAttribute("data-theme", t);
-  localStorage.setItem("cse306_theme", t);
-  themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
+  const valid = THEME_LABELS[t] ? t : "light";
+  state.theme = valid;
+  document.documentElement.setAttribute("data-theme", valid);
+  localStorage.setItem("cse306_theme", valid);
+  if (themeLabelEl) themeLabelEl.textContent = THEME_LABELS[valid];
+  document.querySelectorAll(".theme-opt").forEach((opt) => {
+    opt.classList.toggle("active", opt.dataset.themeId === valid);
+  });
 }
 applyTheme(state.theme);
-themeBtn.addEventListener("click", () => {
-  playTone("pop");
-  applyTheme(state.theme === "dark" ? "light" : "dark");
+
+themeBtn?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const isHidden = themeMenu.classList.toggle("hidden");
+  themeBtn.setAttribute("aria-expanded", String(!isHidden));
+});
+document.querySelectorAll(".theme-opt").forEach((opt) => {
+  opt.addEventListener("click", () => {
+    playTone("pop");
+    applyTheme(opt.dataset.themeId);
+    themeMenu?.classList.add("hidden");
+    themeBtn?.setAttribute("aria-expanded", "false");
+  });
+});
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#theme-picker-wrap")) {
+    themeMenu?.classList.add("hidden");
+    themeBtn?.setAttribute("aria-expanded", "false");
+  }
 });
 
 const sfxBtn = document.getElementById("sfx-toggle");
