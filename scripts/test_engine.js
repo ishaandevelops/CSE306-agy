@@ -243,7 +243,40 @@ async function runHttpTests() {
   const fbGet = await reqJson("GET", "/api/feedback");
   assert.strictEqual(fbGet.status, 200);
   assert.ok(fbGet.data.reports.some((r) => r.questionTopic === "OSI Layers"));
-  console.log("   Auth, Formulas, Ranked Matchmaking, ELO, Feedback & SSE tests passed!");
+
+  // Verify /api/sets/generate -> /api/sets/check-answer -> /api/sets/submit flow
+  const genRes = await reqJson(
+    "POST",
+    "/api/sets/generate",
+    { units: ["unit-1", "unit-2"], mode: "lpu-exam", difficulty: "easy", count: 5 },
+    regA.data.token
+  );
+  assert.strictEqual(genRes.status, 200);
+  const gq1 = genRes.data.questions[0];
+  const gq2 = genRes.data.questions[1];
+  const chk1 = await reqJson(
+    "POST",
+    "/api/sets/check-answer",
+    { setId: genRes.data.setId, questionId: gq1.id, answer: gq1.options[0], playerName: "ishaan_p1", elapsedMs: 3000, recordScore: true },
+    regA.data.token
+  );
+  assert.strictEqual(chk1.status, 200);
+  assert.strictEqual(typeof chk1.data.correct, "boolean");
+  const chk2 = await reqJson(
+    "POST",
+    "/api/sets/check-answer",
+    { setId: genRes.data.setId, questionId: gq2.id, answer: gq2.options[0], playerName: "ishaan_p1", elapsedMs: 3000, recordScore: true },
+    regA.data.token
+  );
+  assert.strictEqual(chk2.status, 200);
+  const subRes = await reqJson(
+    "POST",
+    "/api/sets/submit",
+    { setId: genRes.data.setId, answers: { [gq1.id]: gq1.options[0], [gq2.id]: gq2.options[0] }, playerName: "ishaan_p1", elapsedMs: 12000 },
+    regA.data.token
+  );
+  assert.strictEqual(subRes.status, 200);
+  console.log("   Auth, Formulas, Ranked Matchmaking, ELO, Feedback, Quiz Check/Submit & SSE tests passed!");
 }
 
 runHttpTests()

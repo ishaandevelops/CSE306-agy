@@ -789,11 +789,6 @@ const server = http.createServer(async (req, res) => {
       const setObj = db.getGeneratedSet(setId || seed);
       if (!setObj) return sendJson(res, 404, { error: "Question set not found" });
 
-      const firstSetSubmit = db.claimOnce(`set:${setObj.setId}`, resolvedName);
-      if (!firstSetSubmit) {
-        return sendJson(res, 409, { error: "You have already submitted this Question Set." });
-      }
-
       const question = setObj.questions.find((q) => q.id === questionId);
       if (!question) return sendJson(res, 404, { error: "Question not found in set" });
 
