@@ -15,7 +15,7 @@ if (process.env.VERCEL) {
 const cloudBackup = require("./lib/cloudBackup");
 let db = null;
 let battles = null;
-const auth = require("./lib/auth");
+let auth = null;
 const rateLimit = require("./lib/rateLimit");
 const { checkCleanText } = require("./lib/moderation");
 const {
@@ -79,8 +79,7 @@ function resolveActingPlayer(req, bodyPlayerName) {
   return { ok: true, name: candidate, authenticated: false };
 }
 
-// Initialize admin config cleanly on boot (env vars or generated secret in storage)
-auth.getAdminConfig();
+// Admin config is initialized inside boot() after cloudBackup restore
 
 // Real-time SSE clients and live presence map
 const sseClients = new Set();
@@ -762,7 +761,8 @@ const server = http.createServer(async (req, res) => {
       const name = nameClean;
       const activity = String(body.activity || "Browsing CSE306 Syllabus").slice(0, 64);
       const ua = String(req.headers["user-agent"] || "").slice(0, 180);
-      if (activePresence.size < 500 || activePresence.has(clientId)) {
+      const wasPresent = activePresence.has(clientId);
+      if (activePresence.size < 500 || wasPresent) {
         activePresence.set(clientId, {
           name,
           activity,
@@ -773,6 +773,9 @@ const server = http.createServer(async (req, res) => {
         });
       }
       db.updatePlayerTelemetry(name, { ip: clientIp, userAgent: ua });
+      if (!wasPresent) {
+        cloudBackup.scheduleUpload(db.checkpointWal, db.getDbRowCounts, 8000);
+      }
       const snap = getPresenceSnapshot();
       broadcastEvent("presence", snap);
       return sendJson(res, 200, snap);
@@ -1248,6 +1251,8 @@ server.headersTimeout = 10000;
 
 async function boot() {
   await cloudBackup.restoreIfConfigured();
+  auth = require("./lib/auth");
+  auth.getAdminConfig();
   db = require("./lib/db");
   battles = require("./lib/battles");
 
