@@ -1,0 +1,5702 @@
+[
+  {
+    "id": "lpu-1",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a network covering a small area such as an office or campus. Which networking concept or technology is being described?",
+    "options": [
+      "WAN",
+      "PAN",
+      "MAN",
+      "LAN"
+    ],
+    "answer": "LAN",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "LAN is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-2",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A college connects computers in one building to share printers and files. Which network type is used?",
+    "options": [
+      "LAN",
+      "PAN",
+      "MAN",
+      "WAN"
+    ],
+    "answer": "LAN",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "LAN is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-3",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a network connecting devices or networks over large geographical areas. Which networking concept or technology is being described?",
+    "options": [
+      "PAN",
+      "LAN",
+      "MAN",
+      "WAN"
+    ],
+    "answer": "WAN",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "WAN is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-4",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A bank connects branches across several states. Which network type is appropriate?",
+    "options": [
+      "WAN",
+      "PAN",
+      "MAN",
+      "LAN"
+    ],
+    "answer": "WAN",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "WAN is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-5",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a network generally covering a city or metropolitan region. Which networking concept or technology is being described?",
+    "options": [
+      "LAN",
+      "MAN",
+      "PAN",
+      "WAN"
+    ],
+    "answer": "MAN",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "MAN is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-6",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A municipal authority links offices across one city. Which network type is involved?",
+    "options": [
+      "PAN",
+      "WAN",
+      "LAN",
+      "MAN"
+    ],
+    "answer": "MAN",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "MAN is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-7",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a short-range network connecting an individual's personal devices. Which networking concept or technology is being described?",
+    "options": [
+      "LAN",
+      "PAN",
+      "MAN",
+      "WAN"
+    ],
+    "answer": "PAN",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "PAN is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-8",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A phone connects to wireless earbuds using Bluetooth. Which network category is illustrated?",
+    "options": [
+      "MAN",
+      "WAN",
+      "PAN",
+      "LAN"
+    ],
+    "answer": "PAN",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "PAN is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-9",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a topology in which devices share a common backbone cable. Which networking concept or technology is being described?",
+    "options": [
+      "Bus topology",
+      "Mesh topology",
+      "Star topology",
+      "Ring topology"
+    ],
+    "answer": "Bus topology",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "Bus topology is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-10",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A lab uses one shared backbone cable, and a break in it affects the segment. Which topology is this?",
+    "options": [
+      "Mesh topology",
+      "Star topology",
+      "Bus topology",
+      "Ring topology"
+    ],
+    "answer": "Bus topology",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "Bus topology is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-11",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a topology in which each end device connects to a central device. Which networking concept or technology is being described?",
+    "options": [
+      "Mesh topology",
+      "Ring topology",
+      "Bus topology",
+      "Star topology"
+    ],
+    "answer": "Star topology",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "Star topology is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-12",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Every PC in a lab has its own cable to one central switch. Which topology is used?",
+    "options": [
+      "Star topology",
+      "Ring topology",
+      "Bus topology",
+      "Mesh topology"
+    ],
+    "answer": "Star topology",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "Star topology is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-13",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a topology in which devices form a closed loop. Which networking concept or technology is being described?",
+    "options": [
+      "Bus topology",
+      "Tree topology",
+      "Ring topology",
+      "Star topology"
+    ],
+    "answer": "Ring topology",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "Ring topology is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-14",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Each workstation is connected to two neighbors, forming a circle. Which topology is shown?",
+    "options": [
+      "Bus topology",
+      "Star topology",
+      "Ring topology",
+      "Tree topology"
+    ],
+    "answer": "Ring topology",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "Ring topology is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-15",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a topology providing multiple interconnections and possible alternate paths. Which networking concept or technology is being described?",
+    "options": [
+      "Bus topology",
+      "Single ring",
+      "Star topology",
+      "Mesh topology"
+    ],
+    "answer": "Mesh topology",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "Mesh topology is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-16",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A network must retain alternate paths if one link fails. Which topology can provide this?",
+    "options": [
+      "Single ring",
+      "Bus topology",
+      "Star topology",
+      "Mesh topology"
+    ],
+    "answer": "Mesh topology",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "Mesh topology is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-17",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a traditional Layer 1 device that repeats incoming signals to other ports. Which networking concept or technology is being described?",
+    "options": [
+      "Firewall",
+      "Hub",
+      "Layer 3 switch",
+      "Router"
+    ],
+    "answer": "Hub",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "Hub is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-18",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A device sends incoming bits out through its other ports without checking MAC addresses. What is it?",
+    "options": [
+      "Firewall",
+      "Router",
+      "Hub",
+      "Layer 3 switch"
+    ],
+    "answer": "Hub",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "Hub is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-19",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a Layer 2 device that forwards Ethernet frames using MAC addresses. Which networking concept or technology is being described?",
+    "options": [
+      "Modem",
+      "Repeater",
+      "Switch",
+      "Hub"
+    ],
+    "answer": "Switch",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "Switch is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-20",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A device learns hardware addresses and forwards a frame toward the matching port. What is it?",
+    "options": [
+      "Repeater",
+      "Switch",
+      "Hub",
+      "Modem"
+    ],
+    "answer": "Switch",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "Switch is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-21",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a device that forwards packets between IP networks. Which networking concept or technology is being described?",
+    "options": [
+      "Router",
+      "Repeater",
+      "Bridge",
+      "Hub"
+    ],
+    "answer": "Router",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "Router is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-22",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Two different IP networks need to communicate. Which device forwards packets between them?",
+    "options": [
+      "Repeater",
+      "Router",
+      "Hub",
+      "Bridge"
+    ],
+    "answer": "Router",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "Router is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-23",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a seven-layer reference model for network communication. Which networking concept or technology is being described?",
+    "options": [
+      "TCP/IP four-layer model",
+      "DNS hierarchy",
+      "Ethernet frame",
+      "OSI model"
+    ],
+    "answer": "OSI model",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "OSI model is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-24",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A student lists Physical, Data Link, Network, Transport, Session, Presentation and Application. Which model is described?",
+    "options": [
+      "Ethernet frame",
+      "DNS hierarchy",
+      "OSI model",
+      "TCP/IP four-layer model"
+    ],
+    "answer": "OSI model",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "OSI model is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-25",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: the OSI layer responsible for transmitting raw bits over a medium. Which networking concept or technology is being described?",
+    "options": [
+      "Physical layer",
+      "Transport layer",
+      "Network layer",
+      "Application layer"
+    ],
+    "answer": "Physical layer",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "Physical layer is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-26",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A technician checks cable connectors, signal levels and pinouts. Which layer is involved?",
+    "options": [
+      "Application layer",
+      "Physical layer",
+      "Network layer",
+      "Transport layer"
+    ],
+    "answer": "Physical layer",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "Physical layer is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-27",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: the OSI layer responsible for logical addressing and routing. Which networking concept or technology is being described?",
+    "options": [
+      "Session layer",
+      "Network layer",
+      "Presentation layer",
+      "Data Link layer"
+    ],
+    "answer": "Network layer",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "Network layer is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-28",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A packet travels through routers from one IP network to another. Which layer handles this?",
+    "options": [
+      "Data Link layer",
+      "Network layer",
+      "Presentation layer",
+      "Session layer"
+    ],
+    "answer": "Network layer",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "Network layer is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-29",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: the protocol suite forming the foundation of Internet communication. Which networking concept or technology is being described?",
+    "options": [
+      "Bluetooth stack",
+      "OSI protocol suite",
+      "TCP/IP suite",
+      "Token Ring suite"
+    ],
+    "answer": "TCP/IP suite",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "TCP/IP suite is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-30",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "An engineer configures IP, TCP, UDP and application protocols for Internet access. Which suite is used?",
+    "options": [
+      "OSI protocol suite",
+      "Bluetooth stack",
+      "Token Ring suite",
+      "TCP/IP suite"
+    ],
+    "answer": "TCP/IP suite",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "TCP/IP suite is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-31",
+    "unit": "unit-1",
+    "category": "cli",
+    "topic": "Introduction And Network Models",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "In Cisco Packet Tracer, which device is normally used to connect multiple PCs within the same LAN?",
+    "options": [
+      "Hub only",
+      "Modem only",
+      "DNS server",
+      "Switch"
+    ],
+    "answer": "Switch",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "A switch connects end devices within a LAN and forwards frames using MAC addresses.",
+    "points": 12
+  },
+  {
+    "id": "lpu-32",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A lab wants to connect two separate IP networks. Which device should be placed between them?",
+    "options": [
+      "Patch panel",
+      "Hub",
+      "Repeater",
+      "Router"
+    ],
+    "answer": "Router",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "A router forwards packets between different IP networks.",
+    "points": 10
+  },
+  {
+    "id": "lpu-33",
+    "unit": "unit-1",
+    "category": "cli",
+    "topic": "Introduction And Network Models",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Which cable type is commonly used to connect a PC to a switch in a basic Ethernet lab?",
+    "options": [
+      "Coaxial TV cable",
+      "Rollover cable only",
+      "Straight-through cable",
+      "Console cable"
+    ],
+    "answer": "Straight-through cable",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "A straight-through Ethernet cable is commonly used between unlike devices such as a PC and switch.",
+    "points": 12
+  },
+  {
+    "id": "lpu-34",
+    "unit": "unit-1",
+    "category": "cli",
+    "topic": "Introduction And Network Models",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Which cable is traditionally used to connect similar Ethernet devices directly when auto-MDI/MDIX is unavailable?",
+    "options": [
+      "Console cable",
+      "Fiber patch cord only",
+      "Crossover cable",
+      "Straight-through cable"
+    ],
+    "answer": "Crossover cable",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "A crossover cable swaps transmit and receive pairs for direct connections between similar Ethernet interfaces.",
+    "points": 12
+  },
+  {
+    "id": "lpu-35",
+    "unit": "unit-1",
+    "category": "cli",
+    "topic": "Introduction And Network Models",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Which Packet Tracer feature helps a student observe how a packet moves through network devices?",
+    "options": [
+      "File compression",
+      "Simulation mode",
+      "Power cycle only",
+      "Desktop wallpaper"
+    ],
+    "answer": "Simulation mode",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "Simulation mode displays packet movement and protocol events through the topology.",
+    "points": 12
+  },
+  {
+    "id": "lpu-36",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A hub sends received bits out of all other ports. What is the likely effect on a shared Ethernet segment?",
+    "options": [
+      "More shared collision activity",
+      "The hub learns IP routes",
+      "Frames are encrypted automatically",
+      "Every port becomes a separate routed network"
+    ],
+    "answer": "More shared collision activity",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "A hub repeats signals and shares one collision domain.",
+    "points": 12
+  },
+  {
+    "id": "lpu-37",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A switch has learned the MAC address of a destination host. What does it normally do with a unicast frame?",
+    "options": [
+      "Route it using DNS",
+      "Forward it through the associated port",
+      "Send it to every port in all cases",
+      "Drop it because MAC learning is complete"
+    ],
+    "answer": "Forward it through the associated port",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "A switch uses its MAC table to forward known unicast frames toward the correct port.",
+    "points": 10
+  },
+  {
+    "id": "lpu-38",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A PC cannot reach its default gateway. Which basic test can help check local IP connectivity?",
+    "options": [
+      "ping",
+      "tracert only",
+      "ftp",
+      "nslookup only"
+    ],
+    "answer": "ping",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "Ping can test IP reachability to the default gateway.",
+    "points": 10
+  },
+  {
+    "id": "lpu-39",
+    "unit": "unit-1",
+    "category": "cli",
+    "topic": "Introduction And Network Models",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A student needs to inspect the IP configuration of a Windows PC. Which command is appropriate?",
+    "options": [
+      "ftp",
+      "arp -d only",
+      "ipconfig",
+      "nslookup"
+    ],
+    "answer": "ipconfig",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "ipconfig displays Windows IP configuration information.",
+    "points": 12
+  },
+  {
+    "id": "lpu-40",
+    "unit": "unit-1",
+    "category": "cli",
+    "topic": "Introduction And Network Models",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Which command can display the path taken by packets toward a destination on Windows?",
+    "options": [
+      "ipconfig",
+      "tracert",
+      "mkdir",
+      "hostname"
+    ],
+    "answer": "tracert",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "tracert displays intermediate hops along a route.",
+    "points": 12
+  },
+  {
+    "id": "lpu-41",
+    "unit": "unit-1",
+    "category": "cli",
+    "topic": "Introduction And Network Models",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Which command displays the ARP cache on many Windows systems?",
+    "options": [
+      "netstat -r only",
+      "arp -a",
+      "ipconfig /flushdns",
+      "nslookup -type=mx"
+    ],
+    "answer": "arp -a",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "arp -a displays cached IP-to-MAC address mappings.",
+    "points": 12
+  },
+  {
+    "id": "lpu-42",
+    "unit": "unit-1",
+    "category": "cli",
+    "topic": "Introduction And Network Models",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Which command displays active network connections and listening ports on Windows?",
+    "options": [
+      "mkdir",
+      "ping",
+      "copy",
+      "netstat"
+    ],
+    "answer": "netstat",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "netstat displays network connections, listening ports and related statistics.",
+    "points": 12
+  },
+  {
+    "id": "lpu-43",
+    "unit": "unit-1",
+    "category": "cli",
+    "topic": "Introduction And Network Models",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Which command is used to query DNS information from a command prompt?",
+    "options": [
+      "tasklist",
+      "arp",
+      "tracert",
+      "nslookup"
+    ],
+    "answer": "nslookup",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "nslookup queries DNS servers for name-resolution information.",
+    "points": 12
+  },
+  {
+    "id": "lpu-44",
+    "unit": "unit-1",
+    "category": "cli",
+    "topic": "Introduction And Network Models",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A Packet Tracer PC has IP 192.168.1.10/24 and gateway 192.168.1.1. Which device should normally own the gateway address?",
+    "options": [
+      "Router interface or Layer 3 switch interface",
+      "Printer USB port",
+      "DNS record",
+      "Hub port"
+    ],
+    "answer": "Router interface or Layer 3 switch interface",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "The default gateway is an IP interface on a router or Layer 3 device that routes traffic off the subnet.",
+    "points": 12
+  },
+  {
+    "id": "lpu-45",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Two PCs are connected to the same switch and same IP subnet. Which device forwards their Ethernet frames locally?",
+    "options": [
+      "FTP server",
+      "Modem",
+      "DNS server",
+      "Switch"
+    ],
+    "answer": "Switch",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "A switch forwards local Ethernet frames using MAC addresses.",
+    "points": 12
+  },
+  {
+    "id": "lpu-46",
+    "unit": "unit-1",
+    "category": "cli",
+    "topic": "Introduction And Network Models",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Which command can test whether a domain name resolves to an IP address?",
+    "options": [
+      "tracert /flush",
+      "nslookup example.com",
+      "arp -d example.com",
+      "netstat example.com"
+    ],
+    "answer": "nslookup example.com",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "nslookup queries DNS and can show the resolved address.",
+    "points": 12
+  },
+  {
+    "id": "lpu-47",
+    "unit": "unit-1",
+    "category": "cli",
+    "topic": "Introduction And Network Models",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A student wants to view the route table on Windows. Which command option is useful?",
+    "options": [
+      "ipconfig /release only",
+      "ping -t only",
+      "route print",
+      "nslookup -type=mx"
+    ],
+    "answer": "route print",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "route print displays the Windows IP routing table.",
+    "points": 12
+  },
+  {
+    "id": "lpu-48",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "In a star topology, what happens if the central switch fails?",
+    "options": [
+      "The network automatically becomes a mesh",
+      "Only one cable is affected",
+      "Connected devices may lose network connectivity",
+      "All devices continue through the backbone"
+    ],
+    "answer": "Connected devices may lose network connectivity",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "The central device is a single point of failure in a basic star topology.",
+    "points": 10
+  },
+  {
+    "id": "lpu-49",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A network designer wants a hierarchical layout for a campus with core, distribution and access layers. Which topology concept fits best?",
+    "options": [
+      "Tree topology",
+      "Point-to-point only",
+      "Bus topology",
+      "Single ring"
+    ],
+    "answer": "Tree topology",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "A hierarchical tree structure naturally represents core, distribution and access layers.",
+    "points": 10
+  },
+  {
+    "id": "lpu-50",
+    "unit": "unit-1",
+    "category": "theory",
+    "topic": "Introduction And Network Models",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which OSI layer is associated with routing between IP networks?",
+    "options": [
+      "Physical layer",
+      "Network layer",
+      "Presentation layer",
+      "Session layer"
+    ],
+    "answer": "Network layer",
+    "hint": "Focus on the UNIT-1 concept being described.",
+    "explanation": "Routing and logical addressing are Network layer functions.",
+    "points": 10
+  },
+  {
+    "id": "lpu-51",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: communication in which data flows in one direction only. Which networking concept or technology is being described?",
+    "options": [
+      "Multiplex",
+      "Full-duplex",
+      "Half-duplex",
+      "Simplex"
+    ],
+    "answer": "Simplex",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Simplex is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-52",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A display receives video from a source but does not send data back over that connection. Which mode is this?",
+    "options": [
+      "Simplex",
+      "Multiplex",
+      "Half-duplex",
+      "Full-duplex"
+    ],
+    "answer": "Simplex",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Simplex is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-53",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: two-way communication in which only one side transmits at a time. Which networking concept or technology is being described?",
+    "options": [
+      "Broadcast",
+      "Half-duplex",
+      "Full-duplex",
+      "Simplex"
+    ],
+    "answer": "Half-duplex",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Half-duplex is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-54",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Two radio operators take turns speaking on a shared channel. Which mode is used?",
+    "options": [
+      "Simplex",
+      "Broadcast",
+      "Half-duplex",
+      "Full-duplex"
+    ],
+    "answer": "Half-duplex",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Half-duplex is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-55",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: communication allowing both sides to transmit simultaneously. Which networking concept or technology is being described?",
+    "options": [
+      "Simplex",
+      "Half-duplex",
+      "Full-duplex",
+      "Unicast"
+    ],
+    "answer": "Full-duplex",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Full-duplex is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-56",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Both people can speak and hear at the same time on a telephone call. Which mode is illustrated?",
+    "options": [
+      "Full-duplex",
+      "Unicast",
+      "Half-duplex",
+      "Simplex"
+    ],
+    "answer": "Full-duplex",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Full-duplex is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-57",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: transmission media that carry signals through a physical path. Which networking concept or technology is being described?",
+    "options": [
+      "Satellite link",
+      "Radio broadcast",
+      "Unguided media",
+      "Guided media"
+    ],
+    "answer": "Guided media",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Guided media is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-58",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "An office uses copper Ethernet cable between PCs and switches. What type of medium is it?",
+    "options": [
+      "Radio broadcast",
+      "Unguided media",
+      "Satellite link",
+      "Guided media"
+    ],
+    "answer": "Guided media",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Guided media is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-59",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a cable made of pairs of insulated copper wires twisted together. Which networking concept or technology is being described?",
+    "options": [
+      "Twisted-pair cable",
+      "Coaxial cable",
+      "Microwave link",
+      "Optical fiber"
+    ],
+    "answer": "Twisted-pair cable",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Twisted-pair cable is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-60",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "An office installs Cat6 cable for Ethernet connections. Which cable type is used?",
+    "options": [
+      "Microwave link",
+      "Coaxial cable",
+      "Twisted-pair cable",
+      "Optical fiber"
+    ],
+    "answer": "Twisted-pair cable",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Twisted-pair cable is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-61",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a cable with a central conductor, insulation and an outer shield. Which networking concept or technology is being described?",
+    "options": [
+      "Infrared",
+      "Optical fiber",
+      "Coaxial cable",
+      "Twisted-pair cable"
+    ],
+    "answer": "Coaxial cable",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Coaxial cable is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-62",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A technician identifies a cable with a central copper core and metallic shielding. What is it?",
+    "options": [
+      "Infrared",
+      "Optical fiber",
+      "Coaxial cable",
+      "Twisted-pair cable"
+    ],
+    "answer": "Coaxial cable",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Coaxial cable is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-63",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a medium that transmits information using light. Which networking concept or technology is being described?",
+    "options": [
+      "Twisted pair",
+      "Optical fiber",
+      "Radio waves",
+      "Coaxial cable"
+    ],
+    "answer": "Optical fiber",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Optical fiber is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-64",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A telecom provider needs high bandwidth over a long distance using light pulses in glass. Which medium is suitable?",
+    "options": [
+      "Twisted pair",
+      "Coaxial cable",
+      "Optical fiber",
+      "Radio waves"
+    ],
+    "answer": "Optical fiber",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Optical fiber is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-65",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: the reduction in signal strength as it travels through a medium. Which networking concept or technology is being described?",
+    "options": [
+      "Distortion",
+      "Framing",
+      "Attenuation",
+      "Noise"
+    ],
+    "answer": "Attenuation",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Attenuation is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-66",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A signal becomes weaker over a long cable run. Which impairment is occurring?",
+    "options": [
+      "Noise",
+      "Distortion",
+      "Attenuation",
+      "Framing"
+    ],
+    "answer": "Attenuation",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Attenuation is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-67",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: unwanted energy that interferes with a transmitted signal. Which networking concept or technology is being described?",
+    "options": [
+      "Noise",
+      "Multiplexing",
+      "Routing",
+      "Attenuation"
+    ],
+    "answer": "Noise",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Noise is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-68",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Electrical equipment creates interference and corrupts received data. What is this impairment called?",
+    "options": [
+      "Noise",
+      "Multiplexing",
+      "Attenuation",
+      "Routing"
+    ],
+    "answer": "Noise",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Noise is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-69",
+    "unit": "unit-2",
+    "category": "formula",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: the time delay experienced while data travels or a response is received. Which networking concept or technology is being described?",
+    "options": [
+      "Frame size",
+      "Latency",
+      "Bandwidth",
+      "Throughput"
+    ],
+    "answer": "Latency",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Latency is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-70",
+    "unit": "unit-2",
+    "category": "formula",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A user notices a long delay between sending a request and receiving a response. Which metric describes it?",
+    "options": [
+      "Latency",
+      "Throughput",
+      "Bandwidth",
+      "Frame size"
+    ],
+    "answer": "Latency",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Latency is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-71",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: an error-detection method that adds a bit to enforce even or odd parity. Which networking concept or technology is being described?",
+    "options": [
+      "Hamming code",
+      "Parity check",
+      "Checksum",
+      "CRC"
+    ],
+    "answer": "Parity check",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Parity check is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-72",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A sender adds a bit so the total number of 1s is even. Which method is used?",
+    "options": [
+      "Hamming code",
+      "CRC",
+      "Parity check",
+      "Checksum"
+    ],
+    "answer": "Parity check",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Parity check is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-73",
+    "unit": "unit-2",
+    "category": "formula",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: an error-detection value calculated from data words. Which networking concept or technology is being described?",
+    "options": [
+      "CRC polynomial",
+      "Checksum",
+      "CSMA",
+      "Hamming code"
+    ],
+    "answer": "Checksum",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Checksum is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-74",
+    "unit": "unit-2",
+    "category": "formula",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A receiver recalculates a sum from received data and compares it with the sent value. Which method is this?",
+    "options": [
+      "CRC polynomial",
+      "Hamming code",
+      "Checksum",
+      "CSMA"
+    ],
+    "answer": "Checksum",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Checksum is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-75",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: an error-detection method based on modulo-2 polynomial division. Which networking concept or technology is being described?",
+    "options": [
+      "Hamming distance",
+      "Parity check",
+      "Stop-and-wait",
+      "CRC"
+    ],
+    "answer": "CRC",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "CRC is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-76",
+    "unit": "unit-2",
+    "category": "formula",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A frame uses a Frame Check Sequence calculated using binary polynomial division. Which method is used?",
+    "options": [
+      "Stop-and-wait",
+      "Parity check",
+      "Hamming distance",
+      "CRC"
+    ],
+    "answer": "CRC",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "CRC is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-77",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a coding method that can locate and correct certain bit errors. Which networking concept or technology is being described?",
+    "options": [
+      "CSMA/CD",
+      "Checksum",
+      "Hamming code",
+      "Simple parity"
+    ],
+    "answer": "Hamming code",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Hamming code is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-78",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A system adds redundant bits so a single-bit error can be located and corrected. Which method is suitable?",
+    "options": [
+      "Checksum",
+      "CSMA/CD",
+      "Simple parity",
+      "Hamming code"
+    ],
+    "answer": "Hamming code",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Hamming code is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-79",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a protocol mechanism allowing multiple frames to be outstanding before acknowledgements arrive. Which networking concept or technology is being described?",
+    "options": [
+      "Parity bit",
+      "Sliding window",
+      "Circuit switching",
+      "Simplex"
+    ],
+    "answer": "Sliding window",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Sliding window is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-80",
+    "unit": "unit-2",
+    "category": "formula",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A long-delay link is underused when the sender waits after each frame. Which mechanism improves utilization?",
+    "options": [
+      "Sliding window",
+      "Simplex",
+      "Circuit switching",
+      "Parity bit"
+    ],
+    "answer": "Sliding window",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Sliding window is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-81",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A signal loses strength as cable length increases. Which impairment is most likely?",
+    "options": [
+      "Framing",
+      "Attenuation",
+      "Routing loop",
+      "Collision domain"
+    ],
+    "answer": "Attenuation",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Attenuation is the reduction in signal power over distance.",
+    "points": 10
+  },
+  {
+    "id": "lpu-82",
+    "unit": "unit-2",
+    "category": "formula",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A channel has a high data rate but a long response delay. Which metric describes the delay?",
+    "options": [
+      "Frame check sequence",
+      "Address size",
+      "Throughput",
+      "Latency"
+    ],
+    "answer": "Latency",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Latency measures the time delay in communication.",
+    "points": 12
+  },
+  {
+    "id": "lpu-83",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A user wants a cable suitable for high bandwidth over a long distance and immunity to electromagnetic interference. Which medium is best?",
+    "options": [
+      "Coaxial cable",
+      "Telephone copper pair",
+      "Optical fiber",
+      "Unshielded twisted pair"
+    ],
+    "answer": "Optical fiber",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Optical fiber supports high bandwidth and is immune to electromagnetic interference.",
+    "points": 10
+  },
+  {
+    "id": "lpu-84",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A shared communication medium allows both ends to transmit, but only one at a time. Which mode is used?",
+    "options": [
+      "Simplex",
+      "Half-duplex",
+      "Full-duplex",
+      "Asynchronous only"
+    ],
+    "answer": "Half-duplex",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Half-duplex supports two-way communication but not simultaneously.",
+    "points": 12
+  },
+  {
+    "id": "lpu-85",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A receiver detects that a frame has a corrupted CRC. What should it conclude?",
+    "options": [
+      "The route is shortest",
+      "The frame failed the error-detection check",
+      "The frame is guaranteed correct",
+      "The source IP is invalid"
+    ],
+    "answer": "The frame failed the error-detection check",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "A CRC mismatch indicates that the received frame may have been corrupted.",
+    "points": 12
+  },
+  {
+    "id": "lpu-86",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which method is most suitable when the receiver must correct a single-bit error without retransmission?",
+    "options": [
+      "Simple parity only",
+      "Hamming code",
+      "CSMA",
+      "DNS caching"
+    ],
+    "answer": "Hamming code",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Hamming coding can identify and correct certain bit errors using redundant bits.",
+    "points": 10
+  },
+  {
+    "id": "lpu-87",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A sender transmits one frame and waits for its ACK before sending another. Which protocol is this?",
+    "options": [
+      "Stop-and-wait",
+      "CSMA/CA",
+      "Pure ALOHA",
+      "Sliding window"
+    ],
+    "answer": "Stop-and-wait",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Stop-and-wait allows one outstanding frame before acknowledgement.",
+    "points": 10
+  },
+  {
+    "id": "lpu-88",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which medium is least affected by electromagnetic interference?",
+    "options": [
+      "Optical fiber",
+      "Coaxial cable",
+      "Copper telephone pair",
+      "Unshielded twisted pair"
+    ],
+    "answer": "Optical fiber",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Optical fiber carries light rather than electrical signals and is immune to EMI.",
+    "points": 10
+  },
+  {
+    "id": "lpu-89",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A wireless signal is blocked by a thick wall and its strength drops. Which issue is being observed?",
+    "options": [
+      "Signal attenuation",
+      "Port translation",
+      "IP fragmentation",
+      "CRC generation"
+    ],
+    "answer": "Signal attenuation",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Obstacles and distance can reduce received wireless signal strength.",
+    "points": 10
+  },
+  {
+    "id": "lpu-90",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A frame contains extra bits used to detect accidental changes. Which concept is this?",
+    "options": [
+      "Transport port",
+      "Routing metric",
+      "DNS alias",
+      "Error detection redundancy"
+    ],
+    "answer": "Error detection redundancy",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Redundant bits such as parity or CRC support detection of transmission errors.",
+    "points": 10
+  },
+  {
+    "id": "lpu-91",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which technique uses a generator polynomial?",
+    "options": [
+      "Parity",
+      "Stop-and-wait",
+      "CRC",
+      "Simple routing"
+    ],
+    "answer": "CRC",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "CRC uses polynomial division with a generator polynomial.",
+    "points": 10
+  },
+  {
+    "id": "lpu-92",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A data link must identify the beginning and end of frames. Which function is required?",
+    "options": [
+      "Name resolution",
+      "Congestion avoidance",
+      "Framing",
+      "IP forwarding"
+    ],
+    "answer": "Framing",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Framing defines data-link frame boundaries.",
+    "points": 10
+  },
+  {
+    "id": "lpu-93",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "What is the key purpose of a transmission medium?",
+    "options": [
+      "To store DNS records",
+      "To carry signals from sender to receiver",
+      "To assign application ports",
+      "To calculate routing metrics"
+    ],
+    "answer": "To carry signals from sender to receiver",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "The medium provides the path over which data signals travel.",
+    "points": 10
+  },
+  {
+    "id": "lpu-94",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A sender and receiver communicate through radio waves rather than a cable. Which medium category is used?",
+    "options": [
+      "Fiber-only",
+      "Unguided",
+      "Guided",
+      "Copper-only"
+    ],
+    "answer": "Unguided",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Radio communication uses unguided media through free space.",
+    "points": 10
+  },
+  {
+    "id": "lpu-95",
+    "unit": "unit-2",
+    "category": "formula",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Which performance term refers to the actual successful data rate delivered?",
+    "options": [
+      "Bandwidth only",
+      "Latency",
+      "Throughput",
+      "Jitter only"
+    ],
+    "answer": "Throughput",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Throughput measures actual useful data delivery rate.",
+    "points": 12
+  },
+  {
+    "id": "lpu-96",
+    "unit": "unit-2",
+    "category": "formula",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A link supports 1 Gbps but the application receives 400 Mbps. Which value is the throughput?",
+    "options": [
+      "400 Mbps",
+      "1 Mbps",
+      "1 Gbps",
+      "100 Mbps"
+    ],
+    "answer": "400 Mbps",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Throughput is the achieved useful data rate, not merely the nominal link capacity.",
+    "points": 10
+  },
+  {
+    "id": "lpu-97",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which error method adds a single bit to make a bit count even or odd?",
+    "options": [
+      "CRC",
+      "Sliding window",
+      "Hamming code",
+      "Parity"
+    ],
+    "answer": "Parity",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Parity adds one bit according to an even or odd parity rule.",
+    "points": 10
+  },
+  {
+    "id": "lpu-98",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A cable uses a central conductor and a surrounding shield. Which type is it?",
+    "options": [
+      "Fiber optic",
+      "Radio link",
+      "Coaxial cable",
+      "Twisted pair"
+    ],
+    "answer": "Coaxial cable",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Coaxial cable has a central conductor with insulation and shielding.",
+    "points": 10
+  },
+  {
+    "id": "lpu-99",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A receiver obtains data at a different waveform shape because frequency components travel differently. What impairment is this?",
+    "options": [
+      "Collision",
+      "Attenuation only",
+      "Noise only",
+      "Distortion"
+    ],
+    "answer": "Distortion",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Distortion changes signal shape due to differing propagation of signal components.",
+    "points": 10
+  },
+  {
+    "id": "lpu-100",
+    "unit": "unit-2",
+    "category": "theory",
+    "topic": "Physical Layer And Data Link Layer",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which protocol mechanism improves link utilization by allowing several frames to be sent before ACKs arrive?",
+    "options": [
+      "Simplex",
+      "Sliding window",
+      "Pure stop-and-wait",
+      "Parity check"
+    ],
+    "answer": "Sliding window",
+    "hint": "Focus on the UNIT-2 concept being described.",
+    "explanation": "Sliding window permits multiple outstanding frames and improves throughput.",
+    "points": 10
+  },
+  {
+    "id": "lpu-101",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: the sublayer that controls access to a link and handles MAC addressing. Which networking concept or technology is being described?",
+    "options": [
+      "MAC sublayer",
+      "Transport layer",
+      "Session layer",
+      "Application layer"
+    ],
+    "answer": "MAC sublayer",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "MAC sublayer is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-102",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Several devices share an Ethernet medium and need rules for access. Which sublayer provides them?",
+    "options": [
+      "Transport layer",
+      "MAC sublayer",
+      "Session layer",
+      "Application layer"
+    ],
+    "answer": "MAC sublayer",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "MAC sublayer is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-103",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a random-access method allowing a station to transmit whenever it has data. Which networking concept or technology is being described?",
+    "options": [
+      "CSMA/CD",
+      "Polling",
+      "Token passing",
+      "Pure ALOHA"
+    ],
+    "answer": "Pure ALOHA",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "Pure ALOHA is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-104",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A station sends immediately when a frame is ready and retries after a collision. Which protocol is used?",
+    "options": [
+      "Polling",
+      "CSMA/CD",
+      "Token passing",
+      "Pure ALOHA"
+    ],
+    "answer": "Pure ALOHA",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "Pure ALOHA is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-105",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: aLOHA in which transmissions begin only at defined time slots. Which networking concept or technology is being described?",
+    "options": [
+      "CSMA/CD",
+      "Slotted ALOHA",
+      "Pure ALOHA",
+      "Static routing"
+    ],
+    "answer": "Slotted ALOHA",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "Slotted ALOHA is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-106",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A shared channel allows devices to start transmitting only at slot boundaries. Which method is this?",
+    "options": [
+      "Static routing",
+      "CSMA/CD",
+      "Pure ALOHA",
+      "Slotted ALOHA"
+    ],
+    "answer": "Slotted ALOHA",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "Slotted ALOHA is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-107",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a method in which a station senses the carrier before transmitting. Which networking concept or technology is being described?",
+    "options": [
+      "DNS",
+      "Token ring",
+      "CSMA",
+      "Pure ALOHA"
+    ],
+    "answer": "CSMA",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "CSMA is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-108",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A device listens to the medium and sends only when it senses the channel is idle. Which protocol is used?",
+    "options": [
+      "DNS",
+      "Token ring",
+      "Pure ALOHA",
+      "CSMA"
+    ],
+    "answer": "CSMA",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "CSMA is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-109",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a method that detects collisions on a shared Ethernet medium. Which networking concept or technology is being described?",
+    "options": [
+      "RIP",
+      "FTP",
+      "CSMA/CD",
+      "CSMA/CA"
+    ],
+    "answer": "CSMA/CD",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "CSMA/CD is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-110",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Two stations transmit on a shared half-duplex Ethernet segment and detect a collision. Which mechanism applies?",
+    "options": [
+      "CSMA/CD",
+      "RIP",
+      "CSMA/CA",
+      "FTP"
+    ],
+    "answer": "CSMA/CD",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "CSMA/CD is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-111",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a wireless medium-access method designed to avoid collisions. Which networking concept or technology is being described?",
+    "options": [
+      "Token ring",
+      "CSMA/CD",
+      "CSMA/CA",
+      "Pure ALOHA"
+    ],
+    "answer": "CSMA/CA",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "CSMA/CA is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-112",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A Wi-Fi station waits and uses contention procedures, possibly RTS/CTS, before transmitting. Which method is used?",
+    "options": [
+      "Pure ALOHA",
+      "CSMA/CA",
+      "Token ring",
+      "CSMA/CD"
+    ],
+    "answer": "CSMA/CA",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "CSMA/CA is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-113",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a widely used wired LAN technology standardized as IEEE 802.3. Which networking concept or technology is being described?",
+    "options": [
+      "Wi-Fi",
+      "Ethernet",
+      "FDDI",
+      "Bluetooth"
+    ],
+    "answer": "Ethernet",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "Ethernet is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-114",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A wired LAN follows IEEE 802.3 specifications. Which technology is it?",
+    "options": [
+      "Ethernet",
+      "Wi-Fi",
+      "FDDI",
+      "Bluetooth"
+    ],
+    "answer": "Ethernet",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "Ethernet is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-115",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a link-layer address used to identify a network interface on a local link. Which networking concept or technology is being described?",
+    "options": [
+      "MAC address",
+      "IP address",
+      "Port number",
+      "Domain name"
+    ],
+    "answer": "MAC address",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "MAC address is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-116",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A switch forwards a frame by looking at its destination hardware address. Which address is this?",
+    "options": [
+      "IP address",
+      "Domain name",
+      "Port number",
+      "MAC address"
+    ],
+    "answer": "MAC address",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "MAC address is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-117",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: an Internet Protocol version using 32-bit addresses. Which networking concept or technology is being described?",
+    "options": [
+      "IPv6",
+      "IPv4",
+      "UDP",
+      "TCP"
+    ],
+    "answer": "IPv4",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "IPv4 is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-118",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A host has an address such as 192.168.1.10. Which IP version uses this 32-bit format?",
+    "options": [
+      "IPv4",
+      "IPv6",
+      "UDP",
+      "TCP"
+    ],
+    "answer": "IPv4",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "IPv4 is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-119",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: the traditional classful IPv4 range with first octet 1 through 126. Which networking concept or technology is being described?",
+    "options": [
+      "Class C",
+      "Class D",
+      "Class A",
+      "Class B"
+    ],
+    "answer": "Class A",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "Class A is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-120",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "An address begins with 10. Under classful addressing, which class is it?",
+    "options": [
+      "Class B",
+      "Class D",
+      "Class A",
+      "Class C"
+    ],
+    "answer": "Class A",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "Class A is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-121",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: the traditional classful IPv4 range with first octet 128 through 191. Which networking concept or technology is being described?",
+    "options": [
+      "Class D",
+      "Class C",
+      "Class A",
+      "Class B"
+    ],
+    "answer": "Class B",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "Class B is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-122",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "An address begins with 172. Under classful addressing, which class range includes it?",
+    "options": [
+      "Class D",
+      "Class C",
+      "Class B",
+      "Class A"
+    ],
+    "answer": "Class B",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "Class B is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-123",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: the traditional classful IPv4 range with first octet 192 through 223. Which networking concept or technology is being described?",
+    "options": [
+      "Class D",
+      "Class C",
+      "Class A",
+      "Class B"
+    ],
+    "answer": "Class C",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "Class C is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-124",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A legacy address begins with 200. Which class does it belong to?",
+    "options": [
+      "Class C",
+      "Class D",
+      "Class A",
+      "Class B"
+    ],
+    "answer": "Class C",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "Class C is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-125",
+    "unit": "unit-3",
+    "category": "formula",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a value that separates the network portion from the host portion of an IP address. Which networking concept or technology is being described?",
+    "options": [
+      "TCP port",
+      "MAC address",
+      "DNS record",
+      "Subnet mask"
+    ],
+    "answer": "Subnet mask",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "Subnet mask is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-126",
+    "unit": "unit-3",
+    "category": "formula",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A host uses 192.168.1.25/24. What identifies the network and host bits?",
+    "options": [
+      "MAC address",
+      "DNS record",
+      "TCP port",
+      "Subnet mask"
+    ],
+    "answer": "Subnet mask",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "Subnet mask is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-127",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: subnetting in which all created subnets use the same mask length. Which networking concept or technology is being described?",
+    "options": [
+      "FLSM",
+      "VLSM",
+      "NAT",
+      "PAT"
+    ],
+    "answer": "FLSM",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "FLSM is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-128",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "An administrator divides a network into equal-sized subnets. Which method is being used?",
+    "options": [
+      "VLSM",
+      "NAT",
+      "FLSM",
+      "PAT"
+    ],
+    "answer": "FLSM",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "FLSM is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-129",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: subnetting that allows different subnet sizes using different prefix lengths. Which networking concept or technology is being described?",
+    "options": [
+      "FLSM",
+      "Pure classful addressing",
+      "Broadcasting",
+      "VLSM"
+    ],
+    "answer": "VLSM",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "VLSM is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-130",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A company needs networks for 100, 50 and 10 hosts and wants to reduce wasted addresses. Which method is best?",
+    "options": [
+      "VLSM",
+      "Broadcasting",
+      "Pure classful addressing",
+      "FLSM"
+    ],
+    "answer": "VLSM",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "VLSM is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-131",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Which multiple-access protocol listens to the channel before sending?",
+    "options": [
+      "Token passing",
+      "CSMA",
+      "Static NAT",
+      "Pure ALOHA"
+    ],
+    "answer": "CSMA",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "CSMA senses the carrier before transmission.",
+    "points": 12
+  },
+  {
+    "id": "lpu-132",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which protocol is associated with collision detection in classic shared Ethernet?",
+    "options": [
+      "CSMA/CD",
+      "RIP",
+      "Slotted ALOHA",
+      "CSMA/CA"
+    ],
+    "answer": "CSMA/CD",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "CSMA/CD detects collisions on shared half-duplex Ethernet.",
+    "points": 10
+  },
+  {
+    "id": "lpu-133",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Why is CSMA/CA used in Wi-Fi rather than CSMA/CD?",
+    "options": [
+      "A wireless station generally cannot reliably detect collisions while transmitting",
+      "CSMA/CD is an IP routing protocol",
+      "Wi-Fi has no frames",
+      "Wi-Fi uses only optical fiber"
+    ],
+    "answer": "A wireless station generally cannot reliably detect collisions while transmitting",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "Wireless devices use collision avoidance because simultaneous transmit-and-detect is impractical.",
+    "points": 10
+  },
+  {
+    "id": "lpu-134",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "How many usable host addresses are available in a conventional /26 IPv4 subnet?",
+    "options": [
+      "126",
+      "64",
+      "62",
+      "30"
+    ],
+    "answer": "62",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "A /26 leaves 6 host bits: 2^6 − 2 = 62 usable addresses.",
+    "points": 10
+  },
+  {
+    "id": "lpu-135",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "How many total addresses are in a /28 IPv4 block?",
+    "options": [
+      "14",
+      "8",
+      "16",
+      "32"
+    ],
+    "answer": "16",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "A /28 leaves 4 host bits, giving 2^4 = 16 total addresses.",
+    "points": 10
+  },
+  {
+    "id": "lpu-136",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "What is the network address of 192.168.10.77/24?",
+    "options": [
+      "192.168.10.255",
+      "192.168.10.0",
+      "192.168.0.0",
+      "192.168.10.77"
+    ],
+    "answer": "192.168.10.0",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "A /24 prefix makes the first three octets the network portion.",
+    "points": 10
+  },
+  {
+    "id": "lpu-137",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "What is the broadcast address of 192.168.10.0/24?",
+    "options": [
+      "192.168.10.255",
+      "192.168.0.255",
+      "192.168.10.0",
+      "192.168.10.1"
+    ],
+    "answer": "192.168.10.255",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "All host bits are set to 1 for the subnet broadcast address.",
+    "points": 10
+  },
+  {
+    "id": "lpu-138",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which address is in the private 172.16.0.0/12 range?",
+    "options": [
+      "172.20.5.4",
+      "8.8.8.8",
+      "200.1.1.1",
+      "172.40.5.4"
+    ],
+    "answer": "172.20.5.4",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "The private 172.16.0.0/12 range extends from 172.16.0.0 through 172.31.255.255.",
+    "points": 10
+  },
+  {
+    "id": "lpu-139",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A network needs 50 usable host addresses. Which smallest conventional subnet is sufficient?",
+    "options": [
+      "/28",
+      "/27",
+      "/29",
+      "/26"
+    ],
+    "answer": "/26",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "A /26 provides 62 usable host addresses, while /27 provides only 30.",
+    "points": 10
+  },
+  {
+    "id": "lpu-140",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A network needs 12 usable hosts. Which smallest conventional subnet is sufficient?",
+    "options": [
+      "/29",
+      "/30",
+      "/28",
+      "/27"
+    ],
+    "answer": "/28",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "A /28 provides 14 usable hosts, while /29 provides only 6.",
+    "points": 10
+  },
+  {
+    "id": "lpu-141",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which address is a valid Class C first-octet example?",
+    "options": [
+      "230.1.1.1",
+      "10.1.1.1",
+      "150.1.1.1",
+      "200.10.1.1"
+    ],
+    "answer": "200.10.1.1",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "Traditional Class C first octets range from 192 through 223.",
+    "points": 10
+  },
+  {
+    "id": "lpu-142",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which address is a Class D multicast address example?",
+    "options": [
+      "10.1.2.3",
+      "172.20.1.1",
+      "192.168.1.1",
+      "230.1.2.3"
+    ],
+    "answer": "230.1.2.3",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "Class D addresses use first octets from 224 through 239.",
+    "points": 10
+  },
+  {
+    "id": "lpu-143",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A company requires subnet sizes of 80, 40 and 10 hosts. Which method reduces waste by allowing different prefixes?",
+    "options": [
+      "Pure classful addressing",
+      "Broadcasting",
+      "VLSM",
+      "FLSM"
+    ],
+    "answer": "VLSM",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "VLSM assigns different subnet sizes based on host requirements.",
+    "points": 10
+  },
+  {
+    "id": "lpu-144",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "In Ethernet, which destination MAC address represents broadcast?",
+    "options": [
+      "FF:FF:FF:FF:FF:FF",
+      "01:00:5E:00:00:01",
+      "AA:BB:CC:DD:EE:FF",
+      "00:00:00:00:00:00"
+    ],
+    "answer": "FF:FF:FF:FF:FF:FF",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "The all-ones MAC address is the Ethernet broadcast address.",
+    "points": 10
+  },
+  {
+    "id": "lpu-145",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A switch receives a frame with an unknown destination MAC. What does it normally do within the VLAN?",
+    "options": [
+      "Discard it in all cases",
+      "Flood it out other eligible ports except the incoming port",
+      "Send it to the DNS server",
+      "Route it to the Internet"
+    ],
+    "answer": "Flood it out other eligible ports except the incoming port",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "A Layer 2 switch typically floods unknown unicast frames within the VLAN.",
+    "points": 10
+  },
+  {
+    "id": "lpu-146",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which notation represents a prefix length of 24 bits?",
+    "options": [
+      "/8",
+      "/32 only",
+      "/24",
+      "/16"
+    ],
+    "answer": "/24",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "CIDR slash notation gives the number of network prefix bits.",
+    "points": 10
+  },
+  {
+    "id": "lpu-147",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "How many bits are in a MAC address commonly used by Ethernet?",
+    "options": [
+      "128",
+      "48",
+      "64",
+      "32"
+    ],
+    "answer": "48",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "A standard Ethernet MAC address is 48 bits long.",
+    "points": 10
+  },
+  {
+    "id": "lpu-148",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which address type is used by a router to forward packets between networks?",
+    "options": [
+      "DNS MX preference",
+      "Application username",
+      "IP address",
+      "File extension"
+    ],
+    "answer": "IP address",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "Routers make network-layer forwarding decisions using IP addresses.",
+    "points": 10
+  },
+  {
+    "id": "lpu-149",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "What is the usable host range for 192.168.1.0/30?",
+    "options": [
+      "192.168.1.1 to 192.168.1.2",
+      "192.168.1.1 to 192.168.1.6",
+      "192.168.1.2 to 192.168.1.14",
+      "192.168.1.0 to 192.168.1.3"
+    ],
+    "answer": "192.168.1.1 to 192.168.1.2",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "A /30 has four total addresses: network .0, usable .1 and .2, broadcast .3.",
+    "points": 10
+  },
+  {
+    "id": "lpu-150",
+    "unit": "unit-3",
+    "category": "theory",
+    "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which access method divides time into slots and permits transmission only at slot boundaries?",
+    "options": [
+      "CSMA/CD",
+      "Pure ALOHA",
+      "Slotted ALOHA",
+      "CSMA/CA"
+    ],
+    "answer": "Slotted ALOHA",
+    "hint": "Focus on the UNIT-3 concept being described.",
+    "explanation": "Slotted ALOHA synchronizes transmissions to time slots.",
+    "points": 10
+  },
+  {
+    "id": "lpu-151",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: routing in which routes are manually configured by an administrator. Which networking concept or technology is being described?",
+    "options": [
+      "Link-state routing",
+      "Dynamic DNS",
+      "Distance-vector routing",
+      "Static routing"
+    ],
+    "answer": "Static routing",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "Static routing is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-152",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "An administrator enters a route to a remote subnet on a router. Which method is used?",
+    "options": [
+      "Dynamic DNS",
+      "Distance-vector routing",
+      "Static routing",
+      "Link-state routing"
+    ],
+    "answer": "Static routing",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "Static routing is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-153",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: routing in which routers exchange information and update routes automatically. Which networking concept or technology is being described?",
+    "options": [
+      "Manual host mapping",
+      "Static routing",
+      "Dynamic routing",
+      "Address resolution"
+    ],
+    "answer": "Dynamic routing",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "Dynamic routing is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-154",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Routers exchange route updates after a link failure. Which routing approach is this?",
+    "options": [
+      "Address resolution",
+      "Dynamic routing",
+      "Manual host mapping",
+      "Static routing"
+    ],
+    "answer": "Dynamic routing",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "Dynamic routing is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-155",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a route having the minimum total cost according to a routing metric. Which networking concept or technology is being described?",
+    "options": [
+      "Shortest path",
+      "Path using every link",
+      "Path with highest delay",
+      "Path with most hops"
+    ],
+    "answer": "Shortest path",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "Shortest path is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-156",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A router compares possible paths using link costs and selects the lowest total cost. What is it finding?",
+    "options": [
+      "Shortest path",
+      "Path using every link",
+      "Path with highest delay",
+      "Path with most hops"
+    ],
+    "answer": "Shortest path",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "Shortest path is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-157",
+    "unit": "unit-4",
+    "category": "formula",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: an algorithm used to calculate shortest paths from a source in a weighted graph. Which networking concept or technology is being described?",
+    "options": [
+      "Binary search",
+      "Dijkstra algorithm",
+      "Round robin",
+      "CRC"
+    ],
+    "answer": "Dijkstra algorithm",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "Dijkstra algorithm is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-158",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A link-state router builds a topology map and computes least-cost routes. Which algorithm is commonly used?",
+    "options": [
+      "Binary search",
+      "Dijkstra algorithm",
+      "CRC",
+      "Round robin"
+    ],
+    "answer": "Dijkstra algorithm",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "Dijkstra algorithm is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-159",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a method in which routers share destination distances with neighboring routers. Which networking concept or technology is being described?",
+    "options": [
+      "Distance-vector routing",
+      "Link-state routing",
+      "Source routing",
+      "Static NAT"
+    ],
+    "answer": "Distance-vector routing",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "Distance-vector routing is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-160",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A router tells its neighbors the distances and next hops it knows. Which routing type is this?",
+    "options": [
+      "Distance-vector routing",
+      "Static NAT",
+      "Link-state routing",
+      "Source routing"
+    ],
+    "answer": "Distance-vector routing",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "Distance-vector routing is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-161",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a distance-vector routing protocol that uses hop count as its metric. Which networking concept or technology is being described?",
+    "options": [
+      "DNS",
+      "OSPF",
+      "FTP",
+      "RIP"
+    ],
+    "answer": "RIP",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "RIP is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-162",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A router chooses a route with fewer router hops. Which protocol may be using this metric?",
+    "options": [
+      "FTP",
+      "RIP",
+      "DNS",
+      "OSPF"
+    ],
+    "answer": "RIP",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "RIP is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-163",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: the RIP metric value 16 represents an unreachable destination. Which networking concept or technology is being described?",
+    "options": [
+      "Unreachable",
+      "One hop away",
+      "Preferred",
+      "Directly connected"
+    ],
+    "answer": "Unreachable",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "RIP unreachable metric is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-164",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A RIP route is advertised with metric 16. How is the destination treated?",
+    "options": [
+      "One hop away",
+      "Directly connected",
+      "Unreachable",
+      "Preferred"
+    ],
+    "answer": "Unreachable",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "RIP unreachable metric is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-165",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a method in which routers distribute link-state information and build a topology view. Which networking concept or technology is being described?",
+    "options": [
+      "Application routing",
+      "Pure distance-vector",
+      "Link-state routing",
+      "Manual static routing"
+    ],
+    "answer": "Link-state routing",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "Link-state routing is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-166",
+    "unit": "unit-4",
+    "category": "formula",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Routers share information about their links so each can calculate routes. Which method is this?",
+    "options": [
+      "Manual static routing",
+      "Application routing",
+      "Pure distance-vector",
+      "Link-state routing"
+    ],
+    "answer": "Link-state routing",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "Link-state routing is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-167",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: the state reached when routers have updated routing information consistently. Which networking concept or technology is being described?",
+    "options": [
+      "Translation",
+      "Encapsulation",
+      "Convergence",
+      "Fragmentation"
+    ],
+    "answer": "Convergence",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "Convergence is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-168",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "After a link failure, routing updates finish and routers agree on the new paths. What is this state?",
+    "options": [
+      "Fragmentation",
+      "Encapsulation",
+      "Convergence",
+      "Translation"
+    ],
+    "answer": "Convergence",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "Convergence is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-169",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: the IPv4 header field that limits packet lifetime. Which networking concept or technology is being described?",
+    "options": [
+      "Source port",
+      "Window size",
+      "Sequence number",
+      "Time to Live (TTL)"
+    ],
+    "answer": "Time to Live (TTL)",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "IPv4 TTL is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-170",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A packet must not circulate forever in a routing loop. Which field is reduced by routers?",
+    "options": [
+      "Sequence number",
+      "Time to Live (TTL)",
+      "Source port",
+      "Window size"
+    ],
+    "answer": "Time to Live (TTL)",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "IPv4 TTL is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-171",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: the IPv4 header field identifying the encapsulated upper-layer protocol. Which networking concept or technology is being described?",
+    "options": [
+      "DNS name",
+      "Subnet mask",
+      "Protocol field",
+      "Destination MAC"
+    ],
+    "answer": "Protocol field",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "IPv4 protocol field is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-172",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A receiver needs to know whether an IPv4 payload contains TCP or UDP. Which field tells it?",
+    "options": [
+      "DNS name",
+      "Destination MAC",
+      "Subnet mask",
+      "Protocol field"
+    ],
+    "answer": "Protocol field",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "IPv4 protocol field is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-173",
+    "unit": "unit-4",
+    "category": "formula",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: identification, Flags and Fragment Offset support IPv4 fragmentation and reassembly. Which networking concept or technology is being described?",
+    "options": [
+      "Window and ACK number",
+      "Identification, Flags and Fragment Offset",
+      "TCP ports",
+      "SSID and channel"
+    ],
+    "answer": "Identification, Flags and Fragment Offset",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "IPv4 fragmentation fields is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-174",
+    "unit": "unit-4",
+    "category": "formula",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A large datagram is split into fragments. Which fields help the receiver reassemble them?",
+    "options": [
+      "Identification, Flags and Fragment Offset",
+      "TCP ports",
+      "SSID and channel",
+      "Window and ACK number"
+    ],
+    "answer": "Identification, Flags and Fragment Offset",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "IPv4 fragmentation fields is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-175",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: an IP version that uses 128-bit addresses. Which networking concept or technology is being described?",
+    "options": [
+      "IPv4",
+      "TCP",
+      "IPv6",
+      "UDP"
+    ],
+    "answer": "IPv6",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "IPv6 is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-176",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A network engineer needs a much larger address space than IPv4 provides. Which version uses 128-bit addresses?",
+    "options": [
+      "TCP",
+      "IPv6",
+      "UDP",
+      "IPv4"
+    ],
+    "answer": "IPv6",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "IPv6 is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-177",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: the IPv6 address used by a host to refer to itself. Which networking concept or technology is being described?",
+    "options": [
+      "FF02::1",
+      "FE80::1",
+      "::1",
+      "::"
+    ],
+    "answer": "::1",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "IPv6 loopback is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-178",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A developer tests the local IPv6 stack without contacting another device. Which address is used?",
+    "options": [
+      "::",
+      "FE80::1",
+      "::1",
+      "FF02::1"
+    ],
+    "answer": "::1",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "IPv6 loopback is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-179",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: a technique that translates IP addresses between address realms. Which networking concept or technology is being described?",
+    "options": [
+      "CSMA/CD",
+      "CRC",
+      "NAT",
+      "DHCP only"
+    ],
+    "answer": "NAT",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "NAT is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-180",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Several private-addressed computers access the Internet through a public address at an edge router. Which technique is used?",
+    "options": [
+      "CSMA/CD",
+      "CRC",
+      "NAT",
+      "DHCP only"
+    ],
+    "answer": "NAT",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "NAT is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-181",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A router is manually configured with a destination prefix and next hop. Which routing type is used?",
+    "options": [
+      "Link-state only",
+      "Distance-vector only",
+      "Static routing",
+      "Dynamic routing"
+    ],
+    "answer": "Static routing",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "Static routes are entered manually by an administrator.",
+    "points": 10
+  },
+  {
+    "id": "lpu-182",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Which routing protocol uses hop count as its metric?",
+    "options": [
+      "RIP",
+      "BGP",
+      "DNS",
+      "OSPF"
+    ],
+    "answer": "RIP",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "RIP uses hop count to select routes.",
+    "points": 12
+  },
+  {
+    "id": "lpu-183",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "What does RIP consider an unreachable metric?",
+    "options": [
+      "255",
+      "15",
+      "1",
+      "16"
+    ],
+    "answer": "16",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "RIP treats a hop count of 16 as infinity or unreachable.",
+    "points": 12
+  },
+  {
+    "id": "lpu-184",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which algorithm is associated with shortest-path calculation in link-state routing?",
+    "options": [
+      "Bellman-Ford only",
+      "Hamming",
+      "Dijkstra",
+      "CRC"
+    ],
+    "answer": "Dijkstra",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "Dijkstra's algorithm computes least-cost paths from a source.",
+    "points": 10
+  },
+  {
+    "id": "lpu-185",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A router exchanges distance information with neighboring routers. Which approach is this?",
+    "options": [
+      "Static only",
+      "Source routing",
+      "Link-state",
+      "Distance-vector"
+    ],
+    "answer": "Distance-vector",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "Distance-vector routing shares route metrics and next-hop information with neighbors.",
+    "points": 10
+  },
+  {
+    "id": "lpu-186",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which field in IPv4 is decremented by each router to prevent endless circulation?",
+    "options": [
+      "Source port",
+      "Header checksum only",
+      "TTL",
+      "Identification"
+    ],
+    "answer": "TTL",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "TTL is decremented at each router and the packet is discarded at zero.",
+    "points": 10
+  },
+  {
+    "id": "lpu-187",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which IPv4 header field identifies whether the payload is TCP or UDP?",
+    "options": [
+      "Header length",
+      "TTL",
+      "Protocol",
+      "Fragment offset"
+    ],
+    "answer": "Protocol",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "The Protocol field identifies the encapsulated upper-layer protocol.",
+    "points": 10
+  },
+  {
+    "id": "lpu-188",
+    "unit": "unit-4",
+    "category": "formula",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Which IPv4 header fields support fragmentation?",
+    "options": [
+      "Source port, destination port and window",
+      "Identification, Flags and Fragment Offset",
+      "TTL, DSCP and checksum only",
+      "MAC source and MAC destination"
+    ],
+    "answer": "Identification, Flags and Fragment Offset",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "These fields identify fragments and their position for reassembly.",
+    "points": 12
+  },
+  {
+    "id": "lpu-189",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "How many bits are in an IPv6 address?",
+    "options": [
+      "32",
+      "64",
+      "48",
+      "128"
+    ],
+    "answer": "128",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "IPv6 uses 128-bit addresses.",
+    "points": 10
+  },
+  {
+    "id": "lpu-190",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which IPv6 prefix is used for link-local addresses?",
+    "options": [
+      "FC00::/7",
+      "2000::/3",
+      "FF00::/8",
+      "FE80::/10"
+    ],
+    "answer": "FE80::/10",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "IPv6 link-local unicast addresses use FE80::/10.",
+    "points": 10
+  },
+  {
+    "id": "lpu-191",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which IPv6 prefix identifies multicast addresses?",
+    "options": [
+      "FF00::/8",
+      "FC00::/7",
+      "2000::/3",
+      "FE80::/10"
+    ],
+    "answer": "FF00::/8",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "IPv6 multicast addresses begin with FF.",
+    "points": 10
+  },
+  {
+    "id": "lpu-192",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which IPv6 address is the loopback address?",
+    "options": [
+      "FF02::1",
+      "FE80::1",
+      "::1",
+      "::"
+    ],
+    "answer": "::1",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "The IPv6 loopback address is ::1.",
+    "points": 10
+  },
+  {
+    "id": "lpu-193",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A router maps many private hosts to one public IP using different port numbers. Which technique is this?",
+    "options": [
+      "RIP",
+      "Static NAT",
+      "FLSM",
+      "PAT"
+    ],
+    "answer": "PAT",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "PAT uses port numbers to distinguish multiple internal sessions sharing a public address.",
+    "points": 10
+  },
+  {
+    "id": "lpu-194",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A server requires a permanent one-to-one private-to-public mapping. Which NAT type is appropriate?",
+    "options": [
+      "DHCP",
+      "Dynamic routing",
+      "Static NAT",
+      "PAT only"
+    ],
+    "answer": "Static NAT",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "Static NAT maintains a fixed one-to-one address mapping.",
+    "points": 10
+  },
+  {
+    "id": "lpu-195",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "What does a routing default route provide?",
+    "options": [
+      "A broadcast MAC address",
+      "A transport-layer port",
+      "A next hop for destinations without a more specific route",
+      "A DNS alias"
+    ],
+    "answer": "A next hop for destinations without a more specific route",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "The default route is used when no more specific route matches the destination.",
+    "points": 10
+  },
+  {
+    "id": "lpu-196",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "What does routing convergence describe?",
+    "options": [
+      "A switch learning one MAC address",
+      "A host obtaining an IP lease",
+      "Routers reaching consistent routing information after a change",
+      "A DNS cache expiring"
+    ],
+    "answer": "Routers reaching consistent routing information after a change",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "Convergence is the process by which routers update their routing information after topology changes.",
+    "points": 10
+  },
+  {
+    "id": "lpu-197",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A packet repeatedly travels between two routers. What is this problem called?",
+    "options": [
+      "Routing loop",
+      "Subnetting",
+      "Fragmentation",
+      "Encapsulation"
+    ],
+    "answer": "Routing loop",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "A routing loop occurs when routers repeatedly forward packets around a cycle.",
+    "points": 10
+  },
+  {
+    "id": "lpu-198",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which IPv4 address block is commonly used for loopback testing?",
+    "options": [
+      "127.0.0.0/8",
+      "10.0.0.0/8",
+      "192.168.0.0/16",
+      "172.16.0.0/12"
+    ],
+    "answer": "127.0.0.0/8",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "The IPv4 loopback block is 127.0.0.0/8, with 127.0.0.1 commonly used.",
+    "points": 10
+  },
+  {
+    "id": "lpu-199",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A company uses private IPv4 addresses internally and translates them at its gateway. What is the gateway performing?",
+    "options": [
+      "Error correction",
+      "Network Address Translation",
+      "CSMA/CD",
+      "CRC checking"
+    ],
+    "answer": "Network Address Translation",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "NAT translates addresses between internal and external network realms.",
+    "points": 10
+  },
+  {
+    "id": "lpu-200",
+    "unit": "unit-4",
+    "category": "theory",
+    "topic": "Routing, Ip Headers, Ipv6 And Nat",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which routing approach gives each router a broader topology map of the network?",
+    "options": [
+      "Link-state routing",
+      "Distance-vector only",
+      "Pure flooding",
+      "Static routing only"
+    ],
+    "answer": "Link-state routing",
+    "hint": "Focus on the UNIT-4 concept being described.",
+    "explanation": "Link-state routers build a topology database from distributed link-state information.",
+    "points": 10
+  },
+  {
+    "id": "lpu-201",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "The layer that provides process-to-process communication",
+    "options": [
+      "Data Link layer",
+      "Physical layer",
+      "Network layer",
+      "Transport layer"
+    ],
+    "answer": "Transport layer",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "Transport layer is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-202",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A computer runs a browser and email client and must deliver data to the correct process. Which layer helps?",
+    "options": [
+      "Physical layer",
+      "Network layer",
+      "Transport layer",
+      "Data Link layer"
+    ],
+    "answer": "Transport layer",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "Transport layer is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-203",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A transport-layer identifier used to direct data to an application endpoint",
+    "options": [
+      "Disk sector",
+      "MAC vendor ID",
+      "Port number",
+      "Cable length"
+    ],
+    "answer": "Port number",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "Port number is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-204",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A server runs web and email services on one IP address. What helps direct data to the correct service?",
+    "options": [
+      "Port number",
+      "Cable length",
+      "Disk sector",
+      "MAC vendor ID"
+    ],
+    "answer": "Port number",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "Port number is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-205",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A connection-oriented transport protocol providing reliable, ordered byte-stream delivery",
+    "options": [
+      "IP",
+      "UDP",
+      "ARP",
+      "TCP"
+    ],
+    "answer": "TCP",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "TCP is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-206",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A file transfer needs reliable delivery and in-order data. Which protocol is suitable?",
+    "options": [
+      "UDP",
+      "TCP",
+      "ARP",
+      "IP"
+    ],
+    "answer": "TCP",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "TCP is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-207",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A connectionless transport protocol with low overhead and no TCP-style reliability guarantee",
+    "options": [
+      "UDP",
+      "RIP",
+      "FTP",
+      "TCP"
+    ],
+    "answer": "UDP",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "UDP is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-208",
+    "unit": "unit-5",
+    "category": "formula",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A real-time application prefers low delay and can tolerate some packet loss. Which protocol may suit it?",
+    "options": [
+      "RIP",
+      "FTP",
+      "TCP",
+      "UDP"
+    ],
+    "answer": "UDP",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "UDP is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-209",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "The connection-establishment sequence SYN, SYN-ACK and ACK",
+    "options": [
+      "ACK, FIN, SYN",
+      "FIN, FIN-ACK, ACK",
+      "SYN, SYN-ACK, ACK",
+      "SYN, ACK, FIN"
+    ],
+    "answer": "SYN, SYN-ACK, ACK",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "TCP handshake is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-210",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A client initiates a TCP connection to a server. Which sequence establishes it?",
+    "options": [
+      "SYN, SYN-ACK, ACK",
+      "FIN, FIN-ACK, ACK",
+      "SYN, ACK, FIN",
+      "ACK, FIN, SYN"
+    ],
+    "answer": "SYN, SYN-ACK, ACK",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "TCP handshake is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-211",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "The TCP flag used to indicate that a sender has no more data to send",
+    "options": [
+      "RST",
+      "FIN",
+      "PSH",
+      "SYN"
+    ],
+    "answer": "FIN",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "TCP FIN is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-212",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A client wants to close its side of a TCP connection gracefully. Which flag is used?",
+    "options": [
+      "RST",
+      "PSH",
+      "SYN",
+      "FIN"
+    ],
+    "answer": "FIN",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "TCP FIN is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-213",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A field identifying the byte position in the TCP stream",
+    "options": [
+      "Sequence number",
+      "DNS query",
+      "Destination IP",
+      "EtherType"
+    ],
+    "answer": "Sequence number",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "TCP sequence number is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-214",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A receiver must put incoming TCP bytes in the correct order. Which field helps?",
+    "options": [
+      "Sequence number",
+      "Destination IP",
+      "DNS query",
+      "EtherType"
+    ],
+    "answer": "Sequence number",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "TCP sequence number is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-215",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A field indicating the next byte expected by the receiver",
+    "options": [
+      "IP TTL",
+      "Window scale",
+      "Acknowledgement number",
+      "Urgent pointer"
+    ],
+    "answer": "Acknowledgement number",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "TCP acknowledgement is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-216",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A receiver acknowledges data and tells the sender which byte it expects next. Which field is used?",
+    "options": [
+      "Urgent pointer",
+      "Window scale",
+      "Acknowledgement number",
+      "IP TTL"
+    ],
+    "answer": "Acknowledgement number",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "TCP acknowledgement is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-217",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A field supporting receiver flow control by advertising available buffer capacity",
+    "options": [
+      "DNS cache",
+      "TCP receive window",
+      "Routing table",
+      "Collision detection"
+    ],
+    "answer": "TCP receive window",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "TCP window is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-218",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A receiver has limited buffer space and tells the sender how much data it can accept. Which mechanism is used?",
+    "options": [
+      "Collision detection",
+      "DNS cache",
+      "TCP receive window",
+      "Routing table"
+    ],
+    "answer": "TCP receive window",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "TCP window is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-219",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A basic UDP header containing source port, destination port, length and checksum",
+    "options": [
+      "Four",
+      "Six",
+      "Two",
+      "Three"
+    ],
+    "answer": "Four",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "UDP header is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-220",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A student counts the standard fields in a UDP header. How many are present?",
+    "options": [
+      "Three",
+      "Six",
+      "Two",
+      "Four"
+    ],
+    "answer": "Four",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "UDP header is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-221",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A mechanism that prevents a sender from overwhelming a receiver",
+    "options": [
+      "Flow control",
+      "Address translation",
+      "Routing",
+      "DNS caching"
+    ],
+    "answer": "Flow control",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "Flow control is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-222",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A fast sender must not exceed the buffer capacity of a slower receiver. What is needed?",
+    "options": [
+      "Address translation",
+      "Routing",
+      "DNS caching",
+      "Flow control"
+    ],
+    "answer": "Flow control",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "Flow control is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-223",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A condition in which offered traffic exceeds available network resources",
+    "options": [
+      "Congestion",
+      "Multiplexing",
+      "Framing",
+      "Attenuation"
+    ],
+    "answer": "Congestion",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "Congestion is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-224",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Too many devices send traffic through a limited-capacity link, causing queues and drops. What is occurring?",
+    "options": [
+      "Multiplexing",
+      "Framing",
+      "Attenuation",
+      "Congestion"
+    ],
+    "answer": "Congestion",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "Congestion is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-225",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Techniques that prevent or reduce network overload",
+    "options": [
+      "Permanent disabling of ACKs",
+      "Congestion control",
+      "Removal of packet headers",
+      "Unlimited sending rate"
+    ],
+    "answer": "Congestion control",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "Congestion control is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-226",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Routers experience growing queues and packet loss. What should endpoints and network mechanisms try to manage?",
+    "options": [
+      "Congestion control",
+      "Unlimited sending rate",
+      "Permanent disabling of ACKs",
+      "Removal of packet headers"
+    ],
+    "answer": "Congestion control",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "Congestion control is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-227",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A TCP phase that increases the congestion window rapidly at the beginning",
+    "options": [
+      "Slow start",
+      "Fast retransmit",
+      "DNS recursion",
+      "Static routing"
+    ],
+    "answer": "Slow start",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "TCP slow start is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-228",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A new TCP connection cautiously increases its sending window as ACKs arrive. Which algorithm is active?",
+    "options": [
+      "DNS recursion",
+      "Slow start",
+      "Static routing",
+      "Fast retransmit"
+    ],
+    "answer": "Slow start",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "TCP slow start is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-229",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A TCP mechanism that retransmits a segment after multiple duplicate ACKs",
+    "options": [
+      "Close the connection",
+      "Restart DNS",
+      "Change destination IP",
+      "Retransmit the missing segment"
+    ],
+    "answer": "Retransmit the missing segment",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "Fast retransmit is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-230",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A sender receives several duplicate acknowledgements suggesting a missing segment. What may it do before timeout?",
+    "options": [
+      "Retransmit the missing segment",
+      "Change destination IP",
+      "Restart DNS",
+      "Close the connection"
+    ],
+    "answer": "Retransmit the missing segment",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "Fast retransmit is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-231",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Which protocol provides reliable, ordered delivery?",
+    "options": [
+      "TCP",
+      "IP",
+      "ARP",
+      "UDP"
+    ],
+    "answer": "TCP",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "TCP provides reliable, ordered byte-stream delivery.",
+    "points": 12
+  },
+  {
+    "id": "lpu-232",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Which protocol is connectionless and has a smaller basic header?",
+    "options": [
+      "FTP",
+      "UDP",
+      "RIP",
+      "TCP"
+    ],
+    "answer": "UDP",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "UDP is connectionless and has an 8-byte header.",
+    "points": 12
+  },
+  {
+    "id": "lpu-233",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "What is the correct TCP three-way handshake?",
+    "options": [
+      "FIN, FIN-ACK, ACK",
+      "SYN, ACK, FIN",
+      "ACK, FIN, SYN",
+      "SYN, SYN-ACK, ACK"
+    ],
+    "answer": "SYN, SYN-ACK, ACK",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "TCP connection establishment uses SYN, SYN-ACK and ACK.",
+    "points": 12
+  },
+  {
+    "id": "lpu-234",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which TCP flag is used to initiate a connection?",
+    "options": [
+      "FIN",
+      "URG",
+      "SYN",
+      "RST"
+    ],
+    "answer": "SYN",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "SYN initiates connection establishment and synchronizes sequence numbers.",
+    "points": 10
+  },
+  {
+    "id": "lpu-235",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which TCP flag is used for graceful connection termination?",
+    "options": [
+      "FIN",
+      "ECE",
+      "PSH",
+      "SYN"
+    ],
+    "answer": "FIN",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "FIN indicates that the sender has no more data to send.",
+    "points": 10
+  },
+  {
+    "id": "lpu-236",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which TCP field helps the receiver reorder bytes?",
+    "options": [
+      "Window size",
+      "Checksum only",
+      "Sequence number",
+      "Urgent pointer"
+    ],
+    "answer": "Sequence number",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "Sequence numbers identify byte positions in the TCP stream.",
+    "points": 10
+  },
+  {
+    "id": "lpu-237",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which TCP field acknowledges received data?",
+    "options": [
+      "Acknowledgement number",
+      "TTL",
+      "Protocol number",
+      "Fragment offset"
+    ],
+    "answer": "Acknowledgement number",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "The acknowledgement number indicates the next byte expected.",
+    "points": 10
+  },
+  {
+    "id": "lpu-238",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which TCP field supports receiver flow control?",
+    "options": [
+      "IP identification",
+      "DNS TTL",
+      "Ethernet type",
+      "Window size"
+    ],
+    "answer": "Window size",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "The advertised window tells the sender how much data the receiver can accept.",
+    "points": 10
+  },
+  {
+    "id": "lpu-239",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "How many fields are in the basic UDP header?",
+    "options": [
+      "Six",
+      "Three",
+      "Four",
+      "Two"
+    ],
+    "answer": "Four",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "UDP has source port, destination port, length and checksum.",
+    "points": 10
+  },
+  {
+    "id": "lpu-240",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which layer provides process-to-process communication?",
+    "options": [
+      "Physical layer",
+      "Transport layer",
+      "Data Link layer",
+      "Network layer"
+    ],
+    "answer": "Transport layer",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "The Transport layer provides process-level communication using port numbers.",
+    "points": 10
+  },
+  {
+    "id": "lpu-241",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "What is congestion?",
+    "options": [
+      "A signal gets weaker with distance",
+      "Offered network traffic exceeds available resources",
+      "A host has a private IP",
+      "A domain name has no A record"
+    ],
+    "answer": "Offered network traffic exceeds available resources",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "Congestion occurs when traffic demand exceeds network capacity.",
+    "points": 10
+  },
+  {
+    "id": "lpu-242",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "What is the purpose of congestion control?",
+    "options": [
+      "To increase sender rate without limit",
+      "To reduce or prevent network overload",
+      "To remove all acknowledgements",
+      "To replace IP routing"
+    ],
+    "answer": "To reduce or prevent network overload",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "Congestion control regulates traffic to reduce overload and packet loss.",
+    "points": 10
+  },
+  {
+    "id": "lpu-243",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During TCP slow start, how does the congestion window initially grow?",
+    "options": [
+      "Rapidly, approximately exponentially per RTT",
+      "It decreases by one each ACK",
+      "It remains fixed forever",
+      "It is set to the IP address"
+    ],
+    "answer": "Rapidly, approximately exponentially per RTT",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "Slow start grows the congestion window exponentially until a threshold or congestion event.",
+    "points": 10
+  },
+  {
+    "id": "lpu-244",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "During congestion avoidance, how does TCP typically grow its window?",
+    "options": [
+      "Exponentially forever",
+      "It is always zero",
+      "More gradually, approximately linearly",
+      "It doubles every packet"
+    ],
+    "answer": "More gradually, approximately linearly",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "Congestion avoidance commonly uses additive increase.",
+    "points": 10
+  },
+  {
+    "id": "lpu-245",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "What can trigger TCP fast retransmit?",
+    "options": [
+      "Multiple duplicate ACKs",
+      "A MAC address change",
+      "An ARP broadcast",
+      "A DNS response"
+    ],
+    "answer": "Multiple duplicate ACKs",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "Multiple duplicate ACKs can indicate a missing segment and trigger fast retransmission.",
+    "points": 10
+  },
+  {
+    "id": "lpu-246",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "What happens when TCP retransmission timeout expires?",
+    "options": [
+      "The receiver changes its MAC address",
+      "The router deletes its route",
+      "The DNS server restarts",
+      "The sender retransmits unacknowledged data"
+    ],
+    "answer": "The sender retransmits unacknowledged data",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "TCP retransmits data when the retransmission timer expires without acknowledgement.",
+    "points": 10
+  },
+  {
+    "id": "lpu-247",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "What is flow control intended to protect?",
+    "options": [
+      "The DNS cache from expiry",
+      "The cable from attenuation",
+      "The router from learning MAC addresses",
+      "The receiver from being overwhelmed by a sender"
+    ],
+    "answer": "The receiver from being overwhelmed by a sender",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "Flow control matches sending rate to receiver capacity.",
+    "points": 10
+  },
+  {
+    "id": "lpu-248",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which is an example of a transport-layer port?",
+    "options": [
+      "192.168.1.1",
+      "FF:FF:FF:FF:FF:FF",
+      "255.255.255.0",
+      "443"
+    ],
+    "answer": "443",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "443 is a well-known TCP/UDP port number, commonly used for HTTPS.",
+    "points": 10
+  },
+  {
+    "id": "lpu-249",
+    "unit": "unit-5",
+    "category": "formula",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "Which protocol is commonly suitable for real-time voice where low delay is important?",
+    "options": [
+      "FTP",
+      "UDP",
+      "RIP",
+      "TCP only"
+    ],
+    "answer": "UDP",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "UDP's low overhead and lack of retransmission delays can suit real-time media applications.",
+    "points": 12
+  },
+  {
+    "id": "lpu-250",
+    "unit": "unit-5",
+    "category": "theory",
+    "topic": "Transport Layer And Congestion Control",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "What is network-assisted congestion control?",
+    "options": [
+      "Hosts manually set MAC addresses",
+      "Routers or network devices provide congestion feedback to endpoints",
+      "Applications choose file names",
+      "DNS servers allocate TCP windows"
+    ],
+    "answer": "Routers or network devices provide congestion feedback to endpoints",
+    "hint": "Focus on the UNIT-5 concept being described.",
+    "explanation": "Network-assisted approaches use signals or feedback from the network to help endpoints manage congestion.",
+    "points": 10
+  },
+  {
+    "id": "lpu-251",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "The layer that provides network services to end-user applications",
+    "options": [
+      "Data Link layer",
+      "Network layer",
+      "Physical layer",
+      "Application layer"
+    ],
+    "answer": "Application layer",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "Application layer is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-252",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A user accesses email, file transfer and name resolution services. Which layer provides these protocols?",
+    "options": [
+      "Data Link layer",
+      "Application layer",
+      "Network layer",
+      "Physical layer"
+    ],
+    "answer": "Application layer",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "Application layer is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-253",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A system that maps domain names to IP addresses and other resource records",
+    "options": [
+      "DHCP",
+      "ARP",
+      "DNS",
+      "FTP"
+    ],
+    "answer": "DNS",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "DNS is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-254",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A user enters a website name and the computer needs its IP address. Which service is used?",
+    "options": [
+      "FTP",
+      "DHCP",
+      "ARP",
+      "DNS"
+    ],
+    "answer": "DNS",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "DNS is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-255",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A DNS record that maps a hostname to an IPv4 address",
+    "options": [
+      "AAAA record",
+      "A record",
+      "PTR record",
+      "MX record"
+    ],
+    "answer": "A record",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "A record is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-256",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "An administrator points portal.example.com to 192.0.2.25. Which record type is used?",
+    "options": [
+      "AAAA record",
+      "A record",
+      "MX record",
+      "PTR record"
+    ],
+    "answer": "A record",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "A record is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-257",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A DNS record that maps a hostname to an IPv6 address",
+    "options": [
+      "A record",
+      "MX record",
+      "CNAME record",
+      "AAAA record"
+    ],
+    "answer": "AAAA record",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "AAAA record is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-258",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A website publishes its IPv6 address in DNS. Which record is required?",
+    "options": [
+      "A record",
+      "CNAME record",
+      "AAAA record",
+      "MX record"
+    ],
+    "answer": "AAAA record",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "AAAA record is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-259",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A DNS record identifying mail exchangers for a domain",
+    "options": [
+      "A record",
+      "PTR record",
+      "MX record",
+      "AAAA record"
+    ],
+    "answer": "MX record",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "MX record is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-260",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A domain administrator configures where incoming email should be delivered. Which record is needed?",
+    "options": [
+      "A record",
+      "MX record",
+      "PTR record",
+      "AAAA record"
+    ],
+    "answer": "MX record",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "MX record is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-261",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A DNS alias record pointing one name to another canonical name",
+    "options": [
+      "PTR record",
+      "MX record",
+      "AAAA record",
+      "CNAME record"
+    ],
+    "answer": "CNAME record",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "CNAME record is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-262",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "www.example.com should act as an alias for another hostname. Which DNS record can do this?",
+    "options": [
+      "AAAA record",
+      "CNAME record",
+      "PTR record",
+      "MX record"
+    ],
+    "answer": "CNAME record",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "CNAME record is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-263",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "An application protocol used to send and relay email",
+    "options": [
+      "POP3",
+      "IMAP",
+      "FTP",
+      "SMTP"
+    ],
+    "answer": "SMTP",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "SMTP is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-264",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "An email client submits an outgoing message to a mail server. Which protocol is commonly used?",
+    "options": [
+      "IMAP",
+      "FTP",
+      "POP3",
+      "SMTP"
+    ],
+    "answer": "SMTP",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "SMTP is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-265",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "An email retrieval protocol commonly used to download messages from a mailbox",
+    "options": [
+      "DNS",
+      "SMTP",
+      "POP3",
+      "FTP"
+    ],
+    "answer": "POP3",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "POP3 is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-266",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A mail client downloads messages from a server for local access. Which protocol may be used?",
+    "options": [
+      "POP3",
+      "SMTP",
+      "FTP",
+      "DNS"
+    ],
+    "answer": "POP3",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "POP3 is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-267",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "An email protocol that supports server-based mailbox access and synchronization",
+    "options": [
+      "TFTP",
+      "SMTP",
+      "IMAP",
+      "ARP"
+    ],
+    "answer": "IMAP",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "IMAP is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-268",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A user reads the same mailbox on a phone and laptop and keeps read status synchronized. Which protocol is suitable?",
+    "options": [
+      "TFTP",
+      "IMAP",
+      "ARP",
+      "SMTP"
+    ],
+    "answer": "IMAP",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "IMAP is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-269",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "An application-layer protocol used to transfer files between client and server",
+    "options": [
+      "DNS",
+      "SMTP",
+      "FTP",
+      "ICMP"
+    ],
+    "answer": "FTP",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "FTP is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-270",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "A user uploads and downloads files from a remote server. Which protocol is designed for this?",
+    "options": [
+      "FTP",
+      "ICMP",
+      "DNS",
+      "SMTP"
+    ],
+    "answer": "FTP",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "FTP is the correct answer because it matches the stated networking function or standard.",
+    "points": 12
+  },
+  {
+    "id": "lpu-271",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "The traditional TCP port used by FTP for its control connection",
+    "options": [
+      "20",
+      "21",
+      "53",
+      "25"
+    ],
+    "answer": "21",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "FTP control port is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-272",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A firewall administrator checks the standard FTP control port. Which TCP port is used?",
+    "options": [
+      "25",
+      "53",
+      "20",
+      "21"
+    ],
+    "answer": "21",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "FTP control port is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-273",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A network that uses radio or other electromagnetic signals instead of a data cable",
+    "options": [
+      "Network without protocols",
+      "Wireless network",
+      "Cable-only network",
+      "Optical-only network"
+    ],
+    "answer": "Wireless network",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "Wireless network is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-274",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Laptops communicate with an access point through radio signals. What kind of network is this?",
+    "options": [
+      "Network without protocols",
+      "Cable-only network",
+      "Optical-only network",
+      "Wireless network"
+    ],
+    "answer": "Wireless network",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "Wireless network is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-275",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "The IEEE standard family for wireless LANs commonly known as Wi-Fi",
+    "options": [
+      "IEEE 802.15.1",
+      "IEEE 802.11",
+      "IEEE 802.5",
+      "IEEE 802.3"
+    ],
+    "answer": "IEEE 802.11",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "IEEE 802.11 is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-276",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A router supports the standards used by Wi-Fi devices. Which IEEE family is involved?",
+    "options": [
+      "IEEE 802.3",
+      "IEEE 802.11",
+      "IEEE 802.15.1",
+      "IEEE 802.5"
+    ],
+    "answer": "IEEE 802.11",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "IEEE 802.11 is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-277",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A Wi-Fi amendment operating in the 5 GHz band",
+    "options": [
+      "5 GHz",
+      "2.4 GHz only",
+      "900 MHz",
+      "60 GHz only"
+    ],
+    "answer": "5 GHz",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "802.11a is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-278",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A legacy Wi-Fi device uses 5 GHz and is identified as 802.11a. Which band does it use?",
+    "options": [
+      "900 MHz",
+      "5 GHz",
+      "60 GHz only",
+      "2.4 GHz only"
+    ],
+    "answer": "5 GHz",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "802.11a is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-279",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A Wi-Fi amendment operating in the 2.4 GHz band",
+    "options": [
+      "60 GHz",
+      "900 MHz",
+      "5 GHz only",
+      "2.4 GHz"
+    ],
+    "answer": "2.4 GHz",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "802.11b is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-280",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "An older wireless device supports 802.11b. Which frequency band does it use?",
+    "options": [
+      "2.4 GHz",
+      "60 GHz",
+      "5 GHz only",
+      "900 MHz"
+    ],
+    "answer": "2.4 GHz",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "802.11b is the correct answer because it matches the stated networking function or standard.",
+    "points": 10
+  },
+  {
+    "id": "lpu-281",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which protocol resolves domain names to IP addresses?",
+    "options": [
+      "SMTP",
+      "ARP",
+      "FTP",
+      "DNS"
+    ],
+    "answer": "DNS",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "DNS maps domain names to resource records such as IP addresses.",
+    "points": 10
+  },
+  {
+    "id": "lpu-282",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which DNS record maps a name to IPv4?",
+    "options": [
+      "A",
+      "MX",
+      "AAAA",
+      "PTR"
+    ],
+    "answer": "A",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "An A record maps a hostname to an IPv4 address.",
+    "points": 10
+  },
+  {
+    "id": "lpu-283",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which DNS record maps a name to IPv6?",
+    "options": [
+      "AAAA",
+      "CNAME",
+      "MX",
+      "A"
+    ],
+    "answer": "AAAA",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "An AAAA record maps a hostname to an IPv6 address.",
+    "points": 10
+  },
+  {
+    "id": "lpu-284",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which DNS record identifies mail servers?",
+    "options": [
+      "A",
+      "AAAA",
+      "PTR",
+      "MX"
+    ],
+    "answer": "MX",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "MX records identify mail exchangers for a domain.",
+    "points": 10
+  },
+  {
+    "id": "lpu-285",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which protocol sends email?",
+    "options": [
+      "SMTP",
+      "POP3",
+      "IMAP",
+      "FTP"
+    ],
+    "answer": "SMTP",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "SMTP is used to send and relay email.",
+    "points": 10
+  },
+  {
+    "id": "lpu-286",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which protocol commonly downloads email from a mailbox?",
+    "options": [
+      "FTP",
+      "SMTP",
+      "DNS",
+      "POP3"
+    ],
+    "answer": "POP3",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "POP3 is a mail retrieval protocol that commonly downloads messages.",
+    "points": 10
+  },
+  {
+    "id": "lpu-287",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which protocol supports server-side mailbox synchronization?",
+    "options": [
+      "SMTP",
+      "TFTP",
+      "IMAP",
+      "ARP"
+    ],
+    "answer": "IMAP",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "IMAP keeps messages and mailbox state on the server for access from multiple clients.",
+    "points": 10
+  },
+  {
+    "id": "lpu-288",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which protocol transfers files between client and server?",
+    "options": [
+      "SMTP",
+      "ICMP",
+      "DNS",
+      "FTP"
+    ],
+    "answer": "FTP",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "FTP is designed for file transfer.",
+    "points": 10
+  },
+  {
+    "id": "lpu-289",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "What is the traditional FTP control port?",
+    "options": [
+      "25",
+      "53",
+      "20",
+      "21"
+    ],
+    "answer": "21",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "FTP traditionally uses TCP port 21 for its control connection.",
+    "points": 10
+  },
+  {
+    "id": "lpu-290",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which IEEE standard family defines Wi-Fi?",
+    "options": [
+      "802.5",
+      "802.3",
+      "802.15.1",
+      "802.11"
+    ],
+    "answer": "802.11",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "IEEE 802.11 defines wireless LAN standards.",
+    "points": 10
+  },
+  {
+    "id": "lpu-291",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which frequency band is used by 802.11a?",
+    "options": [
+      "5 GHz",
+      "60 GHz",
+      "2.4 GHz only",
+      "900 MHz"
+    ],
+    "answer": "5 GHz",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "802.11a operates in the 5 GHz band.",
+    "points": 10
+  },
+  {
+    "id": "lpu-292",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which frequency band is used by 802.11b?",
+    "options": [
+      "60 GHz",
+      "2.4 GHz",
+      "900 MHz",
+      "5 GHz only"
+    ],
+    "answer": "2.4 GHz",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "802.11b operates in the 2.4 GHz band.",
+    "points": 10
+  },
+  {
+    "id": "lpu-293",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which frequency band is used by 802.11g?",
+    "options": [
+      "5 GHz only",
+      "900 MHz",
+      "2.4 GHz",
+      "60 GHz"
+    ],
+    "answer": "2.4 GHz",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "802.11g operates in the 2.4 GHz band.",
+    "points": 10
+  },
+  {
+    "id": "lpu-294",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which Wi-Fi amendment is associated with MIMO technology?",
+    "options": [
+      "802.11n",
+      "802.11b",
+      "802.11a",
+      "802.11 legacy"
+    ],
+    "answer": "802.11n",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "802.11n introduced broad use of MIMO to improve throughput and reliability.",
+    "points": 10
+  },
+  {
+    "id": "lpu-295",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which technology is commonly used to connect a phone to wireless earbuds?",
+    "options": [
+      "Bluetooth",
+      "Ethernet",
+      "RIP",
+      "FTP"
+    ],
+    "answer": "Bluetooth",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "Bluetooth supports short-range personal-area wireless connections.",
+    "points": 10
+  },
+  {
+    "id": "lpu-296",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "What is a Bluetooth piconet?",
+    "options": [
+      "A Wi-Fi channel",
+      "A small Bluetooth network organized around a coordinating device",
+      "A DNS zone",
+      "An Ethernet collision domain"
+    ],
+    "answer": "A small Bluetooth network organized around a coordinating device",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "A piconet is a small Bluetooth network with a central coordinating device and connected peripherals.",
+    "points": 10
+  },
+  {
+    "id": "lpu-297",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "What does DNS caching improve?",
+    "options": [
+      "Lookup speed and reduction of repeated DNS queries",
+      "Signal strength",
+      "Ethernet frame size",
+      "TCP window size"
+    ],
+    "answer": "Lookup speed and reduction of repeated DNS queries",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "Caching stores DNS responses for a period to speed up repeat lookups.",
+    "points": 10
+  },
+  {
+    "id": "lpu-298",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "A website uses a canonical host name and an alias for www. Which DNS record can provide the alias?",
+    "options": [
+      "CNAME",
+      "MX",
+      "AAAA",
+      "PTR"
+    ],
+    "answer": "CNAME",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "CNAME maps an alias to a canonical domain name.",
+    "points": 10
+  },
+  {
+    "id": "lpu-299",
+    "unit": "unit-6",
+    "category": "theory",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "easy",
+    "type": "mcq",
+    "prompt": "Which wireless technology is intended for short-range personal-area communication?",
+    "options": [
+      "FTP",
+      "RIP",
+      "NAT",
+      "Bluetooth"
+    ],
+    "answer": "Bluetooth",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "Bluetooth is designed for short-range personal device communication.",
+    "points": 10
+  },
+  {
+    "id": "lpu-300",
+    "unit": "unit-6",
+    "category": "formula",
+    "topic": "Application Layer And Wireless Networks",
+    "difficulty": "medium",
+    "type": "mcq",
+    "prompt": "What does IEEE 802.11n support that can improve wireless throughput?",
+    "options": [
+      "Only coaxial cabling",
+      "Only circuit switching",
+      "Only single-bit parity",
+      "Multiple-input multiple-output (MIMO)"
+    ],
+    "answer": "Multiple-input multiple-output (MIMO)",
+    "hint": "Focus on the UNIT-6 concept being described.",
+    "explanation": "MIMO uses multiple antennas to improve performance and reliability.",
+    "points": 12
+  }
+]

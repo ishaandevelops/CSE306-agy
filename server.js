@@ -108,8 +108,382 @@ const MIME_TYPES = {
   ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".gif": "image/gif",
   ".ico": "image/x-icon",
 };
+
+function inferMemeTags(text) {
+  const t = String(text || "").toLowerCase();
+  const tags = [];
+  if (/\bdns\b|nslookup|domain|resolve/.test(t)) tags.push("dns");
+  if (/subnet|cidr|vlsm|ip address|255\.255|\/24|\/27|ipv4|ipv6|nat\b/.test(t)) tags.push("subnet");
+  if (/\btcp\b|\budp\b|handshake|ack|packet|congestion|port\b/.test(t)) tags.push("tcp");
+  if (/bgp|ospf|rip\b|routing|vlan|switch|router|cisco|ssh|cli|mac\b/.test(t)) tags.push("routing");
+  return tags.length ? tags : ["general"];
+}
+
+const LOCAL_MEMES = [
+  {
+    title: "Midwit bell curve: 'Maybe BGP flap or asymmetric MTU blackhole' vs 'Did you flush DNS?'",
+    url: "/assets/memes/midwit-dns.png",
+    subreddit: "Niche Networking",
+    ups: 1840,
+    source: "local",
+    kind: "niche",
+    tags: ["dns", "routing"],
+  },
+  {
+    title: "Packet loss doesn't exist if you never open Wireshark (Roll Safe)",
+    url: "/assets/memes/rollsafe-wireshark.png",
+    subreddit: "Niche Networking",
+    ups: 1710,
+    source: "local",
+    kind: "niche",
+    tags: ["tcp", "delay"],
+  },
+  {
+    title: "Calculating 2^h in /26: Wait, you subtracted 2 for network & broadcast right?",
+    url: "/assets/memes/anakin-subnet.png",
+    subreddit: "LPU Subnetting",
+    ups: 1620,
+    source: "local",
+    kind: "niche",
+    tags: ["subnet"],
+  },
+  {
+    title: "TCP waiting politely for every ACK vs UDP yeeting packets and sleeping peacefully",
+    url: "/assets/memes/woman-cat-udp.png",
+    subreddit: "Transport Wars",
+    ups: 1590,
+    source: "local",
+    kind: "niche",
+    tags: ["tcp"],
+  },
+  {
+    title: "Selling the last IPv4 /16 block for rent & stuffing 500 hostels behind 1 public IP via NAT: Stonks",
+    url: "/assets/memes/stonks-ipv4.png",
+    subreddit: "NAT & CIDR",
+    ups: 1540,
+    source: "local",
+    kind: "niche",
+    tags: ["subnet"],
+  },
+  {
+    title: "Connecting 40 PCs to a Hub instead of Switch: Broadcast Domains EVERYWHERE",
+    url: "/assets/memes/buzz-vlans.png",
+    subreddit: "Data-Link Lab",
+    ups: 1475,
+    source: "local",
+    kind: "niche",
+    tags: ["broadcast"],
+  },
+  {
+    title: "One does not simply compute /21 wildcard mask in 10 seconds during a 1v1 duel",
+    url: "/assets/memes/mordor-subnet.png",
+    subreddit: "Exam Pain",
+    ups: 1510,
+    source: "local",
+    kind: "exam",
+    tags: ["subnet"],
+  },
+  {
+    title: "Patrick's genius plan: Take 50 classful subnets and throw them all behind double NAT",
+    url: "/assets/memes/patrick-cable.png",
+    subreddit: "Niche Networking",
+    ups: 1430,
+    source: "local",
+    kind: "niche",
+    tags: ["subnet", "routing"],
+  },
+  {
+    title: "25 din mein /24 se /16 bana doon? NAT + VLSM trickery (Phir Hera Pheri)",
+    url: "/assets/memes/lakhon-barbaad.jpg",
+    subreddit: "Desi CN",
+    ups: 1690,
+    source: "local",
+    kind: "desi",
+    tags: ["subnet"],
+  },
+  {
+    title: "Hostel Wi-Fi packet loss at 11:59 PM submission: 'Bhai kya kar raha hai tu?!'",
+    url: "/assets/memes/bhai-kya-kar.webp",
+    subreddit: "Desi CN",
+    ups: 1640,
+    source: "local",
+    kind: "desi",
+    tags: ["delay", "wrong"],
+  },
+  {
+    title: "OSPF converging cleanly while you sip chai watching RIP drop hops after 15",
+    url: "/assets/memes/chai-laugh.webp",
+    subreddit: "Desi CN",
+    ups: 1530,
+    source: "local",
+    kind: "desi",
+    tags: ["routing", "win"],
+  },
+  {
+    title: "Walking into CSE306 viva knowing only 'HTTP port 80, HTTPS port 443' (MC Stan entry)",
+    url: "/assets/memes/mc-stan-latent.webp",
+    subreddit: "Desi Exam",
+    ups: 1610,
+    source: "local",
+    kind: "desi",
+    tags: ["general", "win"],
+  },
+  {
+    title: "After memorizing all 7 OSI layers for the 5th time and syllabus asks IPv4 fragmentation: 'Sab moh maya hai'",
+    url: "/assets/memes/sab-moh-maya.webp",
+    subreddit: "Desi Exam",
+    ups: 1580,
+    source: "local",
+    kind: "exam",
+    tags: ["osi", "wrong"],
+  },
+  {
+    title: "Packet arriving on Fa0/0 without static route: 'Chalo rangeela ji ab drop hote hain'",
+    url: "/assets/memes/chalo-rangeela.webp",
+    subreddit: "Desi CN",
+    ups: 1490,
+    source: "local",
+    kind: "desi",
+    tags: ["routing"],
+  },
+  {
+    title: "What's the bet the campus switch loop took down the whole block? (r/networkingmemes)",
+    url: "/assets/memes/netmeme-1.jpg",
+    subreddit: "r/networkingmemes",
+    ups: 1410,
+    source: "local",
+    kind: "niche",
+    tags: ["broadcast", "routing"],
+  },
+  {
+    title: "When Windows updates resets your static lab NIC adapter settings right before demo",
+    url: "/assets/memes/netmeme-2.png",
+    subreddit: "r/networkingmemes",
+    ups: 1465,
+    source: "local",
+    kind: "niche",
+    tags: ["general"],
+  },
+  {
+    title: "Teacher giving LPU CN 300-Set MCQs vs Surprise 9 AM Viva (Drake approves)",
+    url: "/assets/memes/drake-cn.png",
+    subreddit: "Desi Exam",
+    ups: 1420,
+    source: "local",
+    kind: "exam",
+    tags: ["general"],
+  },
+  {
+    title: "\"Lab PC me net kyun nahi chal raha?\" — It's ALWAYS DNS.",
+    url: "/assets/memes/always-dns.png",
+    subreddit: "Niche Networking",
+    ups: 1380,
+    source: "local",
+    kind: "niche",
+    tags: ["dns"],
+  },
+  {
+    title: "TCP cwnd reset to 1 MSS after timeout: \"Dheere dheere chalao bhai\"",
+    url: "/assets/memes/dheere-dheere.jpg",
+    subreddit: "Desi CN",
+    ups: 1495,
+    source: "local",
+    kind: "desi",
+    tags: ["tcp", "delay"],
+  },
+  {
+    title: "192.168.1.255 broadcast storm hitting every port in block C: \"Band kar bhai band kar!\"",
+    url: "/assets/memes/band-kar.jpg",
+    subreddit: "Desi CN",
+    ups: 1520,
+    source: "local",
+    kind: "desi",
+    tags: ["broadcast", "subnet"],
+  },
+  {
+    title: "32-bit IPv4 khatam hone wali thi, engineers ne NAT + CIDR nikaal liya: \"Mast plan hai!\"",
+    url: "/assets/memes/mast-plan.jpg",
+    subreddit: "Desi CN",
+    ups: 1465,
+    source: "local",
+    kind: "desi",
+    tags: ["subnet"],
+  },
+  {
+    title: "OSI 7 Layers vs TCP/IP 4 Layers pointing at who actually handles Session & Presentation",
+    url: "/assets/memes/spiderman-osi.png",
+    subreddit: "Niche Networking",
+    ups: 1395,
+    source: "local",
+    kind: "niche",
+    tags: ["osi"],
+  },
+  {
+    title: "Me writing /27 subnet masks on my admit card 4 minutes before CSE306 exam: \"This is fine.\"",
+    url: "/assets/memes/fine-exam.png",
+    subreddit: "Exam Pain",
+    ups: 1440,
+    source: "local",
+    kind: "exam",
+    tags: ["subnet"],
+  },
+  {
+    title: "TCP asking SYN-ACK on every byte vs UDP just yeeting packets into the void",
+    url: "/assets/memes/two-buttons-tcp.png",
+    subreddit: "Niche Networking",
+    ups: 1370,
+    source: "local",
+    kind: "niche",
+    tags: ["tcp"],
+  },
+  {
+    title: "Host: FIN -> Server: ACK+FIN. Stateful firewall after idle timeout: \"Tu jaa re!\"",
+    url: "/assets/memes/tu-jaa.jpg",
+    subreddit: "Desi CN",
+    ups: 1310,
+    source: "local",
+    kind: "desi",
+    tags: ["tcp"],
+  },
+  {
+    title: "UDP doesn't retransmit lost frames. TCP panics after 3 Dup ACKs. Jaisi jiski soch!",
+    url: "/assets/memes/jaisi-soch.jpg",
+    subreddit: "Desi CN",
+    ups: 1390,
+    source: "local",
+    kind: "desi",
+    tags: ["tcp"],
+  },
+  {
+    title: "100% score in CSE306 Sprint + +24 ELO points: \"Ye badhiya tha guru!\"",
+    url: "/assets/memes/ye-badhiya.jpg",
+    subreddit: "Desi CN",
+    ups: 1650,
+    source: "local",
+    kind: "desi",
+    tags: ["win"],
+  },
+  {
+    title: "First 1v1 win streak on CSE306 Leaderboard: \"Paisa hi paisa hoga!\"",
+    url: "/assets/memes/paisa-hi-paisa.jpg",
+    subreddit: "Desi CN",
+    ups: 1560,
+    source: "local",
+    kind: "desi",
+    tags: ["win"],
+  },
+  {
+    title: "When your OSPF route converges in 1ms with zero packet loss: \"System hil gaya!\"",
+    url: "/assets/memes/system-hil.jpg",
+    subreddit: "Desi CN",
+    ups: 1450,
+    source: "local",
+    kind: "desi",
+    tags: ["win", "routing"],
+  },
+  {
+    title: "Clicking Option B without reading the NOT in the question: \"50 rupaye kaat overacting ke\"",
+    url: "/assets/memes/overacting.jpg",
+    subreddit: "Exam Pain",
+    ups: 1420,
+    source: "local",
+    kind: "desi",
+    tags: ["wrong"],
+  },
+  {
+    title: "TTL reached 0 at hop 12 so router dropped the ICMP packet: \"Mujhe kyu toda?\"",
+    url: "/assets/memes/mujhe-kyu-toda.jpg",
+    subreddit: "Desi CN",
+    ups: 1580,
+    source: "local",
+    kind: "desi",
+    tags: ["wrong", "routing"],
+  },
+  {
+    title: "Calming yourself down after losing a 1v1 by 1 question: \"Control Uday, Control!\"",
+    url: "/assets/memes/control-uday.jpg",
+    subreddit: "Desi CN",
+    ups: 1410,
+    source: "local",
+    kind: "desi",
+    tags: ["wrong"],
+  },
+  {
+    title: "Unicast, Multicast, Anycast... meanwhile packet payload literally says: \"Binod\"",
+    url: "/assets/memes/binod.jpg",
+    subreddit: "Desi CN",
+    ups: 1380,
+    source: "local",
+    kind: "desi",
+    tags: ["wrong", "general"],
+  },
+  {
+    title: "Forgetting '- 2' in 2^h - 2 usable hosts during 1v1: \"Khatam. Tata. Goodbye.\"",
+    url: "/assets/memes/khatam-tata.jpg",
+    subreddit: "Exam Pain",
+    ups: 1530,
+    source: "local",
+    kind: "exam",
+    tags: ["wrong", "subnet"],
+  },
+  {
+    title: "Scored 55% in CSE306 Mock without opening Nyquist theorem: \"Yeh bhi theek hai\"",
+    url: "/assets/memes/yeh-bhi-theek.jpg",
+    subreddit: "Exam Pain",
+    ups: 1340,
+    source: "local",
+    kind: "exam",
+    tags: ["mid"],
+  },
+];
+
+let memeCache = { items: [...LOCAL_MEMES], fetchedAt: 0 };
+
+async function fetchRedditMemes() {
+  const now = Date.now();
+  if (now - memeCache.fetchedAt < 10 * 60 * 1000 && memeCache.items.length > LOCAL_MEMES.length) {
+    return memeCache.items;
+  }
+  const subreddits = ["networkingmemes", "ProgrammerHumor"];
+  const collected = [];
+  for (const sub of subreddits) {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 3500);
+      const resp = await fetch(`https://meme-api.com/gimme/${sub}/8`, { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!resp.ok) continue;
+      const json = await resp.json();
+      for (const m of json.memes || []) {
+        if (m.nsfw || m.spoiler) continue;
+        if (typeof m.url !== "string" || !/^https:\/\/i\.(redd\.it|imgur\.com)\/.+\.(jpg|jpeg|png|gif|webp)$/i.test(m.url)) {
+          continue;
+        }
+        const title = String(m.title || "").slice(0, 140);
+        collected.push({
+          title,
+          url: m.url,
+          subreddit: `r/${m.subreddit || sub}`,
+          ups: Number(m.ups || 0),
+          postLink: m.postLink || "",
+          source: "reddit",
+          tags: inferMemeTags(title),
+        });
+      }
+    } catch {
+      // Fallback gracefully to local memes if offline or API slow
+    }
+  }
+  const merged = [...LOCAL_MEMES, ...collected];
+  memeCache = { items: merged, fetchedAt: now };
+  return merged;
+}
 
 function sendJson(res, status, data, extraHeaders = {}) {
   const body = JSON.stringify(data);
@@ -293,6 +667,11 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === "GET" && pathname === "/api/formulas") {
       return sendJson(res, 200, { formulas: formulasData });
+    }
+
+    if (req.method === "GET" && pathname === "/api/memes") {
+      const memes = await fetchRedditMemes();
+      return sendJson(res, 200, { memes });
     }
 
     // -------- Glossary / Flashcards --------
@@ -623,6 +1002,7 @@ const server = http.createServer(async (req, res) => {
       const resMatch = battles.findOrCreateRankedMatch({
         playerName: actor.name,
         mode: body.mode || "lpu-exam",
+        difficulty: body.difficulty || "easy",
         units: body.units,
         count: body.count || 8,
       });
@@ -639,7 +1019,7 @@ const server = http.createServer(async (req, res) => {
         playerName: actor.name,
         units: body.units,
         mode: body.mode || "lpu-exam",
-        difficulty: body.difficulty || "mixed",
+        difficulty: body.difficulty || "easy",
         count: body.count || 8,
         maxPlayers: body.maxPlayers || 4,
         isRanked: body.isRanked !== false,
@@ -725,6 +1105,30 @@ const server = http.createServer(async (req, res) => {
       const battle = battles.getBattle(code);
       if (!battle) return sendJson(res, 404, { error: "Battle room not found" });
       return sendJson(res, 200, { battle });
+    }
+
+    if (req.method === "GET" && pathname === "/api/feedback") {
+      return sendJson(res, 200, { reports: db.getRecentFeedback(20) });
+    }
+
+    if (req.method === "POST" && pathname === "/api/feedback") {
+      const fLim = rateLimit.checkRateLimit("feedback", clientIp, 10, 60 * 60 * 1000);
+      if (!fLim.allowed) return sendJson(res, 429, { error: "Too many reports submitted. Try again later." });
+      const body = await readBody(req);
+      const tokenUser = getAuthPayload(req);
+      try {
+        const report = db.submitFeedback({
+          playerName: tokenUser?.username || body.playerName || "Student",
+          category: body.category,
+          questionId: body.questionId,
+          questionTopic: body.questionTopic,
+          questionPrompt: body.questionPrompt,
+          message: body.message,
+        });
+        return sendJson(res, 200, { ok: true, report });
+      } catch (err) {
+        return sendJson(res, 400, { error: err.message });
+      }
     }
 
     // Static assets

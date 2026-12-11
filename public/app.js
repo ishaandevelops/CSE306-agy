@@ -1,39 +1,38 @@
 const state = {
   clientId: localStorage.getItem("cse306_client_id") || "c-" + Math.random().toString(36).slice(2, 10),
   token: localStorage.getItem("cse306_auth_token") || "",
-  user: null, // authenticated user profile from /api/auth/me or login/register
+  user: null,
   playerName: localStorage.getItem("cse306_player_name") || "Guest-" + Math.floor(100 + Math.random() * 899),
   masteredTopics: JSON.parse(localStorage.getItem("cse306_mastered") || "{}"),
   completedLabs: JSON.parse(localStorage.getItem("cse306_labs_done") || "{}"),
   sfxEnabled: localStorage.getItem("cse306_sfx") !== "off",
+  memesEnabled: localStorage.getItem("cse306_memes") === "on",
+  theme: document.documentElement.getAttribute("data-theme") || "light",
   syllabus: null,
   chapters: [],
   formulas: [],
+  memes: [],
+  memeIdx: 0,
   leaderboard: [],
   events: [],
   presence: { onlineCount: 1, users: [] },
   stats: {},
   openBattles: [],
-  // Flash question widget
   flashSet: null,
   flashIdx: 0,
-  // Active Practice Quiz
+  sessionStreak: 0,
   quiz: null,
   timerInterval: null,
-  // Active Battle
   battle: null,
   battleIdx: 0,
   battleAnswers: {},
   battleQStartedAt: 0,
   battleTimerInterval: null,
-  // Textbook browser
   tbOffset: 0,
   tbLimit: 25,
   tbTotal: 0,
-  // Flashcards
   fcItems: [],
   fcIndex: 0,
-  // Lab missions
   missions: [],
   activeMissionId: null,
   missionProgress: {},
@@ -65,37 +64,218 @@ function relTime(ts) {
   return `${Math.floor(diff / 3600)}h ago`;
 }
 
-// Subtle Web Audio API SFX
+// ==================== FUNNY SOUND EFFECTS ENGINE ====================
 let audioCtx = null;
 function playTone(kind) {
-  if (!state.sfxEnabled) return;
+  if (!state.sfxEnabled || !state.memesEnabled) return;
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
+    if (audioCtx.state === "suspended") audioCtx.resume();
     const now = audioCtx.currentTime;
+
+    const note = (freq, start, dur, type = "sine", vol = 0.09) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now + start);
+      gain.gain.setValueAtTime(vol, now + start);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + start);
+      osc.stop(now + start + dur);
+    };
+
     if (kind === "ok") {
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(523.25, now);
-      osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
-      gain.gain.setValueAtTime(0.08, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-      osc.start(now);
-      osc.stop(now + 0.22);
+      // Crisp coin ding-ding
+      note(659.25, 0, 0.1, "sine", 0.09);
+      note(987.77, 0.08, 0.22, "sine", 0.1);
+    } else if (kind === "streak") {
+      // Rising combo arpeggio
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => note(f, i * 0.07, 0.18, "triangle", 0.1));
     } else if (kind === "bad") {
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(220, now);
-      osc.frequency.linearRampToValueAtTime(150, now + 0.18);
-      gain.gain.setValueAtTime(0.08, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-      osc.start(now);
-      osc.stop(now + 0.2);
+      // Funny cartoon descending wah-wah-waaah
+      note(311.13, 0, 0.18, "sawtooth", 0.06);
+      note(293.66, 0.18, 0.18, "sawtooth", 0.06);
+      note(277.18, 0.36, 0.18, "sawtooth", 0.06);
+      note(246.94, 0.54, 0.42, "sawtooth", 0.06);
+    } else if (kind === "win") {
+      // Victory fanfare
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => note(f, i * 0.09, 0.26, "triangle", 0.11));
+    } else if (kind === "versus") {
+      // Match found gong
+      note(220, 0, 0.2, "triangle", 0.11);
+      note(440, 0.06, 0.3, "sine", 0.1);
+    } else if (kind === "pop") {
+      note(480, 0, 0.07, "sine", 0.06);
     }
   } catch {
     // ignore audio block
   }
+}
+
+function launchConfetti() {
+  if (!state.memesEnabled) return;
+  const colors = ["#4f46e5", "#f97316", "#16a34a", "#eab308", "#ec4899"];
+  for (let i = 0; i < 28; i++) {
+    const el = document.createElement("div");
+    el.className = "confetti-piece";
+    el.style.left = `${Math.random() * 100}vw`;
+    el.style.background = colors[i % colors.length];
+    el.style.animationDelay = `${Math.random() * 0.35}s`;
+    el.style.width = `${6 + Math.random() * 7}px`;
+    el.style.height = `${6 + Math.random() * 7}px`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2300);
+  }
+}
+
+function getQuestionTopicTag(q) {
+  const hay = `${q?.topic || ""} ${q?.prompt || ""}`.toLowerCase();
+  if (/\bdns\b|nslookup|domain name|resource record/.test(hay)) return "dns";
+  if (/teardown|\bfin\b|close|disconnect|firewall/.test(hay)) return "teardown";
+  if (/congestion|slow start|cwnd|ssthresh|nyquist|shannon|delay|latency|throughput/.test(hay)) return "delay";
+  if (/broadcast|collision|flooding|csma|aloha|3-dup|storm/.test(hay)) return "broadcast";
+  if (/\bnat\b|vlsm|dhcp|pat\b/.test(hay)) return "nat";
+  if (/\bosi\b|layer|encapsulation|tcp\/ip model|pdu/.test(hay)) return "osi";
+  if (/subnet|cidr|classful|ipv4|ipv6|mask|fragment|routing|rip\b|ospf|dijkstra/.test(hay)) return "subnet";
+  if (/\btcp\b|\budp\b|handshake|ack\b|port\b/.test(hay)) return "tcp";
+  return null;
+}
+
+const CONTEXT_INLINE_MEMES = {
+  dns: [
+    { url: "/assets/memes/midwit-dns.png", title: "Midwit bell curve: 'BGP flap' vs 'Did you flush DNS?'" },
+    { url: "/assets/memes/always-dns.png", title: "\"Net nahi chal raha\" -> It's ALWAYS DNS." },
+  ],
+  teardown: [
+    { url: "/assets/memes/tu-jaa.jpg", title: "When client sends FIN-ACK: \"Tu jaa re!\"" },
+  ],
+  delay: [
+    { url: "/assets/memes/dheere-dheere.jpg", title: "Congestion window = 1 MSS: \"Dheere dheere chalao bhai\"" },
+    { url: "/assets/memes/bhai-kya-kar.webp", title: "940ms hostel Wi-Fi ping at deadline: \"Bhai kya kar raha hai tu?!\"" },
+    { url: "/assets/memes/rollsafe-wireshark.png", title: "Packet loss doesn't exist if you never open Wireshark." },
+  ],
+  broadcast: [
+    { url: "/assets/memes/band-kar.jpg", title: "Switch flooding broadcast frame everywhere: \"Band kar bhai!\"" },
+    { url: "/assets/memes/buzz-vlans.png", title: "40 PCs on a Hub: Broadcast domains everywhere!" },
+    { url: "/assets/memes/netmeme-1.jpg", title: "What's the bet the campus switch loop took down the block?" },
+  ],
+  nat: [
+    { url: "/assets/memes/mast-plan.jpg", title: "1 public IP serving 200 hostel devices via NAT: \"Mast plan hai!\"" },
+    { url: "/assets/memes/stonks-ipv4.png", title: "Stuffing an entire hostel behind 1 public IP via NAT: Stonks." },
+    { url: "/assets/memes/lakhon-barbaad.jpg", title: "25 din me /24 ko VLSM se stretch karne ki scheme!" },
+  ],
+  osi: [
+    { url: "/assets/memes/spiderman-osi.png", title: "OSI Session vs Presentation vs Application layer pointing at each other" },
+    { url: "/assets/memes/sab-moh-maya.webp", title: "Memorized all 7 OSI layers cleanly and exam asks fragmentation: Sab moh maya hai." },
+    { url: "/assets/memes/mc-stan-latent.webp", title: "Entering viva knowing HTTP = 80 and HTTPS = 443 cleanly." },
+  ],
+  subnet: [
+    { url: "/assets/memes/anakin-subnet.png", title: "2^h hosts in /26... you remembered to subtract 2 right?!" },
+    { url: "/assets/memes/mordor-subnet.png", title: "One does not simply compute /21 wildcard mask in 10 seconds." },
+    { url: "/assets/memes/fine-exam.png", title: "Calculating 2^h - 2 usable hosts 2 mins before exam ends: This is fine." },
+    { url: "/assets/memes/patrick-cable.png", title: "Put all subnets behind one router? Classic NAT move." },
+  ],
+  tcp: [
+    { url: "/assets/memes/woman-cat-udp.png", title: "TCP yelling for Segment 47 ACK vs UDP already sleeping." },
+    { url: "/assets/memes/two-buttons-tcp.png", title: "TCP asking for every ACK vs UDP just sending it (Jaisi jiski soch!)" },
+    { url: "/assets/memes/jaisi-soch.jpg", title: "TCP retransmits 3 times. UDP sends and forgets. Jaisi jiski soch!" },
+  ],
+};
+
+const WIN_MEMES = [
+  "/assets/memes/ye-badhiya.jpg",
+  "/assets/memes/paisa-hi-paisa.jpg",
+  "/assets/memes/system-hil.jpg",
+  "/assets/memes/chai-laugh.webp",
+  "/assets/memes/mc-stan-latent.webp",
+];
+const WRONG_MEMES = [
+  "/assets/memes/overacting.jpg",
+  "/assets/memes/mujhe-kyu-toda.jpg",
+  "/assets/memes/control-uday.jpg",
+  "/assets/memes/binod.jpg",
+  "/assets/memes/khatam-tata.jpg",
+  "/assets/memes/bhai-kya-kar.webp",
+  "/assets/memes/sab-moh-maya.webp",
+  "/assets/memes/netmeme-2.png",
+];
+
+const OPT_KEYS = ["A", "B", "C", "D"];
+
+const UNIT_FALLBACK_MEMES = {
+  "unit-1": [
+    { url: "/assets/memes/drake-cn.png", title: "300-Set LPU OSI & Topologies mood (Drake approves)" },
+    { url: "/assets/memes/spiderman-osi.png", title: "OSI vs TCP/IP models arguing over layers" },
+  ],
+  "unit-2": [
+    { url: "/assets/memes/dheere-dheere.jpg", title: "Physical & Error Control: Dheere dheere chalao bhai!" },
+    { url: "/assets/memes/rollsafe-wireshark.png", title: "No frame errors if you skip CRC check" },
+  ],
+  "unit-3": [
+    { url: "/assets/memes/mast-plan.jpg", title: "MAC, Switching & Subnetting: Mast plan hai!" },
+    { url: "/assets/memes/anakin-subnet.png", title: "You subtracted 2 for Network & Broadcast right?" },
+    { url: "/assets/memes/lakhon-barbaad.jpg", title: "VLSM 25 din me subnet conservation scheme!" },
+  ],
+  "unit-4": [
+    { url: "/assets/memes/chai-laugh.webp", title: "OSPF converging calmly while RIP panics at 16 hops" },
+    { url: "/assets/memes/chalo-rangeela.webp", title: "Routing loop dropping TTL = 0 packets cleanly" },
+    { url: "/assets/memes/patrick-cable.png", title: "Putting everything behind one NAT gateway" },
+  ],
+  "unit-5": [
+    { url: "/assets/memes/woman-cat-udp.png", title: "TCP crying for ACK vs UDP unbothered cat" },
+    { url: "/assets/memes/two-buttons-tcp.png", title: "TCP SYN-ACK anxiety vs UDP send-it energy" },
+  ],
+  "unit-6": [
+    { url: "/assets/memes/midwit-dns.png", title: "Is it BGP? MTU? No, just check DNS bro." },
+    { url: "/assets/memes/always-dns.png", title: "Application Layer troubleshooting: Always DNS" },
+  ],
+  practicals: [
+    { url: "/assets/memes/binod.jpg", title: "Cisco IOS config tested without 'write memory': Binod." },
+    { url: "/assets/memes/netmeme-2.png", title: "When Windows resets your lab Ethernet adapter settings" },
+  ],
+};
+
+function renderMemeSideCard(memeObj) {
+  if (!state.memesEnabled || !memeObj) return "";
+  return `<aside class="question-meme-card">
+    <div class="question-meme-head">
+      <span>😂 CN Meme Mood</span>
+      <button type="button" class="btn-text inline-meme-hide-btn" style="padding:2px 6px;font-size:0.74rem">Hide</button>
+    </div>
+    <img src="${escHtml(memeObj.url)}" alt="Topic meme" class="question-meme-img" />
+    <div class="question-meme-caption">${escHtml(memeObj.title)}</div>
+  </aside>`;
+}
+
+function getInlineQuestionMeme(q) {
+  if (!state.memesEnabled) return null;
+  const hash = String(q?.id || q?.topic || "cn")
+    .split("")
+    .reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+  const tag = getQuestionTopicTag(q);
+  if (tag && CONTEXT_INLINE_MEMES[tag]) {
+    const arr = CONTEXT_INLINE_MEMES[tag];
+    return arr[hash % arr.length];
+  }
+  const unitList = UNIT_FALLBACK_MEMES[q?.unit] || CONTEXT_INLINE_MEMES.osi;
+  return unitList[hash % unitList.length];
+}
+
+function pickReactionMeme(isCorrect, qOrUnit) {
+  const keyStr = typeof qOrUnit === "string" ? qOrUnit : String(qOrUnit?.id || qOrUnit?.topic || "cn");
+  const hash = keyStr.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+  if (isCorrect) return WIN_MEMES[hash % WIN_MEMES.length];
+  const tag = typeof qOrUnit === "string" ? null : getQuestionTopicTag(qOrUnit);
+  const unit = typeof qOrUnit === "string" ? qOrUnit : qOrUnit?.unit;
+  if (tag === "subnet" || unit === "unit-3" || unit === "unit-4") {
+    return hash % 2 === 0 ? "/assets/memes/khatam-tata.jpg" : "/assets/memes/mujhe-kyu-toda.jpg";
+  }
+  if (tag === "tcp" || unit === "unit-5") {
+    return hash % 2 === 0 ? "/assets/memes/jaisi-soch.jpg" : "/assets/memes/dheere-dheere.jpg";
+  }
+  return WRONG_MEMES[hash % WRONG_MEMES.length];
 }
 
 async function api(url, opts = {}) {
@@ -108,7 +288,56 @@ async function api(url, opts = {}) {
   return data;
 }
 
-// ==================== NAVIGATION & AUTH ====================
+// ==================== THEME, NAVIGATION & AUTH ====================
+const themeBtn = document.getElementById("theme-toggle");
+function applyTheme(t) {
+  state.theme = t;
+  document.documentElement.setAttribute("data-theme", t);
+  localStorage.setItem("cse306_theme", t);
+  themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
+}
+applyTheme(state.theme);
+themeBtn.addEventListener("click", () => {
+  playTone("pop");
+  applyTheme(state.theme === "dark" ? "light" : "dark");
+});
+
+const sfxBtn = document.getElementById("sfx-toggle");
+sfxBtn.textContent = state.sfxEnabled ? "🔊" : "🔇";
+sfxBtn.addEventListener("click", () => {
+  state.sfxEnabled = !state.sfxEnabled;
+  localStorage.setItem("cse306_sfx", state.sfxEnabled ? "on" : "off");
+  sfxBtn.textContent = state.sfxEnabled ? "🔊" : "🔇";
+  if (state.sfxEnabled) playTone("pop");
+});
+
+function syncMemesUi() {
+  const uiMode = state.memesEnabled ? "meme" : "study";
+  document.documentElement.setAttribute("data-ui-mode", uiMode);
+  const studyBtn = document.getElementById("mode-btn-study");
+  const memeBtn = document.getElementById("mode-btn-meme");
+  if (studyBtn) studyBtn.classList.toggle("active", !state.memesEnabled);
+  if (memeBtn) memeBtn.classList.toggle("active", state.memesEnabled);
+  if (state.quiz) renderActiveQuestion();
+  if (state.flashSet) renderFlashQuestion();
+  if (state.battle) renderBattleStage();
+}
+
+function setUiMode(mode) {
+  const wantMeme = mode === "meme";
+  if (state.memesEnabled === wantMeme) return;
+  state.memesEnabled = wantMeme;
+  localStorage.setItem("cse306_memes", state.memesEnabled ? "on" : "off");
+  playTone("pop");
+  syncMemesUi();
+}
+
+document.getElementById("mode-btn-study")?.addEventListener("click", () => setUiMode("study"));
+document.getElementById("mode-btn-meme")?.addEventListener("click", () => setUiMode("meme"));
+document.getElementById("callout-enable-meme")?.addEventListener("click", () => setUiMode("meme"));
+document.getElementById("home-meme-hide-btn")?.addEventListener("click", () => setUiMode("study"));
+syncMemesUi();
+
 function switchTab(tabId) {
   document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
   document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
@@ -118,18 +347,16 @@ function switchTab(tabId) {
 }
 
 document.querySelectorAll(".nav-btn, .dock-btn").forEach((btn) => {
-  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  btn.addEventListener("click", () => {
+    playTone("pop");
+    switchTab(btn.dataset.tab);
+  });
 });
 document.querySelectorAll("[data-jump-tab]").forEach((btn) => {
-  btn.addEventListener("click", () => switchTab(btn.dataset.jumpTab));
-});
-
-const sfxBtn = document.getElementById("sfx-toggle");
-sfxBtn.textContent = state.sfxEnabled ? "🔊" : "🔇";
-sfxBtn.addEventListener("click", () => {
-  state.sfxEnabled = !state.sfxEnabled;
-  localStorage.setItem("cse306_sfx", state.sfxEnabled ? "on" : "off");
-  sfxBtn.textContent = state.sfxEnabled ? "🔊" : "🔇";
+  btn.addEventListener("click", () => {
+    playTone("pop");
+    switchTab(btn.dataset.jumpTab);
+  });
 });
 
 function getTierInfo(elo = 1000) {
@@ -163,32 +390,34 @@ function renderPlayerHeaderAndProfile() {
   const tier = prof.tier || getTierInfo(prof.elo || 1000);
   const name = prof.name || state.playerName;
   const elo = prof.elo || 1000;
+  const tMeta = getTierInfo(elo);
 
   document.getElementById("player-name-display").textContent = name;
   document.getElementById("player-avatar").textContent = name.charAt(0).toUpperCase();
   document.getElementById("player-score-display").textContent = `${elo} Rating • ${prof.totalScore || 0} pts`;
   document.getElementById("auth-open-btn").textContent = state.user ? "Account" : "Sign In";
 
-  // Dashboard Profile
-  document.getElementById("dash-avatar").textContent = name.charAt(0).toUpperCase();
-  document.getElementById("dash-name").textContent = state.user ? name : `${name} (Guest)`;
-  document.getElementById("dash-tier").textContent = `${tier.badge} Level ${tier.level} • ${tier.name}`;
-  document.getElementById("dash-elo-label").textContent = `Rating: ${elo}`;
-  const tMeta = getTierInfo(elo);
-  const pct = Math.max(8, Math.min(100, Math.round(((elo - tMeta.min) / (tMeta.next - tMeta.min)) * 100)));
-  document.getElementById("dash-next-tier").textContent = `Next rank: ${tMeta.next}`;
-  document.getElementById("dash-elo-bar").style.width = `${pct}%`;
+  const nameTxt = state.user ? name : `${name} (Guest)`;
+  const nextTxt = `Next rank: ${tMeta.next}`;
+  document.getElementById("dash-name").textContent = nameTxt;
+  document.getElementById("dash-next-tier").textContent = nextTxt;
+  const dnMeme = document.getElementById("dash-name-meme");
+  const ntMeme = document.getElementById("dash-next-tier-meme");
+  if (dnMeme) dnMeme.textContent = nameTxt;
+  if (ntMeme) ntMeme.textContent = nextTxt;
+  document.getElementById("dash-tier").textContent = `${tier.badge} ${tier.name}`;
+  document.getElementById("dash-elo-label").textContent = String(elo);
   document.getElementById("dash-points").textContent = prof.totalScore || 0;
   document.getElementById("dash-acc").textContent = `${prof.accuracy || 0}%`;
-  document.getElementById("dash-record").textContent = `${prof.wins || 0}W-${prof.losses || 0}L`;
+  document.getElementById("dash-record").textContent = `${prof.wins || 0}-${prof.losses || 0}`;
 
   const cta = document.getElementById("dash-auth-cta");
-  cta.textContent = state.user ? `Signed in as ${name} • Manage Account` : "Sign In or Create Account";
+  cta.textContent = state.user ? "Manage Account" : "Save Progress";
 
-  renderUnitRadar();
+  renderUnitBars();
 }
 
-// Auth Modal Logic
+// Auth Modal
 const authModal = document.getElementById("auth-modal");
 const authError = document.getElementById("auth-error");
 
@@ -198,7 +427,6 @@ function openAuthModal() {
   authModal.classList.remove("hidden");
   document.getElementById("auth-username").focus();
 }
-
 document.getElementById("auth-open-btn").addEventListener("click", openAuthModal);
 document.getElementById("dash-auth-cta").addEventListener("click", openAuthModal);
 document.getElementById("auth-cancel-btn").addEventListener("click", () => authModal.classList.add("hidden"));
@@ -207,8 +435,7 @@ document.querySelectorAll(".modal-tab").forEach((tab) => {
   tab.addEventListener("click", () => {
     state.authMode = tab.dataset.authTab;
     document.querySelectorAll(".modal-tab").forEach((t) => t.classList.toggle("active", t === tab));
-    document.getElementById("auth-submit-btn").textContent =
-      state.authMode === "login" ? "Sign In" : "Create Account";
+    document.getElementById("auth-submit-btn").textContent = state.authMode === "login" ? "Sign In" : "Create Account";
     authError.classList.add("hidden");
   });
 });
@@ -220,10 +447,7 @@ document.getElementById("auth-form").addEventListener("submit", async (e) => {
   const password = document.getElementById("auth-password").value;
   try {
     const endpoint = state.authMode === "login" ? "/api/auth/login" : "/api/auth/register";
-    const data = await api(endpoint, {
-      method: "POST",
-      body: JSON.stringify({ username, password }),
-    });
+    const data = await api(endpoint, { method: "POST", body: JSON.stringify({ username, password }) });
     state.token = data.token;
     state.user = data.user;
     state.playerName = data.user.name;
@@ -287,18 +511,15 @@ async function syncProgressToServer() {
   try {
     await api("/api/profile/sync", {
       method: "POST",
-      body: JSON.stringify({
-        masteredTopics: state.masteredTopics,
-        completedLabs: state.completedLabs,
-      }),
+      body: JSON.stringify({ masteredTopics: state.masteredTopics, completedLabs: state.completedLabs }),
     });
   } catch {
-    // ignore background sync fail
+    // ignore
   }
 }
 
-// ==================== REAL-TIME SSE & PRESENCE ====================
-async function sendPresence(activity = "Practicing CSE306") {
+// ==================== SSE LIVE STREAM ====================
+async function sendPresence(activity = "Studying CSE306") {
   try {
     await api("/api/presence", {
       method: "POST",
@@ -330,7 +551,6 @@ function connectSSE() {
     if (data.leaderboard) state.leaderboard = data.leaderboard;
     if (data.stats) state.stats = data.stats;
     if (data.event) state.events = [data.event, ...state.events].slice(0, 30);
-    // Keep authenticated user profile fresh
     if (state.user) {
       const updatedMe = state.leaderboard.find((p) => p.name.toLowerCase() === state.user.name.toLowerCase());
       if (updatedMe) state.user = { ...state.user, ...updatedMe };
@@ -357,7 +577,11 @@ function connectSSE() {
       return;
     }
     if (data.battle && state.battle && state.battle.roomCode === data.battle.roomCode) {
+      const prevStatus = state.battle.status;
       state.battle = data.battle;
+      if (prevStatus === "waiting" && data.battle.status === "active") {
+        playTone("versus");
+      }
       renderBattleStage();
     }
   });
@@ -369,8 +593,8 @@ function renderPresence() {
   if (!box) return;
   const users = state.presence.users || [];
   box.innerHTML = users.length
-    ? users.map((u) => `<span class="presence-tag">🟢 ${escHtml(u.name)} — ${escHtml(u.activity)}</span>`).join("")
-    : `<span class="muted">Connected live.</span>`;
+    ? users.map((u) => `<span class="presence-tag">● ${escHtml(u.name)} — ${escHtml(u.activity)}</span>`).join("")
+    : `<span class="muted">You are connected live.</span>`;
 }
 
 function renderAllLiveViews() {
@@ -384,7 +608,7 @@ function renderAllLiveViews() {
 function renderTicker() {
   const el = document.getElementById("live-ticker");
   if (!state.events.length) {
-    el.textContent = "Live arena ready — solve a question or challenge a friend in 1v1!";
+    el.textContent = "Class scoreboard ready — answer a question or challenge a friend!";
     return;
   }
   const latest = state.events[0];
@@ -392,10 +616,9 @@ function renderTicker() {
 }
 
 function renderLeaderboard() {
-  // Top-3 Podium on Dashboard
   const podium = document.getElementById("dash-podium");
   const top3 = state.leaderboard.slice(0, 3);
-  const ordered = [top3[1], top3[0], top3[2]]; // silver left, gold center, bronze right
+  const ordered = [top3[1], top3[0], top3[2]];
   const medals = ["🥈", "🥇", "🥉"];
   const classes = ["p2", "p1", "p3"];
   podium.innerHTML = top3.length
@@ -412,10 +635,9 @@ function renderLeaderboard() {
         .join("")
     : `<div class="muted" style="grid-column:1/4">No scores yet — play a round!</div>`;
 
-  // Mini board (ranks 1-5)
   const mini = document.getElementById("mini-leaderboard");
-  const top5 = state.leaderboard.slice(0, 5);
-  mini.innerHTML = top5
+  mini.innerHTML = state.leaderboard
+    .slice(0, 5)
     .map((p) => {
       const isMe = p.name.toLowerCase() === state.playerName.toLowerCase();
       return `<div class="mini-row ${isMe ? "me" : ""}">
@@ -425,7 +647,6 @@ function renderLeaderboard() {
     })
     .join("");
 
-  // Full board
   const tbody = document.getElementById("full-leaderboard-body");
   tbody.innerHTML = state.leaderboard.length
     ? state.leaderboard
@@ -434,7 +655,7 @@ function renderLeaderboard() {
           const tier = p.tier || getTierInfo(p.elo || 1000);
           return `<tr class="${isMe ? "me" : ""}">
             <td>#${p.rank}</td>
-            <td><strong>${escHtml(p.name)}</strong> ${p.isRegistered ? "✓" : ""} ${isMe ? '<span class="q-tag">YOU</span>' : ""}</td>
+            <td><strong>${escHtml(p.name)}</strong> ${p.isRegistered ? "✓" : ""} ${isMe ? '<span class="q-tag">You</span>' : ""}</td>
             <td>${tier.badge} ${tier.name} (<strong>${p.elo || 1000}</strong>)</td>
             <td><strong>${p.totalScore}</strong></td>
             <td>${p.wins || 0}W / ${p.losses || 0}L</td>
@@ -462,114 +683,145 @@ function renderLeaderboard() {
     .join("");
 }
 
-// ==================== UNIT MASTERY RADAR CHART ====================
-function renderUnitRadar() {
-  const svg = document.getElementById("unit-radar-svg");
+function renderUnitBars() {
   const barsEl = document.getElementById("unit-bars-list");
-  if (!svg || !barsEl) return;
-
+  if (!barsEl) return;
   const prof = getActiveProfile();
   const unitScores = prof.unitScores || {};
   const units = [
-    { id: "unit-1", label: "Unit I" },
-    { id: "unit-2", label: "Unit II" },
-    { id: "unit-3", label: "Unit III" },
-    { id: "unit-4", label: "Unit IV" },
-    { id: "unit-5", label: "Unit V" },
-    { id: "unit-6", label: "Unit VI" },
+    { id: "unit-1", label: "Unit I: Models & Topologies" },
+    { id: "unit-2", label: "Unit II: Physical & Error Control" },
+    { id: "unit-3", label: "Unit III: MAC, ALOHA & Subnetting" },
+    { id: "unit-4", label: "Unit IV: Routing, IPv4/v6 & NAT" },
+    { id: "unit-5", label: "Unit V: TCP/UDP & Congestion" },
+    { id: "unit-6", label: "Unit VI: DNS, Mail, FTP & Wi-Fi" },
   ];
-
-  const vals = units.map((u) => {
-    const us = unitScores[u.id] || { solved: 0, attempted: 0 };
-    const acc = us.attempted > 0 ? us.solved / us.attempted : 0;
-    const volumeBoost = Math.min(1, us.solved / 8);
-    return Math.max(0.12, Math.min(1, acc * 0.65 + volumeBoost * 0.35));
-  });
-
-  const cx = 130, cy = 115, rMax = 78;
-  const pt = (i, r) => {
-    const angle = (Math.PI * 2 * i) / 6 - Math.PI / 2;
-    return [cx + Math.cos(angle) * r, cy + Math.sin(angle) * r];
-  };
-
-  let gridHtml = "";
-  [0.33, 0.66, 1].forEach((f) => {
-    const poly = units.map((_, i) => pt(i, rMax * f).map((v) => v.toFixed(1)).join(",")).join(" ");
-    gridHtml += `<polygon points="${poly}" fill="none" stroke="#e2e8f0" stroke-width="1.2"/>`;
-  });
-  units.forEach((u, i) => {
-    const [x2, y2] = pt(i, rMax);
-    const [lx, ly] = pt(i, rMax + 18);
-    gridHtml += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#e2e8f0"/>`;
-    gridHtml += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">${u.label}</text>`;
-  });
-
-  const dataPoly = vals.map((v, i) => pt(i, rMax * v).map((n) => n.toFixed(1)).join(",")).join(" ");
-  svg.innerHTML = `
-    ${gridHtml}
-    <polygon points="${dataPoly}" fill="rgba(37, 99, 235, 0.16)" stroke="#2563eb" stroke-width="2.2"/>
-    ${vals
-      .map((v, i) => {
-        const [px, py] = pt(i, rMax * v);
-        return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.2" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>`;
-      })
-      .join("")}
-  `;
-
   barsEl.innerHTML = units
-    .map((u, idx) => {
+    .map((u) => {
       const us = unitScores[u.id] || { solved: 0, attempted: 0 };
       const pct = us.attempted > 0 ? Math.round((us.solved / us.attempted) * 100) : 0;
       return `<div class="unit-bar-row">
         <div class="unit-bar-label"><span>${u.label}</span><span class="muted">${us.solved} solved (${pct}%)</span></div>
-        <div class="progress-track" style="height:6px;margin:0"><div class="progress-fill" style="width:${Math.max(4, Math.round(vals[idx] * 100))}%"></div></div>
+        <div class="progress-track" style="height:7px;margin:0"><div class="progress-fill ${pct >= 70 ? "green" : ""}" style="width:${Math.max(4, pct)}%"></div></div>
       </div>`;
     })
     .join("");
 }
 
-// ==================== INTERACTIVE NETWORK DIAGRAM ====================
-const TOPO_INFO = {
-  host: {
-    title: "Your Laptop (Models, Error Control & Transport)",
-    desc: "Covers Units I, II & V: OSI vs TCP/IP, Nyquist & Shannon, Hamming/CRC, TCP 3-way handshake, and congestion control.",
-    unit: "unit-5",
-  },
-  switch: {
-    title: "LAN Switch (Data-Link & MAC Sublayer)",
-    desc: "Covers Units II & III: Ethernet IEEE 802.3 frames, MAC forwarding, Pure/Slotted ALOHA & CSMA/CD.",
-    unit: "unit-3",
-  },
-  router: {
-    title: "Router (IPv4/IPv6, Subnetting & Routing)",
-    desc: "Covers Units III & IV: Classful/CIDR/VLSM subnetting, IPv4 headers, NAT/PAT, Distance Vector & Link State routing.",
-    unit: "unit-4",
-  },
-  server: {
-    title: "Web Server & Wi-Fi (Application & Wireless)",
-    desc: "Covers Unit VI: DNS queries, Email (SMTP/POP3/IMAP4), FTP, IEEE 802.11a/b/g/n & Bluetooth.",
-    unit: "unit-6",
-  },
-};
-let activeTopoUnit = "unit-5";
-document.querySelectorAll(".topo-node").forEach((node) => {
-  node.addEventListener("click", () => {
-    const key = node.dataset.topoNode;
-    const info = TOPO_INFO[key];
-    if (!info) return;
-    document.querySelectorAll(".topo-node").forEach((n) => n.classList.toggle("active", n === node));
-    document.getElementById("topo-title").textContent = info.title;
-    document.getElementById("topo-desc").textContent = info.desc;
-    activeTopoUnit = info.unit;
+// ==================== MEME BREAK & SOUNDBOARD ====================
+async function loadMemes() {
+  try {
+    const data = await api("/api/memes");
+    state.memes = data.memes || [];
+    state.memeIdx = 0;
+    renderCurrentMeme();
+    syncMemesUi();
+  } catch {
+    state.memes = [
+      { title: "\"Lab PC me net kyun nahi chal raha?\" — It's ALWAYS DNS.", url: "/assets/memes/always-dns.png", subreddit: "Networking Classics", ups: 1380 },
+    ];
+    renderCurrentMeme();
+    syncMemesUi();
+  }
+}
+
+let memeFilter = "all";
+
+function getFilteredMemes() {
+  if (!state.memes.length) return [];
+  if (memeFilter === "all") return state.memes;
+  const filtered = state.memes.filter((m) => m.kind === memeFilter);
+  return filtered.length ? filtered : state.memes;
+}
+
+function renderCurrentMeme() {
+  const pool = getFilteredMemes();
+  if (!pool.length) return;
+  const idx = ((state.memeIdx % pool.length) + pool.length) % pool.length;
+  const m = pool[idx];
+  const img = document.getElementById("home-meme-img");
+  const cap = document.getElementById("home-meme-caption");
+  const cnt = document.getElementById("meme-deck-counter");
+  if (img) img.src = m.url;
+  if (cap) {
+    cap.innerHTML = `${escHtml(m.title)} <div class="meme-meta">${escHtml(m.subreddit || "CN Memes")} • ▲ ${m.ups || 0}</div>`;
+  }
+  if (cnt) cnt.textContent = `${idx + 1} / ${pool.length}`;
+
+  // Update Hero Meme Spotlight too
+  const heroPool = state.memes.length ? state.memes : pool;
+  const hm = heroPool[(idx + 3) % heroPool.length] || m;
+  const hImg = document.getElementById("hero-meme-img");
+  const hCap = document.getElementById("hero-meme-caption");
+  const hTag = document.getElementById("hero-meme-tag");
+  if (hImg) hImg.src = hm.url;
+  if (hCap) hCap.textContent = hm.title;
+  if (hTag) hTag.textContent = `😂 ${hm.subreddit || "CN Memes"}`;
+}
+
+document.querySelectorAll(".meme-filter-pill").forEach((pill) => {
+  pill.addEventListener("click", () => {
+    playTone("pop");
+    memeFilter = pill.dataset.memeFilter || "all";
+    document.querySelectorAll(".meme-filter-pill").forEach((b) => b.classList.toggle("active", b === pill));
+    state.memeIdx = 0;
+    renderCurrentMeme();
   });
 });
-document.getElementById("topo-practice-btn").addEventListener("click", () => {
-  document.querySelectorAll("#gen-units input").forEach((cb) => (cb.checked = cb.value === activeTopoUnit));
+
+document.getElementById("next-meme-btn").addEventListener("click", () => {
+  playTone("pop");
+  state.memeIdx += 1;
+  renderCurrentMeme();
+});
+document.getElementById("prev-meme-btn")?.addEventListener("click", () => {
+  playTone("pop");
+  state.memeIdx -= 1;
+  renderCurrentMeme();
+});
+document.getElementById("hero-meme-next")?.addEventListener("click", () => {
+  playTone("pop");
+  state.memeIdx += 1;
+  renderCurrentMeme();
+});
+
+document.querySelectorAll(".sfx-pill").forEach((btn) => {
+  btn.addEventListener("click", () => playTone(btn.dataset.sfx));
+});
+
+// ==================== HERO & QUICK LAUNCH ====================
+document.getElementById("hero-start-practice").addEventListener("click", () => {
+  playTone("pop");
+  document.getElementById("gen-difficulty").value = "easy";
+  switchTab("generator");
+});
+document.getElementById("hero-start-battle").addEventListener("click", () => {
+  playTone("pop");
+  const diffEl = document.getElementById("bat-difficulty");
+  if (diffEl) diffEl.value = "easy";
+  switchTab("battles");
+});
+document.getElementById("hero-start-formula")?.addEventListener("click", () => {
+  playTone("pop");
+  document.getElementById("gen-mode").value = "formula";
+  document.getElementById("gen-difficulty").value = "easy";
   switchTab("generator");
   startGeneratedSet(false);
 });
-
-// ==================== DASHBOARD QUICK LAUNCH & FLASH QUESTION ====================
+document.querySelectorAll(".unit-launch-tile").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const unit = btn.dataset.quickUnit;
+    playTone("pop");
+    document.querySelectorAll("#gen-units input[type=checkbox]").forEach((cb) => {
+      cb.checked = cb.value === unit;
+    });
+    document.getElementById("gen-mode").value = unit === "practicals" ? "cli" : "lpu-exam";
+    document.getElementById("gen-difficulty").value = "easy";
+    document.getElementById("gen-count").value = "10";
+    switchTab("generator");
+    startGeneratedSet(false);
+  });
+});
 document.getElementById("ql-theory").addEventListener("click", () => {
   document.getElementById("gen-mode").value = "theory";
   switchTab("generator");
@@ -586,10 +838,13 @@ document.getElementById("ql-lpu").addEventListener("click", () => {
   startGeneratedSet(false);
 });
 document.getElementById("ql-battle").addEventListener("click", () => {
+  const diffEl = document.getElementById("bat-difficulty");
+  if (diffEl) diffEl.value = "easy";
   switchTab("battles");
   runRankedMatchmake();
 });
 
+// Quick Warm-Up Widget
 async function loadFlashQuestion() {
   const box = document.getElementById("dash-flash-content");
   try {
@@ -606,7 +861,7 @@ async function loadFlashQuestion() {
     state.flashIdx = 0;
     renderFlashQuestion();
   } catch {
-    box.textContent = "Could not load flash question.";
+    box.textContent = "Could not load warm-up question.";
   }
 }
 
@@ -618,16 +873,30 @@ function renderFlashQuestion() {
     state.flashIdx++;
     if (state.flashIdx < state.flashSet.questions.length) return renderFlashQuestion();
   }
+  const warmUpMeme = getInlineQuestionMeme(q);
   box.innerHTML = `
-    <div style="font-size:0.78rem;color:var(--muted);margin-bottom:4px">${escHtml(q.unit.toUpperCase())} • ${escHtml(q.topic)}</div>
-    <p style="margin:0 0 10px;font-weight:600;font-size:0.95rem">${escHtml(q.prompt)}</p>
+    <div class="q-meta">
+      <div class="q-meta-tags">
+        <span class="q-tag">${escHtml(q.unit.toUpperCase())}</span>
+        <span class="q-tag">${escHtml(q.topic)}</span>
+      </div>
+      <button type="button" class="report-q-btn flash-report-btn">🚩 Report</button>
+    </div>
+    <p style="margin:0 0 10px;font-weight:600;font-size:0.98rem">${escHtml(q.prompt)}</p>
     <div class="options-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">
       ${(q.options || [])
-        .map((opt) => `<button class="option-btn flash-opt" data-opt="${escHtml(opt)}">${escHtml(opt)}</button>`)
+        .map((opt, idx) => `<button class="option-btn flash-opt" data-opt="${escHtml(opt)}"><span class="opt-key">${OPT_KEYS[idx] || idx + 1}</span><span>${escHtml(opt)}</span></button>`)
         .join("")}
     </div>
+    ${warmUpMeme ? `<div style="margin-top:12px">${renderMemeSideCard(warmUpMeme)}</div>` : ""}
     <div id="dash-flash-fb" class="hidden"></div>
   `;
+  box.querySelector(".flash-report-btn")?.addEventListener("click", () => openFeedbackModal(q));
+  box.querySelector(".inline-meme-hide-btn")?.addEventListener("click", () => {
+    state.memesEnabled = false;
+    localStorage.setItem("cse306_memes", "off");
+    syncMemesUi();
+  });
 
   box.querySelectorAll(".flash-opt").forEach((btn) => {
     btn.addEventListener("click", async () => {
@@ -645,11 +914,25 @@ function renderFlashQuestion() {
             recordScore: true,
           }),
         });
-        playTone(res.correct ? "ok" : "bad");
+        if (res.correct) {
+          state.sessionStreak += 1;
+          playTone(state.sessionStreak >= 3 ? "streak" : "ok");
+          if (state.sessionStreak >= 3) launchConfetti();
+        } else {
+          state.sessionStreak = 0;
+          playTone("bad");
+        }
         btn.classList.add(res.correct ? "correct" : "wrong");
         const fb = document.getElementById("dash-flash-fb");
         fb.className = `feedback-box ${res.correct ? "ok" : "bad"}`;
-        fb.innerHTML = `<strong>${res.correct ? `+${res.pointsAwarded} pts!` : `Answer: ${escHtml(res.correctAnswer)}`}</strong> — ${escHtml(res.explanation)}`;
+        fb.innerHTML = `
+          <div class="reaction-row">
+            ${state.memesEnabled ? `<img src="${pickReactionMeme(res.correct, q)}" alt="Reaction meme" class="reaction-meme" />` : ""}
+            <div style="flex:1">
+              <strong>${res.correct ? (state.memesEnabled ? `Nice! +${res.pointsAwarded} pts` : `Correct (+${res.pointsAwarded} pts)`) : (state.memesEnabled ? `Oof! Answer: ${escHtml(res.correctAnswer)}` : `Incorrect — Answer: ${escHtml(res.correctAnswer)}`)}</strong>
+              <p style="margin:6px 0 0">${escHtml(res.explanation)}</p>
+            </div>
+          </div>`;
       } catch (err) {
         alert(err.message);
       }
@@ -658,6 +941,7 @@ function renderFlashQuestion() {
 }
 
 document.getElementById("dash-flash-next").addEventListener("click", () => {
+  playTone("pop");
   if (state.flashSet && state.flashIdx + 1 < state.flashSet.questions.length) {
     state.flashIdx++;
     renderFlashQuestion();
@@ -686,19 +970,19 @@ function renderOpenBattles() {
             <div class="lobby-actions">
               ${
                 isMember
-                  ? `<button class="btn-soft-sm reenter-lobby-btn" data-room="${escHtml(b.roomCode)}">Open</button>`
-                  : `<button class="btn-soft-sm join-lobby-btn" data-room="${escHtml(b.roomCode)}">Join</button>`
+                  ? `<button class="btn-chip reenter-lobby-btn" data-room="${escHtml(b.roomCode)}">Open</button>`
+                  : `<button class="btn-chip join-lobby-btn" data-room="${escHtml(b.roomCode)}">Join</button>`
               }
               ${
                 canCancel
-                  ? `<button class="btn-danger-sm cancel-lobby-btn" data-room="${escHtml(b.roomCode)}">${isHost ? "Cancel" : "Leave"}</button>`
+                  ? `<button class="btn-danger cancel-lobby-btn" style="padding:5px 10px;min-height:auto;font-size:0.75rem" data-room="${escHtml(b.roomCode)}">${isHost ? "Cancel" : "Leave"}</button>`
                   : ""
               }
             </div>
           </div>`;
         })
         .join("")
-    : `<p class="muted">No open battles right now. Start a Ranked Quick Match or Create Room!</p>`;
+    : `<p class="muted">No open rooms right now. Click Find 1v1 Match or Create Room!</p>`;
 
   document.getElementById("dash-open-battles").innerHTML = html;
   document.getElementById("battle-lobbies-list").innerHTML = html;
@@ -724,13 +1008,11 @@ async function cancelBattleRoom(roomCode) {
       method: "POST",
       body: JSON.stringify({ roomCode, playerName: state.playerName }),
     });
+    playTone("pop");
     if (state.battle && state.battle.roomCode === roomCode) {
       state.battle = res.battle || null;
-      if (!state.battle) {
-        document.getElementById("battle-stage").classList.add("hidden");
-      } else {
-        renderBattleStage();
-      }
+      if (!state.battle) document.getElementById("battle-stage").classList.add("hidden");
+      else renderBattleStage();
     }
   } catch (err) {
     alert(err.message);
@@ -740,13 +1022,16 @@ async function cancelBattleRoom(roomCode) {
 async function runRankedMatchmake() {
   try {
     const mode = document.getElementById("bat-mode").value;
+    const difficulty = document.getElementById("bat-difficulty")?.value || "easy";
     const count = Number(document.getElementById("bat-count").value);
     const res = await api("/api/battles/matchmake", {
       method: "POST",
-      body: JSON.stringify({ playerName: state.playerName, mode, count }),
+      body: JSON.stringify({ playerName: state.playerName, mode, difficulty, count }),
     });
+    if (res.battle.status === "active") playTone("versus");
+    else playTone("pop");
     enterBattleRoom(res.battle);
-    sendPresence(`In Ranked Battle ${res.battle.roomCode}`);
+    sendPresence(`In 1v1 Room ${res.battle.roomCode}`);
   } catch (err) {
     alert(err.message);
   }
@@ -757,12 +1042,14 @@ document.getElementById("bat-matchmake-btn").addEventListener("click", runRanked
 document.getElementById("bat-create-btn").addEventListener("click", async () => {
   try {
     const mode = document.getElementById("bat-mode").value;
+    const difficulty = document.getElementById("bat-difficulty")?.value || "easy";
     const count = Number(document.getElementById("bat-count").value);
     const maxPlayers = Number(document.getElementById("bat-max-players").value);
     const res = await api("/api/battles/create", {
       method: "POST",
-      body: JSON.stringify({ playerName: state.playerName, mode, count, maxPlayers, isRanked: true }),
+      body: JSON.stringify({ playerName: state.playerName, mode, difficulty, count, maxPlayers, isRanked: true }),
     });
+    playTone("pop");
     enterBattleRoom(res.battle);
   } catch (err) {
     alert(err.message);
@@ -775,6 +1062,7 @@ async function joinBattleByCode(code) {
       method: "POST",
       body: JSON.stringify({ roomCode: code, playerName: state.playerName }),
     });
+    playTone("versus");
     switchTab("battles");
     enterBattleRoom(res.battle);
   } catch (err) {
@@ -802,12 +1090,18 @@ document.getElementById("bat-start-btn").addEventListener("click", async () => {
       method: "POST",
       body: JSON.stringify({ roomCode: state.battle.roomCode, playerName: state.playerName }),
     });
+    playTone("versus");
     state.battle = res.battle;
     state.battleQStartedAt = Date.now();
     renderBattleStage();
   } catch (err) {
     alert(err.message);
   }
+});
+
+document.getElementById("bat-cancel-btn").addEventListener("click", async () => {
+  if (!state.battle) return;
+  await cancelBattleRoom(state.battle.roomCode);
 });
 
 document.getElementById("bat-finish-btn").addEventListener("click", async () => {
@@ -818,11 +1112,6 @@ document.getElementById("bat-finish-btn").addEventListener("click", async () => 
   });
   state.battle = res.battle;
   renderBattleStage();
-});
-
-document.getElementById("bat-cancel-btn").addEventListener("click", async () => {
-  if (!state.battle) return;
-  await cancelBattleRoom(state.battle.roomCode);
 });
 
 function enterBattleRoom(battle) {
@@ -843,27 +1132,27 @@ function enterBattleRoom(battle) {
 function renderBattleStage() {
   const b = state.battle;
   if (!b) return;
-  document.getElementById("bat-room-badge").textContent = `ROOM: ${b.roomCode}`;
+  document.getElementById("bat-room-badge").textContent = `Room: ${b.roomCode}`;
   document.getElementById("bat-status-tag").textContent = b.status.toUpperCase();
 
-  const isHost = b.hostKey === state.playerName.trim().toLowerCase();
-  const isMember = b.participants.some((p) => p.nameKey === state.playerName.trim().toLowerCase());
+  const myKey = state.playerName.trim().toLowerCase();
+  const isHost = b.hostKey === myKey;
+  const isMember = b.participants.some((p) => p.nameKey === myKey);
   document.getElementById("bat-start-btn").classList.toggle("hidden", !(b.status === "waiting" && isHost && b.participants.length >= 2));
   const cancelBtn = document.getElementById("bat-cancel-btn");
   cancelBtn.classList.toggle("hidden", !(b.status === "waiting" && isMember));
   cancelBtn.textContent = isHost ? "Cancel Room" : "Leave Room";
   document.getElementById("bat-finish-btn").classList.toggle("hidden", b.status !== "active");
 
-  // Clash Bars
   const totalQ = b.totalQuestions || (b.questions ? b.questions.length : 8);
   document.getElementById("clash-bars").innerHTML = b.participants
     .map((p) => {
-      const isMe = p.nameKey === state.playerName.trim().toLowerCase();
+      const isMe = p.nameKey === myKey;
       const prog = Math.round((p.answeredCount / Math.max(1, totalQ)) * 100);
       return `<div class="clash-player-card ${isMe ? "me" : ""}">
         <div class="clash-player-top">
           <strong>${p.tier?.badge || "🌱"} ${escHtml(p.name)} ${isMe ? "(You)" : ""}</strong>
-          <span style="font-family:var(--mono);color:var(--blue);font-weight:700">${p.score} pts</span>
+          <span style="font-family:var(--mono);color:var(--primary);font-weight:700">${p.score} pts</span>
         </div>
         <div class="progress-track" style="height:7px;margin:0 0 4px">
           <div class="progress-fill ${isMe ? "" : "green"}" style="width:${prog}%"></div>
@@ -879,10 +1168,10 @@ function renderBattleStage() {
   if (b.status === "waiting") {
     resArea.classList.add("hidden");
     qArea.innerHTML = `
-      <div style="text-align:center;padding:20px">
+      <div style="text-align:center;padding:18px">
         <h3>Waiting for another player to join room <code>${escHtml(b.roomCode)}</code>...</h3>
-        <p class="muted">Match Level: ${b.targetTier?.badge || "🌱"} ~${b.targetElo} Rating • Mode: ${escHtml(b.params?.mode || "lpu-exam")} • ${totalQ} Questions</p>
-        <p class="muted">Share room code <strong>${escHtml(b.roomCode)}</strong> — the 1v1 starts automatically when a second player joins.</p>
+        <p class="muted">Match Level: ${b.targetTier?.badge || "🌱"} ~${b.targetElo} Rating • Difficulty: ${escHtml((b.params?.difficulty || "easy").toUpperCase())} • Mode: ${escHtml(b.params?.mode || "lpu-exam")} • ${totalQ} Questions</p>
+        <p class="muted">Share room code <strong>${escHtml(b.roomCode)}</strong> — the 1v1 starts automatically when the 2nd player joins.</p>
       </div>
     `;
     return;
@@ -892,20 +1181,28 @@ function renderBattleStage() {
     qArea.innerHTML = "";
     resArea.classList.remove("hidden");
     const winner = b.participants[0];
+    const iWon = winner && winner.nameKey === myKey;
+    if (iWon) {
+      playTone("win");
+      launchConfetti();
+    }
     resArea.innerHTML = `
-      <div class="feedback-box ok">
-        <h3>🏆 Match Complete! Winner: ${escHtml(winner?.name || "—")} (${winner?.score || 0} pts)</h3>
-        <div style="margin-top:10px">
-          ${b.participants
-            .map((p, idx) => {
-              const delta = p.eloAfter != null ? p.eloAfter - p.eloBefore : 0;
-              const deltaStr = delta >= 0 ? `+${delta}` : `${delta}`;
-              return `<div class="mini-row">
-                <span><strong>#${idx + 1}</strong> ${escHtml(p.name)} (${p.correctCount}/${totalQ} correct)</span>
-                <span><strong>${p.score} pts</strong> • Rating ${p.eloBefore} → <strong>${p.eloAfter ?? p.eloBefore}</strong> (${deltaStr})</span>
-              </div>`;
-            })
-            .join("")}
+      <div class="feedback-box ${iWon ? "ok" : "bad"}">
+        <div class="reaction-row">
+          ${state.memesEnabled ? `<img src="${iWon ? "/assets/memes/paisa-hi-paisa.jpg" : "/assets/memes/control-uday.jpg"}" alt="Result meme" class="reaction-meme" />` : ""}
+          <div style="flex:1">
+            <h3 style="margin:0 0 6px">🏆 Match Complete! Winner: ${escHtml(winner?.name || "—")} (${winner?.score || 0} pts)</h3>
+            ${b.participants
+              .map((p, idx) => {
+                const delta = p.eloAfter != null ? p.eloAfter - p.eloBefore : 0;
+                const deltaStr = delta >= 0 ? `+${delta}` : `${delta}`;
+                return `<div class="mini-row" style="margin-top:6px">
+                  <span><strong>#${idx + 1}</strong> ${escHtml(p.name)} (${p.correctCount}/${totalQ} correct)</span>
+                  <span><strong>${p.score} pts</strong> • Rating ${p.eloBefore} → <strong>${p.eloAfter ?? p.eloBefore}</strong> (${deltaStr})</span>
+                </div>`;
+              })
+              .join("")}
+          </div>
         </div>
       </div>
     `;
@@ -917,49 +1214,69 @@ function renderBattleStage() {
   if (state.battleIdx >= qs.length) {
     qArea.innerHTML = `<div style="text-align:center;padding:18px">
       <h3>You finished all ${qs.length} questions!</h3>
-      <p class="muted">Waiting for other player(s) to complete, or click "End &amp; Score Match" if someone disconnected.</p>
+      <p class="muted">Waiting for your opponent to finish, or click "End &amp; Score Match" if someone left.</p>
     </div>`;
     return;
   }
 
   const q = qs[state.battleIdx];
   const answeredObj = state.battleAnswers[q.id];
+  const batMeme = getInlineQuestionMeme(q);
   qArea.innerHTML = `
-    <div class="q-meta">
-      <span class="q-tag">Q ${state.battleIdx + 1} / ${qs.length}</span>
-      <span class="q-tag">${escHtml(q.unit.toUpperCase())}</span>
-      <span class="q-tag">${escHtml(q.topic)}</span>
+    <div class="quiz-stage-split ${batMeme ? "" : "no-meme"}">
+      <div>
+        <div class="q-meta">
+          <div class="q-meta-tags">
+            <span class="q-tag">Q ${state.battleIdx + 1} / ${qs.length}</span>
+            <span class="q-tag">${escHtml(q.unit.toUpperCase())}</span>
+            <span class="q-tag">${escHtml(q.topic)}</span>
+          </div>
+          <button type="button" class="report-q-btn bat-report-btn">🚩 Report</button>
+        </div>
+        <p class="q-prompt">${escHtml(q.prompt)}</p>
+        ${
+          q.options
+            ? `<div class="options-grid">
+                ${q.options
+                  .map((opt, idx) => {
+                    let cls = "option-btn bat-opt";
+                    if (answeredObj) {
+                      if (opt === answeredObj.correctAnswer) cls += " correct";
+                      else if (opt === answeredObj.userAnswer && !answeredObj.correct) cls += " wrong";
+                    }
+                    return `<button class="${cls}" data-opt="${escHtml(opt)}" ${answeredObj ? "disabled" : ""}><span class="opt-key">${OPT_KEYS[idx] || idx + 1}</span><span>${escHtml(opt)}</span></button>`;
+                  })
+                  .join("")}
+              </div>`
+            : `<div class="inline-group">
+                <input type="text" id="bat-text-in" class="input" placeholder="Enter exact answer..." ${answeredObj ? "disabled" : ""} />
+                <button class="btn-primary" id="bat-text-submit" ${answeredObj ? "disabled" : ""}>Lock In</button>
+              </div>`
+        }
+        ${
+          answeredObj
+            ? `<div class="feedback-box ${answeredObj.correct ? "ok" : "bad"}">
+                <div class="reaction-row">
+                  ${state.memesEnabled ? `<img src="${pickReactionMeme(answeredObj.correct, q)}" alt="Reaction meme" class="reaction-meme" />` : ""}
+                  <div style="flex:1">
+                    <strong>${answeredObj.correct ? `✅ +${answeredObj.pointsEarned} battle pts!` : `❌ Answer: ${escHtml(answeredObj.correctAnswer)}`}</strong>
+                    <p style="margin:6px 0 0">${escHtml(answeredObj.explanation)}</p>
+                    <button class="btn-primary" id="bat-next-q" style="margin-top:10px">Next Question →</button>
+                  </div>
+                </div>
+              </div>`
+            : ""
+        }
+      </div>
+      ${renderMemeSideCard(batMeme)}
     </div>
-    <p class="q-prompt">${escHtml(q.prompt)}</p>
-    ${
-      q.options
-        ? `<div class="options-grid">
-            ${q.options
-              .map((opt) => {
-                let cls = "option-btn bat-opt";
-                if (answeredObj) {
-                  if (opt === answeredObj.correctAnswer) cls += " correct";
-                  else if (opt === answeredObj.userAnswer && !answeredObj.correct) cls += " wrong";
-                }
-                return `<button class="${cls}" data-opt="${escHtml(opt)}" ${answeredObj ? "disabled" : ""}>${escHtml(opt)}</button>`;
-              })
-              .join("")}
-          </div>`
-        : `<div class="inline-group">
-            <input type="text" id="bat-text-in" class="input" placeholder="Enter exact answer..." ${answeredObj ? "disabled" : ""} />
-            <button class="btn-primary" id="bat-text-submit" ${answeredObj ? "disabled" : ""}>Lock In</button>
-          </div>`
-    }
-    ${
-      answeredObj
-        ? `<div class="feedback-box ${answeredObj.correct ? "ok" : "bad"}">
-            <strong>${answeredObj.correct ? `✅ +${answeredObj.pointsEarned} battle pts!` : `❌ Answer: ${escHtml(answeredObj.correctAnswer)}`}</strong>
-            <p style="margin:6px 0 0">${escHtml(answeredObj.explanation)}</p>
-            <button class="btn-primary" id="bat-next-q" style="margin-top:8px">Next Question →</button>
-          </div>`
-        : ""
-    }
   `;
+  qArea.querySelector(".bat-report-btn")?.addEventListener("click", () => openFeedbackModal(q));
+  qArea.querySelector(".inline-meme-hide-btn")?.addEventListener("click", () => {
+    state.memesEnabled = false;
+    localStorage.setItem("cse306_memes", "off");
+    syncMemesUi();
+  });
 
   async function lockBattleAnswer(ans) {
     const elapsedMs = Date.now() - state.battleQStartedAt;
@@ -1003,12 +1320,13 @@ function renderBattleStage() {
   }
 }
 
-// ==================== QUESTION SET GENERATOR & PRACTICE ARENA ====================
+// ==================== PRACTICE & QUESTION SET GENERATOR ====================
 function getSelectedGenUnits() {
   return Array.from(document.querySelectorAll("#gen-units input:checked")).map((i) => i.value);
 }
 
 document.getElementById("toggle-formula-sheet-btn").addEventListener("click", () => {
+  playTone("pop");
   document.getElementById("formula-sheet-card").classList.toggle("hidden");
 });
 
@@ -1065,7 +1383,7 @@ async function startGeneratedSet(loadExisting = false) {
 
   document.getElementById("quiz-arena").classList.remove("hidden");
   document.getElementById("quiz-summary").classList.add("hidden");
-  document.getElementById("active-seed-badge").textContent = `SET: ${data.seed}`;
+  document.getElementById("active-seed-badge").textContent = `Code: ${data.seed}`;
   sendPresence(`Practicing ${mode} (${data.seed})`);
 
   state.timerInterval = setInterval(() => {
@@ -1080,7 +1398,7 @@ async function startGeneratedSet(loadExisting = false) {
 document.getElementById("generate-btn").addEventListener("click", () => startGeneratedSet(false));
 document.getElementById("load-seed-btn").addEventListener("click", () => {
   const seed = document.getElementById("gen-seed").value.trim();
-  if (!seed) return alert("Enter a Set Code (e.g. CN-4F8A12).");
+  if (!seed) return alert("Enter a Quiz Code (e.g. CN-4F8A12).");
   startGeneratedSet(true);
 });
 
@@ -1088,7 +1406,7 @@ document.getElementById("copy-seed-btn").addEventListener("click", () => {
   if (!state.quiz) return;
   navigator.clipboard?.writeText(state.quiz.seed);
   document.getElementById("copy-seed-btn").textContent = "Copied!";
-  setTimeout(() => (document.getElementById("copy-seed-btn").textContent = "Copy Code"), 1500);
+  setTimeout(() => (document.getElementById("copy-seed-btn").textContent = "Copy"), 1500);
 });
 
 function renderActiveQuestion() {
@@ -1099,7 +1417,7 @@ function renderActiveQuestion() {
 
   document.getElementById("quiz-progress-text").textContent = `Question ${quiz.idx + 1} of ${total}`;
   document.getElementById("quiz-progress-bar").style.width = `${((quiz.idx + 1) / total) * 100}%`;
-  document.getElementById("quiz-session-score").textContent = `Session: ${quiz.sessionScore} pts`;
+  document.getElementById("quiz-session-score").textContent = `${quiz.sessionScore} pts`;
 
   const fb = quiz.feedback[q.id];
   const userAns = quiz.answers[q.id] || "";
@@ -1114,14 +1432,14 @@ function renderActiveQuestion() {
   if (q.options && q.options.length) {
     answerUi = `<div class="options-grid">
       ${q.options
-        .map((opt) => {
+        .map((opt, idx) => {
           let cls = "option-btn";
           if (userAns === opt) cls += " selected";
           if (fb) {
             if (opt === fb.correctAnswer) cls += " correct";
             else if (userAns === opt && !fb.correct) cls += " wrong";
           }
-          return `<button type="button" class="${cls}" data-opt="${escHtml(opt)}" ${fb || quiz.submitted ? "disabled" : ""}>${escHtml(opt)}</button>`;
+          return `<button type="button" class="${cls}" data-opt="${escHtml(opt)}" ${fb || quiz.submitted ? "disabled" : ""}><span class="opt-key">${OPT_KEYS[idx] || idx + 1}</span><span>${escHtml(opt)}</span></button>`;
         })
         .join("")}
     </div>`;
@@ -1131,28 +1449,49 @@ function renderActiveQuestion() {
     </div>`;
   }
 
+  const inlineMeme = getInlineQuestionMeme(q);
   const hintHtml = quiz.showHint[q.id] && q.hint ? `<div class="hint-box">💡 <strong>Hint:</strong> ${escHtml(q.hint)}</div>` : "";
   const fbHtml = fb
     ? `<div class="feedback-box ${fb.correct ? "ok" : "bad"}">
-        <strong>${fb.correct ? `✅ Correct! (+${fb.pointsAwarded} pts)` : `❌ Incorrect — Answer: ${escHtml(fb.correctAnswer)}`}</strong>
-        <p style="margin:6px 0 0">${escHtml(fb.explanation)}</p>
+        <div class="reaction-row">
+          ${state.memesEnabled ? `<img src="${pickReactionMeme(fb.correct, q)}" alt="Reaction meme" class="reaction-meme" />` : ""}
+          <div style="flex:1">
+            <strong>${fb.correct ? `✅ Correct! (+${fb.pointsAwarded} pts)` : `❌ Answer: ${escHtml(fb.correctAnswer)}`}</strong>
+            <p style="margin:6px 0 0">${escHtml(fb.explanation)}</p>
+          </div>
+        </div>
       </div>`
     : "";
 
-  document.getElementById("quiz-question-card").innerHTML = `
-    <div class="q-meta">
-      <span class="q-tag">${escHtml((q.category || "mixed").toUpperCase())}</span>
-      <span class="q-tag">${escHtml(q.unit.toUpperCase())}</span>
-      <span class="q-tag">${escHtml(q.topic)}</span>
-      <span class="q-tag">${escHtml(q.difficulty)} • ${q.points} pts</span>
+  const qCard = document.getElementById("quiz-question-card");
+  qCard.innerHTML = `
+    <div class="quiz-stage-split ${inlineMeme ? "" : "no-meme"}">
+      <div>
+        <div class="q-meta">
+          <div class="q-meta-tags">
+            <span class="q-tag">${escHtml((q.category || "mixed").toUpperCase())}</span>
+            <span class="q-tag">${escHtml(q.unit.toUpperCase())}</span>
+            <span class="q-tag">${escHtml(q.topic)}</span>
+            <span class="q-tag">${escHtml(q.difficulty)} • ${q.points} pts</span>
+          </div>
+          <button type="button" class="report-q-btn quiz-report-btn">🚩 Report Question</button>
+        </div>
+        <p class="q-prompt">${escHtml(q.prompt)}</p>
+        ${answerUi}
+        ${hintHtml}
+        ${fbHtml}
+      </div>
+      ${renderMemeSideCard(inlineMeme)}
     </div>
-    <p class="q-prompt">${escHtml(q.prompt)}</p>
-    ${answerUi}
-    ${hintHtml}
-    ${fbHtml}
   `;
 
-  document.querySelectorAll(".option-btn").forEach((btn) => {
+  qCard.querySelector(".quiz-report-btn")?.addEventListener("click", () => openFeedbackModal(q));
+  qCard.querySelector(".inline-meme-hide-btn")?.addEventListener("click", () => {
+    state.memesEnabled = false;
+    localStorage.setItem("cse306_memes", "off");
+    syncMemesUi();
+  });
+  qCard.querySelectorAll(".option-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       quiz.answers[q.id] = btn.dataset.opt;
       renderActiveQuestion();
@@ -1186,6 +1525,7 @@ document.getElementById("next-q-btn").addEventListener("click", () => {
 });
 document.getElementById("hint-btn").addEventListener("click", () => {
   if (!state.quiz) return;
+  playTone("pop");
   state.quiz.showHint[state.quiz.questions[state.quiz.idx].id] = true;
   renderActiveQuestion();
 });
@@ -1209,7 +1549,14 @@ async function checkCurrentQuestion() {
         recordScore: true,
       }),
     });
-    playTone(res.correct ? "ok" : "bad");
+    if (res.correct) {
+      state.sessionStreak += 1;
+      playTone(state.sessionStreak >= 3 ? "streak" : "ok");
+      if (state.sessionStreak >= 3) launchConfetti();
+    } else {
+      state.sessionStreak = 0;
+      playTone("bad");
+    }
     quiz.feedback[q.id] = res;
     quiz.sessionScore += res.pointsAwarded || 0;
     renderActiveQuestion();
@@ -1248,21 +1595,32 @@ document.getElementById("submit-exam-btn").addEventListener("click", async () =>
     }
     renderActiveQuestion();
     const pct = res.totalCount ? Math.round((res.correctCount / res.totalCount) * 100) : 0;
-    playTone(pct >= 60 ? "ok" : "bad");
+    if (pct >= 70) {
+      playTone("win");
+      launchConfetti();
+    } else {
+      playTone("bad");
+    }
     const sumEl = document.getElementById("quiz-summary");
     sumEl.classList.remove("hidden");
     sumEl.innerHTML = `<div class="feedback-box ${pct >= 60 ? "ok" : "bad"}" style="margin-top:16px">
-      <h3>Set ${escHtml(res.seed)} Completed — ${res.correctCount}/${res.totalCount} (${pct}%)</h3>
-      <p>Score: <strong>${res.score}/${res.maxScore}</strong> + Completion Bonus <strong>+${res.completionBonus} pts</strong> • Time: ${fmtTime(res.elapsedMs)}</p>
+      <div class="reaction-row">
+        ${state.memesEnabled ? `<img src="${pct >= 70 ? "/assets/memes/ye-badhiya.jpg" : pct >= 40 ? "/assets/memes/yeh-bhi-theek.jpg" : "/assets/memes/khatam-tata.jpg"}" alt="Quiz summary meme" class="reaction-meme" />` : ""}
+        <div style="flex:1">
+          <h3 style="margin:0 0 6px">Set ${escHtml(res.seed)} Done — ${res.correctCount}/${res.totalCount} (${pct}%)</h3>
+          <p style="margin:0">Score: <strong>${res.score}/${res.maxScore}</strong> + Bonus <strong>+${res.completionBonus} pts</strong> • Time: ${fmtTime(res.elapsedMs)}</p>
+        </div>
+      </div>
     </div>`;
   } catch (err) {
     alert(err.message);
   }
 });
 
-// ==================== SYLLABUS, TEXTBOOK BANK & FLASHCARDS ====================
+// ==================== SYLLABUS, BOOK & FLASHCARDS ====================
 document.querySelectorAll(".subtab-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
+    playTone("pop");
     document.querySelectorAll(".subtab-btn").forEach((b) => b.classList.toggle("active", b === btn));
     document.getElementById("subtab-syl-tracker").classList.toggle("hidden", btn.dataset.subtab !== "syl-tracker");
     document.getElementById("subtab-tb-questions").classList.toggle("hidden", btn.dataset.subtab !== "tb-questions");
@@ -1298,7 +1656,7 @@ function renderSyllabusUnits() {
     const chSummaries = state.chapters.filter((c) => u.chapters.includes(c.chapter));
     const sectionsHtml = u.sections
       .map(
-        (sec) => `<h4 style="margin:10px 0 4px;color:var(--blue)">${escHtml(sec.name)}</h4>
+        (sec) => `<h4 style="margin:10px 0 4px;color:var(--primary)">${escHtml(sec.name)}</h4>
       ${sec.topics
         .map((topic, idx) => {
           const key = `${u.id}:${sec.name}:${idx}`;
@@ -1320,13 +1678,13 @@ function renderSyllabusUnits() {
       )
       .join("");
 
-    return `<div class="bento-card">
-      <div class="card-header">
+    return `<div class="panel-card">
+      <div class="panel-head">
         <div>
           <h3>${escHtml(u.number)}: ${escHtml(u.title)}</h3>
           <span class="q-tag">${escHtml(u.co.join(", "))} • Chapters ${u.chapters.join(", ")}</span>
         </div>
-        <button class="btn-secondary practice-unit-btn" data-practice-unit="${escHtml(u.id)}">Practice</button>
+        <button class="btn-outline practice-unit-btn" data-practice-unit="${escHtml(u.id)}">Practice</button>
       </div>
       ${sectionsHtml}
       ${summariesHtml}
@@ -1336,7 +1694,7 @@ function renderSyllabusUnits() {
   const labsHtml = state.syllabus.practicals
     .map(
       (lab) => `<div style="margin-bottom:10px">
-      <strong style="color:var(--blue)">${escHtml(lab.title)}</strong>
+      <strong style="color:var(--primary)">${escHtml(lab.title)}</strong>
       ${lab.topics
         .map((t, i) => {
           const key = `lab:${lab.id}:${i}`;
@@ -1350,16 +1708,16 @@ function renderSyllabusUnits() {
     )
     .join("");
 
-  unitCards.push(`<div class="bento-card">
-    <div class="card-header">
-      <div><h3>Practicals &amp; Packet Tracer Experiments</h3><span class="q-tag">CLI, Routing, Servers &amp; IPv6</span></div>
-      <button class="btn-secondary" id="open-cli-lab-btn">CLI Lab</button>
+  unitCards.push(`<div class="panel-card">
+    <div class="panel-head">
+      <div><h3>Practicals &amp; Packet Tracer</h3><span class="q-tag">CLI, Routing, Servers &amp; IPv6</span></div>
+      <button class="btn-outline" id="open-cli-lab-btn">CLI Lab</button>
     </div>
     ${labsHtml}
   </div>`);
 
   container.innerHTML = unitCards.join("");
-  document.getElementById("syllabus-progress-label").textContent = `${masteredCount} / ${totalTopics} topics mastered`;
+  document.getElementById("syllabus-progress-label").textContent = `${masteredCount} / ${totalTopics} topics checked`;
   document.getElementById("syllabus-progress-bar").style.width = `${totalTopics ? (masteredCount / totalTopics) * 100 : 0}%`;
 
   container.querySelectorAll("input[data-topic-key]").forEach((cb) => {
@@ -1457,8 +1815,14 @@ function renderFlashcard(showDef = false) {
   document.getElementById("fc-def").classList.toggle("hidden", !showDef);
 }
 
-document.getElementById("flashcard-box").addEventListener("click", () => document.getElementById("fc-def").classList.toggle("hidden"));
-document.getElementById("fc-flip").addEventListener("click", () => document.getElementById("fc-def").classList.toggle("hidden"));
+document.getElementById("flashcard-box").addEventListener("click", () => {
+  playTone("pop");
+  document.getElementById("fc-def").classList.toggle("hidden");
+});
+document.getElementById("fc-flip").addEventListener("click", () => {
+  playTone("pop");
+  document.getElementById("fc-def").classList.toggle("hidden");
+});
 document.getElementById("fc-prev").addEventListener("click", () => {
   if (!state.fcItems.length) return;
   state.fcIndex = (state.fcIndex - 1 + state.fcItems.length) % state.fcItems.length;
@@ -1530,7 +1894,7 @@ document.getElementById("terminal-form").addEventListener("submit", async (e) =>
   input.value = "";
 
   const outEl = document.getElementById("terminal-output");
-  outEl.textContent += `\nLab> ${cmd}\n`;
+  outEl.textContent += `\nRouter> ${cmd}\n`;
   const res = await api("/api/lab/exec", { method: "POST", body: JSON.stringify({ command: cmd }) });
   outEl.textContent += `${res.output}\n`;
   outEl.scrollTop = outEl.scrollHeight;
@@ -1553,8 +1917,9 @@ document.getElementById("terminal-form").addEventListener("submit", async (e) =>
         body: JSON.stringify({ missionId: active.id, playerName: state.playerName }),
       });
       syncProgressToServer();
-      playTone("ok");
-      outEl.textContent += `\n🎉 MISSION COMPLETE! +${active.points} pts added to Live Leaderboard.\n`;
+      playTone("win");
+      launchConfetti();
+      outEl.textContent += `\n🎉 MISSION COMPLETE! +${active.points} pts added to Leaderboard.\n`;
       outEl.scrollTop = outEl.scrollHeight;
     }
     renderLabMissions();
@@ -1610,15 +1975,104 @@ function runCrcCalc() {
 }
 document.getElementById("calc-crc-btn").addEventListener("click", runCrcCalc);
 
+// ==================== FEEDBACK & QUESTION ISSUE REPORTER ====================
+let activeFeedbackQuestion = null;
+
+async function loadRecentFeedback() {
+  const listEl = document.getElementById("feedback-recent-list");
+  if (!listEl) return;
+  try {
+    const data = await api("/api/feedback");
+    const items = data.reports || [];
+    listEl.innerHTML = items.length
+      ? items
+          .map(
+            (r) => `<div class="feedback-item">
+            <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:3px">
+              <strong>${escHtml(r.playerName)} • <span class="q-tag">${escHtml(r.category)}</span></strong>
+              <span class="muted" style="font-size:0.75rem">${new Date(r.createdAt).toLocaleDateString()}</span>
+            </div>
+            ${r.questionTopic ? `<div class="muted" style="font-size:0.76rem">Topic: ${escHtml(r.questionTopic)}</div>` : ""}
+            <div>${escHtml(r.message)}</div>
+          </div>`
+          )
+          .join("")
+      : `<p class="muted">No student reports yet — everything looks clean!</p>`;
+  } catch {
+    listEl.innerHTML = `<p class="muted">Could not load reports right now.</p>`;
+  }
+}
+
+function openFeedbackModal(questionObj = null) {
+  playTone("pop");
+  activeFeedbackQuestion = questionObj || null;
+  const ctxEl = document.getElementById("feedback-q-context");
+  const catEl = document.getElementById("feedback-category");
+  const statusEl = document.getElementById("feedback-status");
+  if (statusEl) {
+    statusEl.className = "hidden";
+    statusEl.textContent = "";
+  }
+  if (questionObj) {
+    catEl.value = "question-error";
+    ctxEl.classList.remove("hidden");
+    ctxEl.innerHTML = `<strong>Attached Question (${escHtml(questionObj.topic || questionObj.unit || "")}):</strong><br/>${escHtml(String(questionObj.prompt || "").slice(0, 180))}`;
+  } else {
+    ctxEl.classList.add("hidden");
+    ctxEl.innerHTML = "";
+  }
+  document.getElementById("feedback-modal").classList.remove("hidden");
+  loadRecentFeedback();
+}
+
+function closeFeedbackModal() {
+  document.getElementById("feedback-modal").classList.add("hidden");
+}
+
+document.getElementById("feedback-open-btn")?.addEventListener("click", () => openFeedbackModal(null));
+document.getElementById("footer-feedback-btn")?.addEventListener("click", () => openFeedbackModal(null));
+document.getElementById("feedback-close-btn")?.addEventListener("click", closeFeedbackModal);
+document.getElementById("feedback-cancel-btn")?.addEventListener("click", closeFeedbackModal);
+
+document.getElementById("feedback-form")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const statusEl = document.getElementById("feedback-status");
+  const category = document.getElementById("feedback-category").value;
+  const message = document.getElementById("feedback-message").value.trim();
+  try {
+    await api("/api/feedback", {
+      method: "POST",
+      body: JSON.stringify({
+        playerName: state.playerName,
+        category,
+        questionId: activeFeedbackQuestion?.id || null,
+        questionTopic: activeFeedbackQuestion?.topic || null,
+        questionPrompt: activeFeedbackQuestion?.prompt || null,
+        message,
+      }),
+    });
+    playTone("ok");
+    document.getElementById("feedback-message").value = "";
+    statusEl.className = "feedback-box ok";
+    statusEl.textContent = "Thanks! Your report was saved so we can review and fix it.";
+    loadRecentFeedback();
+  } catch (err) {
+    playTone("bad");
+    statusEl.className = "auth-error";
+    statusEl.textContent = err.message;
+  }
+});
+
 // ==================== BOOT ====================
 (async function init() {
   await restoreSession();
   connectSSE();
-  sendPresence("In Arena Hub");
-  setInterval(() => sendPresence("Active in CSE306 Arena"), 25000);
+  sendPresence("On Home Hub");
+  setInterval(() => sendPresence("Active in CSE306 Hub"), 25000);
   await Promise.all([
     loadSyllabus(),
     loadFormulas(),
+    loadMemes(),
     loadTextbookQuestions(),
     loadFlashcards(),
     loadLabMissions(),

@@ -42,6 +42,34 @@ const formulaSet = generateQuestionSet({
 });
 assert.ok(formulaSet.questions.length >= 10);
 assert.ok(formulaSet.questions.every((q) => q.category === "formula"), "Formula mode must only emit formula questions");
+// Verify easy LPU question set & lenient formula grading
+const easySet = generateQuestionSet({
+  units: ["unit-1", "unit-2", "unit-3", "unit-4", "unit-5", "unit-6"],
+  mode: "lpu-exam",
+  difficulty: "easy",
+  count: 15,
+});
+assert.strictEqual(easySet.questions.length, 15);
+assert.ok(easySet.questions.every((q) => q.difficulty === "easy"), "Easy difficulty must only return easy questions");
+const formulaMcq = generateQuestionSet({
+  units: ["unit-1", "unit-2", "unit-3", "unit-4", "unit-5"],
+  mode: "formula",
+  difficulty: "easy",
+  count: 10,
+});
+assert.ok(formulaMcq.questions.length >= 6);
+assert.ok(formulaMcq.questions.every((q) => Array.isArray(q.options) && q.options.length === 4), "Easy formula questions should be 4-option MCQs");
+assert.strictEqual(gradeAnswer({ type: "numerical", category: "formula", inputUnit: "kbps", answer: "100 kbps" }, "99 kbps"), true, "Formula grading should allow small numeric tolerance");
+assert.strictEqual(gradeAnswer({ type: "numerical", category: "formula", inputUnit: "kbps", answer: "100 kbps" }, "50 kbps"), false, "Formula grading must still reject wrong numbers");
+
+const medLpuSet = generateQuestionSet({
+  units: ["unit-1", "unit-2", "unit-3", "unit-4", "unit-5", "unit-6"],
+  mode: "lpu-exam",
+  difficulty: "medium",
+  count: 15,
+});
+assert.strictEqual(medLpuSet.questions.length, 15);
+assert.ok(medLpuSet.questions.every((q) => Array.isArray(q.options) && q.options.length === 4), "Medium LPU set should emit 4-option MCQs");
 console.log("   All unit generators, modes & graders passed!");
 
 console.log("2. Testing CLI lab evaluator...");
@@ -96,6 +124,11 @@ async function runHttpTests() {
   const fRes = await reqJson("GET", "/api/formulas");
   assert.strictEqual(fRes.status, 200);
   assert.strictEqual(fRes.data.formulas.length, 6);
+
+  const mRes = await reqJson("GET", "/api/memes");
+  assert.strictEqual(mRes.status, 200);
+  assert.ok(Array.isArray(mRes.data.memes) && mRes.data.memes.length >= 15);
+  assert.ok(mRes.data.memes.some((m) => String(m.url).startsWith("/assets/memes/")));
 
   // Register two users
   const regA = await reqJson("POST", "/api/auth/register", { username: "ishaan_p1", password: "secret123" });
@@ -197,7 +230,20 @@ async function runHttpTests() {
   assert.strictEqual(sseBattleUpdate, true, "SSE must broadcast battle_update");
 
   sseReq.destroy();
-  console.log("   Auth, Formulas, Ranked Matchmaking, ELO & SSE tests passed!");
+
+  // Verify student feedback submission & listing
+  const fbPost = await reqJson(
+    "POST",
+    "/api/feedback",
+    { category: "question-error", questionId: "q-1", questionTopic: "OSI Layers", message: "Option C wording looks slightly confusing." },
+    regA.data.token
+  );
+  assert.strictEqual(fbPost.status, 200);
+  assert.strictEqual(fbPost.data.ok, true);
+  const fbGet = await reqJson("GET", "/api/feedback");
+  assert.strictEqual(fbGet.status, 200);
+  assert.ok(fbGet.data.reports.some((r) => r.questionTopic === "OSI Layers"));
+  console.log("   Auth, Formulas, Ranked Matchmaking, ELO, Feedback & SSE tests passed!");
 }
 
 runHttpTests()
