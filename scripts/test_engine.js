@@ -441,7 +441,74 @@ async function runHttpTests() {
   const delChat = await reqJson("POST", "/api/admin/chat/delete", { id: okChat.data.message.id, mode: "purge" }, admTok);
   assert.strictEqual(delChat.status, 200);
 
-  console.log("   Auth, Formulas, Ranked Matchmaking, ELO, Feedback, Admin Console, Chat & Moderation tests passed!");
+  // Verify GitHub/LeetCode Public Profiles, Avatar, Privacy toggles & Friends workflow
+  const setRes = await reqJson(
+    "POST",
+    "/api/profile/settings",
+    {
+      avatarUrl: "preset:rocket",
+      section: "K23PD",
+      bio: "OSPF & Subnetting nerd",
+      githubUrl: "github.com/ishaandevelops",
+      linkedinUrl: "https://linkedin.com/in/ishaan",
+      showScoresPublic: false,
+      showActivityPublic: true,
+      allowFriendRequests: true,
+    },
+    regA.data.token
+  );
+  assert.strictEqual(setRes.status, 200);
+  assert.strictEqual(setRes.data.user.avatarUrl, "preset:rocket");
+  assert.strictEqual(setRes.data.user.showScoresPublic, false);
+  assert.strictEqual(setRes.data.user.githubUrl, "https://github.com/ishaandevelops");
+
+  // Owner sees own stats; other users see scoresHidden = true on profile & leaderboard
+  const ownProf = await reqJson("GET", "/api/profile/ishaan_p1", null, regA.data.token);
+  assert.strictEqual(ownProf.status, 200);
+  assert.strictEqual(ownProf.data.profile.scoresHidden, false);
+  assert.ok(ownProf.data.profile.stats && ownProf.data.profile.heatmap.length === 70);
+
+  const pubProf = await reqJson("GET", "/api/profile/ishaan_p1", null, regB.data.token);
+  assert.strictEqual(pubProf.status, 200);
+  assert.strictEqual(pubProf.data.profile.scoresHidden, true);
+  assert.strictEqual(pubProf.data.profile.stats, null);
+
+  const lbCheck = await reqJson("GET", "/api/leaderboard");
+  const ishaanLb = lbCheck.data.leaderboard.find((p) => p.name === "ishaan_p1");
+  assert.ok(ishaanLb && ishaanLb.scoresHidden === true && ishaanLb.totalScore === null);
+
+  // Re-enable public scores
+  const showAgain = await reqJson("POST", "/api/profile/settings", { showScoresPublic: true }, regA.data.token);
+  assert.strictEqual(showAgain.status, 200);
+  const pubVisible = await reqJson("GET", "/api/profile/ishaan_p1", null, regB.data.token);
+  assert.strictEqual(pubVisible.data.profile.scoresHidden, false);
+  assert.ok(pubVisible.data.profile.stats.elo >= 800);
+
+  // Student search & Friend requests flow
+  const dirRes = await reqJson("GET", "/api/profiles/search?q=ishaan");
+  assert.strictEqual(dirRes.status, 200);
+  assert.ok(dirRes.data.profiles.some((p) => p.name === "ishaan_p1"));
+
+  const frReq = await reqJson("POST", "/api/friends/request", { targetUsername: "rohit_p2" }, regA.data.token);
+  assert.strictEqual(frReq.status, 200);
+  assert.strictEqual(frReq.data.status, "outgoing_pending");
+
+  const frListB = await reqJson("GET", "/api/friends", null, regB.data.token);
+  assert.strictEqual(frListB.status, 200);
+  assert.ok(frListB.data.incomingRequests.some((r) => r.name === "ishaan_p1"));
+
+  const frAcc = await reqJson("POST", "/api/friends/respond", { targetUsername: "ishaan_p1", action: "accept" }, regB.data.token);
+  assert.strictEqual(frAcc.status, 200);
+  assert.strictEqual(frAcc.data.status, "friends");
+
+  const viewFr = await reqJson("GET", "/api/profile/rohit_p2", null, regA.data.token);
+  assert.strictEqual(viewFr.data.profile.friendshipStatus, "friends");
+
+  const frRem = await reqJson("POST", "/api/friends/remove", { targetUsername: "rohit_p2" }, regA.data.token);
+  assert.strictEqual(frRem.status, 200);
+  assert.strictEqual(frRem.data.status, "none");
+
+  console.log("   Auth, Formulas, Ranked Matchmaking, ELO, Feedback, Admin Console, Profiles, Friends, Chat & Moderation tests passed!");
 }
 
 runHttpTests()

@@ -12,3 +12,5 @@ services:
         value: "/tmp/cse306-storage"
       - key: AUTH_SECRET
         generateValue: true
+      - key: ADMIN_USERNAME
+        value: "admin"

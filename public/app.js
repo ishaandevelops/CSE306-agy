@@ -423,6 +423,24 @@ function getActiveProfile() {
   );
 }
 
+const AVATAR_PRESETS = {
+  "preset:router": "🌐",
+  "preset:bolt": "⚡",
+  "preset:shield": "🛡️",
+  "preset:penguin": "🐧",
+  "preset:terminal": "💻",
+  "preset:rocket": "🚀",
+};
+
+function renderAvatarContent(avatarUrl, displayName = "G") {
+  const s = String(avatarUrl || "").trim();
+  if (s && AVATAR_PRESETS[s]) return AVATAR_PRESETS[s];
+  if (s && (s.startsWith("data:image/") || s.startsWith("/assets/"))) {
+    return `<img src="${escHtml(s)}" alt="${escHtml(displayName)}" />`;
+  }
+  return escHtml(String(displayName || "G").charAt(0).toUpperCase());
+}
+
 function renderPlayerHeaderAndProfile() {
   const prof = getActiveProfile();
   const tier = prof.tier || getTierInfo(prof.elo || 1000);
@@ -431,9 +449,10 @@ function renderPlayerHeaderAndProfile() {
   const tMeta = getTierInfo(elo);
 
   document.getElementById("player-name-display").textContent = name;
-  document.getElementById("player-avatar").textContent = name.charAt(0).toUpperCase();
+  document.getElementById("player-avatar").innerHTML = renderAvatarContent(state.user?.avatarUrl || prof.avatarUrl, name);
   document.getElementById("player-score-display").textContent = `${elo} Rating • ${prof.totalScore || 0} pts`;
-  document.getElementById("auth-open-btn").textContent = state.user ? "Account" : "Sign In";
+  document.getElementById("auth-open-btn").textContent = state.user ? "Profile" : "Sign In";
+  document.getElementById("header-logout-btn")?.classList.toggle("hidden", !state.user);
 
   const nameTxt = state.user ? name : `${name} (Guest)`;
   const nextTxt = `Next rank: ${tMeta.next}`;
@@ -450,7 +469,7 @@ function renderPlayerHeaderAndProfile() {
   document.getElementById("dash-record").textContent = `${prof.wins || 0}-${prof.losses || 0}`;
 
   const cta = document.getElementById("dash-auth-cta");
-  cta.textContent = state.user ? "Manage Account" : "Save Progress";
+  cta.textContent = state.user ? "My Profile" : "Save Progress";
 
   renderUnitBars();
 }
@@ -465,8 +484,34 @@ function openAuthModal() {
   authModal.classList.remove("hidden");
   document.getElementById("auth-username").focus();
 }
-document.getElementById("auth-open-btn").addEventListener("click", openAuthModal);
-document.getElementById("dash-auth-cta").addEventListener("click", openAuthModal);
+function performSignOut() {
+  state.token = "";
+  state.user = null;
+  state.playerName = "Guest-" + Math.floor(100 + Math.random() * 899);
+  localStorage.removeItem("cse306_auth_token");
+  localStorage.setItem("cse306_player_name", state.playerName);
+  authModal.classList.add("hidden");
+  document.getElementById("profile-modal")?.classList.add("hidden");
+  renderPlayerHeaderAndProfile();
+  renderChatMessages();
+  sendPresence("Browsing as Guest");
+  if (typeof loadFriendsSidebar === "function") loadFriendsSidebar();
+  playTone("pop");
+}
+
+document.getElementById("auth-open-btn").addEventListener("click", () => {
+  if (state.user) return openProfileModal(state.user.name, "overview");
+  openAuthModal();
+});
+document.getElementById("player-chip-open")?.addEventListener("click", () => {
+  if (state.user) return openProfileModal(state.user.name, "overview");
+  openAuthModal();
+});
+document.getElementById("dash-auth-cta").addEventListener("click", () => {
+  if (state.user) return openProfileModal(state.user.name, "overview");
+  openAuthModal();
+});
+document.getElementById("header-logout-btn")?.addEventListener("click", performSignOut);
 document.getElementById("auth-cancel-btn").addEventListener("click", () => authModal.classList.add("hidden"));
 
 document.querySelectorAll(".modal-tab").forEach((tab) => {
@@ -527,16 +572,7 @@ document.getElementById("auth-form").addEventListener("submit", async (e) => {
   }
 });
 
-document.getElementById("auth-logout-btn").addEventListener("click", () => {
-  state.token = "";
-  state.user = null;
-  state.playerName = "Guest-" + Math.floor(100 + Math.random() * 899);
-  localStorage.removeItem("cse306_auth_token");
-  localStorage.setItem("cse306_player_name", state.playerName);
-  authModal.classList.add("hidden");
-  renderPlayerHeaderAndProfile();
-  sendPresence("Browsing as Guest");
-});
+document.getElementById("auth-logout-btn").addEventListener("click", performSignOut);
 
 async function restoreSession() {
   if (!state.token) return;
@@ -668,7 +704,11 @@ function renderPresence() {
   if (!box) return;
   const users = state.presence.users || [];
   box.innerHTML = users.length
-    ? users.map((u) => `<span class="presence-tag">● ${escHtml(u.name)} — ${escHtml(u.activity)}</span>`).join("")
+    ? users
+        .map(
+          (u) => `<button type="button" class="presence-tag" style="cursor:pointer;font:inherit" data-view-profile="${escHtml(u.name)}">● ${escHtml(u.name)} — ${escHtml(u.activity)}</button>`
+        )
+        .join("")
     : `<span class="muted">You are connected live.</span>`;
 }
 
@@ -700,10 +740,10 @@ function renderLeaderboard() {
     ? ordered
         .map((p, idx) =>
           p
-            ? `<div class="podium-slot ${classes[idx]}">
+            ? `<div class="podium-slot ${classes[idx]}" style="cursor:pointer" data-view-profile="${escHtml(p.name)}">
                 <div class="podium-medal">${medals[idx]}</div>
                 <div class="podium-name">${escHtml(p.name)}</div>
-                <div class="podium-elo">${p.elo || 1000} Rating</div>
+                <div class="podium-elo">${p.scoresHidden ? "🔒 Private" : `${p.elo || 1000} Rating`}</div>
               </div>`
             : `<div class="podium-slot ${classes[idx]}"><div class="podium-medal">${medals[idx]}</div><div class="podium-name muted">—</div></div>`
         )
@@ -715,9 +755,9 @@ function renderLeaderboard() {
     .slice(0, 5)
     .map((p) => {
       const isMe = p.name.toLowerCase() === state.playerName.toLowerCase();
-      return `<div class="mini-row ${isMe ? "me" : ""}">
+      return `<div class="mini-row ${isMe ? "me" : ""}" style="cursor:pointer" data-view-profile="${escHtml(p.name)}">
         <span><strong>#${p.rank}</strong> ${p.tier?.badge || "🌱"} ${escHtml(p.name)}</span>
-        <span><strong>${p.elo || 1000}</strong> <small class="muted">(${p.totalScore} pts)</small></span>
+        <span>${p.scoresHidden ? `<small class="muted">🔒 Hidden</small>` : `<strong>${p.elo || 1000}</strong> <small class="muted">(${p.totalScore} pts)</small>`}</span>
       </div>`;
     })
     .join("");
@@ -730,12 +770,18 @@ function renderLeaderboard() {
           const tier = p.tier || getTierInfo(p.elo || 1000);
           return `<tr class="${isMe ? "me" : ""}">
             <td>#${p.rank}</td>
-            <td><strong>${escHtml(p.name)}</strong> ${p.isRegistered ? "✓" : ""} ${isMe ? '<span class="q-tag">You</span>' : ""}</td>
-            <td>${tier.badge} ${tier.name} (<strong>${p.elo || 1000}</strong>)</td>
-            <td><strong>${p.totalScore}</strong></td>
-            <td>${p.wins || 0}W / ${p.losses || 0}L</td>
-            <td>${p.accuracy}%</td>
-            <td>🔥 ${p.bestStreak}</td>
+            <td>
+              <button type="button" class="profile-link-btn" data-view-profile="${escHtml(p.name)}">
+                <span class="avatar-sm" style="width:24px;height:24px;font-size:0.72rem">${renderAvatarContent(p.avatarUrl, p.name)}</span>
+                <span>${escHtml(p.name)}</span>
+              </button>
+              ${p.isRegistered ? "✓" : ""} ${isMe ? '<span class="q-tag">You</span>' : ""}
+            </td>
+            <td>${p.scoresHidden ? "🔒 Private" : `${tier.badge} ${tier.name} (<strong>${p.elo || 1000}</strong>)`}</td>
+            <td>${p.scoresHidden ? `<span class="muted">Hidden</span>` : `<strong>${p.totalScore}</strong>`}</td>
+            <td>${p.scoresHidden ? "—" : `${p.wins || 0}W / ${p.losses || 0}L`}</td>
+            <td>${p.scoresHidden ? "—" : `${p.accuracy}%`}</td>
+            <td>${p.scoresHidden ? "—" : `🔥 ${p.bestStreak}`}</td>
           </tr>`;
         })
         .join("")
@@ -2143,7 +2189,12 @@ function switchLbSubtab(tab) {
   document.querySelectorAll(".lb-subtab-btn").forEach((b) => b.classList.toggle("active", b.dataset.lbtab === tab));
   document.getElementById("lb-pane-board")?.classList.toggle("hidden", tab !== "board");
   document.getElementById("lb-pane-chat")?.classList.toggle("hidden", tab !== "chat");
+  document.getElementById("lb-pane-community")?.classList.toggle("hidden", tab !== "community");
   if (tab === "chat") loadChatMessages();
+  if (tab === "community") {
+    loadStudentDirectory();
+    loadFriendsSidebar();
+  }
 }
 
 document.querySelectorAll(".lb-subtab-btn").forEach((b) => {
@@ -2236,7 +2287,7 @@ function renderChatMessages() {
           const showDelete = canDeleteChatMessage(m);
           return `<div class="chat-msg ${isMe ? "me" : ""}">
             <div class="chat-msg-head">
-              <span><strong>${escHtml(m.senderName)}</strong> ${m.isRegistered ? "✅" : ""} <span class="q-tag">${escHtml(m.room || "general")}</span></span>
+              <span><button type="button" class="profile-link-btn" data-view-profile="${escHtml(m.senderName)}">${escHtml(m.senderName)}</button> ${m.isRegistered ? "✅" : ""} <span class="q-tag">${escHtml(m.room || "general")}</span></span>
               <span class="chat-msg-meta">
                 <span class="muted">${relTime(m.createdAt)}</span>
                 ${showDelete ? `<button type="button" class="chat-del-btn" data-chat-id="${m.id}" title="Delete your message">Delete</button>` : ""}
@@ -2322,6 +2373,397 @@ document.getElementById("chat-form")?.addEventListener("submit", async (e) => {
     errEl.textContent = err.message;
     errEl.classList.remove("hidden");
     playTone("bad");
+  }
+});
+
+// ==================== GITHUB / LEETCODE PUBLIC PROFILES, SETTINGS & FRIENDS ====================
+let activeViewedProfile = null;
+let draftAvatarUrl = null;
+
+function switchProfileTab(tabName) {
+  document.getElementById("prof-tab-overview-btn")?.classList.toggle("active", tabName === "overview");
+  document.getElementById("prof-tab-settings-btn")?.classList.toggle("active", tabName === "settings");
+  document.getElementById("prof-pane-overview")?.classList.toggle("hidden", tabName !== "overview");
+  document.getElementById("prof-pane-settings")?.classList.toggle("hidden", tabName !== "settings");
+}
+
+document.getElementById("prof-tab-overview-btn")?.addEventListener("click", () => switchProfileTab("overview"));
+document.getElementById("prof-tab-settings-btn")?.addEventListener("click", () => switchProfileTab("settings"));
+document.getElementById("profile-close-btn")?.addEventListener("click", () => {
+  document.getElementById("profile-modal")?.classList.add("hidden");
+});
+document.getElementById("settings-logout-btn")?.addEventListener("click", performSignOut);
+
+function syncSettingsPreview() {
+  const prevEl = document.getElementById("set-avatar-preview");
+  if (prevEl) prevEl.innerHTML = renderAvatarContent(draftAvatarUrl, state.user?.name || state.playerName);
+  document.querySelectorAll(".preset-av-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.preset === draftAvatarUrl);
+  });
+}
+
+function populateSettingsForm(prof) {
+  draftAvatarUrl = prof.avatarUrl || null;
+  document.getElementById("set-section").value = prof.section || "";
+  document.getElementById("set-bio").value = prof.bio || "";
+  document.getElementById("set-github").value = prof.githubUrl || "";
+  document.getElementById("set-linkedin").value = prof.linkedinUrl || "";
+  document.getElementById("set-show-scores").checked = prof.showScoresPublic !== false;
+  document.getElementById("set-show-activity").checked = prof.showActivityPublic !== false;
+  document.getElementById("set-allow-friends").checked = prof.allowFriendRequests !== false;
+  const st = document.getElementById("set-status-msg");
+  if (st) st.className = "hidden";
+  syncSettingsPreview();
+}
+
+document.querySelectorAll(".preset-av-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    draftAvatarUrl = btn.dataset.preset;
+    syncSettingsPreview();
+  });
+});
+
+document.getElementById("set-avatar-clear")?.addEventListener("click", () => {
+  draftAvatarUrl = null;
+  const fileInp = document.getElementById("set-avatar-file");
+  if (fileInp) fileInp.value = "";
+  syncSettingsPreview();
+});
+
+document.getElementById("set-avatar-file")?.addEventListener("change", (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      const size = 160;
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      const minDim = Math.min(img.width, img.height);
+      const sx = Math.max(0, (img.width - minDim) / 2);
+      const sy = Math.max(0, (img.height - minDim) / 2);
+      ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
+      draftAvatarUrl = canvas.toDataURL("image/jpeg", 0.82);
+      syncSettingsPreview();
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("profile-settings-form")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const st = document.getElementById("set-status-msg");
+  try {
+    const res = await api("/api/profile/settings", {
+      method: "POST",
+      body: JSON.stringify({
+        avatarUrl: draftAvatarUrl,
+        section: document.getElementById("set-section").value.trim(),
+        bio: document.getElementById("set-bio").value.trim(),
+        githubUrl: document.getElementById("set-github").value.trim(),
+        linkedinUrl: document.getElementById("set-linkedin").value.trim(),
+        showScoresPublic: document.getElementById("set-show-scores").checked,
+        showActivityPublic: document.getElementById("set-show-activity").checked,
+        allowFriendRequests: document.getElementById("set-allow-friends").checked,
+      }),
+    });
+    state.user = res.user;
+    renderPlayerHeaderAndProfile();
+    if (st) {
+      st.className = "feedback-box ok";
+      st.textContent = "Profile & privacy settings saved!";
+    }
+    playTone("ok");
+    if (activeViewedProfile) openProfileModal(activeViewedProfile.name, "settings");
+  } catch (err) {
+    if (st) {
+      st.className = "auth-error";
+      st.textContent = err.message;
+    }
+    playTone("bad");
+  }
+});
+
+async function friendAction(endpoint, targetUsername) {
+  try {
+    await api(endpoint, { method: "POST", body: JSON.stringify({ targetUsername }) });
+    playTone("ok");
+    if (activeViewedProfile) await openProfileModal(activeViewedProfile.name, "overview");
+    loadFriendsSidebar();
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+async function openProfileModal(username, initialTab = "overview") {
+  const modal = document.getElementById("profile-modal");
+  if (!modal || !username) return;
+  modal.classList.remove("hidden");
+  switchProfileTab("overview");
+  document.getElementById("prof-display-name").textContent = "Loading...";
+
+  try {
+    const data = await api(`/api/profile/${encodeURIComponent(username)}`);
+    const p = data.profile;
+    activeViewedProfile = p;
+
+    document.getElementById("prof-tab-settings-btn")?.classList.toggle("hidden", !p.isOwner || !p.isRegistered);
+    if (p.isOwner && p.isRegistered) populateSettingsForm(p);
+    if (p.isOwner && initialTab === "settings") switchProfileTab("settings");
+
+    document.getElementById("prof-avatar-box").innerHTML = renderAvatarContent(p.avatarUrl, p.name);
+    document.getElementById("prof-display-name").textContent = p.name;
+
+    const pills = [];
+    if (p.isRegistered) pills.push(`<span class="tag-pill green">✓ Verified Student</span>`);
+    else pills.push(`<span class="q-tag">Guest Session</span>`);
+    if (p.section) pills.push(`<span class="tag-pill blue">${escHtml(p.section)}</span>`);
+    if (p.stats && p.stats.tier) pills.push(`<span class="tag-pill">${p.stats.tier.badge} ${escHtml(p.stats.tier.name)}</span>`);
+    if (p.scoresHidden) pills.push(`<span class="q-tag">🔒 Scores Private</span>`);
+    document.getElementById("prof-meta-pills").innerHTML = pills.join("");
+
+    document.getElementById("prof-bio-text").textContent = p.bio || (p.isOwner ? "Add a short bio & GitHub/LinkedIn in Profile Settings." : "No bio added yet.");
+
+    const socials = [];
+    if (p.githubUrl) socials.push(`<a class="social-pill" href="${escHtml(p.githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`);
+    if (p.linkedinUrl) socials.push(`<a class="social-pill" href="${escHtml(p.linkedinUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>`);
+    document.getElementById("prof-social-links").innerHTML = socials.join("");
+
+    // Actions (edit/signout if owner, friend request controls if viewer)
+    const actEl = document.getElementById("prof-action-area");
+    if (p.isOwner && p.isRegistered) {
+      actEl.innerHTML = `
+        <button type="button" class="btn-primary full-width" id="prof-open-edit-btn">⚙️ Edit Profile &amp; Privacy</button>
+        <button type="button" class="btn-outline full-width" id="prof-modal-logout-btn" style="color:var(--red);border-color:var(--red)">Sign Out</button>
+      `;
+      document.getElementById("prof-open-edit-btn")?.addEventListener("click", () => switchProfileTab("settings"));
+      document.getElementById("prof-modal-logout-btn")?.addEventListener("click", performSignOut);
+    } else if (!p.isRegistered) {
+      actEl.innerHTML = `<span class="muted" style="font-size:0.78rem">Guest profiles cannot be added as friends.</span>`;
+    } else if (!state.user) {
+      actEl.innerHTML = `<button type="button" class="btn-outline full-width" id="prof-signin-friend-btn">Sign in to Add Friend</button>`;
+      document.getElementById("prof-signin-friend-btn")?.addEventListener("click", () => {
+        modal.classList.add("hidden");
+        openAuthModal();
+      });
+    } else if (p.friendshipStatus === "friends") {
+      actEl.innerHTML = `<button type="button" class="btn-outline full-width" id="prof-rm-friend-btn">✓ Friends (Click to Unfriend)</button>`;
+      document.getElementById("prof-rm-friend-btn")?.addEventListener("click", () => friendAction("/api/friends/remove", p.name));
+    } else if (p.friendshipStatus === "outgoing_pending") {
+      actEl.innerHTML = `<button type="button" class="btn-outline full-width" id="prof-cancel-friend-btn">⏳ Request Sent (Cancel)</button>`;
+      document.getElementById("prof-cancel-friend-btn")?.addEventListener("click", () => friendAction("/api/friends/remove", p.name));
+    } else if (p.friendshipStatus === "incoming_pending") {
+      actEl.innerHTML = `
+        <button type="button" class="btn-primary full-width" id="prof-accept-friend-btn">✓ Accept Friend Request</button>
+        <button type="button" class="btn-outline full-width" id="prof-decline-friend-btn">Decline</button>
+      `;
+      document.getElementById("prof-accept-friend-btn")?.addEventListener("click", () => friendAction("/api/friends/respond", p.name));
+      document.getElementById("prof-decline-friend-btn")?.addEventListener("click", async () => {
+        await api("/api/friends/respond", { method: "POST", body: JSON.stringify({ targetUsername: p.name, action: "decline" }) });
+        openProfileModal(p.name, "overview");
+      });
+    } else if (!p.allowFriendRequests) {
+      actEl.innerHTML = `<span class="muted" style="font-size:0.78rem">Friend requests turned off by user.</span>`;
+    } else {
+      actEl.innerHTML = `<button type="button" class="btn-primary full-width" id="prof-add-friend-btn">+ Add Friend</button>`;
+      document.getElementById("prof-add-friend-btn")?.addEventListener("click", () => friendAction("/api/friends/request", p.name));
+    }
+
+    // Friends chips
+    document.getElementById("prof-friends-count").textContent = p.friendsCount || 0;
+    document.getElementById("prof-friends-list").innerHTML = (p.friends || []).length
+      ? p.friends
+          .map(
+            (f) => `<button type="button" class="friend-chip-btn" data-view-profile="${escHtml(f.name)}">
+              <span class="avatar-sm" style="width:20px;height:20px;font-size:0.68rem">${renderAvatarContent(f.avatarUrl, f.name)}</span>
+              <span>${escHtml(f.name)}</span>
+            </button>`
+          )
+          .join("")
+      : `<span class="muted" style="font-size:0.78rem">No friends listed yet.</span>`;
+
+    // Right column KPIs
+    const statsEl = document.getElementById("prof-stats-section");
+    if (p.scoresHidden || !p.stats) {
+      statsEl.innerHTML = `<div class="profile-card-box"><strong>🔒 Public Stats Hidden</strong><p class="muted" style="margin:4px 0 0;font-size:0.84rem">${escHtml(p.name)} chose to keep their rating, score, and practice accuracy private.</p></div>`;
+    } else {
+      const s = p.stats;
+      statsEl.innerHTML = `<div class="profile-kpi-row">
+        <div class="profile-kpi"><span>Rating (ELO)</span><strong>${s.elo}</strong></div>
+        <div class="profile-kpi"><span>Total Score</span><strong>${s.totalScore}</strong></div>
+        <div class="profile-kpi"><span>Solved / Acc</span><strong>${s.questionsSolved} (${s.accuracy}%)</strong></div>
+        <div class="profile-kpi"><span>1v1 W-L / Streak</span><strong>${s.wins}-${s.losses} • 🔥${s.bestStreak}</strong></div>
+      </div>`;
+    }
+
+    // Heatmap
+    const hmEl = document.getElementById("prof-heatmap-grid");
+    if (p.activityHidden || !(p.heatmap || []).length) {
+      hmEl.innerHTML = `<span class="muted" style="grid-column:1 / -1;font-size:0.82rem">Activity heatmap is hidden or no activity yet.</span>`;
+    } else {
+      hmEl.innerHTML = p.heatmap
+        .map((c) => {
+          const lv = c.count === 0 ? "" : c.count <= 2 ? "lv1" : c.count <= 5 ? "lv2" : "lv3";
+          return `<div class="hm-cell ${lv}" title="${c.date}: ${c.count} actions"></div>`;
+        })
+        .join("");
+    }
+
+    // Unit bars
+    const unitBarsEl = document.getElementById("prof-unit-bars");
+    if (p.scoresHidden || !p.stats) {
+      unitBarsEl.innerHTML = `<span class="muted" style="font-size:0.82rem">Hidden by privacy settings.</span>`;
+    } else {
+      const unitNames = ["unit-1", "unit-2", "unit-3", "unit-4", "unit-5", "unit-6", "practicals"];
+      const us = p.stats.unitScores || {};
+      unitBarsEl.innerHTML = unitNames
+        .map((uid) => {
+          const u = us[uid] || { solved: 0, attempted: 0 };
+          const pct = u.attempted > 0 ? Math.round((u.solved / u.attempted) * 100) : 0;
+          return `<div class="unit-bar-row">
+            <div class="unit-bar-label"><span>${uid.toUpperCase()}</span><span>${u.solved}/${u.attempted} (${pct}%)</span></div>
+            <div class="progress-track" style="height:7px;margin:0"><div class="progress-fill ${pct >= 70 ? "green" : ""}" style="width:${Math.max(3, pct)}%"></div></div>
+          </div>`;
+        })
+        .join("");
+    }
+
+    // Recent events
+    const evEl = document.getElementById("prof-recent-events");
+    if (p.activityHidden) {
+      evEl.innerHTML = `<span class="muted" style="font-size:0.82rem">Recent activity is private.</span>`;
+    } else if (!(p.recentEvents || []).length) {
+      evEl.innerHTML = `<span class="muted" style="font-size:0.82rem">No recent quiz solves or battles yet.</span>`;
+    } else {
+      evEl.innerHTML = p.recentEvents
+        .map((ev) => `<div class="feed-item">${escHtml(ev.summary)} <span class="muted">(${relTime(ev.createdAt)})</span></div>`)
+        .join("");
+    }
+  } catch (err) {
+    document.getElementById("prof-display-name").textContent = username;
+    document.getElementById("prof-stats-section").innerHTML = `<div class="auth-error">${escHtml(err.message)}</div>`;
+  }
+}
+
+async function loadStudentDirectory() {
+  const grid = document.getElementById("student-dir-grid");
+  if (!grid) return;
+  const q = document.getElementById("student-dir-search")?.value.trim() || "";
+  try {
+    const res = await api(`/api/profiles/search?q=${encodeURIComponent(q)}&limit=30`);
+    const list = res.profiles || [];
+    grid.innerHTML = list.length
+      ? list
+          .map(
+            (u) => `<div class="dir-card" data-view-profile="${escHtml(u.name)}">
+              <div class="dir-card-head">
+                <span class="avatar-sm">${renderAvatarContent(u.avatarUrl, u.name)}</span>
+                <div style="min-width:0">
+                  <strong style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(u.name)}</strong>
+                  <small class="muted">${u.section ? escHtml(u.section) : "CSE306 Student"}</small>
+                </div>
+              </div>
+              <div class="muted" style="font-size:0.8rem">${escHtml((u.bio || "View profile, heatmap & stats").slice(0, 72))}</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem">
+                <span>${u.tier?.badge || "🌱"} ${escHtml(u.tier?.name || "Rookie")}</span>
+                <strong>${u.showScoresPublic ? `${u.elo} ELO` : "🔒 Hidden"}</strong>
+              </div>
+            </div>`
+          )
+          .join("")
+      : `<p class="muted">No matching registered accounts yet.</p>`;
+  } catch {
+    grid.innerHTML = `<p class="muted">Could not load students directory.</p>`;
+  }
+}
+
+async function loadFriendsSidebar() {
+  const box = document.getElementById("friends-sidebar-box");
+  const pill = document.getElementById("friends-count-pill");
+  if (!box) return;
+  if (!state.token || !state.user) {
+    if (pill) pill.textContent = "0";
+    box.innerHTML = `<p class="muted">Sign in to add friends, accept friend requests, and view classmates' profiles.</p>`;
+    return;
+  }
+  try {
+    const data = await api("/api/friends");
+    const totalCount = (data.friends || []).length;
+    const reqCount = (data.incomingRequests || []).length;
+    if (pill) pill.textContent = reqCount ? `${totalCount} (+${reqCount})` : String(totalCount);
+
+    let html = "";
+    if (reqCount) {
+      html += `<div class="field-label">Incoming Requests (${reqCount})</div>`;
+      html += data.incomingRequests
+        .map(
+          (r) => `<div class="friend-req-row">
+            <button type="button" class="profile-link-btn" data-view-profile="${escHtml(r.name)}">
+              <span class="avatar-sm" style="width:24px;height:24px;font-size:0.72rem">${renderAvatarContent(r.avatarUrl, r.name)}</span>
+              <span>${escHtml(r.name)}</span>
+            </button>
+            <div style="display:flex;gap:5px">
+              <button type="button" class="btn-chip fr-resp-btn" data-user="${escHtml(r.name)}" data-act="accept">Accept</button>
+              <button type="button" class="btn-chip btn-chip-danger fr-resp-btn" data-user="${escHtml(r.name)}" data-act="decline">✕</button>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+    html += `<div class="field-label" style="margin-top:8px">Friends (${totalCount})</div>`;
+    html += totalCount
+      ? data.friends
+          .map(
+            (f) => `<div class="friend-req-row" style="cursor:pointer" data-view-profile="${escHtml(f.name)}">
+              <span style="display:inline-flex;align-items:center;gap:8px">
+                <span class="avatar-sm" style="width:26px;height:26px;font-size:0.75rem">${renderAvatarContent(f.avatarUrl, f.name)}</span>
+                <strong>${escHtml(f.name)}</strong>
+              </span>
+              <span class="muted" style="font-size:0.76rem">${f.elo ? `${f.elo} ELO` : "🔒"}</span>
+            </div>`
+          )
+          .join("")
+      : `<p class="muted" style="font-size:0.84rem">No friends yet. Click any student on Leaderboard or Search to add friends!</p>`;
+
+    if ((data.outgoingRequests || []).length) {
+      html += `<div class="field-label" style="margin-top:10px">Sent Requests (${data.outgoingRequests.length})</div>`;
+      html += data.outgoingRequests
+        .map((o) => `<div class="muted" style="font-size:0.8rem;margin-bottom:4px">⏳ Waiting on <strong>${escHtml(o.name)}</strong></div>`)
+        .join("");
+    }
+    box.innerHTML = html;
+
+    box.querySelectorAll(".fr-resp-btn").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        await api("/api/friends/respond", {
+          method: "POST",
+          body: JSON.stringify({ targetUsername: btn.dataset.user, action: btn.dataset.act }),
+        });
+        loadFriendsSidebar();
+      });
+    });
+  } catch {
+    box.innerHTML = `<p class="muted">Could not load friends right now.</p>`;
+  }
+}
+
+document.getElementById("student-dir-search-btn")?.addEventListener("click", loadStudentDirectory);
+document.getElementById("student-dir-search")?.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") loadStudentDirectory();
+});
+
+document.addEventListener("click", (e) => {
+  const trigger = e.target.closest("[data-view-profile]");
+  if (!trigger) return;
+  const targetName = trigger.dataset.viewProfile;
+  if (targetName) {
+    playTone("pop");
+    openProfileModal(targetName, "overview");
   }
 });
 

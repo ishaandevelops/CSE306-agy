@@ -217,12 +217,12 @@ function sendJson(res, status, data, extraHeaders = {}) {
   res.end(body);
 }
 
-function readBody(req) {
+function readBody(req, maxBytes = 65536) {
   return new Promise((resolve, reject) => {
     let raw = "";
     req.on("data", (chunk) => {
       raw += chunk;
-      if (raw.length > 65536) {
+      if (raw.length > maxBytes) {
         reject(new Error("Payload too large"));
         req.destroy();
       }
@@ -392,6 +392,80 @@ const server = http.createServer(async (req, res) => {
         completedLabs: body.completedLabs,
       });
       return sendJson(res, 200, { user });
+    }
+
+    // -------- Public Profiles, Settings & Friends --------
+    if (req.method === "GET" && pathname === "/api/profiles/search") {
+      const q = url.searchParams.get("q") || "";
+      const limit = Number(url.searchParams.get("limit") || 24);
+      return sendJson(res, 200, { profiles: db.searchPublicProfiles(q, limit) });
+    }
+
+    if (req.method === "GET" && pathname.startsWith("/api/profile/")) {
+      const targetName = decodeURIComponent(pathname.slice("/api/profile/".length));
+      const tok = getAuthPayload(req);
+      const profile = db.getPublicProfile(targetName, tok?.username || null);
+      if (!profile) return sendJson(res, 404, { error: "Student profile not found." });
+      return sendJson(res, 200, { profile });
+    }
+
+    if (req.method === "POST" && pathname === "/api/profile/settings") {
+      const tok = getAuthPayload(req);
+      if (!tok || !tok.username) return sendJson(res, 401, { error: "Sign in to update profile settings." });
+      if (db.isUserBanned(tok.username)) return sendJson(res, 403, { error: "Account suspended by administrator." });
+      const body = await readBody(req, 262144);
+      try {
+        const user = db.updateProfileSettings(tok.username, body);
+        broadcastEvent("leaderboard", {
+          leaderboard: db.getLeaderboard(30),
+          stats: db.getGlobalStats(),
+        });
+        return sendJson(res, 200, { ok: true, user });
+      } catch (err) {
+        return sendJson(res, 400, { error: err.message });
+      }
+    }
+
+    if (req.method === "GET" && pathname === "/api/friends") {
+      const tok = getAuthPayload(req);
+      if (!tok || !tok.username) return sendJson(res, 401, { error: "Sign in to view friends." });
+      return sendJson(res, 200, db.getUserFriendsData(tok.username));
+    }
+
+    if (req.method === "POST" && pathname === "/api/friends/request") {
+      const fLim = rateLimit.checkRateLimit("friend_req", clientIp, 20, 60 * 1000);
+      if (!fLim.allowed) return sendJson(res, 429, { error: "Too many friend requests. Wait a moment." });
+      const tok = getAuthPayload(req);
+      if (!tok || !tok.username) return sendJson(res, 401, { error: "Sign in to add friends." });
+      if (db.isUserBanned(tok.username)) return sendJson(res, 403, { error: "Account suspended." });
+      const body = await readBody(req);
+      try {
+        return sendJson(res, 200, db.sendFriendRequest(tok.username, body.targetUsername));
+      } catch (err) {
+        return sendJson(res, 400, { error: err.message });
+      }
+    }
+
+    if (req.method === "POST" && pathname === "/api/friends/respond") {
+      const tok = getAuthPayload(req);
+      if (!tok || !tok.username) return sendJson(res, 401, { error: "Sign in required." });
+      const body = await readBody(req);
+      try {
+        return sendJson(res, 200, db.respondFriendRequest(tok.username, body.targetUsername, body.action));
+      } catch (err) {
+        return sendJson(res, 400, { error: err.message });
+      }
+    }
+
+    if (req.method === "POST" && pathname === "/api/friends/remove") {
+      const tok = getAuthPayload(req);
+      if (!tok || !tok.username) return sendJson(res, 401, { error: "Sign in required." });
+      const body = await readBody(req);
+      try {
+        return sendJson(res, 200, db.removeFriend(tok.username, body.targetUsername));
+      } catch (err) {
+        return sendJson(res, 400, { error: err.message });
+      }
     }
 
     // -------- Syllabus, Chapters & Formulas --------
