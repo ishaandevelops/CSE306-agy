@@ -65,6 +65,14 @@
     .hour-bar.peak { background: var(--orange); }
     .hour-lbl { font-family: var(--mono); font-size: 0.62rem; color: var(--muted); }
     @media (max-width: 680px) { .hour-lbl:nth-child(odd) { display: none; } }
+    @media (max-width: 560px) {
+      .hourly-chart { gap: 2px; padding: 10px 6px 4px; }
+      .admin-wrap { padding: 12px 10px 44px; }
+    }
+    .admin-header-actions { display: flex !important; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+    @media (max-width: 860px) {
+      .admin-header-actions { order: 3; width: 100%; justify-content: flex-start; }
+    }
 
     .admin-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
     .admin-tab {
@@ -126,7 +134,7 @@
         </div>
       </div>
 
-      <div class="header-actions">
+      <div class="header-actions admin-header-actions">
         <a href="/" class="btn-outline" style="text-decoration:none;padding:7px 12px;min-height:36px;font-size:0.82rem">← Student Site</a>
         <select id="admin-theme-select" class="input" style="width:auto;min-height:36px;padding:4px 10px;font-size:0.82rem">
           <option value="dark">Midnight Dark</option>
@@ -283,8 +291,29 @@
         </div>
       </div>
 
-      <!-- Auth & IP Logs -->
+      <!-- Auth, IP Logs & Cloud Backup -->
       <div id="apane-logs" class="admin-pane">
+        <div class="panel-card">
+          <div class="panel-head" style="flex-wrap:wrap;gap:10px">
+            <div>
+              <h3>💾 Database Persistence &amp; Backups</h3>
+              <p class="muted" id="adm-backup-desc">Checking storage provider...</p>
+            </div>
+            <span class="badge blue" id="adm-backup-badge">—</span>
+          </div>
+          <div class="act-btns" style="gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn-primary" id="adm-backup-download-btn">📥 Download Full JSON Backup</button>
+            <label class="btn-outline" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:8px 14px">
+              <span>📤 Restore Backup File</span>
+              <input type="file" id="adm-backup-upload-inp" accept="application/json,.json" class="hidden" />
+            </label>
+            <button type="button" class="btn-outline" id="adm-backup-sync-btn">☁️ Sync Cloud Snapshot Now</button>
+          </div>
+          <div id="adm-backup-msg" class="muted" style="margin-top:8px;font-size:0.8rem">
+            Tip for Render Free Tier: set <code>BACKUP_GIST_ID</code> + <code>GITHUB_BACKUP_TOKEN</code> (a private GitHub Gist) or <code>UPSTASH_REDIS_REST_URL</code> + <code>UPSTASH_REDIS_REST_TOKEN</code> in Render Environment Variables to auto-save &amp; restore all accounts across every push!
+          </div>
+        </div>
+
         <div class="panel-card">
           <div class="panel-head">
             <div>

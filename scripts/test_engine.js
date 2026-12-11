@@ -508,7 +508,22 @@ async function runHttpTests() {
   assert.strictEqual(frRem.status, 200);
   assert.strictEqual(frRem.data.status, "none");
 
-  console.log("   Auth, Formulas, Ranked Matchmaking, ELO, Feedback, Admin Console, Profiles, Friends, Chat & Moderation tests passed!");
+  // Admin Backup Export & Restore + Cloud Snapshot Codec
+  const bkExp = await reqJson("GET", "/api/admin/backup/export", null, admTok);
+  assert.strictEqual(bkExp.status, 200);
+  assert.ok(Array.isArray(bkExp.data.users) && bkExp.data.users.some((u) => u.name_key === "ishaan_p1"));
+  const bkImp = await reqJson("POST", "/api/admin/backup/restore", { snapshot: bkExp.data }, admTok);
+  assert.strictEqual(bkImp.status, 200);
+  assert.strictEqual(bkImp.data.ok, true);
+
+  const cloudBackup = require("../lib/cloudBackup");
+  const testSqlPath = path.join(testDbDir, "cse306_arena.sqlite");
+  const snapB64 = cloudBackup.encodeSnapshotBuffer(testSqlPath);
+  const copyPath = path.join(testDbDir, "restored.sqlite");
+  const restoredBytes = cloudBackup.applySnapshotBase64(snapB64, copyPath);
+  assert.ok(restoredBytes > 10000);
+
+  console.log("   Auth, Formulas, Ranked Matchmaking, ELO, Feedback, Admin Console, Profiles, Friends, Backup, Chat & Moderation tests passed!");
 }
 
 runHttpTests()

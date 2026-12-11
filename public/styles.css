@@ -248,7 +248,7 @@ html[data-ui-mode="study"] .brand-logo {
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html { scroll-behavior: smooth; }
+html, body { overflow-x: hidden; max-width: 100%; scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: var(--sans);
@@ -1059,7 +1059,7 @@ body {
 .stats-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .stat-badge { background: var(--surface-2); border: 1px solid var(--border); padding: 5px 10px; border-radius: 8px; font-size: 0.78rem; }
 .presence-list { display: flex; flex-wrap: wrap; gap: 6px; }
-.presence-tag { background: var(--green-soft); color: var(--green); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-size: 0.76rem; font-weight: 500; }
+.presence-tag { background: var(--green-soft); color: var(--green); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-size: 0.76rem; font-weight: 500; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
 .feed-list { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
 .feed-item { background: var(--surface-2); border-left: 3px solid var(--primary); padding: 9px 11px; border-radius: 8px; font-size: 0.83rem; }
 .feed-item.set { border-left-color: var(--green); }
@@ -1409,7 +1409,7 @@ html[data-ui-mode="meme"] .study-only { display: none !important; }
   .online-badge { font-size: 0.72rem; padding: 4px 8px; flex-shrink: 0; }
   .page-wrap { padding: 12px 12px calc(92px + env(safe-area-inset-bottom)); }
   .panel-card { padding: 15px; border-radius: 15px; }
-  .input, select.input, textarea.input, .terminal-input { font-size: 16px; }
+  .input, .gs-input, select.input, textarea.input, .terminal-input { font-size: 16px; }
   .account-info { display: block; }
   .account-info strong { max-width: 72px; font-size: 0.78rem; }
   .account-info small { display: none; }
@@ -1446,9 +1446,15 @@ html[data-ui-mode="meme"] .study-only { display: none !important; }
 @media (max-width: 440px) {
   .mode-pill { padding: 6px 5px; font-size: 0.71rem; }
   .icon-btn, .theme-btn { width: 34px; height: 34px; }
-  .account-chip { padding: 3px 5px; gap: 6px; }
-  .account-info strong { max-width: 60px; }
-  .btn-chip { padding: 5px 8px; font-size: 0.74rem; }
+  .account-chip { padding: 3px 5px; gap: 4px; }
+  .account-info strong { max-width: 54px; font-size: 0.72rem; }
+  .btn-chip { padding: 5px 7px; font-size: 0.71rem; }
+  .avatar-sm { width: 26px; height: 26px; font-size: 0.76rem; }
+}
+@media (max-width: 560px) {
+  .modal-backdrop { padding: 10px; }
+  .modal-card, .profile-modal-shell { padding: 15px; border-radius: 15px; max-height: 92dvh; }
+  .heatmap-grid { gap: 3px; }
 }
 
 /* Account Chip, Sign Out & Public Profiles (GitHub / LeetCode Style) */

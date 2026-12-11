@@ -12,9 +12,10 @@ if (process.env.VERCEL) {
     res.end(indexHtml);
   };
 } else {
-const db = require("./lib/db");
+const cloudBackup = require("./lib/cloudBackup");
+let db = null;
+let battles = null;
 const auth = require("./lib/auth");
-const battles = require("./lib/battles");
 const rateLimit = require("./lib/rateLimit");
 const { checkCleanText } = require("./lib/moderation");
 const {
@@ -259,6 +260,14 @@ function serveStatic(reqPath, res) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
   const pathname = url.pathname;
+
+  if (req.method === "POST" && pathname !== "/api/presence") {
+    res.on("finish", () => {
+      if (db && res.statusCode < 400) {
+        cloudBackup.scheduleUpload(db.checkpointWal, 4000);
+      }
+    });
+  }
 
   if (req.method === "OPTIONS") {
     res.writeHead(204, {
@@ -1078,7 +1087,37 @@ const server = http.createServer(async (req, res) => {
           feedback: db.getRecentFeedback(50),
           battles: battles.listOpenBattles(25),
           chatMessages: db.adminGetChatMessages(80),
+          backupStatus: cloudBackup.getBackupStatus(),
         });
+      }
+
+      if (req.method === "GET" && pathname === "/api/admin/backup/export") {
+        const dump = db.exportFullDatabaseJson();
+        return sendJson(res, 200, dump);
+      }
+
+      if (req.method === "POST" && pathname === "/api/admin/backup/restore") {
+        const body = await readBody(req, 5 * 1024 * 1024);
+        try {
+          const r = db.importFullDatabaseJson(body.snapshot || body);
+          db.recordAuthEvent({
+            nameKey: adminTok.username.toLowerCase(),
+            displayName: adminTok.username,
+            eventType: "admin_backup_restored",
+            ip: clientIp,
+            userAgent: ua,
+            details: `Restored ${r.restoredUsers} users, ${r.restoredPlayers} players, ${r.restoredChats} chats`,
+          });
+          cloudBackup.scheduleUpload(db.checkpointWal, 500);
+          return sendJson(res, 200, r);
+        } catch (err) {
+          return sendJson(res, 400, { error: err.message });
+        }
+      }
+
+      if (req.method === "POST" && pathname === "/api/admin/backup/sync") {
+        const syncRes = await cloudBackup.uploadNow(db.checkpointWal);
+        return sendJson(res, syncRes.ok ? 200 : 400, { ...syncRes, status: cloudBackup.getBackupStatus() });
       }
 
       if (req.method === "POST" && pathname === "/api/admin/chat/delete") {
@@ -1207,7 +1246,25 @@ const server = http.createServer(async (req, res) => {
 server.requestTimeout = 20000;
 server.headersTimeout = 10000;
 
-server.listen(PORT, HOST, () => {
-  console.log(`CSE306 Computer Networks Arena running at http://${HOST}:${PORT}`);
-});
+async function boot() {
+  await cloudBackup.restoreIfConfigured();
+  db = require("./lib/db");
+  battles = require("./lib/battles");
+
+  async function shutdownFlush() {
+    try {
+      await cloudBackup.uploadNow(db.checkpointWal);
+    } finally {
+      process.exit(0);
+    }
+  }
+  process.on("SIGTERM", shutdownFlush);
+  process.on("SIGINT", shutdownFlush);
+
+  server.listen(PORT, HOST, () => {
+    console.log(`CSE306 Computer Networks Arena running at http://${HOST}:${PORT}`);
+  });
+}
+
+boot();
 }

@@ -264,6 +264,20 @@ async function loadOverview() {
       });
     });
 
+    // Backup & Cloud persistence status
+    const bk = data.backupStatus || {};
+    const bkBadge = document.getElementById("adm-backup-badge");
+    const bkDesc = document.getElementById("adm-backup-desc");
+    if (bkBadge) {
+      bkBadge.textContent = bk.cloudEnabled ? `Cloud Active (${bk.label})` : `Local Disk (${bk.label || "storage/"})`;
+      bkBadge.className = `badge ${bk.cloudEnabled ? "ok" : "warn"}`;
+    }
+    if (bkDesc) {
+      bkDesc.textContent = bk.cloudEnabled
+        ? `Auto-restores on cold boot & syncs on writes/SIGTERM. Last cloud sync: ${bk.lastSyncAt ? fmtDate(bk.lastSyncAt) : "Pending / clean"}.`
+        : "Using container filesystem only. Export backups or attach BACKUP_GIST_ID + GITHUB_BACKUP_TOKEN on Render Free Tier so data persists across pushes.";
+    }
+
     // Chat Moderation list (permanent archive including deleted messages)
     const chatListEl = document.getElementById("adm-chat-list");
     if (chatListEl) {
@@ -492,6 +506,47 @@ async function deleteUserAction(key, name) {
     return false;
   }
 }
+
+document.getElementById("adm-backup-download-btn")?.addEventListener("click", async () => {
+  const dump = await api("/api/admin/backup/export");
+  const blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `cse306-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+});
+
+document.getElementById("adm-backup-upload-inp")?.addEventListener("change", (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const msgEl = document.getElementById("adm-backup-msg");
+    try {
+      const snapshot = JSON.parse(String(reader.result || "{}"));
+      const r = await api("/api/admin/backup/restore", {
+        method: "POST",
+        body: JSON.stringify({ snapshot }),
+      });
+      if (msgEl) msgEl.textContent = `Restored ${r.restoredUsers} users, ${r.restoredPlayers} players, ${r.restoredChats} chats!`;
+      refreshAll();
+    } catch (err) {
+      if (msgEl) msgEl.textContent = `Restore failed: ${err.message}`;
+    }
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById("adm-backup-sync-btn")?.addEventListener("click", async () => {
+  const msgEl = document.getElementById("adm-backup-msg");
+  try {
+    const r = await api("/api/admin/backup/sync", { method: "POST", body: "{}" });
+    if (msgEl) msgEl.textContent = `Cloud snapshot uploaded cleanly (${fmtDate(r.lastSyncAt)}).`;
+    loadOverview();
+  } catch (err) {
+    if (msgEl) msgEl.textContent = `Cloud sync note: ${err.message || "Configure BACKUP_GIST_ID & GITHUB_BACKUP_TOKEN in Render env."}`;
+  }
+});
 
 document.getElementById("adm-search-btn").addEventListener("click", loadUsers);
 document.getElementById("adm-user-search").addEventListener("keydown", (e) => {
