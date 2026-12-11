@@ -45,9 +45,23 @@ function getAuthPayload(req) {
   return auth.verifyToken(hdr.slice(7).trim());
 }
 
-function resolveActingPlayer(req, bodyPlayerName) {
+function getAdminPayload(req) {
   const tok = getAuthPayload(req);
-  if (tok && tok.username) return { ok: true, name: tok.username, authenticated: true };
+  if (tok && tok.role === "admin") return tok;
+  return null;
+}
+
+function resolveActingPlayer(req, bodyPlayerName) {
+  const ip = rateLimit.getClientIp(req);
+  const userAgent = String(req.headers["user-agent"] || "").slice(0, 180);
+  const tok = getAuthPayload(req);
+  if (tok && tok.username) {
+    if (db.isUserBanned(tok.username)) {
+      return { ok: false, error: "This account has been suspended by an administrator." };
+    }
+    db.updatePlayerTelemetry(tok.username, { ip, userAgent });
+    return { ok: true, name: tok.username, authenticated: true };
+  }
   const candidate = String(bodyPlayerName || "Anonymous").trim().slice(0, 28) || "Anonymous";
   if (db.isRegisteredUser(candidate)) {
     return {
@@ -55,12 +69,16 @@ function resolveActingPlayer(req, bodyPlayerName) {
       error: `Account "${candidate}" is password-protected. Please sign in to save scores under this username.`,
     };
   }
+  db.updatePlayerTelemetry(candidate, { ip, userAgent });
   return { ok: true, name: candidate, authenticated: false };
 }
 
+// Initialize admin config cleanly on boot (env vars or generated secret in storage)
+auth.getAdminConfig();
+
 // Real-time SSE clients and live presence map
 const sseClients = new Set();
-const activePresence = new Map(); // clientId -> { name, activity, lastSeen }
+const activePresence = new Map(); // clientId -> { name, activity, ip, userAgent, isRegistered, lastSeen }
 
 function prunePresence() {
   const cutoff = Date.now() - 45000;
@@ -71,10 +89,21 @@ function prunePresence() {
 
 function getPresenceSnapshot() {
   prunePresence();
+  const count = Math.max(activePresence.size, sseClients.size);
+  db.updatePeakOnline(count);
   return {
-    onlineCount: Math.max(activePresence.size, sseClients.size),
-    users: Array.from(activePresence.values()).slice(0, 20),
+    onlineCount: count,
+    users: Array.from(activePresence.values())
+      .slice(0, 20)
+      .map((u) => ({ name: u.name, activity: u.activity, lastSeen: u.lastSeen })),
   };
+}
+
+function getAdminPresenceSnapshot() {
+  prunePresence();
+  return Array.from(activePresence.entries())
+    .map(([clientId, u]) => ({ clientId, ...u }))
+    .sort((a, b) => b.lastSeen - a.lastSeen);
 }
 
 function broadcastEvent(eventName, payload) {
@@ -207,6 +236,7 @@ function readBody(req) {
 
 function serveStatic(reqPath, res) {
   let rel = reqPath === "/" ? "/index.html" : reqPath;
+  if (reqPath === "/admin" || reqPath === "/admin/") rel = "/admin.html";
   const safePath = path.normalize(rel).replace(/^(\.\.[/\\])+/, "");
   const fullPath = path.join(PUBLIC_DIR, safePath);
   if (!fullPath.startsWith(PUBLIC_DIR) || !fs.existsSync(fullPath) || fs.statSync(fullPath).isDirectory()) {
@@ -301,9 +331,16 @@ const server = http.createServer(async (req, res) => {
         );
       }
       const body = await readBody(req);
-      const user = db.registerUser(body.username, body.password);
-      const token = auth.signToken({ username: user.name });
-      return sendJson(res, 200, { token, user });
+      try {
+        const user = db.registerUser(body.username, body.password, {
+          ip: clientIp,
+          userAgent: req.headers["user-agent"] || "",
+        });
+        const token = auth.signToken({ username: user.name });
+        return sendJson(res, 200, { token, user });
+      } catch (err) {
+        return sendJson(res, 400, { error: err.message });
+      }
     }
 
     if (req.method === "POST" && pathname === "/api/auth/login") {
@@ -317,14 +354,23 @@ const server = http.createServer(async (req, res) => {
         );
       }
       const body = await readBody(req);
-      const user = db.loginUser(body.username, body.password);
-      const token = auth.signToken({ username: user.name });
-      return sendJson(res, 200, { token, user });
+      try {
+        const user = db.loginUser(body.username, body.password, {
+          ip: clientIp,
+          userAgent: req.headers["user-agent"] || "",
+        });
+        const token = auth.signToken({ username: user.name });
+        return sendJson(res, 200, { token, user });
+      } catch (err) {
+        const code = err.message.includes("suspended") ? 403 : 401;
+        return sendJson(res, code, { error: err.message });
+      }
     }
 
     if (req.method === "GET" && pathname === "/api/auth/me") {
       const tok = getAuthPayload(req);
       if (!tok || !tok.username) return sendJson(res, 401, { error: "Not authenticated" });
+      if (db.isUserBanned(tok.username)) return sendJson(res, 403, { error: "Account suspended by administrator." });
       const user = db.getPlayer(tok.username);
       if (!user) return sendJson(res, 404, { error: "User not found" });
       return sendJson(res, 200, { user });
@@ -619,12 +665,22 @@ const server = http.createServer(async (req, res) => {
       const pLim = rateLimit.checkRateLimit("presence", clientIp, 45, 60 * 1000);
       if (!pLim.allowed) return sendJson(res, 429, { error: "Presence throttled." });
       const body = await readBody(req);
+      const tok = getAuthPayload(req);
       const clientId = String(body.clientId || "anon").slice(0, 64);
-      const name = String(body.playerName || "Guest").trim().slice(0, 28) || "Guest";
+      const name = String(tok?.username || body.playerName || "Guest").trim().slice(0, 28) || "Guest";
       const activity = String(body.activity || "Browsing CSE306 Syllabus").slice(0, 64);
+      const ua = String(req.headers["user-agent"] || "").slice(0, 180);
       if (activePresence.size < 500 || activePresence.has(clientId)) {
-        activePresence.set(clientId, { name, activity, lastSeen: Date.now() });
+        activePresence.set(clientId, {
+          name,
+          activity,
+          ip: clientIp,
+          userAgent: ua,
+          isRegistered: Boolean(tok?.username || db.isRegisteredUser(name)),
+          lastSeen: Date.now(),
+        });
       }
+      db.updatePlayerTelemetry(name, { ip: clientIp, userAgent: ua });
       const snap = getPresenceSnapshot();
       broadcastEvent("presence", snap);
       return sendJson(res, 200, snap);
@@ -807,6 +863,148 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, { ok: true, report });
       } catch (err) {
         return sendJson(res, 400, { error: err.message });
+      }
+    }
+
+    // -------- Secure Admin Command APIs --------
+    if (req.method === "POST" && pathname === "/api/admin/login") {
+      const aLim = rateLimit.checkRateLimit("admin_login", clientIp, 6, 15 * 60 * 1000);
+      if (!aLim.allowed) {
+        return sendJson(
+          res,
+          429,
+          { error: `Too many admin login attempts. Wait ${aLim.retryAfterSec}s.` },
+          { "Retry-After": String(aLim.retryAfterSec) }
+        );
+      }
+      const body = await readBody(req);
+      const ua = String(req.headers["user-agent"] || "").slice(0, 180);
+      const uname = String(body.username || "").trim();
+      const ok = auth.verifyAdminCredentials(uname, body.password);
+      if (!ok) {
+        db.recordAuthEvent({
+          nameKey: uname.toLowerCase() || "admin",
+          displayName: uname || "admin",
+          eventType: "admin_login_failed",
+          ip: clientIp,
+          userAgent: ua,
+          details: "Invalid admin login attempt",
+        });
+        return sendJson(res, 401, { error: "Invalid admin username or password." });
+      }
+      const cfg = auth.getAdminConfig();
+      const token = auth.signToken({ role: "admin", username: cfg.username }, 12 * 60 * 60 * 1000);
+      db.recordAuthEvent({
+        nameKey: cfg.username.toLowerCase(),
+        displayName: cfg.username,
+        eventType: "admin_login",
+        ip: clientIp,
+        userAgent: ua,
+        details: "Admin session started",
+      });
+      return sendJson(res, 200, { token, admin: { username: cfg.username } });
+    }
+
+    if (pathname.startsWith("/api/admin/")) {
+      const adminTok = getAdminPayload(req);
+      if (!adminTok) {
+        return sendJson(res, 401, { error: "Admin authentication required." });
+      }
+      const ua = String(req.headers["user-agent"] || "").slice(0, 180);
+
+      if (req.method === "GET" && pathname === "/api/admin/overview") {
+        const livePresence = getAdminPresenceSnapshot();
+        db.updatePeakOnline(livePresence.length);
+        const analytics = db.adminGetAnalytics(livePresence.length);
+        return sendJson(res, 200, {
+          admin: { username: adminTok.username },
+          stats: db.getGlobalStats(),
+          analytics,
+          livePresence,
+          recentEvents: db.getRecentEvents(45),
+          recentAuthLogs: db.adminGetAuthLogs(60),
+          feedback: db.getRecentFeedback(50),
+          battles: battles.listOpenBattles(25),
+        });
+      }
+
+      if (req.method === "GET" && pathname === "/api/admin/users") {
+        const q = url.searchParams.get("q") || "";
+        const filter = url.searchParams.get("filter") || "all";
+        const limit = Number(url.searchParams.get("limit") || 150);
+        return sendJson(res, 200, { users: db.adminSearchUsers({ q, filter, limit }) });
+      }
+
+      if (req.method === "GET" && pathname.startsWith("/api/admin/users/")) {
+        const targetKey = decodeURIComponent(pathname.slice("/api/admin/users/".length));
+        const dossier = db.adminGetUserDossier(targetKey);
+        if (!dossier) return sendJson(res, 404, { error: "User not found" });
+        return sendJson(res, 200, dossier);
+      }
+
+      if (req.method === "POST" && pathname === "/api/admin/users/reset-password") {
+        const body = await readBody(req);
+        try {
+          const r = db.adminResetPassword(body.nameKey, body.newPassword, {
+            admin: adminTok.username,
+            ip: clientIp,
+            userAgent: ua,
+          });
+          return sendJson(res, 200, r);
+        } catch (err) {
+          return sendJson(res, 400, { error: err.message });
+        }
+      }
+
+      if (req.method === "POST" && pathname === "/api/admin/users/reset-stats") {
+        const body = await readBody(req);
+        try {
+          const r = db.adminResetUserStats(body.nameKey, { admin: adminTok.username, ip: clientIp });
+          broadcastEvent("leaderboard", { leaderboard: db.getLeaderboard(30), stats: db.getGlobalStats() });
+          return sendJson(res, 200, r);
+        } catch (err) {
+          return sendJson(res, 400, { error: err.message });
+        }
+      }
+
+      if (req.method === "POST" && pathname === "/api/admin/users/ban") {
+        const body = await readBody(req);
+        try {
+          const r = db.adminSetUserBanned(body.nameKey, Boolean(body.banned), { admin: adminTok.username, ip: clientIp });
+          return sendJson(res, 200, r);
+        } catch (err) {
+          return sendJson(res, 400, { error: err.message });
+        }
+      }
+
+      if (req.method === "POST" && pathname === "/api/admin/users/delete") {
+        const body = await readBody(req);
+        try {
+          const r = db.adminDeleteUser(body.nameKey, { admin: adminTok.username, ip: clientIp });
+          broadcastEvent("leaderboard", { leaderboard: db.getLeaderboard(30), stats: db.getGlobalStats() });
+          return sendJson(res, 200, r);
+        } catch (err) {
+          return sendJson(res, 400, { error: err.message });
+        }
+      }
+
+      if (req.method === "POST" && pathname === "/api/admin/feedback/status") {
+        const body = await readBody(req);
+        try {
+          return sendJson(res, 200, db.adminUpdateFeedbackStatus(body.id, body.action));
+        } catch (err) {
+          return sendJson(res, 400, { error: err.message });
+        }
+      }
+
+      if (req.method === "POST" && pathname === "/api/admin/battles/close") {
+        const body = await readBody(req);
+        const code = String(body.roomCode || "").trim().toUpperCase();
+        db.db.prepare("DELETE FROM battle_participants WHERE room_code = ?").run(code);
+        db.db.prepare("DELETE FROM battles WHERE room_code = ?").run(code);
+        broadcastEvent("battles", { battles: battles.listOpenBattles() });
+        broadcastEvent("battle_update", { cancelled: true, roomCode: code });
+        return sendJson(res, 200, { ok: true, closed: code });
       }
     }
 

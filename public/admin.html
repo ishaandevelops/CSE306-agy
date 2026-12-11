@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-ui-mode="study">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CSE306 Admin Command Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("cse306_theme") || "dark";
+      document.documentElement.setAttribute("data-theme", saved);
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .admin-wrap { max-width: 1380px; margin: 0 auto; padding: 20px 18px 60px; }
+    .admin-login-box { max-width: 440px; margin: 60px auto; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 0.74rem; text-transform: uppercase; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+    .kpi-val { font-family: var(--display); font-size: 1.75rem; font-weight: 800; margin: 4px 0 2px; color: var(--text); }
+    .kpi-sub { font-size: 0.76rem; color: var(--muted); }
+
+    .rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .rec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .rec-card.warn { border-left-color: var(--amber); }
+    .rec-card.alert { border-left-color: var(--red); }
+    .rec-card.ok { border-left-color: var(--green); }
+    .rec-card.tip { border-left-color: var(--orange); }
+    .rec-title { font-weight: 700; font-size: 0.92rem; margin-bottom: 4px; }
+
+    .hourly-chart {
+      display: grid;
+      grid-template-columns: repeat(24, minmax(8px, 1fr));
+      gap: 4px;
+      align-items: end;
+      height: 150px;
+      padding: 14px 10px 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .hour-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 4px; }
+    .hour-bar {
+      width: 100%;
+      min-height: 4px;
+      border-radius: 4px 4px 0 0;
+      background: var(--primary);
+      transition: height 0.25s ease;
+    }
+    .hour-bar.peak { background: var(--orange); }
+    .hour-lbl { font-family: var(--mono); font-size: 0.62rem; color: var(--muted); }
+    @media (max-width: 680px) { .hour-lbl:nth-child(odd) { display: none; } }
+
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .admin-tab {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .admin-tab.active { background: var(--primary); color: #fff; border-color: transparent; }
+    .admin-pane { display: none; }
+    .admin-pane.active { display: block; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .badge.ok { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+    .badge.warn { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
+    .badge.bad { background: var(--red-soft); color: var(--red); border-color: var(--red); }
+    .badge.blue { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+
+    .mono-sm { font-family: var(--mono); font-size: 0.78rem; }
+    .act-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .act-btn {
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .act-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .act-btn.danger { color: var(--red); border-color: var(--red); background: var(--red-soft); }
+    .dossier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .dossier-stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .dossier-stat small { display: block; color: var(--muted); font-size: 0.72rem; text-transform: uppercase; font-weight: 700; }
+    .dossier-stat strong { font-size: 0.96rem; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">AD</div>
+        <div class="brand-text">
+          <div class="brand-title">CSE306 Admin</div>
+          <div class="brand-sub">Telemetry, Users &amp; Analytics</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="/" class="btn-outline" style="text-decoration:none;padding:7px 12px;min-height:36px;font-size:0.82rem">← Student Site</a>
+        <select id="admin-theme-select" class="input" style="width:auto;min-height:36px;padding:4px 10px;font-size:0.82rem">
+          <option value="dark">Midnight Dark</option>
+          <option value="light">Crisp Light</option>
+          <option value="dracula">Dracula</option>
+          <option value="tokyo-night">Tokyo Night</option>
+          <option value="nord">Nord Frost</option>
+          <option value="catppuccin">Catppuccin</option>
+          <option value="gruvbox">Gruvbox</option>
+          <option value="solarized-light">Solarized</option>
+        </select>
+        <button id="admin-refresh-btn" class="btn-outline hidden" style="padding:7px 12px;min-height:36px;font-size:0.82rem">↻ Refresh</button>
+        <button id="admin-logout-btn" class="btn-danger hidden" style="padding:7px 12px;min-height:36px;font-size:0.82rem">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <!-- Login View -->
+    <section id="admin-login-view" class="panel-card admin-login-box">
+      <span class="eyebrow-pill">Protected Admin Access</span>
+      <h2 style="margin:6px 0 6px;font-family:var(--display)">CSE306 Command Console</h2>
+      <p class="muted" style="margin-bottom:16px">Sign in with your administrator credentials configured on the server (`ADMIN_USERNAME` / `ADMIN_PASSWORD`).</p>
+      <form id="admin-login-form">
+        <label class="field-label" for="adm-user">Admin Username</label>
+        <input type="text" id="adm-user" class="input" value="admin" autocomplete="username" required />
+        <label class="field-label" for="adm-pass" style="margin-top:10px">Admin Password</label>
+        <input type="password" id="adm-pass" class="input" autocomplete="current-password" placeholder="Enter admin password" required />
+        <div id="adm-login-err" class="auth-error hidden"></div>
+        <button type="submit" class="btn-primary full-width" style="margin-top:14px">Sign In to Console</button>
+      </form>
+    </section>
+
+    <!-- Authenticated Console -->
+    <section id="admin-console-view" class="hidden">
+      <div class="kpi-grid" id="adm-kpis"></div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-apane="analytics">📊 Analytics, Peak Hours &amp; Recommendations</button>
+        <button class="admin-tab" data-apane="live">🟢 Live Users Radar</button>
+        <button class="admin-tab" data-apane="users">👥 All Users &amp; Accounts</button>
+        <button class="admin-tab" data-apane="logs">🛡️ Auth, Login Time &amp; IP Logs</button>
+        <button class="admin-tab" data-apane="feedback">🚩 Feedback &amp; Battles</button>
+      </div>
+
+      <!-- Analytics + Peak Hours + Recommendations -->
+      <div id="apane-analytics" class="admin-pane active">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3>Smart Admin Recommendations</h3>
+              <p class="muted">Automated insights from student accuracy, traffic peaks, guest conversion, and reports.</p>
+            </div>
+            <span class="badge blue" id="adm-peak-badge">Peak Hour: —</span>
+          </div>
+          <div class="rec-grid" id="adm-recs"></div>
+        </div>
+
+        <div class="two-col-home">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Hourly Traffic &amp; Peak Hours (7-Day Rolling)</h3>
+                <p class="muted">Combined quiz answers, set submissions, and logins by hour of day.</p>
+              </div>
+            </div>
+            <div class="hourly-chart" id="adm-hourly-chart"></div>
+            <div class="muted" id="adm-hourly-note" style="margin-top:10px;font-size:0.8rem"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Syllabus Unit Accuracy Across Class</h3>
+                <p class="muted">Spot weak chapters where students miss questions most often.</p>
+              </div>
+            </div>
+            <div id="adm-unit-stats"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Radar -->
+      <div id="apane-live" class="admin-pane">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3>Live Connected Users Right Now</h3>
+              <p class="muted">Auto-refreshes every 5 seconds with real-time tab activity, IP address, and account type.</p>
+            </div>
+            <span class="live-tag" id="adm-live-count">0 ONLINE</span>
+          </div>
+          <div class="table-wrap">
+            <table class="lb-table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Account</th>
+                  <th>Current Activity</th>
+                  <th>IP Address</th>
+                  <th>Device / Browser</th>
+                  <th>Last Ping</th>
+                </tr>
+              </thead>
+              <tbody id="adm-live-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <h3>Live Activity Feed (Quiz Solves &amp; Battles)</h3>
+          </div>
+          <div class="feed-list" id="adm-events-list"></div>
+        </div>
+      </div>
+
+      <!-- Users Search & Management -->
+      <div id="apane-users" class="admin-pane">
+        <div class="panel-card">
+          <div class="panel-head" style="flex-wrap:wrap;gap:10px">
+            <div>
+              <h3>Users &amp; Players Directory</h3>
+              <p class="muted">Search by username or IP address. Inspect full history, reset passwords/stats, ban, or delete accounts.</p>
+            </div>
+            <div class="inline-group" style="flex-wrap:wrap">
+              <input type="text" id="adm-user-search" class="input" style="width:240px" placeholder="Search name or IP..." />
+              <select id="adm-user-filter" class="input" style="width:140px">
+                <option value="all">All Users</option>
+                <option value="registered">Registered Only</option>
+                <option value="guests">Guests Only</option>
+                <option value="banned">Banned Only</option>
+              </select>
+              <button id="adm-search-btn" class="btn-primary">Search</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="lb-table">
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Type &amp; Status</th>
+                  <th>ELO &amp; Score</th>
+                  <th>Accuracy / W-L</th>
+                  <th>Last Login / Active</th>
+                  <th>Signup / Last IP</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adm-users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auth & IP Logs -->
+      <div id="apane-logs" class="admin-pane">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3>Authentication, IP &amp; Admin Audit Trail</h3>
+              <p class="muted">Tracks registrations, logins, failed attempts, password resets, bans, and deletions with exact IPs.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="lb-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Event</th>
+                  <th>User</th>
+                  <th>IP Address</th>
+                  <th>Details</th>
+                  <th>User-Agent</th>
+                </tr>
+              </thead>
+              <tbody id="adm-logs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feedback & Battles -->
+      <div id="apane-feedback" class="admin-pane">
+        <div class="two-col-home">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Student Feedback &amp; Flagged Questions</h3>
+                <p class="muted">Resolve or remove submitted reports.</p>
+              </div>
+            </div>
+            <div id="adm-feedback-list" class="mini-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Open &amp; Active 1v1 Rooms</h3>
+                <p class="muted">Force-close stale or stuck rooms anytime.</p>
+              </div>
+            </div>
+            <div id="adm-battles-list" class="mini-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- User Dossier Modal -->
+  <div class="modal-backdrop hidden" id="adm-dossier-modal">
+    <div class="modal-card modal-card-wide" style="max-width:740px">
+      <div class="panel-head">
+        <div>
+          <h3 id="dos-title" style="margin:0 0 2px">User Dossier</h3>
+          <p class="muted" id="dos-subtitle" style="margin:0;font-size:0.82rem"></p>
+        </div>
+        <button type="button" class="icon-btn" id="dos-close-btn">✕</button>
+      </div>
+      <div id="dos-body">Loading...</div>
+    </div>
+  </div>
+
+  <script src="/config.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>

@@ -87,7 +87,7 @@ const testDbDir = "/tmp/cse306_test_db_" + Date.now();
 const port = 3457;
 const srv = spawn("node", ["server.js"], {
   cwd: path.join(__dirname, ".."),
-  env: { ...process.env, PORT: String(port), DB_DIR: testDbDir },
+  env: { ...process.env, PORT: String(port), DB_DIR: testDbDir, ADMIN_USERNAME: "test_admin", ADMIN_PASSWORD: "admin_test_pw_99" },
   stdio: ["ignore", "pipe", "pipe"],
 });
 
@@ -278,7 +278,48 @@ async function runHttpTests() {
     regA.data.token
   );
   assert.strictEqual(subRes.status, 200);
-  console.log("   Auth, Formulas, Ranked Matchmaking, ELO, Feedback, Quiz Check/Submit & SSE tests passed!");
+
+  // Verify Admin Auth, Overview Analytics, Peak Hours, Recommendations, Password Reset, Ban & Delete
+  const unauthAdm = await reqJson("GET", "/api/admin/overview", null, regA.data.token);
+  assert.strictEqual(unauthAdm.status, 401, "Regular student token must not access admin overview");
+
+  const badAdm = await reqJson("POST", "/api/admin/login", { username: "test_admin", password: "wrong" });
+  assert.strictEqual(badAdm.status, 401);
+
+  const admLogin = await reqJson("POST", "/api/admin/login", { username: "test_admin", password: "admin_test_pw_99" });
+  assert.strictEqual(admLogin.status, 200);
+  const admTok = admLogin.data.token;
+
+  const ovRes = await reqJson("GET", "/api/admin/overview", null, admTok);
+  assert.strictEqual(ovRes.status, 200);
+  assert.ok(Array.isArray(ovRes.data.analytics.hourlySummary) && ovRes.data.analytics.hourlySummary.length === 24);
+  assert.ok(Array.isArray(ovRes.data.analytics.recommendations) && ovRes.data.analytics.recommendations.length >= 1);
+  assert.ok(Array.isArray(ovRes.data.recentAuthLogs) && ovRes.data.recentAuthLogs.length >= 1);
+
+  const usrList = await reqJson("GET", "/api/admin/users?q=neha", null, admTok);
+  assert.strictEqual(usrList.status, 200);
+  assert.ok(usrList.data.users.some((u) => u.nameKey === "neha_p3"));
+
+  const dossier = await reqJson("GET", "/api/admin/users/neha_p3", null, admTok);
+  assert.strictEqual(dossier.status, 200);
+  assert.ok(dossier.data.user.lastIp && dossier.data.authLogs.length >= 1);
+
+  const resetPw = await reqJson("POST", "/api/admin/users/reset-password", { nameKey: "neha_p3", newPassword: "new_temp_pw_77" }, admTok);
+  assert.strictEqual(resetPw.status, 200);
+  const loginNew = await reqJson("POST", "/api/auth/login", { username: "neha_p3", password: "new_temp_pw_77" });
+  assert.strictEqual(loginNew.status, 200);
+
+  const banRes = await reqJson("POST", "/api/admin/users/ban", { nameKey: "neha_p3", banned: true }, admTok);
+  assert.strictEqual(banRes.status, 200);
+  const blockedLogin = await reqJson("POST", "/api/auth/login", { username: "neha_p3", password: "new_temp_pw_77" });
+  assert.strictEqual(blockedLogin.status, 403);
+
+  const delRes = await reqJson("POST", "/api/admin/users/delete", { nameKey: "neha_p3" }, admTok);
+  assert.strictEqual(delRes.status, 200);
+  const afterDel = await reqJson("GET", "/api/admin/users/neha_p3", null, admTok);
+  assert.strictEqual(afterDel.status, 404);
+
+  console.log("   Auth, Formulas, Ranked Matchmaking, ELO, Feedback, Admin Console & SSE tests passed!");
 }
 
 runHttpTests()
