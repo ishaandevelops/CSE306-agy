@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CSE306 NetLab Arena — LPU Practice, 1v1 Battles &amp; Live ELO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CSE306 NetLab Arena — Packet Telemetry, 1v1 Battles &amp; LPU Prep</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
@@ -17,33 +17,33 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand" data-jump-tab="dashboard" style="cursor:pointer">
-        <div class="brand-badge">CSE306</div>
+        <div class="brand-badge">NET//306</div>
         <div>
-          <div class="brand-title">NetLab Arena</div>
-          <div class="brand-sub">LPU Computer Networks • Theory, Formulas &amp; 1v1 Battles</div>
+          <div class="brand-title">PacketArena</div>
+          <div class="brand-sub">LPU CSE306 • Theory, Formulas &amp; Ranked 1v1</div>
         </div>
       </div>
 
       <nav class="nav-tabs" aria-label="Primary">
-        <button class="nav-btn active" data-tab="dashboard">Arena Hub</button>
-        <button class="nav-btn" data-tab="battles">1v1 &amp; Battles</button>
-        <button class="nav-btn" data-tab="generator">Practice &amp; Sets</button>
+        <button class="nav-btn active" data-tab="dashboard">Telemetry Hub</button>
+        <button class="nav-btn" data-tab="battles">1v1 &amp; Rooms</button>
+        <button class="nav-btn" data-tab="generator">Practice Studio</button>
         <button class="nav-btn" data-tab="syllabus">Syllabus &amp; Bank</button>
-        <button class="nav-btn" data-tab="labs">CLI Lab &amp; Tools</button>
+        <button class="nav-btn" data-tab="labs">CLI Lab</button>
         <button class="nav-btn" data-tab="leaderboard">Leaderboard</button>
       </nav>
 
       <div class="user-bar">
         <button class="icon-btn" id="sfx-toggle" title="Toggle UI sound effects">🔊</button>
-        <div class="live-pill" title="Real-time SSE connection">
+        <div class="live-pill" title="Real-time SSE link">
           <span class="pulse-dot" id="sse-dot"></span>
-          <span id="online-count">1 online</span>
+          <span id="online-count">1 live</span>
         </div>
         <div class="player-pill" id="player-pill">
           <span class="player-avatar" id="player-avatar">G</span>
           <div class="player-meta">
             <span id="player-name-display">Guest</span>
-            <small id="player-score-display">ELO 1000 • 0 pts</small>
+            <small id="player-score-display">ELO 1000</small>
           </div>
           <button class="btn-neon-sm" id="auth-open-btn">Sign In</button>
         </div>
@@ -52,22 +52,23 @@
   </header>
 
   <main class="container">
-    <!-- Live Ticker -->
+    <!-- Telemetry Ticker -->
     <section class="ticker-bar" aria-live="polite">
-      <span class="ticker-label">LIVE FEED</span>
-      <div class="ticker-content" id="live-ticker">Connecting to real-time arena stream...</div>
+      <span class="ticker-label">PKT//FEED</span>
+      <div class="ticker-content" id="live-ticker">Connecting to real-time packet stream...</div>
+      <span class="telemetry-chip hide-sm">MTU 1500 • TTL 64</span>
     </section>
 
-    <!-- ==================== TAB 0: CYBER-BENTO ARENA HUB ==================== -->
+    <!-- ==================== TAB 0: PACKET TELEMETRY HUB ==================== -->
     <section id="tab-dashboard" class="tab-panel active">
       <div class="bento-grid">
-        <!-- Bento 1: Profile & Level Core -->
+        <!-- Bento 1: Node Profile & ELO -->
         <div class="bento-card bento-profile">
-          <div class="bento-kicker">PLAYER PROFILE &amp; LEVEL</div>
+          <div class="bento-kicker">NODE IDENTITY // RANKING</div>
           <div class="profile-hero">
             <div class="avatar-ring" id="dash-avatar">G</div>
             <div>
-              <h3 id="dash-name" style="margin:0">Guest Player</h3>
+              <h3 id="dash-name" style="margin:0">Guest Node</h3>
               <div class="tier-badge" id="dash-tier">🔰 Lvl 1 • Bronze Node</div>
             </div>
           </div>
@@ -83,16 +84,73 @@
             <div class="stat-box"><strong id="dash-acc">0%</strong><span>Accuracy</span></div>
             <div class="stat-box"><strong id="dash-record">0W-0L</strong><span>Battles</span></div>
           </div>
-          <button class="btn-secondary full-width" id="dash-auth-cta" style="margin-top:12px">Sign In / Register to Save Rank</button>
+          <button class="btn-secondary full-width" id="dash-auth-cta" style="margin-top:12px">Sign In / Register Account</button>
         </div>
 
-        <!-- Bento 2: Hero Interactive Arena + Quick Flash Challenge -->
+        <!-- Bento 2: Interactive Topology Hero + Launchers + Flash -->
         <div class="bento-card bento-hero">
-          <div class="hero-top">
+          <div class="hero-header-row">
             <div>
-              <span class="pill-glow">LPU CSE306 EXAM READY</span>
-              <h1>Master Networks. Battle by Level.</h1>
-              <p class="muted">Switch seamlessly between <strong>Theory-Only</strong>, <strong>Formulas &amp; Numericals</strong>, or challenge peers in level-matched <strong>1v1 &amp; Multiplayer Battles</strong>.</p>
+              <span class="pill-glow">INTERACTIVE PACKET PATH • LPU CSE306</span>
+              <h1>Explore Layers. Battle by Level.</h1>
+            </div>
+            <span class="mono-dim hide-sm">TCP/IP 5-LAYER STACK</span>
+          </div>
+
+          <!-- Interactive SVG Topology Visualizer -->
+          <div class="topo-stage">
+            <svg viewBox="0 0 680 120" class="topo-svg" aria-label="Interactive network topology">
+              <defs>
+                <linearGradient id="linkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#00f0ff" />
+                  <stop offset="50%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#22c55e" />
+                </linearGradient>
+              </defs>
+              <!-- Links -->
+              <line x1="85" y1="54" x2="260" y2="54" stroke="rgba(0,240,255,0.35)" stroke-width="2.5" stroke-dasharray="6 4" />
+              <line x1="260" y1="54" x2="435" y2="54" stroke="rgba(245,158,11,0.4)" stroke-width="2.5" stroke-dasharray="6 4" />
+              <line x1="435" y1="54" x2="600" y2="54" stroke="rgba(34,197,94,0.4)" stroke-width="2.5" stroke-dasharray="6 4" />
+
+              <!-- Animated Packets -->
+              <circle r="4.5" fill="#00f0ff">
+                <animateMotion dur="3.4s" repeatCount="indefinite" path="M85,54 L600,54" />
+              </circle>
+              <circle r="3.5" fill="#a855f7">
+                <animateMotion dur="3.4s" begin="1.7s" repeatCount="indefinite" path="M600,54 L85,54" />
+              </circle>
+
+              <!-- Node 1: Host PC -->
+              <g class="topo-node active" data-topo-node="host" style="cursor:pointer">
+                <rect x="35" y="24" width="100" height="60" rx="10" fill="#0d1526" stroke="#00f0ff" stroke-width="1.8" />
+                <text x="85" y="48" text-anchor="middle" fill="#00f0ff" font-family="JetBrains Mono" font-size="11" font-weight="700">HOST PC</text>
+                <text x="85" y="65" text-anchor="middle" fill="#9fb0d1" font-size="10">L4 TCP/UDP • L1/2</text>
+              </g>
+              <!-- Node 2: L2 Switch -->
+              <g class="topo-node" data-topo-node="switch" style="cursor:pointer">
+                <rect x="210" y="24" width="100" height="60" rx="10" fill="#0d1526" stroke="#38bdf8" stroke-width="1.5" />
+                <text x="260" y="48" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono" font-size="11" font-weight="700">L2 SWITCH</text>
+                <text x="260" y="65" text-anchor="middle" fill="#9fb0d1" font-size="10">MAC • CSMA/CD</text>
+              </g>
+              <!-- Node 3: Core Router -->
+              <g class="topo-node" data-topo-node="router" style="cursor:pointer">
+                <rect x="385" y="24" width="100" height="60" rx="10" fill="#0d1526" stroke="#f59e0b" stroke-width="1.5" />
+                <text x="435" y="48" text-anchor="middle" fill="#f59e0b" font-family="JetBrains Mono" font-size="11" font-weight="700">ROUTER</text>
+                <text x="435" y="65" text-anchor="middle" fill="#9fb0d1" font-size="10">IPv4/v6 • RIP/OSPF</text>
+              </g>
+              <!-- Node 4: DNS/Mail/FTP Server -->
+              <g class="topo-node" data-topo-node="server" style="cursor:pointer">
+                <rect x="550" y="24" width="100" height="60" rx="10" fill="#0d1526" stroke="#22c55e" stroke-width="1.5" />
+                <text x="600" y="48" text-anchor="middle" fill="#22c55e" font-family="JetBrains Mono" font-size="11" font-weight="700">APP SERVER</text>
+                <text x="600" y="65" text-anchor="middle" fill="#9fb0d1" font-size="10">DNS • FTP • Wi-Fi</text>
+              </g>
+            </svg>
+            <div class="topo-inspector" id="topo-inspector">
+              <div>
+                <strong id="topo-title">Host PC (TCP/IP Stack &amp; Transport)</strong>
+                <div class="muted" id="topo-desc">Covers Units I, II &amp; V: OSI encapsulation, Nyquist/Shannon, Hamming/CRC, TCP 3-way handshake &amp; congestion control.</div>
+              </div>
+              <button class="btn-neon-sm" id="topo-practice-btn">Practice Unit →</button>
             </div>
           </div>
 
@@ -100,7 +158,7 @@
             <button class="launch-tile cyan" id="ql-theory">
               <span class="tile-icon">📖</span>
               <strong>Theory Only</strong>
-              <small>Pure conceptual &amp; protocol MCQs</small>
+              <small>Pure concepts, layers &amp; protocols</small>
             </button>
             <button class="launch-tile violet" id="ql-formula">
               <span class="tile-icon">📐</span>
@@ -110,22 +168,21 @@
             <button class="launch-tile coral" id="ql-battle">
               <span class="tile-icon">⚔️</span>
               <strong>Ranked 1v1 Match</strong>
-              <small>Auto-matched by your ELO level</small>
+              <small>Matched by your ELO rating</small>
             </button>
             <button class="launch-tile lime" id="ql-lpu">
               <span class="tile-icon">🎓</span>
               <strong>LPU Mock Exam</strong>
-              <small>Balanced theory + clean numericals</small>
+              <small>Balanced theory + clean math</small>
             </button>
           </div>
 
-          <!-- Interactive Mini-Challenge right on the Dashboard -->
           <div class="mini-flash-box" id="dash-flash-box">
             <div class="mini-flash-head">
-              <span>⚡ INSTANT XP FLASH QUESTION</span>
-              <button class="btn-ghost-sm" id="dash-flash-next">New Question ↻</button>
+              <span>⚡ INSTANT FLASH PROBE</span>
+              <button class="btn-ghost-sm" id="dash-flash-next">Next Probe ↻</button>
             </div>
-            <div id="dash-flash-content">Loading flash question...</div>
+            <div id="dash-flash-content">Loading flash probe...</div>
           </div>
         </div>
 
@@ -134,23 +191,23 @@
           <div class="card-header">
             <div>
               <div class="bento-kicker">LIVE STANDINGS</div>
-              <h3 style="margin:2px 0 0">Top Contenders</h3>
+              <h3 style="margin:2px 0 0">Top Nodes</h3>
             </div>
-            <span class="badge-live">REAL-TIME</span>
+            <span class="badge-live">SSE</span>
           </div>
           <div id="dash-podium" class="podium-row"></div>
           <div id="mini-leaderboard" class="mini-board"></div>
-          <button class="btn-ghost full-width" data-jump-tab="leaderboard">Full Leaderboard &amp; Live Feed →</button>
+          <button class="btn-ghost full-width" data-jump-tab="leaderboard">Full Leaderboard →</button>
         </div>
 
         <!-- Bento 4: Unit Mastery Radar -->
         <div class="bento-card bento-radar">
           <div class="card-header">
             <div>
-              <div class="bento-kicker">SKILL RADAR</div>
-              <h3 style="margin:2px 0 0">CSE306 Unit Mastery (I–VI)</h3>
+              <div class="bento-kicker">TELEMETRY RADAR</div>
+              <h3 style="margin:2px 0 0">Unit Mastery (I–VI)</h3>
             </div>
-            <button class="btn-ghost-sm" data-jump-tab="syllabus">Open Tracker →</button>
+            <button class="btn-ghost-sm" data-jump-tab="syllabus">Syllabus Tracker →</button>
           </div>
           <div class="radar-layout">
             <svg id="unit-radar-svg" viewBox="0 0 260 230" class="radar-svg" aria-label="Unit mastery radar chart"></svg>
@@ -162,13 +219,13 @@
         <div class="bento-card bento-lobbies">
           <div class="card-header">
             <div>
-              <div class="bento-kicker">MULTIPLAYER ARENA</div>
-              <h3 style="margin:2px 0 0">Open Battle Rooms</h3>
+              <div class="bento-kicker">ACTIVE LOBBIES</div>
+              <h3 style="margin:2px 0 0">Battle Rooms</h3>
             </div>
-            <button class="btn-neon-sm" data-jump-tab="battles">Enter Arena →</button>
+            <button class="btn-neon-sm" data-jump-tab="battles">1v1 Arena →</button>
           </div>
           <div id="dash-open-battles" class="lobbies-list">
-            <p class="muted">No active lobbies right now. Start a Ranked 1v1 or Room!</p>
+            <p class="muted">No active lobbies right now.</p>
           </div>
         </div>
       </div>
@@ -182,7 +239,7 @@
             <div>
               <div class="bento-kicker">COMPETITIVE MULTIPLAYER</div>
               <h2>Level-Matched 1v1 &amp; Group Battles</h2>
-              <p class="muted">Match against opponents near your ELO tier, or create a room code (`BAT-XXXX`) for 2–8 classmates.</p>
+              <p class="muted">Match opponents near your ELO tier, or create a room (`BAT-XXXX`) for 2–8 players. You can cancel any waiting room before it starts.</p>
             </div>
           </div>
 
@@ -226,7 +283,7 @@
               </div>
             </div>
             <div class="action-align">
-              <button class="btn-secondary" id="bat-create-btn" type="button">+ Create Custom Room</button>
+              <button class="btn-secondary full-width" id="bat-create-btn" type="button">+ Create Custom Room</button>
             </div>
           </div>
         </div>
@@ -250,7 +307,8 @@
           </div>
           <div class="quiz-stats">
             <span class="timer-pill" id="bat-timer">00:00</span>
-            <button class="btn-primary hidden" id="bat-start-btn">Start Battle Now</button>
+            <button class="btn-primary hidden" id="bat-start-btn">Start Battle</button>
+            <button class="btn-danger-sm hidden" id="bat-cancel-btn">Cancel Room</button>
             <button class="btn-ghost-sm hidden" id="bat-finish-btn">End &amp; Score Match</button>
           </div>
         </div>
@@ -267,9 +325,9 @@
         <div class="bento-card">
           <div class="card-header">
             <div>
-              <div class="bento-kicker">CUSTOM PRACTICE STUDIO</div>
+              <div class="bento-kicker">PRACTICE STUDIO</div>
               <h2>Question Set Generator</h2>
-              <p class="muted">Choose <strong>Theory Only</strong>, <strong>Formulas &amp; Numericals</strong>, or <strong>LPU Mock Exam</strong> across any unit.</p>
+              <p class="muted">Pick <strong>Theory Only</strong>, <strong>Formulas &amp; Numericals</strong>, or <strong>LPU Mock Exam</strong> across any unit.</p>
             </div>
             <button class="btn-secondary" id="toggle-formula-sheet-btn">📐 Formula Sheet</button>
           </div>
@@ -291,9 +349,9 @@
             <div>
               <label class="field-label" for="gen-mode">Question Track</label>
               <select id="gen-mode" class="input">
-                <option value="lpu-exam" selected>LPU Exam Balanced (Theory + Clean Math)</option>
-                <option value="theory">Theory Only (Concepts &amp; Protocols)</option>
-                <option value="formula">Formulas &amp; Numericals Only</option>
+                <option value="lpu-exam" selected>LPU Exam Balanced</option>
+                <option value="theory">Theory Only (Concepts)</option>
+                <option value="formula">Formulas &amp; Numericals</option>
                 <option value="hardcore">Hardcore (CRC, Hamming, Dijkstra)</option>
                 <option value="cli">Practicals &amp; Cisco CLI</option>
               </select>
@@ -304,7 +362,7 @@
                 <option value="5">5 Questions (Sprint)</option>
                 <option value="10" selected>10 Questions (Standard)</option>
                 <option value="15">15 Questions (Unit Test)</option>
-                <option value="25">25 Questions (LPU Mid-Term)</option>
+                <option value="25">25 Questions (Mid-Term)</option>
                 <option value="40">40 Questions (Full Mock)</option>
               </select>
             </div>
@@ -320,7 +378,7 @@
             <div>
               <label class="field-label" for="gen-eval-mode">Grading Mode</label>
               <select id="gen-eval-mode" class="input">
-                <option value="instant" selected>Practice (Instant Check + Hints)</option>
+                <option value="instant" selected>Practice (Instant Check)</option>
                 <option value="exam">Timed Exam (Submit at End)</option>
               </select>
             </div>
@@ -331,11 +389,11 @@
               <label class="field-label" for="gen-seed">Optional Set Code (Share with friends)</label>
               <div class="inline-group">
                 <input type="text" id="gen-seed" class="input" placeholder="e.g. CN-4F8A12" />
-                <button class="btn-secondary" id="load-seed-btn" type="button">Join Existing Set</button>
+                <button class="btn-secondary" id="load-seed-btn" type="button">Join Set</button>
               </div>
             </div>
             <div class="action-align">
-              <button class="btn-primary btn-lg" id="generate-btn" type="button">Generate &amp; Start Set</button>
+              <button class="btn-primary btn-lg full-width" id="generate-btn" type="button">Generate &amp; Start Set</button>
             </div>
           </div>
         </div>
@@ -356,12 +414,12 @@
         <div class="quiz-topbar">
           <div>
             <span class="badge-seed" id="active-seed-badge">SET: ---</span>
-            <button class="btn-ghost-sm" id="copy-seed-btn">Copy Code</button>
+            <button class="btn-ghost-sm" id="copy-seed-btn">Copy</button>
             <span class="muted" id="quiz-progress-text">Question 1 of 10</span>
           </div>
           <div class="quiz-stats">
             <span class="timer-pill" id="quiz-timer">00:00</span>
-            <span class="score-pill" id="quiz-session-score">Session: 0 pts</span>
+            <span class="score-pill" id="quiz-session-score">0 pts</span>
           </div>
         </div>
 
@@ -369,11 +427,11 @@
         <div id="quiz-question-card" class="question-stage"></div>
 
         <div class="quiz-nav">
-          <button class="btn-secondary" id="prev-q-btn">← Previous</button>
+          <button class="btn-secondary" id="prev-q-btn">← Prev</button>
           <div class="quiz-nav-center">
-            <button class="btn-ghost" id="hint-btn">Show Hint</button>
-            <button class="btn-primary" id="check-q-btn">Check Answer</button>
-            <button class="btn-primary hidden" id="submit-exam-btn">Submit Entire Exam</button>
+            <button class="btn-ghost" id="hint-btn">Hint</button>
+            <button class="btn-primary" id="check-q-btn">Check</button>
+            <button class="btn-primary hidden" id="submit-exam-btn">Submit Exam</button>
           </div>
           <button class="btn-secondary" id="next-q-btn">Next →</button>
         </div>
@@ -385,9 +443,9 @@
     <!-- ==================== TAB 3: SYLLABUS & TEXTBOOK BANK ==================== -->
     <section id="tab-syllabus" class="tab-panel">
       <div class="subtabs">
-        <button class="subtab-btn active" data-subtab="syl-tracker">CSE306 Syllabus &amp; Summaries</button>
-        <button class="subtab-btn" data-subtab="tb-questions">Forouzan Practice Sets (817)</button>
-        <button class="subtab-btn" data-subtab="tb-flashcards">Glossary Flashcards (1,052)</button>
+        <button class="subtab-btn active" data-subtab="syl-tracker">Syllabus &amp; Summaries</button>
+        <button class="subtab-btn" data-subtab="tb-questions">Forouzan Sets (817)</button>
+        <button class="subtab-btn" data-subtab="tb-flashcards">Flashcards (1,052)</button>
       </div>
 
       <div id="subtab-syl-tracker">
@@ -395,7 +453,7 @@
           <div class="card-header">
             <div>
               <h2>CSE306: Computer Networks — Syllabus Mastery</h2>
-              <p class="muted">L:2 T:0 P:2 Credits:3 • Session 2026-27 • Synced to your account when signed in</p>
+              <p class="muted">L:2 T:0 P:2 Credits:3 • Session 2026-27 • Synced to your signed-in account</p>
             </div>
             <div class="mastery-summary">
               <span id="syllabus-progress-label">0 / 0 topics mastered</span>
@@ -457,12 +515,12 @@
             <div class="fc-badge" id="fc-meta">Term 1 of 100</div>
             <div class="fc-term" id="fc-term">Loading...</div>
             <div class="fc-def hidden" id="fc-def"></div>
-            <div class="fc-hint">Click card to flip definition</div>
+            <div class="fc-hint">Tap card to flip definition</div>
           </div>
           <div class="fc-controls">
-            <button class="btn-secondary" id="fc-prev">← Prev Term</button>
-            <button class="btn-primary" id="fc-flip">Flip Card</button>
-            <button class="btn-secondary" id="fc-next">Next Term →</button>
+            <button class="btn-secondary" id="fc-prev">← Prev</button>
+            <button class="btn-primary" id="fc-flip">Flip</button>
+            <button class="btn-secondary" id="fc-next">Next →</button>
           </div>
         </div>
       </div>
@@ -475,8 +533,8 @@
           <div class="card-header">
             <div>
               <div class="bento-kicker">HANDS-ON PRACTICALS</div>
-              <h2>Cisco IOS &amp; Diagnostics CLI Simulator</h2>
-              <p class="muted">Complete guided missions (`ipconfig`, `ping`, `tracert`, `arp`, `nslookup`, `RIPv2`, `DHCP`, `IPv6`).</p>
+              <h2>Cisco IOS &amp; Diagnostics CLI</h2>
+              <p class="muted">Run `ipconfig`, `ping`, `tracert`, `arp -a`, `nslookup`, `RIPv2`, `DHCP`, and `IPv6` static routing.</p>
             </div>
           </div>
 
@@ -484,11 +542,11 @@
           <div class="mission-brief" id="active-mission-brief"></div>
 
           <div class="terminal-box">
-            <div class="terminal-output" id="terminal-output">CSE306 Virtual Lab Terminal v2.0 — Type "help" for commands.
+            <div class="terminal-output" id="terminal-output">CSE306 Virtual Lab Terminal v2.1 — Type "help" for commands.
 </div>
             <form id="terminal-form" class="terminal-input-row">
               <span class="prompt-label">Lab&gt;</span>
-              <input type="text" id="terminal-input" class="terminal-input" placeholder="Enter command (e.g. ipconfig, router rip, ipv6 unicast-routing)..." autocomplete="off" />
+              <input type="text" id="terminal-input" class="terminal-input" placeholder="Enter command..." autocomplete="off" />
               <button type="submit" class="btn-primary">Run</button>
             </form>
           </div>
@@ -496,7 +554,7 @@
 
         <div class="bento-card">
           <h3>Interactive Calculators</h3>
-          <p class="muted">Check your Unit II &amp; Unit III answers.</p>
+          <p class="muted">Verify Unit II &amp; Unit III answers.</p>
 
           <div class="tool-block">
             <h4>CIDR / Subnet Calculator</h4>
@@ -526,7 +584,7 @@
             <div>
               <div class="bento-kicker">RANKED STANDINGS</div>
               <h2>Live ELO &amp; Score Leaderboard</h2>
-              <p class="muted">Ranked by ELO rating and practice score. Sign in to protect your username and climb tiers.</p>
+              <p class="muted">Sign in to protect your username and climb from Bronze Node to Cyber Architect.</p>
             </div>
             <div class="stats-row" id="global-stats-row"></div>
           </div>
@@ -540,7 +598,7 @@
                   <th>Tier / ELO</th>
                   <th>Score</th>
                   <th>W / L</th>
-                  <th>Accuracy</th>
+                  <th>Acc</th>
                   <th>Streak</th>
                 </tr>
               </thead>
@@ -551,8 +609,8 @@
 
         <div class="bento-card">
           <div class="card-header">
-            <h3>Live Activity &amp; Presence</h3>
-            <span class="badge-live">SSE STREAM</span>
+            <h3>Live Presence &amp; Feed</h3>
+            <span class="badge-live">SSE</span>
           </div>
           <div class="presence-list" id="presence-users"></div>
           <h4 style="margin:16px 0 8px">Live Score Feed</h4>
@@ -562,23 +620,33 @@
     </section>
   </main>
 
-  <!-- Auth Modal (Login / Register) -->
+  <!-- Mobile Bottom Navigation Dock (visible <= 860px) -->
+  <nav class="mobile-dock" aria-label="Mobile Navigation">
+    <button class="dock-btn active" data-tab="dashboard"><span>📡</span><small>Hub</small></button>
+    <button class="dock-btn" data-tab="battles"><span>⚔️</span><small>1v1</small></button>
+    <button class="dock-btn" data-tab="generator"><span>⚡</span><small>Quiz</small></button>
+    <button class="dock-btn" data-tab="syllabus"><span>📚</span><small>Study</small></button>
+    <button class="dock-btn" data-tab="labs"><span>💻</span><small>Labs</small></button>
+    <button class="dock-btn" data-tab="leaderboard"><span>🏆</span><small>Rank</small></button>
+  </nav>
+
+  <!-- Auth Modal -->
   <div class="modal-backdrop hidden" id="auth-modal">
     <div class="modal-card">
       <div class="modal-tabs">
         <button class="modal-tab active" data-auth-tab="login">Sign In</button>
         <button class="modal-tab" data-auth-tab="register">Create Account</button>
       </div>
-      <p class="muted" id="auth-subtitle">Sign in to save your ELO level, battle record, scores, and syllabus mastery across devices.</p>
+      <p class="muted" id="auth-subtitle">Sign in to save your ELO level, battle record, scores, and syllabus mastery (max 3 new accounts/hr per IP).</p>
 
       <form id="auth-form">
         <label class="field-label" for="auth-username">Username</label>
         <input type="text" id="auth-username" class="input" maxlength="24" placeholder="e.g. ishaan_lpu" required />
-        <label class="field-label" for="auth-password" style="margin-top:10px">Password</label>
-        <input type="password" id="auth-password" class="input" minlength="4" placeholder="Min 4 characters" required />
+        <label class="field-label" for="auth-password" style="margin-top:10px">Password (6+ chars)</label>
+        <input type="password" id="auth-password" class="input" minlength="6" maxlength="128" placeholder="Min 6 characters" required />
         <div id="auth-error" class="auth-error hidden"></div>
         <div class="modal-actions">
-          <button type="button" class="btn-secondary" id="auth-cancel-btn">Continue as Guest</button>
+          <button type="button" class="btn-secondary" id="auth-cancel-btn">Guest</button>
           <button type="submit" class="btn-primary" id="auth-submit-btn">Sign In</button>
         </div>
       </form>

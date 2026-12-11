@@ -15,6 +15,7 @@ if (process.env.VERCEL) {
 const db = require("./lib/db");
 const auth = require("./lib/auth");
 const battles = require("./lib/battles");
+const rateLimit = require("./lib/rateLimit");
 const {
   generateQuestionSet,
   sanitizeQuestionForClient,
@@ -87,10 +88,18 @@ function broadcastEvent(eventName, payload) {
   }
 }
 
-// Keep SSE connections alive & sync presence periodically
+// Keep SSE connections alive & prune stale data periodically
 setInterval(() => {
   broadcastEvent("presence", getPresenceSnapshot());
-}, 15000);
+}, 15000).unref();
+
+setInterval(() => {
+  try {
+    db.pruneOldData();
+  } catch {
+    // ignore cleanup errors
+  }
+}, 10 * 60 * 1000).unref();
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -102,12 +111,16 @@ const MIME_TYPES = {
   ".ico": "image/x-icon",
 };
 
-function sendJson(res, status, data) {
+function sendJson(res, status, data, extraHeaders = {}) {
   const body = JSON.stringify(data);
   res.writeHead(status, {
     "Content-Type": "application/json; charset=utf-8",
     "Cache-Control": "no-store",
     "Access-Control-Allow-Origin": "*",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    ...extraHeaders,
   });
   res.end(body);
 }
@@ -117,7 +130,7 @@ function readBody(req) {
     let raw = "";
     req.on("data", (chunk) => {
       raw += chunk;
-      if (raw.length > 1e6) {
+      if (raw.length > 65536) {
         reject(new Error("Payload too large"));
         req.destroy();
       }
@@ -165,6 +178,19 @@ const server = http.createServer(async (req, res) => {
   }
 
   try {
+    const clientIp = rateLimit.getClientIp(req);
+    if (pathname.startsWith("/api/") && pathname !== "/api/stream") {
+      const gl = rateLimit.checkRateLimit("global", clientIp, 150, 60 * 1000);
+      if (!gl.allowed) {
+        return sendJson(
+          res,
+          429,
+          { error: `Rate limit exceeded. Try again in ${gl.retryAfterSec}s.` },
+          { "Retry-After": String(gl.retryAfterSec) }
+        );
+      }
+    }
+
     // -------- Health --------
     if (req.method === "GET" && pathname === "/api/health") {
       return sendJson(res, 200, {
@@ -177,11 +203,18 @@ const server = http.createServer(async (req, res) => {
 
     // -------- SSE Live Stream --------
     if (req.method === "GET" && pathname === "/api/stream") {
+      const slot = rateLimit.acquireSseSlot(clientIp, 6, 500, sseClients.size);
+      if (!slot.ok) {
+        return sendJson(res, 429, { error: slot.reason });
+      }
+      req.setTimeout(0);
+      res.setTimeout(0);
       res.writeHead(200, {
         "Content-Type": "text/event-stream",
         "Cache-Control": "no-cache, no-transform",
         Connection: "keep-alive",
         "Access-Control-Allow-Origin": "*",
+        "X-Content-Type-Options": "nosniff",
       });
       res.write(`event: init\ndata: ${JSON.stringify({
         leaderboard: db.getLeaderboard(30),
@@ -193,12 +226,22 @@ const server = http.createServer(async (req, res) => {
       sseClients.add(res);
       req.on("close", () => {
         sseClients.delete(res);
+        rateLimit.releaseSseSlot(clientIp);
       });
       return;
     }
 
     // -------- Auth & Profile --------
     if (req.method === "POST" && pathname === "/api/auth/register") {
+      const regLimit = rateLimit.checkRateLimit("register", clientIp, 3, 60 * 60 * 1000);
+      if (!regLimit.allowed) {
+        return sendJson(
+          res,
+          429,
+          { error: `Account creation limit reached (max 3/hour per network). Try again in ${Math.ceil(regLimit.retryAfterSec / 60)} min.` },
+          { "Retry-After": String(regLimit.retryAfterSec) }
+        );
+      }
       const body = await readBody(req);
       const user = db.registerUser(body.username, body.password);
       const token = auth.signToken({ username: user.name });
@@ -206,6 +249,15 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === "POST" && pathname === "/api/auth/login") {
+      const loginLimit = rateLimit.checkRateLimit("login", clientIp, 12, 15 * 60 * 1000);
+      if (!loginLimit.allowed) {
+        return sendJson(
+          res,
+          429,
+          { error: `Too many login attempts. Wait ${loginLimit.retryAfterSec}s.` },
+          { "Retry-After": String(loginLimit.retryAfterSec) }
+        );
+      }
       const body = await readBody(req);
       const user = db.loginUser(body.username, body.password);
       const token = auth.signToken({ username: user.name });
@@ -301,6 +353,8 @@ const server = http.createServer(async (req, res) => {
 
     // -------- Generate a Question Set --------
     if (req.method === "POST" && pathname === "/api/sets/generate") {
+      const gLim = rateLimit.checkRateLimit("generate", clientIp, 30, 60 * 1000);
+      if (!gLim.allowed) return sendJson(res, 429, { error: "Slow down generating sets." });
       const body = await readBody(req);
       // If user asks to load an existing shared seed without overrides, check DB first
       if (body.loadExisting && body.seed) {
@@ -356,6 +410,11 @@ const server = http.createServer(async (req, res) => {
       const setObj = db.getGeneratedSet(setId || seed);
       if (!setObj) return sendJson(res, 404, { error: "Question set not found" });
 
+      const firstSetSubmit = db.claimOnce(`set:${setObj.setId}`, resolvedName);
+      if (!firstSetSubmit) {
+        return sendJson(res, 409, { error: "You have already submitted this Question Set." });
+      }
+
       const question = setObj.questions.find((q) => q.id === questionId);
       if (!question) return sendJson(res, 404, { error: "Question not found in set" });
 
@@ -370,21 +429,26 @@ const server = http.createServer(async (req, res) => {
       if (recordScore && playerName) {
         const actor = resolveActingPlayer(req, playerName);
         if (!actor.ok) return sendJson(res, 401, { error: actor.error });
-        liveUpdate = db.recordAnswer({
-          playerName: actor.name,
-          points: pointsAwarded,
-          isCorrect: correct,
-          unitId: question.unit,
-          elapsedMs,
-          summary: correct
-            ? `solved ${question.topic} (+${pointsAwarded} pts)`
-            : `missed ${question.topic}`,
-        });
-        broadcastEvent("leaderboard", {
-          leaderboard: db.getLeaderboard(30),
-          event: liveUpdate.event,
-          stats: db.getGlobalStats(),
-        });
+        const freshClaim = db.claimOnce(`ans:${setObj.setId}:${questionId}`, actor.name);
+        if (freshClaim) {
+          liveUpdate = db.recordAnswer({
+            playerName: actor.name,
+            points: pointsAwarded,
+            isCorrect: correct,
+            unitId: question.unit,
+            elapsedMs,
+            summary: correct
+              ? `solved ${question.topic} (+${pointsAwarded} pts)`
+              : `missed ${question.topic}`,
+          });
+          broadcastEvent("leaderboard", {
+            leaderboard: db.getLeaderboard(30),
+            event: liveUpdate.event,
+            stats: db.getGlobalStats(),
+          });
+        } else {
+          pointsAwarded = 0;
+        }
       }
 
       return sendJson(res, 200, {
@@ -406,6 +470,11 @@ const server = http.createServer(async (req, res) => {
       const resolvedName = actor.name;
       const setObj = db.getGeneratedSet(setId || seed);
       if (!setObj) return sendJson(res, 404, { error: "Question set not found" });
+
+      const firstSetSubmit = db.claimOnce(`set:${setObj.setId}`, resolvedName);
+      if (!firstSetSubmit) {
+        return sendJson(res, 409, { error: "You have already submitted this Question Set." });
+      }
 
       let totalScore = 0;
       let maxScore = 0;
@@ -489,11 +558,15 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === "POST" && pathname === "/api/presence") {
+      const pLim = rateLimit.checkRateLimit("presence", clientIp, 45, 60 * 1000);
+      if (!pLim.allowed) return sendJson(res, 429, { error: "Presence throttled." });
       const body = await readBody(req);
       const clientId = String(body.clientId || "anon").slice(0, 64);
       const name = String(body.playerName || "Guest").trim().slice(0, 28) || "Guest";
       const activity = String(body.activity || "Browsing CSE306 Syllabus").slice(0, 64);
-      activePresence.set(clientId, { name, activity, lastSeen: Date.now() });
+      if (activePresence.size < 500 || activePresence.has(clientId)) {
+        activePresence.set(clientId, { name, activity, lastSeen: Date.now() });
+      }
       const snap = getPresenceSnapshot();
       broadcastEvent("presence", snap);
       return sendJson(res, 200, snap);
@@ -516,6 +589,10 @@ const server = http.createServer(async (req, res) => {
       if (!mission) return sendJson(res, 404, { error: "Mission not found" });
       const actor = resolveActingPlayer(req, body.playerName);
       if (!actor.ok) return sendJson(res, 401, { error: actor.error });
+      const firstLabClaim = db.claimOnce(`lab:${mission.id}`, actor.name);
+      if (!firstLabClaim) {
+        return sendJson(res, 200, { ok: true, pointsAwarded: 0, alreadyClaimed: true, player: db.getPlayer(actor.name) });
+      }
       const update = db.recordAnswer({
         playerName: actor.name,
         points: mission.points,
@@ -538,6 +615,8 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === "POST" && pathname === "/api/battles/matchmake") {
+      const bLim = rateLimit.checkRateLimit("battle", clientIp, 20, 60 * 1000);
+      if (!bLim.allowed) return sendJson(res, 429, { error: "Too many battle actions. Wait a moment." });
       const body = await readBody(req);
       const actor = resolveActingPlayer(req, body.playerName);
       if (!actor.ok) return sendJson(res, 401, { error: actor.error });
@@ -587,6 +666,20 @@ const server = http.createServer(async (req, res) => {
       broadcastEvent("battles", { battles: battles.listOpenBattles() });
       broadcastEvent("battle_update", { battle });
       return sendJson(res, 200, { battle });
+    }
+
+    if (req.method === "POST" && pathname === "/api/battles/cancel") {
+      const body = await readBody(req);
+      const actor = resolveActingPlayer(req, body.playerName);
+      if (!actor.ok) return sendJson(res, 401, { error: actor.error });
+      const resCancel = battles.cancelOrLeaveBattle({ roomCode: body.roomCode, playerName: actor.name });
+      broadcastEvent("battles", { battles: battles.listOpenBattles() });
+      broadcastEvent("battle_update", {
+        cancelled: resCancel.cancelled,
+        roomCode: resCancel.roomCode,
+        battle: resCancel.battle,
+      });
+      return sendJson(res, 200, resCancel);
     }
 
     if (req.method === "POST" && pathname === "/api/battles/answer") {
@@ -645,6 +738,9 @@ const server = http.createServer(async (req, res) => {
     sendJson(res, 500, { error: err.message || "Internal server error" });
   }
 });
+
+server.requestTimeout = 20000;
+server.headersTimeout = 10000;
 
 server.listen(PORT, HOST, () => {
   console.log(`CSE306 Computer Networks Arena running at http://${HOST}:${PORT}`);

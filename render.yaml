@@ -10,3 +10,5 @@ services:
         value: "24"
       - key: DB_DIR
         value: "/tmp/cse306-storage"
+      - key: AUTH_SECRET
+        generateValue: true

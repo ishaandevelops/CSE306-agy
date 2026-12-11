@@ -111,11 +111,13 @@ async function api(url, opts = {}) {
 // ==================== NAVIGATION & AUTH ====================
 function switchTab(tabId) {
   document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+  document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
   document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabId}`));
+  window.scrollTo({ top: 0, behavior: "smooth" });
   sendPresence(`In ${tabId}`);
 }
 
-document.querySelectorAll(".nav-btn").forEach((btn) => {
+document.querySelectorAll(".nav-btn, .dock-btn").forEach((btn) => {
   btn.addEventListener("click", () => switchTab(btn.dataset.tab));
 });
 document.querySelectorAll("[data-jump-tab]").forEach((btn) => {
@@ -349,6 +351,11 @@ function connectSSE() {
 
   es.addEventListener("battle_update", (e) => {
     const data = JSON.parse(e.data);
+    if (data.cancelled && state.battle && state.battle.roomCode === data.roomCode) {
+      state.battle = null;
+      document.getElementById("battle-stage").classList.add("hidden");
+      return;
+    }
     if (data.battle && state.battle && state.battle.roomCode === data.battle.roomCode) {
       state.battle = data.battle;
       renderBattleStage();
@@ -521,6 +528,47 @@ function renderUnitRadar() {
     .join("");
 }
 
+// ==================== INTERACTIVE TOPOLOGY INSPECTOR ====================
+const TOPO_INFO = {
+  host: {
+    title: "Host PC (TCP/IP Stack, Physical & Transport)",
+    desc: "Covers Units I, II & V: OSI encapsulation, Nyquist/Shannon, Hamming/CRC, TCP 3-way handshake & congestion control.",
+    unit: "unit-5",
+  },
+  switch: {
+    title: "L2 Link-Layer Switch (MAC Sublayer & Framing)",
+    desc: "Covers Units II & III: Ethernet IEEE 802.3 frames, MAC table forwarding, Pure/Slotted ALOHA & CSMA/CD.",
+    unit: "unit-3",
+  },
+  router: {
+    title: "L3 Core Router (IPv4/IPv6, Subnetting & Routing)",
+    desc: "Covers Units III & IV: Classful/CIDR/VLSM subnetting, IPv4 fragmentation, NAT/PAT, Distance Vector & Dijkstra.",
+    unit: "unit-4",
+  },
+  server: {
+    title: "Application & Wireless Endpoint (DNS, Mail, FTP, Wi-Fi)",
+    desc: "Covers Unit VI: DNS recursive/iterative queries, SMTP/POP3/IMAP4, FTP active/passive, 802.11a/b/g/n & Bluetooth.",
+    unit: "unit-6",
+  },
+};
+let activeTopoUnit = "unit-5";
+document.querySelectorAll(".topo-node").forEach((node) => {
+  node.addEventListener("click", () => {
+    const key = node.dataset.topoNode;
+    const info = TOPO_INFO[key];
+    if (!info) return;
+    document.querySelectorAll(".topo-node").forEach((n) => n.classList.toggle("active", n === node));
+    document.getElementById("topo-title").textContent = info.title;
+    document.getElementById("topo-desc").textContent = info.desc;
+    activeTopoUnit = info.unit;
+  });
+});
+document.getElementById("topo-practice-btn").addEventListener("click", () => {
+  document.querySelectorAll("#gen-units input").forEach((cb) => (cb.checked = cb.value === activeTopoUnit));
+  switchTab("generator");
+  startGeneratedSet(false);
+});
+
 // ==================== DASHBOARD QUICK LAUNCH & FLASH QUESTION ====================
 document.getElementById("ql-theory").addEventListener("click", () => {
   document.getElementById("gen-mode").value = "theory";
@@ -620,22 +668,37 @@ document.getElementById("dash-flash-next").addEventListener("click", () => {
 
 // ==================== 1v1 & MULTIPLAYER BATTLES ====================
 function renderOpenBattles() {
+  const myKey = state.playerName.trim().toLowerCase();
   const html = state.openBattles.length
     ? state.openBattles
-        .map(
-          (b) => `<div class="lobby-item">
-          <div>
-            <strong>${escHtml(b.roomCode)}</strong>
-            <span class="q-tag">${escHtml((b.params?.mode || "lpu").toUpperCase())}</span>
-            <div class="muted" style="font-size:0.76rem">
-              ${b.targetTier?.badge || "🔰"} Target ~${b.targetElo} ELO • ${b.participants.length}/${b.maxPlayers} players • ${b.status.toUpperCase()}
+        .map((b) => {
+          const isMember = b.participants.some((p) => p.nameKey === myKey);
+          const isHost = b.hostKey === myKey;
+          const canCancel = isMember && b.status === "waiting";
+          return `<div class="lobby-item">
+            <div>
+              <strong>${escHtml(b.roomCode)}</strong>
+              <span class="q-tag">${escHtml((b.params?.mode || "lpu").toUpperCase())}</span>
+              <div class="muted" style="font-size:0.75rem">
+                ${b.targetTier?.badge || "🔰"} ~${b.targetElo} ELO • ${b.participants.length}/${b.maxPlayers} • ${b.status.toUpperCase()}
+              </div>
             </div>
-          </div>
-          <button class="btn-neon-sm join-lobby-btn" data-room="${escHtml(b.roomCode)}">Join</button>
-        </div>`
-        )
+            <div class="lobby-actions">
+              ${
+                isMember
+                  ? `<button class="btn-neon-sm reenter-lobby-btn" data-room="${escHtml(b.roomCode)}">Open</button>`
+                  : `<button class="btn-neon-sm join-lobby-btn" data-room="${escHtml(b.roomCode)}">Join</button>`
+              }
+              ${
+                canCancel
+                  ? `<button class="btn-danger-sm cancel-lobby-btn" data-room="${escHtml(b.roomCode)}">${isHost ? "Cancel" : "Leave"}</button>`
+                  : ""
+              }
+            </div>
+          </div>`;
+        })
         .join("")
-    : `<p class="muted">No open battles right now. Click Ranked Quick Match or Create Room!</p>`;
+    : `<p class="muted">No open battles right now. Start a Ranked Quick Match or Create Room!</p>`;
 
   document.getElementById("dash-open-battles").innerHTML = html;
   document.getElementById("battle-lobbies-list").innerHTML = html;
@@ -643,6 +706,35 @@ function renderOpenBattles() {
   document.querySelectorAll(".join-lobby-btn").forEach((btn) => {
     btn.addEventListener("click", () => joinBattleByCode(btn.dataset.room));
   });
+  document.querySelectorAll(".reenter-lobby-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const data = await api(`/api/battles/${encodeURIComponent(btn.dataset.room)}`);
+      switchTab("battles");
+      enterBattleRoom(data.battle);
+    });
+  });
+  document.querySelectorAll(".cancel-lobby-btn").forEach((btn) => {
+    btn.addEventListener("click", () => cancelBattleRoom(btn.dataset.room));
+  });
+}
+
+async function cancelBattleRoom(roomCode) {
+  try {
+    const res = await api("/api/battles/cancel", {
+      method: "POST",
+      body: JSON.stringify({ roomCode, playerName: state.playerName }),
+    });
+    if (state.battle && state.battle.roomCode === roomCode) {
+      state.battle = res.battle || null;
+      if (!state.battle) {
+        document.getElementById("battle-stage").classList.add("hidden");
+      } else {
+        renderBattleStage();
+      }
+    }
+  } catch (err) {
+    alert(err.message);
+  }
 }
 
 async function runRankedMatchmake() {
@@ -728,6 +820,11 @@ document.getElementById("bat-finish-btn").addEventListener("click", async () => 
   renderBattleStage();
 });
 
+document.getElementById("bat-cancel-btn").addEventListener("click", async () => {
+  if (!state.battle) return;
+  await cancelBattleRoom(state.battle.roomCode);
+});
+
 function enterBattleRoom(battle) {
   state.battle = battle;
   state.battleIdx = 0;
@@ -750,7 +847,11 @@ function renderBattleStage() {
   document.getElementById("bat-status-tag").textContent = b.status.toUpperCase();
 
   const isHost = b.hostKey === state.playerName.trim().toLowerCase();
+  const isMember = b.participants.some((p) => p.nameKey === state.playerName.trim().toLowerCase());
   document.getElementById("bat-start-btn").classList.toggle("hidden", !(b.status === "waiting" && isHost && b.participants.length >= 2));
+  const cancelBtn = document.getElementById("bat-cancel-btn");
+  cancelBtn.classList.toggle("hidden", !(b.status === "waiting" && isMember));
+  cancelBtn.textContent = isHost ? "Cancel Room" : "Leave Room";
   document.getElementById("bat-finish-btn").classList.toggle("hidden", b.status !== "active");
 
   // Clash Bars

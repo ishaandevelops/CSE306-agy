@@ -105,12 +105,51 @@ async function runHttpTests() {
   const regB = await reqJson("POST", "/api/auth/register", { username: "rohit_p2", password: "secret123" });
   assert.strictEqual(regB.status, 200);
 
+  const regC = await reqJson("POST", "/api/auth/register", { username: "neha_p3", password: "secret123" });
+  assert.strictEqual(regC.status, 200);
+
+  // 4th registration from same IP must hit rate limit (429)
+  const regSpam = await reqJson("POST", "/api/auth/register", { username: "spam_bot4", password: "secret123" });
+  assert.strictEqual(regSpam.status, 429, "Registration rate limit must block > 3 accounts/hr per IP");
+
   // Verify login & anti-spoof protection
   const loginA = await reqJson("POST", "/api/auth/login", { username: "ishaan_p1", password: "secret123" });
   assert.strictEqual(loginA.status, 200);
 
   const spoofAttempt = await reqJson("POST", "/api/battles/matchmake", { playerName: "ishaan_p1" });
   assert.strictEqual(spoofAttempt.status, 401, "Unauthenticated request must not impersonate registered account");
+
+  // Anti-replay score farming check
+  const pSet = await reqJson("POST", "/api/sets/generate", { units: ["unit-1"], count: 2, mode: "theory" });
+  assert.strictEqual(pSet.status, 200);
+  const sub1 = await reqJson(
+    "POST",
+    "/api/sets/submit",
+    { setId: pSet.data.setId, seed: pSet.data.seed, answers: {}, elapsedMs: 3000 },
+    regC.data.token
+  );
+  assert.strictEqual(sub1.status, 200);
+  const sub2 = await reqJson(
+    "POST",
+    "/api/sets/submit",
+    { setId: pSet.data.setId, seed: pSet.data.seed, answers: {}, elapsedMs: 3000 },
+    regC.data.token
+  );
+  assert.strictEqual(sub2.status, 409, "Duplicate set submission must be rejected (409)");
+
+  // Battle cancel & duplicate room prevention
+  const tmpRoom = await reqJson("POST", "/api/battles/create", { mode: "theory", count: 5 }, regC.data.token);
+  assert.strictEqual(tmpRoom.status, 200);
+  const cancelRes = await reqJson(
+    "POST",
+    "/api/battles/cancel",
+    { roomCode: tmpRoom.data.battle.roomCode },
+    regC.data.token
+  );
+  assert.strictEqual(cancelRes.status, 200);
+  assert.strictEqual(cancelRes.data.cancelled, true);
+  const afterCancel = await reqJson("GET", `/api/battles/${tmpRoom.data.battle.roomCode}`);
+  assert.strictEqual(afterCancel.status, 404, "Cancelled room must be removed");
 
   // Profile sync
   const syncRes = await reqJson("POST", "/api/profile/sync", { masteredTopics: { "unit-1:INTRODUCTION:0": true } }, regA.data.token);
