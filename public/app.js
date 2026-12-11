@@ -54,7 +54,8 @@ function escHtml(str) {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 function fmtTime(ms) {
@@ -2455,30 +2456,27 @@ document.getElementById("calc-crc-btn").addEventListener("click", runCrcCalc);
 // ==================== FEEDBACK & QUESTION ISSUE REPORTER ====================
 let activeFeedbackQuestion = null;
 
-async function loadRecentFeedback() {
-  const listEl = document.getElementById("feedback-recent-list");
-  if (!listEl) return;
-  try {
-    const data = await api("/api/feedback");
-    const items = data.reports || [];
-    listEl.innerHTML = items.length
-      ? items
-          .map(
-            (r) => `<div class="feedback-item">
-            <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:3px">
-              <strong>${escHtml(r.playerName)} • <span class="q-tag">${escHtml(r.category)}</span></strong>
-              <span class="muted" style="font-size:0.75rem">${new Date(r.createdAt).toLocaleDateString()}</span>
-            </div>
-            ${r.questionTopic ? `<div class="muted" style="font-size:0.76rem">Topic: ${escHtml(r.questionTopic)}</div>` : ""}
-            <div>${escHtml(r.message)}</div>
-          </div>`
-          )
-          .join("")
-      : `<p class="muted">No student reports yet — everything looks clean!</p>`;
-  } catch {
-    listEl.innerHTML = `<p class="muted">Could not load reports right now.</p>`;
-  }
+function countWords(text) {
+  const clean = String(text || "").trim();
+  return clean ? clean.split(/\s+/).filter(Boolean).length : 0;
 }
+
+function updateWordCharCounter(inputId, counterId, maxWords, maxChars) {
+  const inp = document.getElementById(inputId);
+  const el = document.getElementById(counterId);
+  if (!inp || !el) return;
+  const val = String(inp.value || "");
+  const wc = countWords(val);
+  el.textContent = `${wc} / ${maxWords} words (${val.length}/${maxChars} chars)`;
+  el.style.color = wc > maxWords || val.length > maxChars ? "var(--red)" : "";
+}
+
+document.getElementById("feedback-message")?.addEventListener("input", () => {
+  updateWordCharCounter("feedback-message", "feedback-counter", 100, 600);
+});
+document.getElementById("rep-details")?.addEventListener("input", () => {
+  updateWordCharCounter("rep-details", "rep-counter", 80, 400);
+});
 
 function openFeedbackModal(questionObj = null) {
   playTone("pop");
@@ -2498,8 +2496,8 @@ function openFeedbackModal(questionObj = null) {
     ctxEl.classList.add("hidden");
     ctxEl.innerHTML = "";
   }
+  updateWordCharCounter("feedback-message", "feedback-counter", 100, 600);
   document.getElementById("feedback-modal").classList.remove("hidden");
-  loadRecentFeedback();
 }
 
 function closeFeedbackModal() {
@@ -2516,6 +2514,12 @@ document.getElementById("feedback-form")?.addEventListener("submit", async (e) =
   const statusEl = document.getElementById("feedback-status");
   const category = document.getElementById("feedback-category").value;
   const message = document.getElementById("feedback-message").value.trim();
+  const wc = countWords(message);
+  if (wc > 100) {
+    statusEl.className = "auth-error";
+    statusEl.textContent = `Please keep your report within 100 words (currently ${wc} words).`;
+    return;
+  }
   try {
     await api("/api/feedback", {
       method: "POST",
@@ -2530,9 +2534,9 @@ document.getElementById("feedback-form")?.addEventListener("submit", async (e) =
     });
     playTone("ok");
     document.getElementById("feedback-message").value = "";
+    updateWordCharCounter("feedback-message", "feedback-counter", 100, 600);
     statusEl.className = "feedback-box ok";
-    statusEl.textContent = "Thanks! Your report was saved so we can review and fix it.";
-    loadRecentFeedback();
+    statusEl.textContent = "Thanks! Sent privately to the administrator for review.";
   } catch (err) {
     playTone("bad");
     statusEl.className = "auth-error";
@@ -3618,6 +3622,7 @@ function openReportUserModal({ targetName = "", source = "profile", evidenceSnip
   const statusEl = document.getElementById("rep-status");
   if (targetInp) targetInp.value = targetName || "";
   if (detailsInp) detailsInp.value = "";
+  updateWordCharCounter("rep-details", "rep-counter", 80, 400);
   if (statusEl) {
     statusEl.className = "hidden";
     statusEl.textContent = "";
@@ -3661,6 +3666,13 @@ document.getElementById("report-user-form")?.addEventListener("submit", async (e
   const targetName = document.getElementById("rep-target-name")?.value.trim() || "";
   const reason = document.getElementById("rep-reason")?.value || "other";
   const details = document.getElementById("rep-details")?.value.trim() || "";
+  if (countWords(details) > 80) {
+    if (statusEl) {
+      statusEl.className = "auth-error";
+      statusEl.textContent = "Please keep report details within 80 words.";
+    }
+    return;
+  }
   try {
     await api("/api/report-user", {
       method: "POST",
@@ -3675,6 +3687,9 @@ document.getElementById("report-user-form")?.addEventListener("submit", async (e
       }),
     });
     playTone("ok");
+    const repDetEl = document.getElementById("rep-details");
+    if (repDetEl) repDetEl.value = "";
+    updateWordCharCounter("rep-details", "rep-counter", 80, 400);
     if (statusEl) {
       statusEl.className = "feedback-box ok";
       statusEl.textContent = `Reported "${targetName}". An administrator has been alerted immediately.`;

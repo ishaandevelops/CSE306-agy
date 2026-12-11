@@ -258,7 +258,7 @@ async function runHttpTests() {
 
   sseReq.destroy();
 
-  // Verify student feedback submission & listing
+  // Verify student feedback submission is private (non-admins blocked with 401; enforces word limits & injection guards)
   const fbPost = await reqJson(
     "POST",
     "/api/feedback",
@@ -267,9 +267,36 @@ async function runHttpTests() {
   );
   assert.strictEqual(fbPost.status, 200);
   assert.strictEqual(fbPost.data.ok, true);
-  const fbGet = await reqJson("GET", "/api/feedback");
-  assert.strictEqual(fbGet.status, 200);
-  assert.ok(fbGet.data.reports.some((r) => r.questionTopic === "OSI Layers"));
+
+  // Anonymous & regular logged-in students MUST NOT view feedback reports
+  const fbGetAnon = await reqJson("GET", "/api/feedback");
+  assert.strictEqual(fbGetAnon.status, 401, "Anonymous users must not access GET /api/feedback");
+  const fbGetStudent = await reqJson("GET", "/api/feedback", null, regA.data.token);
+  assert.strictEqual(fbGetStudent.status, 401, "Students must not access other students' feedback reports");
+
+  // Feedback word limit (100 words), invalid type / category, and invalid questionId must be rejected cleanly
+  const tooManyWords = Array(105).fill("word").join(" ");
+  const fbTooLong = await reqJson(
+    "POST",
+    "/api/feedback",
+    { category: "bug", message: tooManyWords },
+    regA.data.token
+  );
+  assert.strictEqual(fbTooLong.status, 400, "Feedback >100 words must be rejected");
+  const fbBadType = await reqJson(
+    "POST",
+    "/api/feedback",
+    { category: "bug", message: { $ne: null } },
+    regA.data.token
+  );
+  assert.strictEqual(fbBadType.status, 400, "Non-string JSON injection object must be rejected");
+  const fbBadQid = await reqJson(
+    "POST",
+    "/api/feedback",
+    { category: "question-error", questionId: "1; DROP TABLE users;--", message: "Checking question id validation." },
+    regA.data.token
+  );
+  assert.strictEqual(fbBadQid.status, 400, "Malformed SQLi questionId must be rejected");
 
   // Verify /api/sets/generate -> /api/sets/check-answer -> /api/sets/submit flow
   const genRes = await reqJson(
@@ -323,6 +350,9 @@ async function runHttpTests() {
 
   const admLogin = await reqJson("POST", "/api/admin/login", { username: "test_admin", password: "admin_test_pw_99" });
   assert.strictEqual(admLogin.status, 200);
+  const fbGetAdmin = await reqJson("GET", "/api/feedback", null, admLogin.data.token);
+  assert.strictEqual(fbGetAdmin.status, 200, "Authenticated admin CAN access GET /api/feedback");
+  assert.ok(fbGetAdmin.data.reports.some((r) => r.questionTopic === "OSI Layers"));
   const admTok = admLogin.data.token;
 
   const ovRes = await reqJson("GET", "/api/admin/overview", null, admTok);

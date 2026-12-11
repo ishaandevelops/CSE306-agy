@@ -1099,7 +1099,11 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === "GET" && pathname === "/api/feedback") {
-      return sendJson(res, 200, { reports: db.getRecentFeedback(20) });
+      const adminTok = getAdminPayload(req, url);
+      if (!adminTok) {
+        return sendJson(res, 401, { error: "Admin authentication required to view feedback reports." });
+      }
+      return sendJson(res, 200, { reports: db.getRecentFeedback(50) });
     }
 
     // -------- Community Chat & Terms --------
@@ -1223,7 +1227,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "POST" && pathname === "/api/feedback") {
       const fLim = rateLimit.checkRateLimit("feedback", clientIp, 10, 60 * 60 * 1000);
       if (!fLim.allowed) return sendJson(res, 429, { error: "Too many reports submitted. Try again later." });
-      const body = await readBody(req);
+      const body = await readBody(req, 16384);
       const devId = getRequestDeviceId(req, body);
       const ban = db.isDeviceOrIpBanned({ deviceId: devId, ip: clientIp });
       if (ban.banned) {
@@ -1239,7 +1243,7 @@ const server = http.createServer(async (req, res) => {
           questionPrompt: body.questionPrompt,
           message: body.message,
         });
-        return sendJson(res, 200, { ok: true, report });
+        return sendJson(res, 200, { ok: true, reportId: report.id, status: report.status });
       } catch (err) {
         return sendJson(res, 400, { error: err.message });
       }
@@ -1250,7 +1254,7 @@ const server = http.createServer(async (req, res) => {
       if (!rLim.allowed) {
         return sendJson(res, 429, { error: "Report limit reached (max 8/hour). Thank you for keeping CSE306 safe." });
       }
-      const body = await readBody(req);
+      const body = await readBody(req, 16384);
       const devId = getRequestDeviceId(req, body);
       const actor = resolveActingPlayer(req, body.reporterName || body.playerName || "Guest", { deviceId: devId });
       if (!actor.ok) return sendJson(res, actor.statusCode || 403, { error: actor.error });

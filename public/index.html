@@ -986,8 +986,9 @@
           <option value="suggestion">Feature Request / Meme Idea</option>
         </select>
 
-        <label class="field-label" for="feedback-message" style="margin-top:10px">Details</label>
-        <textarea id="feedback-message" class="input" rows="3" maxlength="800" placeholder="Explain what went wrong or what we should improve..." required></textarea>
+        <label class="field-label" for="feedback-message" style="margin-top:10px">Details (max 100 words / 600 chars)</label>
+        <textarea id="feedback-message" class="input" rows="3" maxlength="600" placeholder="Explain what went wrong or what we should improve..." required></textarea>
+        <div id="feedback-counter" class="muted" style="margin-top:4px;font-size:0.75rem">0 / 100 words (600 chars max)</div>
 
         <div id="feedback-status" class="hidden"></div>
 
@@ -998,8 +999,7 @@
       </form>
 
       <div class="feedback-recent-wrap">
-        <div class="field-label" style="margin-top:14px">Recent Student Reports</div>
-        <div id="feedback-recent-list" class="feedback-recent-list">Loading...</div>
+        <p class="muted" style="margin:12px 0 0;font-size:0.8rem">🔒 Private: Submitted reports are visible only to the administrator for review and are never shown to other students.</p>
       </div>
     </div>
   </div>
@@ -1189,8 +1189,9 @@
           <option value="other">Other Rule Violation</option>
         </select>
 
-        <label class="field-label" for="rep-details" style="margin-top:10px">Additional Details (optional)</label>
+        <label class="field-label" for="rep-details" style="margin-top:10px">Additional Details (optional, max 80 words)</label>
         <textarea id="rep-details" class="input" rows="3" maxlength="400" placeholder="Describe what happened..."></textarea>
+        <div id="rep-counter" class="muted" style="margin-top:4px;font-size:0.75rem">0 / 80 words (400 chars max)</div>
 
         <div id="rep-status" class="hidden" style="margin-top:10px"></div>
         <div class="modal-actions">
