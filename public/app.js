@@ -398,8 +398,10 @@ function switchTab(tabId) {
 
 document.querySelectorAll(".nav-btn, .dock-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
+    if (!btn.dataset.tab) return;
     playTone("pop");
     switchTab(btn.dataset.tab);
+    if (btn.dataset.tab === "leaderboard") switchLbSubtab("board");
   });
 });
 document.querySelectorAll("[data-jump-tab]").forEach((btn) => {
@@ -1547,39 +1549,43 @@ async function startGeneratedSet(loadExisting = false) {
   const evalMode = document.getElementById("gen-eval-mode").value;
   const seed = document.getElementById("gen-seed").value.trim() || null;
 
-  const data = await api("/api/sets/generate", {
-    method: "POST",
-    body: JSON.stringify({ units, count, difficulty, mode, seed, loadExisting }),
-  });
+  try {
+    const data = await api("/api/sets/generate", {
+      method: "POST",
+      body: JSON.stringify({ units, count, difficulty, mode, seed, loadExisting }),
+    });
 
-  if (state.timerInterval) clearInterval(state.timerInterval);
-  state.quiz = {
-    setId: data.setId,
-    seed: data.seed,
-    questions: data.questions,
-    evalMode,
-    idx: 0,
-    answers: {},
-    feedback: {},
-    showHint: {},
-    sessionScore: 0,
-    startedAt: Date.now(),
-    qStartedAt: Date.now(),
-    submitted: false,
-  };
+    if (state.timerInterval) clearInterval(state.timerInterval);
+    state.quiz = {
+      setId: data.setId,
+      seed: data.seed,
+      questions: data.questions,
+      evalMode,
+      idx: 0,
+      answers: {},
+      feedback: {},
+      showHint: {},
+      sessionScore: 0,
+      startedAt: Date.now(),
+      qStartedAt: Date.now(),
+      submitted: false,
+    };
 
-  document.getElementById("quiz-arena").classList.remove("hidden");
-  document.getElementById("quiz-summary").classList.add("hidden");
-  document.getElementById("active-seed-badge").textContent = `Code: ${data.seed}`;
-  sendPresence(`Practicing ${mode} (${data.seed})`);
+    document.getElementById("quiz-arena").classList.remove("hidden");
+    document.getElementById("quiz-summary").classList.add("hidden");
+    document.getElementById("active-seed-badge").textContent = `Code: ${data.seed}`;
+    sendPresence(`Practicing ${mode} (${data.seed})`);
 
-  state.timerInterval = setInterval(() => {
-    if (!state.quiz || state.quiz.submitted) return;
-    document.getElementById("quiz-timer").textContent = fmtTime(Date.now() - state.quiz.startedAt);
-  }, 1000);
+    state.timerInterval = setInterval(() => {
+      if (!state.quiz || state.quiz.submitted) return;
+      document.getElementById("quiz-timer").textContent = fmtTime(Date.now() - state.quiz.startedAt);
+    }, 1000);
 
-  renderActiveQuestion();
-  document.getElementById("quiz-arena").scrollIntoView({ behavior: "smooth", block: "start" });
+    renderActiveQuestion();
+    document.getElementById("quiz-arena").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (err) {
+    alert(err.message);
+  }
 }
 
 document.getElementById("generate-btn").addEventListener("click", () => startGeneratedSet(false));
@@ -1805,10 +1811,10 @@ document.getElementById("submit-exam-btn").addEventListener("click", async () =>
 });
 
 // ==================== SYLLABUS, BOOK & FLASHCARDS ====================
-document.querySelectorAll(".subtab-btn").forEach((btn) => {
+document.querySelectorAll("#tab-syllabus .subtab-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     playTone("pop");
-    document.querySelectorAll(".subtab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    document.querySelectorAll("#tab-syllabus .subtab-btn").forEach((b) => b.classList.toggle("active", b === btn));
     document.getElementById("subtab-syl-tracker").classList.toggle("hidden", btn.dataset.subtab !== "syl-tracker");
     document.getElementById("subtab-tb-questions").classList.toggle("hidden", btn.dataset.subtab !== "tb-questions");
     document.getElementById("subtab-tb-flashcards").classList.toggle("hidden", btn.dataset.subtab !== "tb-flashcards");
@@ -2813,11 +2819,15 @@ async function loadFriendsSidebar() {
     box.querySelectorAll(".fr-resp-btn").forEach((btn) => {
       btn.addEventListener("click", async (e) => {
         e.stopPropagation();
-        await api("/api/friends/respond", {
-          method: "POST",
-          body: JSON.stringify({ targetUsername: btn.dataset.user, action: btn.dataset.act }),
-        });
-        loadFriendsSidebar();
+        try {
+          await api("/api/friends/respond", {
+            method: "POST",
+            body: JSON.stringify({ targetUsername: btn.dataset.user, action: btn.dataset.act }),
+          });
+          loadFriendsSidebar();
+        } catch (err) {
+          alert(err.message);
+        }
       });
     });
   } catch {
@@ -2914,6 +2924,18 @@ document.addEventListener("click", (e) => {
     gsDrop?.classList.add("hidden");
     playTone("pop");
     openProfileModal(targetName, "overview");
+  }
+});
+
+// Close any open modal via backdrop click or Escape key
+document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) backdrop.classList.add("hidden");
+  });
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.add("hidden"));
   }
 });
 

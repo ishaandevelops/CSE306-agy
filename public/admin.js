@@ -442,6 +442,12 @@ async function openDossier(nameKey) {
 document.getElementById("dos-close-btn").addEventListener("click", () => {
   document.getElementById("adm-dossier-modal").classList.add("hidden");
 });
+document.getElementById("adm-dossier-modal")?.addEventListener("click", (e) => {
+  if (e.target.id === "adm-dossier-modal") e.target.classList.add("hidden");
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") document.getElementById("adm-dossier-modal")?.classList.add("hidden");
+});
 
 async function resetPasswordPrompt(key, name) {
   const newPass = window.prompt(`Enter NEW password (6+ chars) for "${name}":`);

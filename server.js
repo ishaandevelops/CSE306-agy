@@ -918,8 +918,11 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === "POST" && pathname === "/api/battles/finish") {
+      const fLim = rateLimit.checkRateLimit("battle", clientIp, 20, 60 * 1000);
+      if (!fLim.allowed) return sendJson(res, 429, { error: "Too many battle actions. Wait a moment." });
       const body = await readBody(req);
       const battle = battles.finalizeBattle(body.roomCode);
+      if (!battle) return sendJson(res, 404, { error: "Battle room not found" });
       broadcastEvent("battle_update", { battle });
       broadcastEvent("battles", { battles: battles.listOpenBattles() });
       broadcastEvent("leaderboard", {
