@@ -137,8 +137,8 @@
       <div class="header-actions admin-header-actions">
         <a href="/" class="btn-outline" style="text-decoration:none;padding:7px 12px;min-height:36px;font-size:0.82rem">← Student Site</a>
         <select id="admin-theme-select" class="input" style="width:auto;min-height:36px;padding:4px 10px;font-size:0.82rem">
-          <option value="dark">Midnight Dark</option>
-          <option value="light">Crisp Light</option>
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
           <option value="dracula">Dracula</option>
           <option value="tokyo-night">Tokyo Night</option>
           <option value="nord">Nord Frost</option>
@@ -170,14 +170,50 @@
 
     <!-- Authenticated Console -->
     <section id="admin-console-view" class="hidden">
+      <div id="adm-live-alert-banner" class="panel-card hidden" style="border-color:var(--red);background:var(--red-soft);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <div>
+          <strong style="color:var(--red)" id="adm-live-alert-title">🚨 New Security Alert</strong>
+          <div class="muted" style="font-size:0.84rem" id="adm-live-alert-desc">Suspicious activity or user report waiting for review.</div>
+        </div>
+        <button type="button" class="btn-danger" id="adm-jump-alerts-btn">Review Now →</button>
+      </div>
+
       <div class="kpi-grid" id="adm-kpis"></div>
 
       <div class="admin-tabs">
         <button class="admin-tab active" data-apane="analytics">📊 Analytics, Peak Hours &amp; Recommendations</button>
+        <button class="admin-tab" data-apane="alerts" id="adm-tab-alerts">🚨 Troublemakers &amp; Flags <span class="badge bad hidden" id="adm-alert-pill">0</span></button>
         <button class="admin-tab" data-apane="live">🟢 Live Users Radar</button>
         <button class="admin-tab" data-apane="users">👥 All Users &amp; Accounts</button>
         <button class="admin-tab" data-apane="logs">🛡️ Auth, Login Time &amp; IP Logs</button>
         <button class="admin-tab" data-apane="feedback">🚩 Feedback &amp; Battles</button>
+      </div>
+
+      <!-- Troublemakers, User Reports & Suspicious Flags -->
+      <div id="apane-alerts" class="admin-pane">
+        <div class="two-col-home">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>🚨 Suspicious Activity Auto-Flags</h3>
+                <p class="muted">Real-time detections: ban evasion, alt-account device hopping, slur abuse, brute-force, spam floods, and bot solve speeds.</p>
+              </div>
+              <span class="badge bad" id="adm-flags-badge">0 OPEN</span>
+            </div>
+            <div id="adm-flags-list" class="mini-list" style="max-height:460px;overflow-y:auto"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>🚩 User-Submitted Reports (Guests &amp; Registered)</h3>
+                <p class="muted">Direct reports filed by students from Chat, Leaderboard, or Profiles—with sender context &amp; target IP/Device ID.</p>
+              </div>
+              <span class="badge warn" id="adm-urep-badge">0 OPEN</span>
+            </div>
+            <div id="adm-user-reports-list" class="mini-list" style="max-height:460px;overflow-y:auto"></div>
+          </div>
+        </div>
       </div>
 
       <!-- Analytics + Peak Hours + Recommendations -->
@@ -235,8 +271,10 @@
                   <th>Account</th>
                   <th>Current Activity</th>
                   <th>IP Address</th>
-                  <th>Device / Browser</th>
+                  <th>Device ID</th>
+                  <th>Browser / OS</th>
                   <th>Last Ping</th>
+                  <th>Quick Ban</th>
                 </tr>
               </thead>
               <tbody id="adm-live-tbody"></tbody>
@@ -254,6 +292,50 @@
 
       <!-- Users Search & Management -->
       <div id="apane-users" class="admin-pane">
+        <div class="two-col-home">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>🛡️ Security &amp; Guest-Lock Rules</h3>
+                <p class="muted">Stop nuisance guests &amp; repeat abusers instantly across chat and 1v1 battles.</p>
+              </div>
+              <span class="badge blue" id="adm-sec-status">Active</span>
+            </div>
+            <div style="display:grid;gap:10px;margin-bottom:12px">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+                <input type="checkbox" id="cfg-auth-chat" />
+                <span><strong>Require Sign-In for Chat</strong> <span class="muted">(block unregistered guests from posting)</span></span>
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+                <input type="checkbox" id="cfg-auth-battles" />
+                <span><strong>Require Sign-In for 1v1 Battles</strong> <span class="muted">(block guests from rooms)</span></span>
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+                <input type="checkbox" id="cfg-autoban-slurs" />
+                <span><strong>Auto-Ban Repeat Slurs</strong> <span class="muted">(auto-ban device after 3 blocked slurs in 30m)</span></span>
+              </label>
+            </div>
+            <button type="button" class="btn-primary" id="adm-sec-save-btn">Save Security Rules</button>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>🚫 Active Device &amp; IP Bans</h3>
+                <p class="muted">Device bans block clearing cookies/new accounts. Avoid IP-banning shared campus Wi-Fi unless needed.</p>
+              </div>
+              <span class="badge bad" id="adm-ban-count">0 BANNED</span>
+            </div>
+            <div class="inline-group" style="flex-wrap:wrap;margin-bottom:10px">
+              <input type="text" id="adm-manual-ban-val" class="input" style="flex:1;min-width:160px" placeholder="fp-... device ID or IP" />
+              <input type="text" id="adm-manual-ban-reason" class="input" style="flex:1;min-width:140px" placeholder="Reason (optional)" />
+              <button type="button" class="act-btn danger" id="adm-manual-ban-dev">Ban Device</button>
+              <button type="button" class="act-btn warn" id="adm-manual-ban-ip">Ban IP</button>
+            </div>
+            <div id="adm-bans-list" class="mini-list" style="max-height:200px;overflow-y:auto"></div>
+          </div>
+        </div>
+
         <div class="panel-card">
           <div class="panel-head" style="flex-wrap:wrap;gap:10px">
             <div>
@@ -281,7 +363,7 @@
                   <th>ELO &amp; Score</th>
                   <th>Accuracy / W-L</th>
                   <th>Last Login / Active</th>
-                  <th>Signup / Last IP</th>
+                  <th>IP &amp; Device ID</th>
                   <th>Actions</th>
                 </tr>
               </thead>
@@ -293,6 +375,50 @@
 
       <!-- Auth, IP Logs & Cloud Backup -->
       <div id="apane-logs" class="admin-pane">
+        <div class="two-col-home">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>🛡️ Security &amp; Guest-Lock Rules</h3>
+                <p class="muted">Stop nuisance guests &amp; repeat abusers instantly across chat and 1v1 battles.</p>
+              </div>
+              <span class="badge blue" id="adm-sec-status">Active</span>
+            </div>
+            <div style="display:grid;gap:10px;margin-bottom:12px">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+                <input type="checkbox" id="cfg-auth-chat" />
+                <span><strong>Require Sign-In for Chat</strong> <span class="muted">(block unregistered guests from posting)</span></span>
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+                <input type="checkbox" id="cfg-auth-battles" />
+                <span><strong>Require Sign-In for 1v1 Battles</strong> <span class="muted">(block guests from rooms)</span></span>
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+                <input type="checkbox" id="cfg-autoban-slurs" />
+                <span><strong>Auto-Ban Repeat Slurs</strong> <span class="muted">(auto-ban device after 3 blocked slurs in 30m)</span></span>
+              </label>
+            </div>
+            <button type="button" class="btn-primary" id="adm-sec-save-btn">Save Security Rules</button>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>🚫 Active Device &amp; IP Bans</h3>
+                <p class="muted">Device bans block clearing cookies/new accounts. Avoid IP-banning shared campus Wi-Fi unless needed.</p>
+              </div>
+              <span class="badge bad" id="adm-ban-count">0 BANNED</span>
+            </div>
+            <div class="inline-group" style="flex-wrap:wrap;margin-bottom:10px">
+              <input type="text" id="adm-manual-ban-val" class="input" style="flex:1;min-width:160px" placeholder="fp-... device ID or IP" />
+              <input type="text" id="adm-manual-ban-reason" class="input" style="flex:1;min-width:140px" placeholder="Reason (optional)" />
+              <button type="button" class="act-btn danger" id="adm-manual-ban-dev">Ban Device</button>
+              <button type="button" class="act-btn warn" id="adm-manual-ban-ip">Ban IP</button>
+            </div>
+            <div id="adm-bans-list" class="mini-list" style="max-height:200px;overflow-y:auto"></div>
+          </div>
+        </div>
+
         <div class="panel-card">
           <div class="panel-head" style="flex-wrap:wrap;gap:10px">
             <div>
@@ -329,6 +455,7 @@
                   <th>Event</th>
                   <th>User</th>
                   <th>IP Address</th>
+                  <th>Device ID</th>
                   <th>Details</th>
                   <th>User-Agent</th>
                 </tr>

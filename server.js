@@ -47,42 +47,72 @@ function getAuthPayload(req) {
   return auth.verifyToken(hdr.slice(7).trim());
 }
 
-function getAdminPayload(req) {
+function getAdminPayload(req, url = null) {
   const tok = getAuthPayload(req);
   if (tok && tok.role === "admin") return tok;
+  if (url) {
+    const qTok = url.searchParams.get("token");
+    if (qTok) {
+      const verified = auth.verifyToken(qTok.trim());
+      if (verified && verified.role === "admin") return verified;
+    }
+  }
   return null;
 }
 
-function resolveActingPlayer(req, bodyPlayerName) {
+function getRequestDeviceId(req, body = null) {
+  const raw = req.headers["x-device-id"] || (body && body.deviceId) || "";
+  return String(raw || "").trim().slice(0, 64);
+}
+
+function resolveActingPlayer(req, bodyPlayerName, { requireAuth = false, featureName = "this feature", deviceId = "" } = {}) {
   const ip = rateLimit.getClientIp(req);
+  const dev = deviceId || getRequestDeviceId(req);
   const userAgent = String(req.headers["user-agent"] || "").slice(0, 180);
+  const ban = db.isDeviceOrIpBanned({ deviceId: dev, ip });
+  if (ban.banned) {
+    return {
+      ok: false,
+      statusCode: 403,
+      error: `Access blocked: this ${ban.type === "device" ? "device" : "network"} has been banned by an administrator (${ban.reason}).`,
+    };
+  }
   const tok = getAuthPayload(req);
   if (tok && tok.username) {
     if (db.isUserBanned(tok.username)) {
-      return { ok: false, error: "This account has been suspended by an administrator." };
+      return { ok: false, statusCode: 403, error: "This account has been suspended by an administrator." };
     }
-    db.updatePlayerTelemetry(tok.username, { ip, userAgent });
-    return { ok: true, name: tok.username, authenticated: true };
+    db.updatePlayerTelemetry(tok.username, { ip, deviceId: dev, userAgent });
+    return { ok: true, name: tok.username, authenticated: true, deviceId: dev };
+  }
+  if (requireAuth) {
+    return {
+      ok: false,
+      statusCode: 403,
+      error: `Sign in required: guest access to ${featureName} is currently disabled by the administrator. Please sign in or create an account.`,
+    };
   }
   const candidate = String(bodyPlayerName || "Anonymous").trim().slice(0, 28) || "Anonymous";
   const nameCheck = checkCleanText(candidate, { kind: "username" });
   if (!nameCheck.ok) {
-    return { ok: false, error: nameCheck.reason };
+    return { ok: false, statusCode: 400, error: nameCheck.reason };
   }
   if (db.isRegisteredUser(candidate)) {
     return {
       ok: false,
+      statusCode: 401,
       error: `Account "${candidate}" is password-protected. Please sign in to save scores under this username.`,
     };
   }
-  db.updatePlayerTelemetry(candidate, { ip, userAgent });
-  return { ok: true, name: candidate, authenticated: false };
+  db.updatePlayerTelemetry(candidate, { ip, deviceId: dev, userAgent });
+  return { ok: true, name: candidate, authenticated: false, deviceId: dev };
 }
 
 // Admin config is initialized inside boot() after cloudBackup restore
 
 // Real-time SSE clients and live presence map
 const sseClients = new Set();
+const adminSseClients = new Set();
 const activePresence = new Map(); // clientId -> { name, activity, ip, userAgent, isRegistered, lastSeen }
 
 function prunePresence() {
@@ -118,6 +148,17 @@ function broadcastEvent(eventName, payload) {
       res.write(msg);
     } catch {
       sseClients.delete(res);
+    }
+  }
+}
+
+function broadcastAdminAlert(payload) {
+  const msg = `event: admin_alert\ndata: ${JSON.stringify(payload)}\n\n`;
+  for (const res of adminSseClients) {
+    try {
+      res.write(msg);
+    } catch {
+      adminSseClients.delete(res);
     }
   }
 }
@@ -272,7 +313,7 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(204, {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type, Authorization",
+      "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Device-Id",
     });
     res.end();
     return;
@@ -299,6 +340,7 @@ const server = http.createServer(async (req, res) => {
         course: syllabusData.courseCode,
         stats: db.getGlobalStats(),
         presence: getPresenceSnapshot(),
+        securitySettings: db.getSecuritySettings(),
       });
     }
 
@@ -335,6 +377,10 @@ const server = http.createServer(async (req, res) => {
 
     // -------- Auth & Profile --------
     if (req.method === "POST" && pathname === "/api/auth/register") {
+      const earlyBan = db.isDeviceOrIpBanned({ deviceId: getRequestDeviceId(req), ip: clientIp });
+      if (earlyBan.banned) {
+        return sendJson(res, 403, { error: `Access blocked: this ${earlyBan.type === "device" ? "device" : "network"} has been banned by an administrator (${earlyBan.reason}).` });
+      }
       const regLimit = rateLimit.checkRateLimit("register", clientIp, 3, 60 * 60 * 1000);
       if (!regLimit.allowed) {
         return sendJson(
@@ -348,13 +394,14 @@ const server = http.createServer(async (req, res) => {
       try {
         const user = db.registerUser(body.username, body.password, {
           ip: clientIp,
+          deviceId: getRequestDeviceId(req, body),
           userAgent: req.headers["user-agent"] || "",
           acceptedTerms: body.acceptedTerms !== false,
         });
         const token = auth.signToken({ username: user.name });
         return sendJson(res, 200, { token, user });
       } catch (err) {
-        return sendJson(res, 400, { error: err.message });
+        return sendJson(res, err.statusCode || 400, { error: err.message });
       }
     }
 
@@ -372,20 +419,27 @@ const server = http.createServer(async (req, res) => {
       try {
         const user = db.loginUser(body.username, body.password, {
           ip: clientIp,
+          deviceId: getRequestDeviceId(req, body),
           userAgent: req.headers["user-agent"] || "",
         });
         const token = auth.signToken({ username: user.name });
         return sendJson(res, 200, { token, user });
       } catch (err) {
-        const code = err.message.includes("suspended") ? 403 : 401;
+        const code = err.statusCode || (err.message.includes("suspended") ? 403 : 401);
         return sendJson(res, code, { error: err.message });
       }
     }
 
     if (req.method === "GET" && pathname === "/api/auth/me") {
+      const devId = getRequestDeviceId(req);
+      const ban = db.isDeviceOrIpBanned({ deviceId: devId, ip: clientIp });
+      if (ban.banned) {
+        return sendJson(res, 403, { error: `Access blocked: ${ban.reason}`, banned: true });
+      }
       const tok = getAuthPayload(req);
       if (!tok || !tok.username) return sendJson(res, 401, { error: "Not authenticated" });
       if (db.isUserBanned(tok.username)) return sendJson(res, 403, { error: "Account suspended by administrator." });
+      db.updatePlayerTelemetry(tok.username, { ip: clientIp, deviceId: devId, userAgent: req.headers["user-agent"] || "" });
       const user = db.getPlayer(tok.username);
       if (!user) return sendJson(res, 404, { error: "User not found" });
       return sendJson(res, 200, { user });
@@ -755,9 +809,29 @@ const server = http.createServer(async (req, res) => {
       if (!pLim.allowed) return sendJson(res, 429, { error: "Presence throttled." });
       const body = await readBody(req);
       const tok = getAuthPayload(req);
+      const devId = getRequestDeviceId(req, body);
+      const ban = db.isDeviceOrIpBanned({ deviceId: devId, ip: clientIp });
+      if (ban.banned) {
+        return sendJson(res, 403, {
+          banned: true,
+          error: `Access blocked: this ${ban.type === "device" ? "device" : "network"} has been banned (${ban.reason}).`,
+        });
+      }
       const clientId = String(body.clientId || "anon").slice(0, 64);
       const nameRaw = String(tok?.username || body.playerName || "Guest").trim().slice(0, 28) || "Guest";
       const nameClean = checkCleanText(nameRaw, { kind: "username" }).ok ? nameRaw : "Guest";
+      if (nameClean === "Guest" && nameRaw !== "Guest") {
+        db.raiseSuspiciousFlag({
+          flagType: "slur_abuse",
+          severity: "medium",
+          subjectName: nameRaw,
+          ip: clientIp,
+          deviceId: devId,
+          summary: `Presence used blocked/abusive guest name "${nameRaw}"`,
+          details: "Replaced with Guest automatically.",
+          dedupeKey: `slur:${devId || clientIp}`,
+        });
+      }
       const name = nameClean;
       const activity = String(body.activity || "Browsing CSE306 Syllabus").slice(0, 64);
       const ua = String(req.headers["user-agent"] || "").slice(0, 180);
@@ -767,13 +841,15 @@ const server = http.createServer(async (req, res) => {
           name,
           activity,
           ip: clientIp,
+          deviceId: devId || "",
           userAgent: ua,
           isRegistered: Boolean(tok?.username || db.isRegisteredUser(name)),
           lastSeen: Date.now(),
         });
       }
-      db.updatePlayerTelemetry(name, { ip: clientIp, userAgent: ua });
+      db.updatePlayerTelemetry(name, { ip: clientIp, deviceId: devId, userAgent: ua });
       if (!wasPresent) {
+        db.checkDeviceIdentityAnomaly({ deviceId: devId, nameKey: name.toLowerCase(), displayName: name, ip: clientIp });
         cloudBackup.scheduleUpload(db.checkpointWal, db.getDbRowCounts, 8000);
       }
       const snap = getPresenceSnapshot();
@@ -796,8 +872,8 @@ const server = http.createServer(async (req, res) => {
       const body = await readBody(req);
       const mission = LAB_MISSIONS.find((m) => m.id === body.missionId);
       if (!mission) return sendJson(res, 404, { error: "Mission not found" });
-      const actor = resolveActingPlayer(req, body.playerName);
-      if (!actor.ok) return sendJson(res, 401, { error: actor.error });
+      const actor = resolveActingPlayer(req, body.playerName, { deviceId: getRequestDeviceId(req, body) });
+      if (!actor.ok) return sendJson(res, actor.statusCode || 401, { error: actor.error });
       const firstLabClaim = db.claimOnce(`lab:${mission.id}`, actor.name);
       if (!firstLabClaim) {
         return sendJson(res, 200, { ok: true, pointsAwarded: 0, alreadyClaimed: true, player: db.getPlayer(actor.name) });
@@ -820,15 +896,20 @@ const server = http.createServer(async (req, res) => {
 
     // -------- Multiplayer & Ranked Battles --------
     if (req.method === "GET" && pathname === "/api/battles") {
-      return sendJson(res, 200, { battles: battles.listOpenBattles() });
+      return sendJson(res, 200, { battles: battles.listOpenBattles(), securitySettings: db.getSecuritySettings() });
     }
 
     if (req.method === "POST" && pathname === "/api/battles/matchmake") {
       const bLim = rateLimit.checkRateLimit("battle", clientIp, 20, 60 * 1000);
       if (!bLim.allowed) return sendJson(res, 429, { error: "Too many battle actions. Wait a moment." });
       const body = await readBody(req);
-      const actor = resolveActingPlayer(req, body.playerName);
-      if (!actor.ok) return sendJson(res, 401, { error: actor.error });
+      const sec = db.getSecuritySettings();
+      const actor = resolveActingPlayer(req, body.playerName, {
+        requireAuth: sec.requireAuthBattles,
+        featureName: "1v1 Battles",
+        deviceId: getRequestDeviceId(req, body),
+      });
+      if (!actor.ok) return sendJson(res, actor.statusCode || 401, { error: actor.error });
       const resMatch = battles.findOrCreateRankedMatch({
         playerName: actor.name,
         mode: body.mode || "lpu-exam",
@@ -843,8 +924,13 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === "POST" && pathname === "/api/battles/create") {
       const body = await readBody(req);
-      const actor = resolveActingPlayer(req, body.playerName);
-      if (!actor.ok) return sendJson(res, 401, { error: actor.error });
+      const sec = db.getSecuritySettings();
+      const actor = resolveActingPlayer(req, body.playerName, {
+        requireAuth: sec.requireAuthBattles,
+        featureName: "1v1 Battles",
+        deviceId: getRequestDeviceId(req, body),
+      });
+      if (!actor.ok) return sendJson(res, actor.statusCode || 401, { error: actor.error });
       const battle = battles.createBattle({
         playerName: actor.name,
         units: body.units,
@@ -860,8 +946,13 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === "POST" && pathname === "/api/battles/join") {
       const body = await readBody(req);
-      const actor = resolveActingPlayer(req, body.playerName);
-      if (!actor.ok) return sendJson(res, 401, { error: actor.error });
+      const sec = db.getSecuritySettings();
+      const actor = resolveActingPlayer(req, body.playerName, {
+        requireAuth: sec.requireAuthBattles,
+        featureName: "1v1 Battles",
+        deviceId: getRequestDeviceId(req, body),
+      });
+      if (!actor.ok) return sendJson(res, actor.statusCode || 401, { error: actor.error });
       const battle = battles.joinBattle({ roomCode: body.roomCode, playerName: actor.name });
       broadcastEvent("battles", { battles: battles.listOpenBattles() });
       broadcastEvent("battle_update", { battle });
@@ -870,8 +961,13 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === "POST" && pathname === "/api/battles/start") {
       const body = await readBody(req);
-      const actor = resolveActingPlayer(req, body.playerName);
-      if (!actor.ok) return sendJson(res, 401, { error: actor.error });
+      const sec = db.getSecuritySettings();
+      const actor = resolveActingPlayer(req, body.playerName, {
+        requireAuth: sec.requireAuthBattles,
+        featureName: "1v1 Battles",
+        deviceId: getRequestDeviceId(req, body),
+      });
+      if (!actor.ok) return sendJson(res, actor.statusCode || 401, { error: actor.error });
       const battle = battles.startBattle({ roomCode: body.roomCode, playerName: actor.name });
       broadcastEvent("battles", { battles: battles.listOpenBattles() });
       broadcastEvent("battle_update", { battle });
@@ -880,8 +976,8 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === "POST" && pathname === "/api/battles/cancel") {
       const body = await readBody(req);
-      const actor = resolveActingPlayer(req, body.playerName);
-      if (!actor.ok) return sendJson(res, 401, { error: actor.error });
+      const actor = resolveActingPlayer(req, body.playerName, { deviceId: getRequestDeviceId(req, body) });
+      if (!actor.ok) return sendJson(res, actor.statusCode || 401, { error: actor.error });
       const resCancel = battles.cancelOrLeaveBattle({ roomCode: body.roomCode, playerName: actor.name });
       broadcastEvent("battles", { battles: battles.listOpenBattles() });
       broadcastEvent("battle_update", {
@@ -894,8 +990,13 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === "POST" && pathname === "/api/battles/answer") {
       const body = await readBody(req);
-      const actor = resolveActingPlayer(req, body.playerName);
-      if (!actor.ok) return sendJson(res, 401, { error: actor.error });
+      const sec = db.getSecuritySettings();
+      const actor = resolveActingPlayer(req, body.playerName, {
+        requireAuth: sec.requireAuthBattles,
+        featureName: "1v1 Battles",
+        deviceId: getRequestDeviceId(req, body),
+      });
+      if (!actor.ok) return sendJson(res, actor.statusCode || 401, { error: actor.error });
       const resAns = battles.submitBattleAnswer({
         roomCode: body.roomCode,
         playerName: actor.name,
@@ -948,7 +1049,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "GET" && pathname === "/api/chat") {
       const room = url.searchParams.get("room") || "all";
       const limit = Number(url.searchParams.get("limit") || 60);
-      return sendJson(res, 200, { messages: db.getRecentChatMessages(room, limit) });
+      return sendJson(res, 200, { messages: db.getRecentChatMessages(room, limit), securitySettings: db.getSecuritySettings() });
     }
 
     if (req.method === "POST" && pathname === "/api/chat/accept-terms") {
@@ -960,13 +1061,34 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === "POST" && pathname === "/api/chat") {
+      const earlyBan = db.isDeviceOrIpBanned({ deviceId: getRequestDeviceId(req), ip: clientIp });
+      if (earlyBan.banned) {
+        return sendJson(res, 403, { error: `Access blocked: this ${earlyBan.type === "device" ? "device" : "network"} has been banned by an administrator (${earlyBan.reason}).` });
+      }
       const cLim = rateLimit.checkRateLimit("chat", clientIp, 12, 30 * 1000);
       if (!cLim.allowed) {
+        const earlyDev = getRequestDeviceId(req);
+        db.raiseSuspiciousFlag({
+          flagType: "rate_limit_flood",
+          severity: "medium",
+          subjectName: getAuthPayload(req)?.username || "Chat Flooder",
+          ip: clientIp,
+          deviceId: earlyDev,
+          summary: `Chat rate-limit flood hit (${clientIp})`,
+          details: `Exceeded 12 chat messages in 30 seconds.`,
+          dedupeKey: `flood:${earlyDev || clientIp}`,
+        });
         return sendJson(res, 429, { error: `Slow down! Chat limit reached. Wait ${cLim.retryAfterSec}s.` });
       }
       const body = await readBody(req);
-      const actor = resolveActingPlayer(req, body.playerName);
-      if (!actor.ok) return sendJson(res, 403, { error: actor.error });
+      const sec = db.getSecuritySettings();
+      const devId = getRequestDeviceId(req, body);
+      const actor = resolveActingPlayer(req, body.playerName, {
+        requireAuth: sec.requireAuthChat,
+        featureName: "Community Chat",
+        deviceId: devId,
+      });
+      if (!actor.ok) return sendJson(res, actor.statusCode || 403, { error: actor.error });
       if (!body.acceptedTerms) {
         return sendJson(res, 400, { error: "Please accept the Community Terms & Conditions before posting in chat." });
       }
@@ -981,17 +1103,23 @@ const server = http.createServer(async (req, res) => {
           message: body.message,
           clientId: String(body.clientId || ""),
           ip: clientIp,
+          deviceId: devId,
           userAgent: req.headers["user-agent"] || "",
         });
         broadcastEvent("chat", msg);
         return sendJson(res, 200, { ok: true, message: msg });
       } catch (err) {
-        return sendJson(res, 400, { error: err.message });
+        return sendJson(res, err.statusCode || 400, { error: err.message });
       }
     }
 
     if (req.method === "POST" && pathname === "/api/chat/delete") {
       const body = await readBody(req);
+      const devId = getRequestDeviceId(req, body);
+      const ban = db.isDeviceOrIpBanned({ deviceId: devId, ip: clientIp });
+      if (ban.banned) {
+        return sendJson(res, 403, { error: `Access blocked: ${ban.reason}` });
+      }
       const tok = getAuthPayload(req);
       if (tok?.username && db.isUserBanned(tok.username)) {
         return sendJson(res, 403, { error: "This account has been suspended by an administrator." });
@@ -1017,6 +1145,11 @@ const server = http.createServer(async (req, res) => {
       const fLim = rateLimit.checkRateLimit("feedback", clientIp, 10, 60 * 60 * 1000);
       if (!fLim.allowed) return sendJson(res, 429, { error: "Too many reports submitted. Try again later." });
       const body = await readBody(req);
+      const devId = getRequestDeviceId(req, body);
+      const ban = db.isDeviceOrIpBanned({ deviceId: devId, ip: clientIp });
+      if (ban.banned) {
+        return sendJson(res, 403, { error: `Access blocked: ${ban.reason}` });
+      }
       const tokenUser = getAuthPayload(req);
       try {
         const report = db.submitFeedback({
@@ -1026,6 +1159,51 @@ const server = http.createServer(async (req, res) => {
           questionTopic: body.questionTopic,
           questionPrompt: body.questionPrompt,
           message: body.message,
+        });
+        return sendJson(res, 200, { ok: true, report });
+      } catch (err) {
+        return sendJson(res, 400, { error: err.message });
+      }
+    }
+
+    if (req.method === "POST" && pathname === "/api/report-user") {
+      const rLim = rateLimit.checkRateLimit("user_report", clientIp, 8, 60 * 60 * 1000);
+      if (!rLim.allowed) {
+        return sendJson(res, 429, { error: "Report limit reached (max 8/hour). Thank you for keeping CSE306 safe." });
+      }
+      const body = await readBody(req);
+      const devId = getRequestDeviceId(req, body);
+      const actor = resolveActingPlayer(req, body.reporterName || body.playerName || "Guest", { deviceId: devId });
+      if (!actor.ok) return sendJson(res, actor.statusCode || 403, { error: actor.error });
+
+      // Enrich target telemetry from live presence map if target is an active guest
+      const tgtKey = String(body.targetName || "").trim().toLowerCase();
+      let liveTargetIp = "";
+      let liveTargetDev = "";
+      if (tgtKey) {
+        for (const p of activePresence.values()) {
+          if (String(p.name || "").trim().toLowerCase() === tgtKey) {
+            liveTargetIp = p.ip || "";
+            liveTargetDev = p.deviceId || "";
+            break;
+          }
+        }
+      }
+
+      try {
+        const report = db.submitUserReport({
+          reporterName: actor.name,
+          reporterIsRegistered: actor.authenticated,
+          reporterIp: clientIp,
+          reporterDeviceId: devId,
+          targetName: body.targetName,
+          targetIp: liveTargetIp,
+          targetDeviceId: liveTargetDev,
+          source: body.source || "profile",
+          reason: body.reason || "other",
+          details: body.details || "",
+          evidenceSnippet: body.evidenceSnippet || "",
+          chatMessageId: body.chatMessageId || null,
         });
         return sendJson(res, 200, { ok: true, report });
       } catch (err) {
@@ -1073,11 +1251,27 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname.startsWith("/api/admin/")) {
-      const adminTok = getAdminPayload(req);
+      const adminTok = getAdminPayload(req, url);
       if (!adminTok) {
         return sendJson(res, 401, { error: "Admin authentication required." });
       }
       const ua = String(req.headers["user-agent"] || "").slice(0, 180);
+
+      if (req.method === "GET" && pathname === "/api/admin/stream") {
+        req.setTimeout(0);
+        res.setTimeout(0);
+        res.writeHead(200, {
+          "Content-Type": "text/event-stream",
+          "Cache-Control": "no-cache, no-transform",
+          Connection: "keep-alive",
+          "Access-Control-Allow-Origin": "*",
+          "X-Content-Type-Options": "nosniff",
+        });
+        res.write(`event: init\ndata: ${JSON.stringify({ ok: true, admin: adminTok.username })}\n\n`);
+        adminSseClients.add(res);
+        req.on("close", () => adminSseClients.delete(res));
+        return;
+      }
 
       if (req.method === "GET" && pathname === "/api/admin/overview") {
         const livePresence = getAdminPresenceSnapshot();
@@ -1091,10 +1285,88 @@ const server = http.createServer(async (req, res) => {
           recentEvents: db.getRecentEvents(45),
           recentAuthLogs: db.adminGetAuthLogs(60),
           feedback: db.getRecentFeedback(50),
+          userReports: db.adminGetUserReports(100),
+          suspiciousFlags: db.adminGetSuspiciousFlags(100),
           battles: battles.listOpenBattles(25),
           chatMessages: db.adminGetChatMessages(80),
+          bans: db.listActiveBans(),
+          securitySettings: db.getSecuritySettings(),
           backupStatus: cloudBackup.getBackupStatus(),
         });
+      }
+
+      if (req.method === "POST" && pathname === "/api/admin/user-reports/status") {
+        const body = await readBody(req);
+        try {
+          return sendJson(res, 200, db.adminUpdateUserReport(body.id, body.action, { admin: adminTok.username }));
+        } catch (err) {
+          return sendJson(res, 400, { error: err.message });
+        }
+      }
+
+      if (req.method === "POST" && pathname === "/api/admin/suspicious-flags/status") {
+        const body = await readBody(req);
+        try {
+          return sendJson(res, 200, db.adminUpdateSuspiciousFlag(body.id, body.action, { admin: adminTok.username }));
+        } catch (err) {
+          return sendJson(res, 400, { error: err.message });
+        }
+      }
+
+      if (req.method === "POST" && pathname === "/api/admin/bans/device") {
+        const body = await readBody(req);
+        try {
+          const doBan = body.banned !== false;
+          const r = doBan
+            ? db.banDevice(body.deviceId, {
+                reason: body.reason || "Banned by administrator",
+                targetName: body.targetName || "",
+                bannedBy: adminTok.username,
+                ip: body.ip || clientIp,
+              })
+            : db.unbanDevice(body.deviceId, { admin: adminTok.username, ip: clientIp });
+          cloudBackup.scheduleUpload(db.checkpointWal, db.getDbRowCounts, 500);
+          return sendJson(res, 200, { ...r, bans: db.listActiveBans() });
+        } catch (err) {
+          return sendJson(res, 400, { error: err.message });
+        }
+      }
+
+      if (req.method === "POST" && pathname === "/api/admin/bans/ip") {
+        const body = await readBody(req);
+        try {
+          const doBan = body.banned !== false;
+          const r = doBan
+            ? db.banIp(body.ip, {
+                reason: body.reason || "Banned by administrator",
+                targetName: body.targetName || "",
+                bannedBy: adminTok.username,
+              })
+            : db.unbanIp(body.ip, { admin: adminTok.username });
+          cloudBackup.scheduleUpload(db.checkpointWal, db.getDbRowCounts, 500);
+          return sendJson(res, 200, { ...r, bans: db.listActiveBans() });
+        } catch (err) {
+          return sendJson(res, 400, { error: err.message });
+        }
+      }
+
+      if (req.method === "POST" && pathname === "/api/admin/security-settings") {
+        const body = await readBody(req);
+        try {
+          const settings = db.setSecuritySettings(
+            {
+              requireAuthChat: body.requireAuthChat,
+              requireAuthBattles: body.requireAuthBattles,
+              autoBanSlurs: body.autoBanSlurs,
+            },
+            { admin: adminTok.username, ip: clientIp, userAgent: ua }
+          );
+          cloudBackup.scheduleUpload(db.checkpointWal, db.getDbRowCounts, 500);
+          broadcastEvent("security_settings", settings);
+          return sendJson(res, 200, { ok: true, securitySettings: settings });
+        } catch (err) {
+          return sendJson(res, 400, { error: err.message });
+        }
       }
 
       if (req.method === "GET" && pathname === "/api/admin/backup/export") {
@@ -1257,6 +1529,7 @@ async function boot() {
   auth = require("./lib/auth");
   auth.getAdminConfig();
   db = require("./lib/db");
+  db.setAdminAlertListener(broadcastAdminAlert);
   battles = require("./lib/battles");
 
   setInterval(() => {

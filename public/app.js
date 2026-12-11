@@ -1,5 +1,6 @@
 const state = {
   clientId: localStorage.getItem("cse306_client_id") || "c-" + Math.random().toString(36).slice(2, 10),
+  deviceId: localStorage.getItem("cse306_device_id") || "",
   token: localStorage.getItem("cse306_auth_token") || "",
   user: null,
   playerName: localStorage.getItem("cse306_player_name") || "Guest-" + Math.floor(100 + Math.random() * 899),
@@ -283,10 +284,150 @@ function pickReactionMeme(isCorrect, qOrUnit) {
   return WRONG_MEMES[hash % WRONG_MEMES.length];
 }
 
+function fnv1aHex(str) {
+  let h1 = 0x811c9dc5;
+  let h2 = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) {
+    const c = str.charCodeAt(i);
+    h1 ^= c;
+    h1 = Math.imul(h1, 0x01000193);
+    h2 ^= (c + i) & 0xff;
+    h2 = Math.imul(h2, 0x01000193);
+  }
+  return (h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0");
+}
+
+function getStoredIdbDeviceId() {
+  return new Promise((resolve) => {
+    try {
+      if (!window.indexedDB) return resolve("");
+      const req = indexedDB.open("cse306_lab_meta", 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains("kv")) req.result.createObjectStore("kv");
+      };
+      req.onsuccess = () => {
+        try {
+          const tx = req.result.transaction("kv", "readonly");
+          const getReq = tx.objectStore("kv").get("deviceId");
+          getReq.onsuccess = () => resolve(String(getReq.result || ""));
+          getReq.onerror = () => resolve("");
+        } catch {
+          resolve("");
+        }
+      };
+      req.onerror = () => resolve("");
+    } catch {
+      resolve("");
+    }
+  });
+}
+
+function saveIdbDeviceId(id) {
+  try {
+    if (!window.indexedDB || !id) return;
+    const req = indexedDB.open("cse306_lab_meta", 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains("kv")) req.result.createObjectStore("kv");
+    };
+    req.onsuccess = () => {
+      try {
+        const tx = req.result.transaction("kv", "readwrite");
+        tx.objectStore("kv").put(id, "deviceId");
+      } catch {
+        // ignore
+      }
+    };
+  } catch {
+    // ignore
+  }
+}
+
+async function computeHardwareFingerprint() {
+  const parts = [];
+  try {
+    parts.push(navigator.platform || "");
+    parts.push(String(navigator.hardwareConcurrency || ""));
+    parts.push(String(navigator.deviceMemory || ""));
+    parts.push(String(navigator.maxTouchPoints || 0));
+    parts.push(`${screen.width}x${screen.height}x${screen.colorDepth}@${window.devicePixelRatio || 1}`);
+    parts.push(Intl.DateTimeFormat().resolvedOptions().timeZone || "");
+    parts.push(navigator.language || "");
+  } catch {
+    // ignore
+  }
+
+  try {
+    const canvas = document.createElement("canvas");
+    canvas.width = 220;
+    canvas.height = 44;
+    const ctx = canvas.getContext("2d");
+    if (ctx) {
+      ctx.textBaseline = "top";
+      ctx.font = "14px 'Arial', sans-serif";
+      ctx.fillStyle = "#f60";
+      ctx.fillRect(8, 8, 90, 22);
+      ctx.fillStyle = "#069";
+      ctx.fillText("CSE306-NetLab-HW-94", 12, 12);
+      parts.push(canvas.toDataURL().slice(-96));
+    }
+  } catch {
+    // ignore
+  }
+
+  try {
+    const glCanvas = document.createElement("canvas");
+    const gl = glCanvas.getContext("webgl") || glCanvas.getContext("experimental-webgl");
+    if (gl) {
+      const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+      if (dbg) {
+        parts.push(String(gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) || ""));
+        parts.push(String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || ""));
+      } else {
+        parts.push(String(gl.getParameter(gl.VENDOR) || ""));
+        parts.push(String(gl.getParameter(gl.RENDERER) || ""));
+      }
+    }
+  } catch {
+    // ignore
+  }
+
+  const rawSignal = parts.join("|");
+  let hex = "";
+  try {
+    if (window.crypto && crypto.subtle) {
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(rawSignal));
+      hex = Array.from(new Uint8Array(digest))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("")
+        .slice(0, 16);
+    }
+  } catch {
+    hex = "";
+  }
+  if (!hex) hex = fnv1aHex(rawSignal);
+  return `fp-${hex}`;
+}
+
+async function ensureDeviceFingerprint() {
+  const hwId = await computeHardwareFingerprint();
+  const idbId = await getStoredIdbDeviceId();
+  const existing = state.deviceId || idbId || hwId;
+  // Prefer deterministic hardware signature when available so clearing storage does not reset identity
+  const finalId = hwId && hwId.length >= 10 ? hwId : existing;
+  state.deviceId = finalId;
+  localStorage.setItem("cse306_device_id", finalId);
+  saveIdbDeviceId(finalId);
+  return finalId;
+}
+
 async function api(url, opts = {}) {
   const fullUrl = url.startsWith("http") ? url : `${API_BASE}${url}`;
+  if (!state.deviceId) {
+    await ensureDeviceFingerprint();
+  }
   const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
   if (state.token) headers.Authorization = `Bearer ${state.token}`;
+  if (state.deviceId) headers["X-Device-Id"] = state.deviceId;
   const res = await fetch(fullUrl, { ...opts, headers });
   const raw = await res.text();
   let data = null;
@@ -388,11 +529,48 @@ document.getElementById("callout-enable-meme")?.addEventListener("click", () => 
 document.getElementById("home-meme-hide-btn")?.addEventListener("click", () => setUiMode("study"));
 syncMemesUi();
 
+function revealInView() {
+  document.querySelectorAll("[data-reveal]").forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.95) el.classList.add("revealed");
+  });
+}
+
+function initScrollEffects() {
+  const topbar = document.getElementById("site-topbar");
+  const onScroll = () => {
+    if (topbar) topbar.classList.toggle("scrolled", window.scrollY > 10);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const targets = document.querySelectorAll("[data-reveal]");
+  if (!targets.length || typeof IntersectionObserver === "undefined") {
+    targets.forEach((t) => t.classList.add("revealed"));
+    return;
+  }
+  document.documentElement.classList.add("reveal-ready");
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("revealed");
+          io.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.01, rootMargin: "0px 0px 90px 0px" }
+  );
+  targets.forEach((t) => io.observe(t));
+  revealInView();
+}
+
 function switchTab(tabId) {
   document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
   document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
   document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabId}`));
   window.scrollTo({ top: 0, behavior: "smooth" });
+  requestAnimationFrame(revealInView);
   sendPresence(`In ${tabId}`);
 }
 
@@ -581,7 +759,12 @@ document.getElementById("auth-form").addEventListener("submit", async (e) => {
     const endpoint = state.authMode === "login" ? "/api/auth/login" : "/api/auth/register";
     const data = await api(endpoint, {
       method: "POST",
-      body: JSON.stringify({ username, password, acceptedTerms: state.authMode === "register" ? acceptedTerms : true }),
+      body: JSON.stringify({
+        username,
+        password,
+        deviceId: state.deviceId,
+        acceptedTerms: state.authMode === "register" ? acceptedTerms : true,
+      }),
     });
     state.token = data.token;
     state.user = data.user;
@@ -669,7 +852,7 @@ async function sendPresence(activity = "Studying CSE306") {
   try {
     await api("/api/presence", {
       method: "POST",
-      body: JSON.stringify({ clientId: state.clientId, playerName: state.playerName, activity }),
+      body: JSON.stringify({ clientId: state.clientId, deviceId: state.deviceId, playerName: state.playerName, activity }),
     });
   } catch {
     // ignore
@@ -827,7 +1010,7 @@ function renderLeaderboard() {
                 <span class="avatar-sm" style="width:24px;height:24px;font-size:0.72rem">${renderAvatarContent(p.avatarUrl, p.name)}</span>
                 <span>${escHtml(p.name)}</span>
               </button>
-              ${p.isRegistered ? "✓" : ""} ${isMe ? '<span class="q-tag">You</span>' : ""}
+              ${p.isRegistered ? "✓" : ""} ${isMe ? '<span class="q-tag">You</span>' : `<button type="button" class="chat-del-btn report-user-trigger" data-report-target="${escHtml(p.name)}" data-report-source="leaderboard" title="Report ${escHtml(p.name)}">🚩</button>`}
             </td>
             <td>${p.scoresHidden ? "🔒 Private" : `${tier.badge} ${tier.name} (<strong>${p.elo || 1000}</strong>)`}</td>
             <td>${p.scoresHidden ? `<span class="muted">Hidden</span>` : `<strong>${p.totalScore}</strong>`}</td>
@@ -2370,6 +2553,7 @@ function renderChatMessages() {
               <span class="chat-msg-meta">
                 <span class="muted">${relTime(m.createdAt)}</span>
                 ${showDelete ? `<button type="button" class="chat-del-btn" data-chat-id="${m.id}" title="Delete your message">Delete</button>` : ""}
+                ${!isMe ? `<button type="button" class="chat-del-btn report-user-trigger" data-report-target="${escHtml(m.senderName)}" data-report-source="chat" data-report-snippet="${escHtml(m.message)}" data-report-chatid="${m.id}" title="Report user">🚩 Report</button>` : ""}
               </span>
             </div>
             <div>${escHtml(m.message)}</div>
@@ -2651,6 +2835,12 @@ async function openProfileModal(username, initialTab = "overview") {
       actEl.innerHTML = `<button type="button" class="btn-primary full-width" id="prof-add-friend-btn">+ Add Friend</button>`;
       document.getElementById("prof-add-friend-btn")?.addEventListener("click", () => friendAction("/api/friends/request", p.name));
     }
+    if (!p.isOwner) {
+      actEl.insertAdjacentHTML(
+        "beforeend",
+        `<button type="button" class="btn-outline full-width report-user-trigger" style="margin-top:8px;color:var(--red);border-color:var(--red)" data-report-target="${escHtml(p.name)}" data-report-source="profile">🚩 Report User</button>`
+      );
+    }
 
     // Friends chips
     document.getElementById("prof-friends-count").textContent = p.friendsCount || 0;
@@ -2927,6 +3117,90 @@ document.addEventListener("click", (e) => {
   }
 });
 
+// ==================== REPORT USER MODAL ====================
+let reportDraftCtx = { source: "profile", evidenceSnippet: "", chatMessageId: null };
+
+function openReportUserModal({ targetName = "", source = "profile", evidenceSnippet = "", chatMessageId = null } = {}) {
+  playTone("pop");
+  reportDraftCtx = { source, evidenceSnippet, chatMessageId };
+  const modal = document.getElementById("report-user-modal");
+  const targetInp = document.getElementById("rep-target-name");
+  const snipBox = document.getElementById("rep-snippet-box");
+  const detailsInp = document.getElementById("rep-details");
+  const statusEl = document.getElementById("rep-status");
+  if (targetInp) targetInp.value = targetName || "";
+  if (detailsInp) detailsInp.value = "";
+  if (statusEl) {
+    statusEl.className = "hidden";
+    statusEl.textContent = "";
+  }
+  if (snipBox) {
+    if (evidenceSnippet) {
+      snipBox.textContent = `Evidence: "${String(evidenceSnippet).slice(0, 180)}"`;
+      snipBox.classList.remove("hidden");
+    } else {
+      snipBox.classList.add("hidden");
+      snipBox.textContent = "";
+    }
+  }
+  modal?.classList.remove("hidden");
+}
+
+function closeReportUserModal() {
+  document.getElementById("report-user-modal")?.classList.add("hidden");
+}
+
+document.getElementById("report-user-close-btn")?.addEventListener("click", closeReportUserModal);
+document.getElementById("report-user-cancel-btn")?.addEventListener("click", closeReportUserModal);
+document.getElementById("chat-report-any-btn")?.addEventListener("click", () => {
+  openReportUserModal({ source: "chat" });
+});
+
+document.addEventListener("click", (e) => {
+  const repBtn = e.target.closest(".report-user-trigger");
+  if (!repBtn) return;
+  openReportUserModal({
+    targetName: repBtn.dataset.reportTarget || "",
+    source: repBtn.dataset.reportSource || "profile",
+    evidenceSnippet: repBtn.dataset.reportSnippet || "",
+    chatMessageId: repBtn.dataset.reportChatid ? Number(repBtn.dataset.reportChatid) : null,
+  });
+});
+
+document.getElementById("report-user-form")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const statusEl = document.getElementById("rep-status");
+  const targetName = document.getElementById("rep-target-name")?.value.trim() || "";
+  const reason = document.getElementById("rep-reason")?.value || "other";
+  const details = document.getElementById("rep-details")?.value.trim() || "";
+  try {
+    await api("/api/report-user", {
+      method: "POST",
+      body: JSON.stringify({
+        reporterName: state.playerName,
+        targetName,
+        reason,
+        details,
+        source: reportDraftCtx.source,
+        evidenceSnippet: reportDraftCtx.evidenceSnippet,
+        chatMessageId: reportDraftCtx.chatMessageId,
+      }),
+    });
+    playTone("ok");
+    if (statusEl) {
+      statusEl.className = "feedback-box ok";
+      statusEl.textContent = `Reported "${targetName}". An administrator has been alerted immediately.`;
+    }
+    setTimeout(() => closeReportUserModal(), 1200);
+  } catch (err) {
+    playTone("bad");
+    if (statusEl) {
+      statusEl.className = "auth-error";
+      statusEl.textContent = err.message;
+    }
+  }
+});
+
 // Close any open modal via backdrop click or Escape key
 document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
   backdrop.addEventListener("click", (e) => {
@@ -2941,6 +3215,7 @@ document.addEventListener("keydown", (e) => {
 
 // ==================== BOOT ====================
 (async function init() {
+  await ensureDeviceFingerprint();
   await restoreSession();
   syncTermsUi();
   connectSSE();
@@ -2959,4 +3234,5 @@ document.addEventListener("keydown", (e) => {
   runCidrCalc();
   runCrcCalc();
   renderPlayerHeaderAndProfile();
+  initScrollEffects();
 })();

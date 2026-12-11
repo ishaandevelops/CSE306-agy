@@ -111,10 +111,10 @@ const srv = spawn("node", ["server.js"], {
   stdio: ["ignore", "pipe", "pipe"],
 });
 
-function reqJson(method, urlPath, body, token = null) {
+function reqJson(method, urlPath, body, token = null, extraHeaders = {}) {
   return new Promise((resolve, reject) => {
     const payload = body ? JSON.stringify(body) : null;
-    const headers = {};
+    const headers = { ...extraHeaders };
     if (payload) {
       headers["Content-Type"] = "application/json";
       headers["Content-Length"] = Buffer.byteLength(payload);
@@ -527,7 +527,280 @@ async function runHttpTests() {
   const restoredBytes = cloudBackup.applySnapshotBase64(snapB64, copyPath);
   assert.ok(restoredBytes > 10000);
 
-  console.log("   Auth, Formulas, Ranked Matchmaking, ELO, Feedback, Admin Console, Profiles, Friends, Backup, Chat & Moderation tests passed!");
+  // Device Fingerprint, Device/IP Banning, Guest-Lock & Auto-Ban Slurs tests
+  const devPresence = await reqJson(
+    "POST",
+    "/api/presence",
+    { clientId: "c-dev1", playerName: "NuisanceGuest", activity: "Testing FP" },
+    null,
+    { "X-Device-Id": "fp-nuisance0001" }
+  );
+  assert.strictEqual(devPresence.status, 200);
+
+  const guestChatOk = await reqJson(
+    "POST",
+    "/api/chat",
+    { playerName: "NuisanceGuest", room: "general", message: "hello class!", acceptedTerms: true },
+    null,
+    { "X-Device-Id": "fp-nuisance0001" }
+  );
+  assert.strictEqual(guestChatOk.status, 200);
+
+  // Ban device fp-nuisance0001
+  const devBanRes = await reqJson(
+    "POST",
+    "/api/admin/bans/device",
+    { deviceId: "fp-nuisance0001", banned: true, reason: "Test nuisance ban", targetName: "NuisanceGuest" },
+    admTok
+  );
+  assert.strictEqual(devBanRes.status, 200);
+  assert.ok(devBanRes.data.bans.devices.some((d) => d.deviceId === "fp-nuisance0001"));
+
+  // Banned device cannot post guest chat, login, or ping presence
+  const blockedGuestChat = await reqJson(
+    "POST",
+    "/api/chat",
+    { playerName: "FreshAlias", room: "general", message: "evading ban?", acceptedTerms: true },
+    null,
+    { "X-Device-Id": "fp-nuisance0001" }
+  );
+  assert.strictEqual(blockedGuestChat.status, 403, "Banned device must be blocked even with a fresh guest alias");
+
+  const devBlockedLogin = await reqJson(
+    "POST",
+    "/api/auth/login",
+    { username: "ishaan_p1", password: "secret123" },
+    null,
+    { "X-Device-Id": "fp-nuisance0001" }
+  );
+  assert.strictEqual(devBlockedLogin.status, 403, "Banned device must be blocked from signing in");
+
+  const cleanDeviceLogin = await reqJson(
+    "POST",
+    "/api/auth/login",
+    { username: "ishaan_p1", password: "secret123" },
+    null,
+    { "X-Device-Id": "fp-cleandev9999" }
+  );
+  assert.strictEqual(cleanDeviceLogin.status, 200, "Clean device must still be able to sign in");
+
+  // Unban device & restore access
+  const devUnbanRes = await reqJson("POST", "/api/admin/bans/device", { deviceId: "fp-nuisance0001", banned: false }, admTok);
+  assert.strictEqual(devUnbanRes.status, 200);
+  assert.ok(!devUnbanRes.data.bans.devices.some((d) => d.deviceId === "fp-nuisance0001"));
+
+  // Admin IP ban/unban endpoint check
+  const ipBanRes = await reqJson("POST", "/api/admin/bans/ip", { ip: "203.0.113.55", banned: true, reason: "Test IP ban" }, admTok);
+  assert.strictEqual(ipBanRes.status, 200);
+  assert.ok(ipBanRes.data.bans.ips.some((x) => x.ip === "203.0.113.55"));
+  const ipUnbanRes = await reqJson("POST", "/api/admin/bans/ip", { ip: "203.0.113.55", banned: false }, admTok);
+  assert.strictEqual(ipUnbanRes.status, 200);
+  assert.ok(!ipUnbanRes.data.bans.ips.some((x) => x.ip === "203.0.113.55"));
+
+  // Security Settings: Guest-Lock on Chat & 1v1 Battles
+  const lockOn = await reqJson(
+    "POST",
+    "/api/admin/security-settings",
+    { requireAuthChat: true, requireAuthBattles: true, autoBanSlurs: true },
+    admTok
+  );
+  assert.strictEqual(lockOn.status, 200);
+  assert.strictEqual(lockOn.data.securitySettings.requireAuthChat, true);
+  assert.strictEqual(lockOn.data.securitySettings.requireAuthBattles, true);
+
+  const guestLockedChat = await reqJson(
+    "POST",
+    "/api/chat",
+    { playerName: "UnregStudent", room: "general", message: "guest msg", acceptedTerms: true },
+    null,
+    { "X-Device-Id": "fp-cleandev9999" }
+  );
+  assert.strictEqual(guestLockedChat.status, 403, "Guest chat must be rejected when requireAuthChat is enabled");
+
+  const guestLockedBattle = await reqJson(
+    "POST",
+    "/api/battles/create",
+    { playerName: "UnregStudent", mode: "theory", count: 4 },
+    null,
+    { "X-Device-Id": "fp-cleandev9999" }
+  );
+  assert.strictEqual(guestLockedBattle.status, 403, "Guest 1v1 creation must be rejected when requireAuthBattles is enabled");
+
+  const regChatOk = await reqJson(
+    "POST",
+    "/api/chat",
+    { room: "general", message: "registered message while guest-locked", acceptedTerms: true },
+    regB.data.token,
+    { "X-Device-Id": "fp-cleandev9999" }
+  );
+  assert.strictEqual(regChatOk.status, 200, "Signed-in student must still post when requireAuthChat is enabled");
+
+  // Auto-ban repeat slur offenders after 3 hits
+  await reqJson("POST", "/api/admin/security-settings", { requireAuthChat: false, requireAuthBattles: false, autoBanSlurs: true }, admTok);
+  for (let i = 0; i < 3; i++) {
+    const slurTry = await reqJson(
+      "POST",
+      "/api/chat",
+      { playerName: "SlurTester", room: "general", message: `slur attempt bc ${i}`, acceptedTerms: true },
+      null,
+      { "X-Device-Id": "fp-slurbot999" }
+    );
+    assert.ok(slurTry.status === 400 || slurTry.status === 403);
+  }
+  const afterAutoBan = await reqJson(
+    "POST",
+    "/api/chat",
+    { playerName: "SlurTester", room: "general", message: "clean message now", acceptedTerms: true },
+    null,
+    { "X-Device-Id": "fp-slurbot999" }
+  );
+  assert.strictEqual(afterAutoBan.status, 403, "Auto-ban must block device after 3 slur blocks");
+
+  const ovAfter = await reqJson("GET", "/api/admin/overview", null, admTok);
+  assert.ok(ovAfter.data.bans.devices.some((d) => d.deviceId === "fp-slurbot999"));
+  assert.ok(ovAfter.data.securitySettings.autoBanSlurs === true);
+
+  // Admin real-time SSE alert stream check
+  const sseChunks = [];
+  const adminSseReq = http.get({
+    hostname: "127.0.0.1",
+    port,
+    path: `/api/admin/stream?token=${encodeURIComponent(admTok)}`,
+  });
+  await new Promise((resolve, reject) => {
+    adminSseReq.on("response", (res) => {
+      assert.strictEqual(res.statusCode, 200);
+      res.on("data", (buf) => sseChunks.push(buf.toString("utf8")));
+      resolve();
+    });
+    adminSseReq.on("error", reject);
+  });
+
+  // User-to-User Reporting (Guest -> Guest from Chat, and Registered -> Guest) + spike escalation
+  const selfRep = await reqJson(
+    "POST",
+    "/api/report-user",
+    { reporterName: "ReporterOne", targetName: "ReporterOne", reason: "other" },
+    null,
+    { "X-Device-Id": "fp-reporter01" }
+  );
+  assert.strictEqual(selfRep.status, 400, "Must not allow self-reporting");
+
+  const repGuest1 = await reqJson(
+    "POST",
+    "/api/report-user",
+    {
+      reporterName: "ReporterOne",
+      targetName: "NuisanceGuest",
+      reason: "slurs-harassment",
+      source: "chat",
+      chatMessageId: guestChatOk.data.message.id,
+      details: "Harassing classmates in chat",
+    },
+    null,
+    { "X-Device-Id": "fp-reporter01" }
+  );
+  assert.strictEqual(repGuest1.status, 200);
+  assert.strictEqual(repGuest1.data.report.targetDeviceId, "fp-nuisance0001");
+  assert.strictEqual(repGuest1.data.report.evidenceSnippet, "hello class!");
+
+  const repReg2 = await reqJson(
+    "POST",
+    "/api/report-user",
+    {
+      targetName: "NuisanceGuest",
+      reason: "spam-flood",
+      source: "profile",
+      details: "Flooding chat and lobby",
+    },
+    regB.data.token,
+    { "X-Device-Id": "fp-reporter02" }
+  );
+  assert.strictEqual(repReg2.status, 200);
+
+  // Multi-account device hopping detection across 3 identities sharing one device
+  for (const uname of ["ishaan_p1", "rohit_p2"]) {
+    const lRes = await reqJson(
+      "POST",
+      "/api/auth/login",
+      { username: uname, password: "secret123" },
+      null,
+      { "X-Device-Id": "fp-shareddev7" }
+    );
+    assert.strictEqual(lRes.status, 200);
+  }
+  const hopperPres = await reqJson(
+    "POST",
+    "/api/presence",
+    { clientId: "c-hopper1", playerName: "HopperGuest", activity: "Testing Hop" },
+    null,
+    { "X-Device-Id": "fp-shareddev7" }
+  );
+  assert.strictEqual(hopperPres.status, 200);
+
+  // Bot-like solve speed detection (5 rapid <1500ms correct solves)
+  const botSet = await reqJson("POST", "/api/sets/generate", { units: ["unit-1"], count: 5, mode: "theory" });
+  for (const q of botSet.data.questions) {
+    const peek = await reqJson(
+      "POST",
+      "/api/sets/check-answer",
+      {
+        setId: botSet.data.setId,
+        seed: botSet.data.seed,
+        questionId: q.id,
+        answer: "",
+        elapsedMs: 320,
+        recordScore: false,
+      },
+      null,
+      { "X-Device-Id": "fp-speedbot1" }
+    );
+    await reqJson(
+      "POST",
+      "/api/sets/check-answer",
+      {
+        setId: botSet.data.setId,
+        seed: botSet.data.seed,
+        questionId: q.id,
+        answer: peek.data.correctAnswer,
+        playerName: "SpeedBotGuest",
+        elapsedMs: 320,
+        recordScore: true,
+      },
+      null,
+      { "X-Device-Id": "fp-speedbot1" }
+    );
+  }
+
+  await new Promise((r) => setTimeout(r, 120));
+  adminSseReq.destroy();
+  const joinedSse = sseChunks.join("");
+  assert.ok(joinedSse.includes("event: admin_alert"), "Admin SSE stream must deliver real-time admin_alert events");
+
+  const ovAlerts = await reqJson("GET", "/api/admin/overview", null, admTok);
+  assert.ok(ovAlerts.data.userReports.some((r) => r.targetName === "NuisanceGuest"));
+  const flagTypes = new Set(ovAlerts.data.suspiciousFlags.map((f) => f.flagType));
+  assert.ok(flagTypes.has("ban_evasion"), "Ban evasion attempt must be flagged");
+  assert.ok(flagTypes.has("slur_abuse"), "Slur abuse attempt must be flagged");
+  assert.ok(flagTypes.has("community_report_spike"), "Multiple reports against same target must trigger community_report_spike flag");
+  assert.ok(flagTypes.has("multi_account_device"), "3+ accounts on one device must trigger multi_account_device flag");
+  assert.ok(flagTypes.has("bot_speed_solve"), "5+ rapid <1.5s answers must trigger bot_speed_solve flag");
+
+  const firstRep = ovAlerts.data.userReports[0];
+  const repStatusRes = await reqJson("POST", "/api/admin/user-reports/status", { id: firstRep.id, action: "resolved" }, admTok);
+  assert.strictEqual(repStatusRes.status, 200);
+  assert.strictEqual(repStatusRes.data.status, "resolved");
+
+  const firstFlag = ovAlerts.data.suspiciousFlags[0];
+  const flagStatusRes = await reqJson("POST", "/api/admin/suspicious-flags/status", { id: firstFlag.id, action: "reviewed" }, admTok);
+  assert.strictEqual(flagStatusRes.status, 200);
+  assert.strictEqual(flagStatusRes.data.status, "reviewed");
+
+  const bkWithAlerts = await reqJson("GET", "/api/admin/backup/export", null, admTok);
+  assert.ok(Array.isArray(bkWithAlerts.data.user_reports) && bkWithAlerts.data.user_reports.length >= 2);
+  assert.ok(Array.isArray(bkWithAlerts.data.suspicious_flags) && bkWithAlerts.data.suspicious_flags.length >= 4);
+
+  console.log("   Auth, Formulas, Ranked Matchmaking, ELO, Feedback, Admin Console, Device/IP Bans, Guest-Lock, User Reports, Suspicious Flags & Real-Time Admin SSE tests passed!");
 }
 
 runHttpTests()
