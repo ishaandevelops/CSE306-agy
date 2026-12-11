@@ -3,6 +3,18 @@ const API_BASE = String(window.NETLAB_API_BASE || "").replace(/\/+$/, "");
 let adminToken = sessionStorage.getItem("cse306_admin_token") || "";
 let pollTimer = null;
 let adminStream = null;
+const adminHtmlCache = new WeakMap();
+
+function setHtmlIfChanged(targetOrId, nextHtml) {
+  const el = typeof targetOrId === "string" ? document.getElementById(targetOrId) : targetOrId;
+  if (!el) return false;
+  if (adminHtmlCache.get(el) === nextHtml) return false;
+  const prevScroll = el.scrollTop;
+  el.innerHTML = nextHtml;
+  el.scrollTop = prevScroll;
+  adminHtmlCache.set(el, nextHtml);
+  return true;
+}
 
 function playAdminPing() {
   try {
@@ -197,32 +209,32 @@ async function loadOverview() {
     const a = data.analytics || {};
     const onlineNow = (data.livePresence || []).length;
 
-    document.getElementById("adm-kpis").innerHTML = `
+    setHtmlIfChanged("adm-kpis", `
       <div class="kpi-card"><div class="kpi-label">Online Right Now</div><div class="kpi-val">${onlineNow}</div><div class="kpi-sub">Peak recorded: <strong>${a.peakOnline || onlineNow}</strong></div></div>
       <div class="kpi-card"><div class="kpi-label">Registered Accounts</div><div class="kpi-val">${s.registeredUsers || 0}</div><div class="kpi-sub">${s.totalPlayers || 0} total incl. guests</div></div>
       <div class="kpi-card"><div class="kpi-label">Questions Solved</div><div class="kpi-val">${s.totalSolved || 0}</div><div class="kpi-sub">${s.totalAttempted || 0} attempted • ${s.totalSetsCompleted || 0} sets</div></div>
       <div class="kpi-card"><div class="kpi-label">Active Battles</div><div class="kpi-val">${s.activeBattles || 0}</div><div class="kpi-sub">Banned accounts: ${a.bannedCount || 0}</div></div>
       <div class="kpi-card"><div class="kpi-label">Reports &amp; Flags</div><div class="kpi-val">${(a.openUserReports || 0) + (a.openFlags || 0)}</div><div class="kpi-sub">${a.openUserReports || 0} user reports • ${a.openFlags || 0} flags (${a.highFlags || 0} high)</div></div>
-    `;
+    `);
 
     // Peak hour & recommendations
-    document.getElementById("adm-peak-badge").textContent = a.peakHour
-      ? `Peak Hour: ${a.peakHour.label} (${a.peakHour.totalActivity} events)`
-      : "Peak Hour: Collecting data";
+    const peakEl = document.getElementById("adm-peak-badge");
+    const nextPeakTxt = a.peakHour ? `Peak Hour: ${a.peakHour.label} (${a.peakHour.totalActivity} events)` : "Peak Hour: Collecting data";
+    if (peakEl && peakEl.textContent !== nextPeakTxt) peakEl.textContent = nextPeakTxt;
 
-    document.getElementById("adm-recs").innerHTML = (a.recommendations || [])
+    setHtmlIfChanged("adm-recs", (a.recommendations || [])
       .map(
         (r) => `<div class="rec-card ${esc(r.severity)}">
           <div class="rec-title">${esc(r.title)}</div>
           <div class="muted" style="font-size:0.83rem">${esc(r.detail)}</div>
         </div>`
       )
-      .join("");
+      .join(""));
 
     // Hourly chart
     const hours = a.hourlySummary || [];
     const maxAct = Math.max(1, ...hours.map((h) => h.totalActivity));
-    document.getElementById("adm-hourly-chart").innerHTML = hours
+    setHtmlIfChanged("adm-hourly-chart", hours
       .map((h) => {
         const pct = Math.max(4, Math.round((h.totalActivity / maxAct) * 100));
         const isPeak = a.peakHour && h.hour === a.peakHour.hour && h.totalActivity > 0;
@@ -231,13 +243,15 @@ async function loadOverview() {
           <span class="hour-lbl">${h.hour}</span>
         </div>`;
       })
-      .join("");
-    document.getElementById("adm-hourly-note").textContent = a.peakHour
+      .join(""));
+    const hourlyNoteEl = document.getElementById("adm-hourly-note");
+    const nextHourlyNote = a.peakHour
       ? `Peak window around ${a.peakHour.label} with ${a.peakHour.uniqueUsers} distinct user(s). Peak simultaneous online count: ${a.peakOnline} (${fmtDate(a.peakOnlineAt)}).`
       : `Peak simultaneous online count recorded: ${a.peakOnline} (${fmtDate(a.peakOnlineAt)}).`;
+    if (hourlyNoteEl && hourlyNoteEl.textContent !== nextHourlyNote) hourlyNoteEl.textContent = nextHourlyNote;
 
     // Unit accuracy
-    document.getElementById("adm-unit-stats").innerHTML = (a.unitAnalytics || [])
+    setHtmlIfChanged("adm-unit-stats", (a.unitAnalytics || [])
       .map((u) => {
         const pct = u.accuracy === null ? 0 : u.accuracy;
         const barCls = u.accuracy === null ? "" : pct >= 70 ? "green" : "";
@@ -246,11 +260,12 @@ async function loadOverview() {
           <div class="progress-track" style="height:8px;margin:0"><div class="progress-fill ${barCls}" style="width:${Math.max(3, pct)}%"></div></div>
         </div>`;
       })
-      .join("");
+      .join(""));
 
     // Live radar table
-    document.getElementById("adm-live-count").textContent = `${onlineNow} ONLINE`;
-    document.getElementById("adm-live-tbody").innerHTML = onlineNow
+    const liveCntEl = document.getElementById("adm-live-count");
+    if (liveCntEl && liveCntEl.textContent !== `${onlineNow} ONLINE`) liveCntEl.textContent = `${onlineNow} ONLINE`;
+    setHtmlIfChanged("adm-live-tbody", onlineNow
       ? data.livePresence
           .map(
             (u) => `<tr>
@@ -270,7 +285,7 @@ async function loadOverview() {
             </tr>`
           )
           .join("")
-      : `<tr><td colspan="8" class="muted">No active users pinging right now.</td></tr>`;
+      : `<tr><td colspan="8" class="muted">No active users pinging right now.</td></tr>`);
 
     // Security settings & active bans
     const openFlagsList = (data.suspiciousFlags || []).filter((f) => f.status === "open");
@@ -298,7 +313,7 @@ async function loadOverview() {
     const flagsEl = document.getElementById("adm-flags-list");
     if (flagsEl) {
       const flags = data.suspiciousFlags || [];
-      flagsEl.innerHTML = flags.length
+      const flagsHtml = flags.length
         ? flags
             .map((f) => {
               const sevCls = f.severity === "high" ? "bad" : f.severity === "medium" ? "warn" : "blue";
@@ -327,15 +342,17 @@ async function loadOverview() {
             })
             .join("")
         : `<p class="muted">Zero suspicious activity flags right now.</p>`;
-      flagsEl.querySelectorAll(".flag-act").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          await api("/api/admin/suspicious-flags/status", {
-            method: "POST",
-            body: JSON.stringify({ id: Number(btn.dataset.id), action: btn.dataset.act }),
+      if (setHtmlIfChanged(flagsEl, flagsHtml)) {
+        flagsEl.querySelectorAll(".flag-act").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            await api("/api/admin/suspicious-flags/status", {
+              method: "POST",
+              body: JSON.stringify({ id: Number(btn.dataset.id), action: btn.dataset.act }),
+            });
+            loadOverview();
           });
-          loadOverview();
         });
-      });
+      }
     }
 
     const urepBadge = document.getElementById("adm-urep-badge");
@@ -343,7 +360,7 @@ async function loadOverview() {
     const urepEl = document.getElementById("adm-user-reports-list");
     if (urepEl) {
       const reps = data.userReports || [];
-      urepEl.innerHTML = reps.length
+      const urepHtml = reps.length
         ? reps
             .map((r) => `<div class="mini-row" style="flex-direction:column;align-items:stretch;gap:6px;${r.status !== "open" ? "opacity:0.62;" : ""}">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
@@ -369,15 +386,17 @@ async function loadOverview() {
             </div>`)
             .join("")
         : `<p class="muted">No user-to-user reports submitted yet.</p>`;
-      urepEl.querySelectorAll(".urep-act").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          await api("/api/admin/user-reports/status", {
-            method: "POST",
-            body: JSON.stringify({ id: Number(btn.dataset.id), action: btn.dataset.act }),
+      if (setHtmlIfChanged(urepEl, urepHtml)) {
+        urepEl.querySelectorAll(".urep-act").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            await api("/api/admin/user-reports/status", {
+              method: "POST",
+              body: JSON.stringify({ id: Number(btn.dataset.id), action: btn.dataset.act }),
+            });
+            loadOverview();
           });
-          loadOverview();
         });
-      });
+      }
     }
 
     // Security settings & active bans
@@ -423,21 +442,21 @@ async function loadOverview() {
         </div>`
       );
       const allBanHtml = [...devRows, ...ipRows].join("");
-      bansListEl.innerHTML = allBanHtml || `<p class="muted">No devices or IPs currently banned.</p>`;
+      setHtmlIfChanged(bansListEl, allBanHtml || `<p class="muted">No devices or IPs currently banned.</p>`);
     }
 
     // Live activity feed
-    document.getElementById("adm-events-list").innerHTML = (data.recentEvents || [])
+    setHtmlIfChanged("adm-events-list", (data.recentEvents || [])
       .map(
         (ev) => `<div class="feed-item ${ev.eventType === "set_completed" || ev.eventType === "battle_finished" ? "set" : ""}">
           <strong>${esc(ev.playerName)}</strong> ${esc(ev.summary)}
           <div class="muted" style="font-size:0.74rem">${fmtDate(ev.createdAt)}</div>
         </div>`
       )
-      .join("");
+      .join(""));
 
     // Audit logs
-    document.getElementById("adm-logs-tbody").innerHTML = (data.recentAuthLogs || [])
+    setHtmlIfChanged("adm-logs-tbody", (data.recentAuthLogs || [])
       .map((l) => {
         const bCls = l.eventType.includes("fail") || l.eventType.includes("ban") || l.eventType.includes("delete") || l.eventType.includes("blocked") ? "bad" : l.eventType.includes("reset") ? "warn" : "blue";
         return `<tr>
@@ -450,10 +469,10 @@ async function loadOverview() {
           <td class="muted" style="font-size:0.75rem">${esc(shortUa(l.userAgent))}</td>
         </tr>`;
       })
-      .join("");
+      .join(""));
 
     // Feedback list
-    document.getElementById("adm-feedback-list").innerHTML = (data.feedback || []).length
+    const fbHtml = (data.feedback || []).length
       ? data.feedback
           .map(
             (r) => `<div class="mini-row" style="flex-direction:column;align-items:stretch;gap:6px">
@@ -471,19 +490,20 @@ async function loadOverview() {
           )
           .join("")
       : `<p class="muted">No student reports yet.</p>`;
-
-    document.querySelectorAll(".fb-act").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        await api("/api/admin/feedback/status", {
-          method: "POST",
-          body: JSON.stringify({ id: Number(btn.dataset.id), action: btn.dataset.act }),
+    if (setHtmlIfChanged("adm-feedback-list", fbHtml)) {
+      document.querySelectorAll(".fb-act").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await api("/api/admin/feedback/status", {
+            method: "POST",
+            body: JSON.stringify({ id: Number(btn.dataset.id), action: btn.dataset.act }),
+          });
+          loadOverview();
         });
-        loadOverview();
       });
-    });
+    }
 
     // Battles list
-    document.getElementById("adm-battles-list").innerHTML = (data.battles || []).length
+    const batHtml = (data.battles || []).length
       ? data.battles
           .map(
             (b) => `<div class="mini-row">
@@ -496,16 +516,17 @@ async function loadOverview() {
           )
           .join("")
       : `<p class="muted">No open or active 1v1 rooms.</p>`;
-
-    document.querySelectorAll(".close-bat-btn").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        await api("/api/admin/battles/close", {
-          method: "POST",
-          body: JSON.stringify({ roomCode: btn.dataset.room }),
+    if (setHtmlIfChanged("adm-battles-list", batHtml)) {
+      document.querySelectorAll(".close-bat-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await api("/api/admin/battles/close", {
+            method: "POST",
+            body: JSON.stringify({ roomCode: btn.dataset.room }),
+          });
+          loadOverview();
         });
-        loadOverview();
       });
-    });
+    }
 
     // Backup & Cloud persistence status
     const bk = data.backupStatus || {};
@@ -525,7 +546,7 @@ async function loadOverview() {
     const chatListEl = document.getElementById("adm-chat-list");
     if (chatListEl) {
       const msgs = data.chatMessages || [];
-      chatListEl.innerHTML = msgs.length
+      const chatHtml = msgs.length
         ? msgs
             .map(
               (m) => `<div class="mini-row" style="gap:10px;${m.isDeleted ? "opacity:0.72;" : ""}">
@@ -549,19 +570,21 @@ async function loadOverview() {
             )
             .join("")
         : `<p class="muted">No chat messages yet.</p>`;
-      chatListEl.querySelectorAll(".chat-mod-btn").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const mode = btn.dataset.mode;
-          if (mode === "purge" && !confirm("Permanently remove this message from the SQLite database? (Recorded in audit log)")) {
-            return;
-          }
-          await api("/api/admin/chat/delete", {
-            method: "POST",
-            body: JSON.stringify({ id: Number(btn.dataset.id), mode }),
+      if (setHtmlIfChanged(chatListEl, chatHtml)) {
+        chatListEl.querySelectorAll(".chat-mod-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const mode = btn.dataset.mode;
+            if (mode === "purge" && !confirm("Permanently remove this message from the SQLite database? (Recorded in audit log)")) {
+              return;
+            }
+            await api("/api/admin/chat/delete", {
+              method: "POST",
+              body: JSON.stringify({ id: Number(btn.dataset.id), mode }),
+            });
+            loadOverview();
           });
-          loadOverview();
         });
-      });
+      }
     }
   } catch (err) {
     if (err.message.includes("authentication")) {
@@ -577,7 +600,7 @@ async function loadUsers() {
   const filter = document.getElementById("adm-user-filter").value;
   const res = await api(`/api/admin/users?q=${encodeURIComponent(q)}&filter=${encodeURIComponent(filter)}&limit=150`);
   const users = res.users || [];
-  document.getElementById("adm-users-tbody").innerHTML = users.length
+  const usersHtml = users.length
     ? users
         .map(
           (u) => `<tr>
@@ -617,12 +640,14 @@ async function loadUsers() {
         .join("")
     : `<tr><td colspan="7" class="muted">No users matched your search.</td></tr>`;
 
-  document.querySelectorAll(".u-inspect").forEach((b) => b.addEventListener("click", () => openDossier(b.dataset.key)));
-  document.querySelectorAll(".u-pw").forEach((b) => b.addEventListener("click", () => resetPasswordPrompt(b.dataset.key, b.dataset.name)));
-  document.querySelectorAll(".u-stats").forEach((b) => b.addEventListener("click", () => resetStatsAction(b.dataset.key, b.dataset.name)));
-  document.querySelectorAll(".u-ban").forEach((b) => b.addEventListener("click", () => toggleBanAction(b.dataset.key, b.dataset.ban === "1")));
-  document.querySelectorAll(".u-mute").forEach((b) => b.addEventListener("click", () => toggleMuteAction(b.dataset.key, b.dataset.mute === "1")));
-  document.querySelectorAll(".u-del").forEach((b) => b.addEventListener("click", () => deleteUserAction(b.dataset.key, b.dataset.name)));
+  if (setHtmlIfChanged("adm-users-tbody", usersHtml)) {
+    document.querySelectorAll(".u-inspect").forEach((b) => b.addEventListener("click", () => openDossier(b.dataset.key)));
+    document.querySelectorAll(".u-pw").forEach((b) => b.addEventListener("click", () => resetPasswordPrompt(b.dataset.key, b.dataset.name)));
+    document.querySelectorAll(".u-stats").forEach((b) => b.addEventListener("click", () => resetStatsAction(b.dataset.key, b.dataset.name)));
+    document.querySelectorAll(".u-ban").forEach((b) => b.addEventListener("click", () => toggleBanAction(b.dataset.key, b.dataset.ban === "1")));
+    document.querySelectorAll(".u-mute").forEach((b) => b.addEventListener("click", () => toggleMuteAction(b.dataset.key, b.dataset.mute === "1")));
+    document.querySelectorAll(".u-del").forEach((b) => b.addEventListener("click", () => deleteUserAction(b.dataset.key, b.dataset.name)));
+  }
 }
 
 async function openDossier(nameKey) {

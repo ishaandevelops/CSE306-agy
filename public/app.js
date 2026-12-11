@@ -966,7 +966,10 @@ function connectSSE() {
 let lastPresenceSig = "";
 let lastTickerSig = "";
 let lastLbSig = "";
+let lastStatsSig = "";
 let lastFeedSig = "";
+let lastUnitBarsSig = "";
+let lastBattlesSig = "";
 
 function syncLiveFeedUi() {
   const feedChk = document.getElementById("live-feed-privacy-toggle");
@@ -1003,6 +1006,7 @@ function renderPresence() {
   const sig = JSON.stringify(users.map((u) => [u.name, u.activity]));
   if (sig === lastPresenceSig) return;
   lastPresenceSig = sig;
+  const prevScroll = box.scrollTop;
   box.innerHTML = users.length
     ? users
         .map(
@@ -1010,6 +1014,7 @@ function renderPresence() {
         )
         .join("")
     : `<span class="muted">You are connected live.</span>`;
+  box.scrollTop = prevScroll;
 }
 
 function renderAllLiveViews() {
@@ -1099,11 +1104,15 @@ function renderLeaderboard() {
   }
 
   const s = state.stats || {};
-  document.getElementById("global-stats-row").innerHTML = `
-    <span class="stat-badge">Accounts: <strong>${s.registeredUsers || 0}</strong></span>
-    <span class="stat-badge">Solved: <strong>${s.totalSolved || 0}</strong></span>
-    <span class="stat-badge">Live Battles: <strong>${s.activeBattles || 0}</strong></span>
-  `;
+  const statsSig = JSON.stringify([s.registeredUsers || 0, s.totalSolved || 0, s.activeBattles || 0]);
+  if (statsSig !== lastStatsSig) {
+    lastStatsSig = statsSig;
+    document.getElementById("global-stats-row").innerHTML = `
+      <span class="stat-badge">Accounts: <strong>${s.registeredUsers || 0}</strong></span>
+      <span class="stat-badge">Solved: <strong>${s.totalSolved || 0}</strong></span>
+      <span class="stat-badge">Live Battles: <strong>${s.activeBattles || 0}</strong></span>
+    `;
+  }
 
   const feedEl = document.getElementById("live-feed-list");
   const feedSig = JSON.stringify(state.events.map((ev) => ev.id));
@@ -1129,6 +1138,9 @@ function renderUnitBars() {
   if (!barsEl) return;
   const prof = getActiveProfile();
   const unitScores = prof.unitScores || {};
+  const unitSig = JSON.stringify(unitScores);
+  if (unitSig === lastUnitBarsSig) return;
+  lastUnitBarsSig = unitSig;
   const units = [
     { id: "unit-1", label: "Unit I: Models & Topologies" },
     { id: "unit-2", label: "Unit II: Physical & Error Control" },
@@ -1406,6 +1418,9 @@ document.getElementById("dash-flash-next").addEventListener("click", () => {
 // ==================== 1v1 & MULTIPLAYER BATTLES ====================
 function renderOpenBattles() {
   const myKey = state.playerName.trim().toLowerCase();
+  const batSig = JSON.stringify(state.openBattles) + "|" + myKey;
+  if (batSig === lastBattlesSig) return;
+  lastBattlesSig = batSig;
   const html = state.openBattles.length
     ? state.openBattles
         .map((b) => {
@@ -2628,9 +2643,9 @@ function updateChatQuotaUi(chatQuota) {
   if (!pill || !chatQuota || !chatQuota.limits) return;
   const rem1m = Number(chatQuota.remaining1m ?? chatQuota.limits.per1m);
   const rem30m = Number(chatQuota.remaining30m ?? chatQuota.limits.per30m);
-  const lim1m = Number(chatQuota.limits.per1m || 6);
-  const lim30m = Number(chatQuota.limits.per30m || 30);
-  const warnColor = rem1m <= 1 || rem30m <= 3 ? "var(--amber)" : "var(--muted)";
+  const lim1m = Number(chatQuota.limits.per1m || 10);
+  const lim30m = Number(chatQuota.limits.per30m || 50);
+  const warnColor = rem1m <= 2 || rem30m <= 5 ? "var(--amber)" : "var(--muted)";
   pill.innerHTML = `<span style="color:${warnColor}">Guardrail quota: <strong>${rem1m}/${lim1m}</strong> left this min • <strong>${rem30m}/${lim30m}</strong> left (30m)</span><span>Type <code>/help</code> or click <code>/</code></span>`;
 }
 

@@ -692,7 +692,7 @@ html[data-ui-mode="meme"] .study-only { display: none !important; }
 .port-chip strong { font-family: var(--mono); color: var(--primary); }
 
 /* Standings & Battles */
-.podium-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; align-items: end; }
+.podium-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; align-items: end; min-height: 92px; }
 .podium-slot { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 9px 6px; text-align: center; }
 .podium-slot.p1 { border-color: var(--amber); background: var(--amber-soft); padding-top: 13px; }
 .podium-medal { font-size: 1.15rem; }
@@ -817,7 +817,7 @@ html[data-ui-mode="meme"] .study-only { display: none !important; }
 .lb-table tr.me { background: var(--primary-soft); }
 .stats-row { display: flex; flex-wrap: wrap; gap: 7px; }
 .stat-badge { font-family: var(--mono); background: var(--surface-2); border: 1px solid var(--border); padding: 4px 9px; border-radius: 5px; font-size: 0.75rem; }
-.presence-list { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; min-height: 38px; max-height: 156px; overflow-y: auto; }
+.presence-list { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; height: 112px; overflow-y: auto; }
 .presence-tag { background: var(--green-soft); color: var(--green); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-size: 0.76rem; font-weight: 500; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
 .feed-privacy-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 0.76rem; font-weight: 600; color: var(--muted); cursor: pointer; }
 .feed-privacy-chip input { accent-color: var(--primary); }
