@@ -251,6 +251,7 @@ function renderMemeSideCard(memeObj) {
 
 function getInlineQuestionMeme(q) {
   if (!state.memesEnabled) return null;
+  if (q && q.meme && q.meme.url) return q.meme;
   const hash = String(q?.id || q?.topic || "cn")
     .split("")
     .reduce((acc, ch) => acc + ch.charCodeAt(0), 0);

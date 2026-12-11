@@ -1,0 +1,1257 @@
+[
+  {
+    "url": "/assets/memes/midwit-dns.png",
+    "title": "Midwit bell curve: 'Maybe BGP flap or asymmetric MTU blackhole' vs 'Did you flush DNS?'",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "tags": [
+      "dns",
+      "routing"
+    ],
+    "ups": 1840,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/rollsafe-wireshark.png",
+    "title": "Packet loss doesn't exist if you never open Wireshark",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "tags": [
+      "tcp",
+      "delay",
+      "wireshark"
+    ],
+    "ups": 1710,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/anakin-subnet.png",
+    "title": "Calculating 2^h in /26: Wait, you subtracted 2 for network & broadcast right?",
+    "subreddit": "LPU Subnetting",
+    "kind": "niche",
+    "tags": [
+      "subnet",
+      "cidr"
+    ],
+    "ups": 1620,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/woman-cat-udp.png",
+    "title": "TCP waiting politely for every ACK vs UDP yeeting packets and sleeping peacefully",
+    "subreddit": "Transport Wars",
+    "kind": "niche",
+    "tags": [
+      "tcp",
+      "udp"
+    ],
+    "ups": 1590,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/stonks-ipv4.png",
+    "title": "Selling the last IPv4 /16 block & putting 500 hostels behind 1 public IP via NAT: Stonks",
+    "subreddit": "NAT & CIDR",
+    "kind": "niche",
+    "tags": [
+      "nat",
+      "subnet"
+    ],
+    "ups": 1540,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/buzz-vlans.png",
+    "title": "Connecting 40 PCs to a Hub instead of Switch: Broadcast Domains EVERYWHERE",
+    "subreddit": "Data-Link Lab",
+    "kind": "niche",
+    "tags": [
+      "hub",
+      "broadcast"
+    ],
+    "ups": 1475,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/mordor-subnet.png",
+    "title": "One does not simply compute /21 wildcard mask in 10 seconds during a 1v1 duel",
+    "subreddit": "Exam Pain",
+    "kind": "exam",
+    "tags": [
+      "subnet",
+      "vlsm"
+    ],
+    "ups": 1510,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/patrick-cable.png",
+    "title": "Take 50 classful subnets and throw them all behind double NAT",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "tags": [
+      "nat",
+      "subnet"
+    ],
+    "ups": 1430,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/lakhon-barbaad.jpg",
+    "title": "25 din mein /24 se /16 bana doon? NAT + VLSM trickery (Phir Hera Pheri)",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "tags": [
+      "vlsm",
+      "nat",
+      "subnet"
+    ],
+    "ups": 1690,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/bhai-kya-kar.webp",
+    "title": "Hostel Wi-Fi packet loss at 11:59 PM submission: 'Bhai kya kar raha hai tu?!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "tags": [
+      "delay",
+      "wrong",
+      "latency"
+    ],
+    "ups": 1640,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/chai-laugh.webp",
+    "title": "OSPF converging cleanly while you sip chai watching RIP drop hops after 15",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "tags": [
+      "ospf",
+      "rip",
+      "routing",
+      "win"
+    ],
+    "ups": 1530,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/mc-stan-latent.webp",
+    "title": "Walking into CSE306 viva knowing only 'HTTP port 80, HTTPS port 443'",
+    "subreddit": "Desi Exam",
+    "kind": "desi",
+    "tags": [
+      "port",
+      "http",
+      "application",
+      "win"
+    ],
+    "ups": 1610,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/sab-moh-maya.webp",
+    "title": "Memorized all 7 OSI layers cleanly and exam asks IPv4 fragmentation: 'Sab moh maya hai'",
+    "subreddit": "Desi Exam",
+    "kind": "exam",
+    "tags": [
+      "osi",
+      "fragment",
+      "wrong"
+    ],
+    "ups": 1580,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/chalo-rangeela.webp",
+    "title": "Packet arriving on Fa0/0 without static route: 'Chalo rangeela ji ab drop hote hain'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "tags": [
+      "routing",
+      "static"
+    ],
+    "ups": 1490,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/netmeme-1.jpg",
+    "title": "What's the bet the campus switch loop took down the whole block?",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "tags": [
+      "switch",
+      "loop",
+      "broadcast"
+    ],
+    "ups": 1410,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/netmeme-2.png",
+    "title": "When Windows Update resets your static lab NIC adapter settings right before viva",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "tags": [
+      "ip",
+      "cli"
+    ],
+    "ups": 1465,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/drake-cn.png",
+    "title": "Teacher giving LPU 300-Set MCQs vs Surprise 9 AM Viva",
+    "subreddit": "Desi Exam",
+    "kind": "exam",
+    "tags": [
+      "osi",
+      "lan",
+      "wan"
+    ],
+    "ups": 1420,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/always-dns.png",
+    "title": "'Lab PC me net kyun nahi chal raha?' \u2014 It's ALWAYS DNS.",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "tags": [
+      "dns"
+    ],
+    "ups": 1380,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/dheere-dheere.jpg",
+    "title": "TCP cwnd reset to 1 MSS after timeout: 'Dheere dheere chalao bhai'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "tags": [
+      "tcp",
+      "congestion",
+      "delay"
+    ],
+    "ups": 1495,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/band-kar.jpg",
+    "title": "192.168.1.255 broadcast storm hitting every port in block C: 'Band kar bhai band kar!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "tags": [
+      "broadcast",
+      "ff:ff:ff:ff:ff:ff"
+    ],
+    "ups": 1520,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/mast-plan.jpg",
+    "title": "IPv4 addresses running out? Engineers invent NAT + CIDR: 'Mast plan hai!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "tags": [
+      "nat",
+      "cidr"
+    ],
+    "ups": 1465,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/spiderman-osi.png",
+    "title": "OSI 7 Layers vs TCP/IP 4 Layers pointing at who handles Session & Presentation",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "tags": [
+      "osi",
+      "tcp/ip",
+      "session"
+    ],
+    "ups": 1395,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/fine-exam.png",
+    "title": "Writing /27 subnet masks on my admit card 4 minutes before CSE306 exam: 'This is fine.'",
+    "subreddit": "Exam Pain",
+    "kind": "exam",
+    "tags": [
+      "subnet",
+      "cidr"
+    ],
+    "ups": 1440,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/two-buttons-tcp.png",
+    "title": "TCP asking SYN-ACK on every byte vs UDP just yeeting packets into the void",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "tags": [
+      "tcp",
+      "udp"
+    ],
+    "ups": 1370,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/tu-jaa.jpg",
+    "title": "Host: FIN -> Server: ACK+FIN. Stateful firewall: 'Tu jaa re!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "tags": [
+      "fin",
+      "teardown",
+      "tcp"
+    ],
+    "ups": 1310,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/jaisi-soch.jpg",
+    "title": "UDP doesn't verify delivery. TCP retransmits 3 times. Jaisi jiski soch!",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "tags": [
+      "udp",
+      "tcp"
+    ],
+    "ups": 1390,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/ye-badhiya.jpg",
+    "title": "Full marks in CSE306 Sprint + +24 ELO points: 'Ye badhiya tha guru!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "tags": [
+      "win"
+    ],
+    "ups": 1650,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/paisa-hi-paisa.jpg",
+    "title": "First 1v1 win streak on CSE306 Leaderboard: 'Paisa hi paisa hoga!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "tags": [
+      "win"
+    ],
+    "ups": 1560,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/system-hil.jpg",
+    "title": "When OSPF converges in 1ms with zero packet loss: 'System hil gaya!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "tags": [
+      "win",
+      "ospf"
+    ],
+    "ups": 1450,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/overacting.jpg",
+    "title": "Clicking Option B without reading the question carefully: '50 rupaye kaat overacting ke'",
+    "subreddit": "Exam Pain",
+    "kind": "desi",
+    "tags": [
+      "wrong"
+    ],
+    "ups": 1420,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/mujhe-kyu-toda.jpg",
+    "title": "TTL reached 0 at hop 12 so router dropped the ICMP packet: 'Mujhe kyu toda?'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "tags": [
+      "ttl",
+      "wrong",
+      "icmp"
+    ],
+    "ups": 1580,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/control-uday.jpg",
+    "title": "Calming yourself down after losing a 1v1 by 1 question: 'Control Uday, Control!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "tags": [
+      "wrong"
+    ],
+    "ups": 1410,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/binod.jpg",
+    "title": "Unicast, Multicast, Anycast... meanwhile packet payload says: 'Binod'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "tags": [
+      "wrong",
+      "cli"
+    ],
+    "ups": 1380,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/khatam-tata.jpg",
+    "title": "Forgetting '- 2' in 2^h - 2 usable hosts during 1v1: 'Khatam. Tata. Goodbye.'",
+    "subreddit": "Exam Pain",
+    "kind": "exam",
+    "tags": [
+      "wrong",
+      "subnet"
+    ],
+    "ups": 1530,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/yeh-bhi-theek.jpg",
+    "title": "Scored 55% without opening Nyquist theorem: 'Yeh bhi theek hai'",
+    "subreddit": "Exam Pain",
+    "kind": "exam",
+    "tags": [
+      "mid"
+    ],
+    "ups": 1340,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/niche-fiber.webp",
+    "title": "Twisted Pair Attenuating At 100 Meters \u2014 Optical Fiber Total Internal Reflection",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "tags": [
+      "fiber",
+      "optical",
+      "guided",
+      "media",
+      "physical"
+    ],
+    "ups": 1650,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/niche-topology.webp",
+    "title": "I Heard You Like Redundancy In Mesh \u2014 So Here Is N*(N-1)/2 Links For 50 Routers",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "tags": [
+      "mesh",
+      "star",
+      "bus",
+      "ring",
+      "topology"
+    ],
+    "ups": 1650,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/niche-duplex.webp",
+    "title": "Half-Duplex Walkie Talkie Collisions \u2014 Full-Duplex Simultaneous Send+Receive",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "tags": [
+      "duplex",
+      "simplex",
+      "half-duplex",
+      "full-duplex"
+    ],
+    "ups": 1650,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/niche-aloha.webp",
+    "title": "Pure Aloha Efficiency Maxing Out At 18.4% \u2014 While Everyone Collides At Once",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "tags": [
+      "aloha",
+      "slotted",
+      "throughput"
+    ],
+    "ups": 1650,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/niche-csma.webp",
+    "title": "Csma/Ca Hidden Terminal Explained For The 4Th Time \u2014 And Station B Still Transmits",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "tags": [
+      "csma",
+      "wifi",
+      "802.11",
+      "wireless",
+      "collision"
+    ],
+    "ups": 1650,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/niche-crc-hamming.webp",
+    "title": "One Does Not Simply \u2014 Do Crc Polynomial Long Division Without Dropping A Bit",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "tags": [
+      "crc",
+      "hamming",
+      "checksum",
+      "parity",
+      "error"
+    ],
+    "ups": 1650,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/niche-stopwait.webp",
+    "title": "Stop-And-Wait Sender \u2014 Waiting 1 Full Rtt After Sending Every 1 Frame",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "tags": [
+      "stop-and-wait",
+      "sliding window",
+      "flow control"
+    ],
+    "ups": 1650,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/niche-arp.webp",
+    "title": "Who Has 192.168.1.1? \u2014 Tell Everyone With Ff:Ff:Ff:Ff:Ff:Ff Mac Broadcast!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "tags": [
+      "arp",
+      "mac",
+      "ethernet",
+      "broadcast"
+    ],
+    "ups": 1650,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/niche-rip-hops.webp",
+    "title": "Oh Your Packet Needs 16 Hops? \u2014 Rip Already Marked It Infinity / Unreachable",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "tags": [
+      "rip",
+      "distance-vector",
+      "count-to-infinity",
+      "hop"
+    ],
+    "ups": 1650,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/niche-ospf.webp",
+    "title": "No Count-To-Infinity Loops \u2014 If Every Router Runs Dijkstra Shortest Path On Full Lsa Graph",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "tags": [
+      "ospf",
+      "dijkstra",
+      "link-state",
+      "shortest path"
+    ],
+    "ups": 1650,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/niche-bgp.webp",
+    "title": "Routing Packets Inside One Lab Lan \u2014 Exchanging Prefixes Across Autonomous Systems With Bgp",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "tags": [
+      "bgp",
+      "dynamic routing",
+      "static routing",
+      "autonomous"
+    ],
+    "ups": 1650,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/niche-ttl.webp",
+    "title": "Wait Ttl Decremented To 0? \u2014 Always Has Been Icmp Time Exceeded",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "tags": [
+      "ttl",
+      "icmp",
+      "traceroute",
+      "tracert",
+      "loop"
+    ],
+    "ups": 1650,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/niche-ipv6.webp",
+    "title": "128 Bits Of Address Space + ::1 Loopback \u2014 Zero Compression Rules Everywhere",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "tags": [
+      "ipv6",
+      "::1",
+      "fe80",
+      "ff00"
+    ],
+    "ups": 1650,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/niche-fragment.webp",
+    "title": "Let'S Take This 4000-Byte Datagram \u2014 And Slice Ident / Flags / Offset Into 3 Fragments",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "tags": [
+      "fragment",
+      "identification",
+      "offset",
+      "ipv4",
+      "hlen"
+    ],
+    "ups": 1650,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/niche-handshake.webp",
+    "title": "Client Sending Syn \u2014 Server Replying Syn-Ack",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "tags": [
+      "syn",
+      "handshake",
+      "three-way",
+      "3-way"
+    ],
+    "ups": 1650,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/niche-mail.webp",
+    "title": "Smtp Only Pushes Outbound Mail While Imap Syncs Server Folders \u2014 Change My Mind",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "tags": [
+      "smtp",
+      "pop3",
+      "imap",
+      "mail"
+    ],
+    "ups": 1650,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/niche-ftp.webp",
+    "title": "Not Sure Why Control Used Port 21 \u2014 While Active Ftp Data Sneaked Out On Port 20",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "tags": [
+      "ftp",
+      "port",
+      "ssh",
+      "443",
+      "http"
+    ],
+    "ups": 1650,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/niche-bluetooth.webp",
+    "title": "Wi-Fi 802.11 Access Point At 5 Ghz \u2014 Tiny Bluetooth 802.15 Piconet Around 1 Master",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "tags": [
+      "bluetooth",
+      "piconet",
+      "802.15",
+      "mimo"
+    ],
+    "ups": 1650,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/niche-cli-netstat.webp",
+    "title": "Typing Ipconfig / Arp -A / Route Print In Lab Viva \u2014 Instant Network Engineer Aura",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "tags": [
+      "ipconfig",
+      "netstat",
+      "route",
+      "ping",
+      "nslookup",
+      "cli"
+    ],
+    "ups": 1650,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/niche-slowstart.webp",
+    "title": "Tcp Slow Start \u2014 Why You Doubling Cwnd Exponentially Until Packet Loss?!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "tags": [
+      "slow start",
+      "congestion",
+      "cwnd",
+      "ssthresh",
+      "duplicate"
+    ],
+    "ups": 1650,
+    "source": "local"
+  },
+  {
+    "url": "/assets/memes/scrape-networki-1.webp",
+    "title": "two types of people",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 2309,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-networki-2.webp",
+    "title": "silver lining",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 599,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-networki-3.webp",
+    "title": "I'm getting this printed on a few shirts for my team",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 0,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-networki-4.webp",
+    "title": "Please no Networks down!",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 512,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-networki-5.webp",
+    "title": "Cisco's licensing fine print",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 1125,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-networki-6.webp",
+    "title": "Was learning how my computer gets an Ip and this was all i could think of",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "tags": [
+      "subnet"
+    ],
+    "ups": 420,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-networki-8.webp",
+    "title": "Wake up, babe. NVIDIA just dropped a new line of switches",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "tags": [
+      "switch"
+    ],
+    "ups": 1055,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-networki-9.webp",
+    "title": "It's always the DNS",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "tags": [
+      "dns"
+    ],
+    "ups": 410,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-networki-10.webp",
+    "title": "It's Severity 10 CVE patch day...again",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "tags": [
+      "nat"
+    ],
+    "ups": 1356,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-networki-11.webp",
+    "title": "No politics, just BGP (I giggled, don't ban me pls)",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "tags": [
+      "routing"
+    ],
+    "ups": 519,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-networki-12.webp",
+    "title": "Time to replace all your copper patches with fiber",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "tags": [
+      "media"
+    ],
+    "ups": 235,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-iiiiiiit-13.webp",
+    "title": "Risk Taxonomy",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 280,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-iiiiiiit-14.webp",
+    "title": "Making printers that function correctly \u274c Creating a streaming service \u2705",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 648,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-iiiiiiit-15.webp",
+    "title": "Trusted Partner",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 147,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-iiiiiiit-16.webp",
+    "title": "Circular Reference",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "routing"
+    ],
+    "ups": 241,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-iiiiiiit-17.webp",
+    "title": "Our MS partner is asking for an email from the Outlook outage proving we were affected by the Outlook outage.",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "mail"
+    ],
+    "ups": 148,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-iiiiiiit-18.webp",
+    "title": "Natural Language",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 981,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-iiiiiiit-19.webp",
+    "title": "Simple But Not Easy: \"Helpful\" Email Suggestions [OC]",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "mail"
+    ],
+    "ups": 83,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-iiiiiiit-20.webp",
+    "title": "Forecasting",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 643,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-iiiiiiit-21.webp",
+    "title": "Validated Approach",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 282,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-iiiiiiit-22.webp",
+    "title": "Milestones",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 235,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-iiiiiiit-23.webp",
+    "title": "IDontWantToDoThIISAnymore",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 123,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-iiiiiiit-24.webp",
+    "title": "When the boss comes back from a security conference",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "tags": [
+      "nat"
+    ],
+    "ups": 106,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-sysadmin-25.webp",
+    "title": "Cable management goals vs reality",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "tags": [
+      "media"
+    ],
+    "ups": 118,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-sysadmin-26.webp",
+    "title": "When Recruiters Ask Me Why I Don't Have a LinkedIn",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 146,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-sysadmin-27.webp",
+    "title": "Just perfection",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 1374,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-sysadmin-28.webp",
+    "title": "Well\u2026",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 310,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-sysadmin-31.webp",
+    "title": "checkYourPrivilege",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 73,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-sysadmin-32.webp",
+    "title": "Getting to know a newer tech, and dropped basically this when he asked about me being at an MSP for 15 years",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 194,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-sysadmin-33.webp",
+    "title": "Another day, another CVE",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "tags": [
+      "nat"
+    ],
+    "ups": 69,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-sysadmin-34.webp",
+    "title": "Me operating on any printer",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 3752,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-sysadmin-35.webp",
+    "title": "When acronyms get hungry \ud83d\ude02",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 215,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-sysadmin-36.webp",
+    "title": "Trust me bro, the perimeter is secure",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "tags": [
+      "nat"
+    ],
+    "ups": 76,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-homelab-37.webp",
+    "title": "Homelab feedback?",
+    "subreddit": "r/homelab",
+    "kind": "niche",
+    "tags": [
+      "switch"
+    ],
+    "ups": 186,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-homelab-38.webp",
+    "title": "My first homelab setup, I am loving this hobby!",
+    "subreddit": "r/homelab",
+    "kind": "niche",
+    "tags": [
+      "switch"
+    ],
+    "ups": 33,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-programm-39.webp",
+    "title": "explainUdpToMe",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "tags": [
+      "tcp"
+    ],
+    "ups": 9663,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-programm-40.webp",
+    "title": "ifAPathIsBrokenLetItFail",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 1905,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-programm-41.webp",
+    "title": "cleanSetup",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 293,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-programm-42.webp",
+    "title": "iLikeMoreWork",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 285,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-programm-43.webp",
+    "title": "userProblem",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 7286,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-programm-44.webp",
+    "title": "easiestWayToGetResponse",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 1148,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-programm-45.webp",
+    "title": "mindOverMatter",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 3309,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-programm-49.webp",
+    "title": "iDidNotSignUpForThis",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 2324,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-programm-50.webp",
+    "title": "delegatedToHuman",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "tags": [
+      "general"
+    ],
+    "ups": 1372,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-desimeme-51.webp",
+    "title": "\ud83d\ude02\ud83d\ude02\ud83d\ude02\ud83d\ude02\ud83d\ude02",
+    "subreddit": "r/desimemes",
+    "kind": "desi",
+    "tags": [
+      "general"
+    ],
+    "ups": 93,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/scrape-desimeme-52.webp",
+    "title": "Technologia \ud83e\udd16\ud83d\ude05",
+    "subreddit": "r/desimemes",
+    "kind": "desi",
+    "tags": [
+      "general"
+    ],
+    "ups": 285,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/indian-ye-kya.webp",
+    "title": "Ye Sab Kya Dekhna Pad Raha Hai",
+    "subreddit": "Indian Meme Templates",
+    "kind": "desi",
+    "tags": [
+      "general"
+    ],
+    "ups": 1400,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/indian-choti-bachi.webp",
+    "title": "Choti Bachi Ho Kya",
+    "subreddit": "Indian Meme Templates",
+    "kind": "desi",
+    "tags": [
+      "general"
+    ],
+    "ups": 1400,
+    "source": "scraped"
+  },
+  {
+    "url": "/assets/memes/indian-thukra.webp",
+    "title": "Maza Aaya",
+    "subreddit": "Indian Meme Templates",
+    "kind": "desi",
+    "tags": [
+      "general"
+    ],
+    "ups": 1400,
+    "source": "scraped"
+  }
+]

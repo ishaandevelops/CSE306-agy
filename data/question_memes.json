@@ -1,0 +1,2466 @@
+{
+  "2671eaa4537e556b": {
+    "url": "/assets/memes/drake-cn.png",
+    "title": "Campus LAN in one building vs enterprise WAN across cities.",
+    "subreddit": "Desi Exam",
+    "kind": "exam",
+    "pool": "lan_wan"
+  },
+  "3867fb022c2ff821": {
+    "url": "/assets/memes/scrape-homelab-37.webp",
+    "title": "Building a whole multi-subnet homelab rack for one bedroom LAN.",
+    "subreddit": "r/homelab",
+    "kind": "niche",
+    "pool": "lan_wan"
+  },
+  "5617acdebc9358c0": {
+    "url": "/assets/memes/scrape-networki-8.webp",
+    "title": "New data-center switches dropping while Hubs still flood every port!",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "switch_hub"
+  },
+  "6ed333f3a1a80659": {
+    "url": "/assets/memes/drake-cn.png",
+    "title": "Campus LAN in one building vs enterprise WAN across cities.",
+    "subreddit": "Desi Exam",
+    "kind": "exam",
+    "pool": "lan_wan"
+  },
+  "4bab4559a692ee96": {
+    "url": "/assets/memes/scrape-homelab-37.webp",
+    "title": "Building a whole multi-subnet homelab rack for one bedroom LAN.",
+    "subreddit": "r/homelab",
+    "kind": "niche",
+    "pool": "lan_wan"
+  },
+  "34977793964855c9": {
+    "url": "/assets/memes/drake-cn.png",
+    "title": "Campus LAN in one building vs enterprise WAN across cities.",
+    "subreddit": "Desi Exam",
+    "kind": "exam",
+    "pool": "lan_wan"
+  },
+  "d961b7a8742691ab": {
+    "url": "/assets/memes/scrape-homelab-37.webp",
+    "title": "Building a whole multi-subnet homelab rack for one bedroom LAN.",
+    "subreddit": "r/homelab",
+    "kind": "niche",
+    "pool": "lan_wan"
+  },
+  "8dbbab8c4e9c20a9": {
+    "url": "/assets/memes/niche-bluetooth.webp",
+    "title": "Wi-Fi 802.11 at 2.4/5 GHz & MIMO vs Bluetooth 802.15 Piconet!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "wifi_bt"
+  },
+  "7a42ca94e93dbb51": {
+    "url": "/assets/memes/niche-fiber.webp",
+    "title": "Copper twisted-pair attenuating vs Optical Fiber TIR speed!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "fiber_media"
+  },
+  "f8b5b05b8ac8d6b4": {
+    "url": "/assets/memes/scrape-networki-12.webp",
+    "title": "Time to replace copper patch cords with optical fiber.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "fiber_media"
+  },
+  "6a57c72f3e694149": {
+    "url": "/assets/memes/niche-topology.webp",
+    "title": "Full Mesh needs n(n-1)/2 links \u2014 rip your cable budget!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "topology"
+  },
+  "cb88dbad516ecf77": {
+    "url": "/assets/memes/buzz-vlans.png",
+    "title": "Hub = 1 collision domain everywhere; Switch isolates per port!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "switch_hub"
+  },
+  "4a3e090375771364": {
+    "url": "/assets/memes/scrape-homelab-38.webp",
+    "title": "Star & Tree switch topology goals in the homelab.",
+    "subreddit": "r/homelab",
+    "kind": "niche",
+    "pool": "topology"
+  },
+  "ebe298c32ae3dd63": {
+    "url": "/assets/memes/drake-cn.png",
+    "title": "Bus backbone single-point failure vs Star switch topology.",
+    "subreddit": "Desi Exam",
+    "kind": "exam",
+    "pool": "topology"
+  },
+  "fdf91bd01368ba06": {
+    "url": "/assets/memes/niche-topology.webp",
+    "title": "Full Mesh needs n(n-1)/2 links \u2014 rip your cable budget!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "topology"
+  },
+  "8e8ea1b2d7b9c707": {
+    "url": "/assets/memes/scrape-homelab-38.webp",
+    "title": "Star & Tree switch topology goals in the homelab.",
+    "subreddit": "r/homelab",
+    "kind": "niche",
+    "pool": "topology"
+  },
+  "f981beb7bb3ca13b": {
+    "url": "/assets/memes/netmeme-1.jpg",
+    "title": "Switch learning MAC tables cleanly... until someone loops two ports!",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "switch_hub"
+  },
+  "fe49872f06a61c5c": {
+    "url": "/assets/memes/niche-arp.webp",
+    "title": "ARP shouting 'Who has this IP?' at FF:FF:FF:FF:FF:FF broadcast!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "arp_mac"
+  },
+  "170d84add15db1b9": {
+    "url": "/assets/memes/band-kar.jpg",
+    "title": "Broadcast FF:FF:FF:FF:FF:FF flooding every port: 'Band kar bhai!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "arp_mac"
+  },
+  "e544994cc96f5c13": {
+    "url": "/assets/memes/scrape-networki-4.webp",
+    "title": "Please no core switch outages right before viva!",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "switch_hub"
+  },
+  "89348b85d292e65b": {
+    "url": "/assets/memes/scrape-networki-8.webp",
+    "title": "New data-center switches dropping while Hubs still flood every port!",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "switch_hub"
+  },
+  "5726a41d0e41d3d0": {
+    "url": "/assets/memes/buzz-vlans.png",
+    "title": "Hub = 1 collision domain everywhere; Switch isolates per port!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "switch_hub"
+  },
+  "3b7fb0e1e721f1c4": {
+    "url": "/assets/memes/spiderman-osi.png",
+    "title": "OSI 7 Layers vs TCP/IP Suite pointing at Session & Presentation.",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "osi_tcpip"
+  },
+  "5653f11c856bf12f": {
+    "url": "/assets/memes/sab-moh-maya.webp",
+    "title": "Memorized all 7 OSI layers cleanly and exam asks PDU names: Sab moh maya hai.",
+    "subreddit": "Desi Exam",
+    "kind": "exam",
+    "pool": "osi_tcpip"
+  },
+  "4195668fd18296e8": {
+    "url": "/assets/memes/scrape-sysadmin-35.webp",
+    "title": "Trying to keep OSI, TCP/IP, PDU, SAP acronyms straight!",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "pool": "osi_tcpip"
+  },
+  "f6724e4e66ddee10": {
+    "url": "/assets/memes/scrape-sysadmin-25.webp",
+    "title": "Cable management expectation vs RJ-45 rack reality.",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "pool": "fiber_media"
+  },
+  "8c3b15a2f47dd064": {
+    "url": "/assets/memes/niche-rip-hops.webp",
+    "title": "RIP marking hop 16 Unreachable (Infinity) \u2014 classic Distance Vector!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "00dbbdfdcdec8e45": {
+    "url": "/assets/memes/scrape-networki-1.webp",
+    "title": "Two types of CN students memorizing OSI layers bottom-up vs top-down.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "osi_tcpip"
+  },
+  "839b582e08d6cef2": {
+    "url": "/assets/memes/niche-handshake.webp",
+    "title": "TCP 3-Way Handshake: SYN -> SYN-ACK -> ACK.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "tcp_handshake"
+  },
+  "8b9bc853c49b4ef4": {
+    "url": "/assets/memes/woman-cat-udp.png",
+    "title": "TCP yelling about Sequence/ACK numbers vs UDP sending unbothered.",
+    "subreddit": "Transport Wars",
+    "kind": "niche",
+    "pool": "udp_ports"
+  },
+  "60900bd8102297b7": {
+    "url": "/assets/memes/niche-cli-netstat.webp",
+    "title": "Dropping ipconfig, arp -a, netstat, route print cleanly in viva.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "router_cli"
+  },
+  "be4421ce2a0e90dd": {
+    "url": "/assets/memes/netmeme-1.jpg",
+    "title": "Switch learning MAC tables cleanly... until someone loops two ports!",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "switch_hub"
+  },
+  "3d6df879b506c7e6": {
+    "url": "/assets/memes/scrape-sysadmin-28.webp",
+    "title": "When ARP cache resolves an unexpected rogue MAC address...",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "pool": "arp_mac"
+  },
+  "4e5e95fb6fb16e8e": {
+    "url": "/assets/memes/niche-arp.webp",
+    "title": "ARP shouting 'Who has this IP?' at FF:FF:FF:FF:FF:FF broadcast!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "arp_mac"
+  },
+  "480d59d209121d86": {
+    "url": "/assets/memes/scrape-networki-5.webp",
+    "title": "Cisco IOS configuring Router Fa0/0... wait check licensing!",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "router_cli"
+  },
+  "a08d5526b4e8bdfb": {
+    "url": "/assets/memes/band-kar.jpg",
+    "title": "Broadcast FF:FF:FF:FF:FF:FF flooding every port: 'Band kar bhai!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "arp_mac"
+  },
+  "ac0c8fb3e2cd629a": {
+    "url": "/assets/memes/scrape-sysadmin-28.webp",
+    "title": "When ARP cache resolves an unexpected rogue MAC address...",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "pool": "arp_mac"
+  },
+  "f0200cd23cb5716c": {
+    "url": "/assets/memes/netmeme-2.png",
+    "title": "Windows resetting your static NIC just when ping finally worked.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "router_cli"
+  },
+  "f7b84986b23906f4": {
+    "url": "/assets/memes/binod.jpg",
+    "title": "Running 'copy running-config startup-config' vs forgetting to save.",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "router_cli"
+  },
+  "78132a1bc6185e81": {
+    "url": "/assets/memes/scrape-networki-3.webp",
+    "title": "Sysadmin / Network Lab survival uniform.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "router_cli"
+  },
+  "8f28c0b61fea5ef5": {
+    "url": "/assets/memes/niche-arp.webp",
+    "title": "ARP shouting 'Who has this IP?' at FF:FF:FF:FF:FF:FF broadcast!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "arp_mac"
+  },
+  "8549ea9be79412a5": {
+    "url": "/assets/memes/niche-cli-netstat.webp",
+    "title": "Dropping ipconfig, arp -a, netstat, route print cleanly in viva.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "router_cli"
+  },
+  "d8017674e40f3646": {
+    "url": "/assets/memes/midwit-dns.png",
+    "title": "Midwit bell curve: 'Maybe BGP flap?' vs 'Just check DNS!'",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "dns"
+  },
+  "58db0e7addaa3475": {
+    "url": "/assets/memes/anakin-subnet.png",
+    "title": "Using 2^h - 2 usable hosts on /26... you remembered -2 right?!",
+    "subreddit": "LPU Subnetting",
+    "kind": "niche",
+    "pool": "subnet_cidr"
+  },
+  "a6396c4403365f1c": {
+    "url": "/assets/memes/mordor-subnet.png",
+    "title": "Wildcard & CIDR masks /24, /26, /28 during a timed sprint.",
+    "subreddit": "Exam Pain",
+    "kind": "exam",
+    "pool": "subnet_cidr"
+  },
+  "da52c54d4c07d275": {
+    "url": "/assets/memes/always-dns.png",
+    "title": "When in doubt... it's ALWAYS DNS (A, AAAA, MX, CNAME).",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "dns"
+  },
+  "3793d15adb441d87": {
+    "url": "/assets/memes/scrape-networki-5.webp",
+    "title": "Cisco IOS configuring Router Fa0/0... wait check licensing!",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "router_cli"
+  },
+  "744bfc7fe0cefdf2": {
+    "url": "/assets/memes/scrape-networki-4.webp",
+    "title": "Please no core switch outages right before viva!",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "switch_hub"
+  },
+  "9b23fcb838897746": {
+    "url": "/assets/memes/drake-cn.png",
+    "title": "Bus backbone single-point failure vs Star switch topology.",
+    "subreddit": "Desi Exam",
+    "kind": "exam",
+    "pool": "topology"
+  },
+  "7882ed8b903bb3e5": {
+    "url": "/assets/memes/niche-ospf.webp",
+    "title": "OSPF running Dijkstra Shortest Path on Link-State LSAs cleanly.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "1de7385a2ac4298a": {
+    "url": "/assets/memes/niche-duplex.webp",
+    "title": "Half-duplex taking turns vs Full-duplex sending both ways!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "duplex"
+  },
+  "b5e426b8ecc2e3b7": {
+    "url": "/assets/memes/indian-choti-bachi.webp",
+    "title": "Confusing Simplex with Half-Duplex? Choti bachi ho kya!",
+    "subreddit": "Indian Memes",
+    "kind": "desi",
+    "pool": "duplex"
+  },
+  "6a78d757d015e2af": {
+    "url": "/assets/memes/niche-duplex.webp",
+    "title": "Half-duplex taking turns vs Full-duplex sending both ways!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "duplex"
+  },
+  "cd81de7b286b31c3": {
+    "url": "/assets/memes/indian-choti-bachi.webp",
+    "title": "Confusing Simplex with Half-Duplex? Choti bachi ho kya!",
+    "subreddit": "Indian Memes",
+    "kind": "desi",
+    "pool": "duplex"
+  },
+  "92015fcd068a9134": {
+    "url": "/assets/memes/niche-duplex.webp",
+    "title": "Half-duplex taking turns vs Full-duplex sending both ways!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "duplex"
+  },
+  "2056c7d340bc65d1": {
+    "url": "/assets/memes/indian-choti-bachi.webp",
+    "title": "Confusing Simplex with Half-Duplex? Choti bachi ho kya!",
+    "subreddit": "Indian Memes",
+    "kind": "desi",
+    "pool": "duplex"
+  },
+  "12f257620b83b735": {
+    "url": "/assets/memes/niche-fiber.webp",
+    "title": "Copper twisted-pair attenuating vs Optical Fiber TIR speed!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "fiber_media"
+  },
+  "273ce9837d711af7": {
+    "url": "/assets/memes/band-kar.jpg",
+    "title": "Broadcast FF:FF:FF:FF:FF:FF flooding every port: 'Band kar bhai!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "arp_mac"
+  },
+  "57b384dc5141cdcc": {
+    "url": "/assets/memes/scrape-networki-12.webp",
+    "title": "Time to replace copper patch cords with optical fiber.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "fiber_media"
+  },
+  "fd4706173009a632": {
+    "url": "/assets/memes/scrape-sysadmin-28.webp",
+    "title": "When ARP cache resolves an unexpected rogue MAC address...",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "pool": "arp_mac"
+  },
+  "7ac711c77ec5d6c9": {
+    "url": "/assets/memes/scrape-sysadmin-25.webp",
+    "title": "Cable management expectation vs RJ-45 rack reality.",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "pool": "fiber_media"
+  },
+  "6f31ff7c7308d691": {
+    "url": "/assets/memes/niche-fiber.webp",
+    "title": "Copper twisted-pair attenuating vs Optical Fiber TIR speed!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "fiber_media"
+  },
+  "39986150f6e6993c": {
+    "url": "/assets/memes/scrape-networki-12.webp",
+    "title": "Time to replace copper patch cords with optical fiber.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "fiber_media"
+  },
+  "415f25dc2561a85d": {
+    "url": "/assets/memes/scrape-sysadmin-25.webp",
+    "title": "Cable management expectation vs RJ-45 rack reality.",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "pool": "fiber_media"
+  },
+  "5d1aa0e4b820fce1": {
+    "url": "/assets/memes/bhai-kya-kar.webp",
+    "title": "High bandwidth link but 900ms latency: 'Bhai kya kar raha hai!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "nyquist_latency"
+  },
+  "1ca1a7fdc7758f2e": {
+    "url": "/assets/memes/scrape-programm-44.webp",
+    "title": "Latency vs Throughput tradeoff when waiting on slow servers.",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "pool": "nyquist_latency"
+  },
+  "c256db29f68b93ed": {
+    "url": "/assets/memes/yeh-bhi-theek.jpg",
+    "title": "Nyquist 2B log2(L) vs Shannon B log2(1+SNR): Yeh bhi theek hai!",
+    "subreddit": "Exam Pain",
+    "kind": "exam",
+    "pool": "nyquist_latency"
+  },
+  "832e5924913aa6d2": {
+    "url": "/assets/memes/scrape-iiiiiiit-20.webp",
+    "title": "Bandwidth forecasting vs actual hostel Wi-Fi throughput.",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "nyquist_latency"
+  },
+  "9a26ac8fa3ab8f31": {
+    "url": "/assets/memes/bhai-kya-kar.webp",
+    "title": "High bandwidth link but 900ms latency: 'Bhai kya kar raha hai!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "nyquist_latency"
+  },
+  "14236409e60b17ae": {
+    "url": "/assets/memes/scrape-programm-44.webp",
+    "title": "Latency vs Throughput tradeoff when waiting on slow servers.",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "pool": "nyquist_latency"
+  },
+  "e33f0b713a516d88": {
+    "url": "/assets/memes/niche-crc-hamming.webp",
+    "title": "CRC polynomial division + Hamming parity bit formulas in Unit II.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "error_ctrl"
+  },
+  "b8a7dcc987a5a68d": {
+    "url": "/assets/memes/rollsafe-wireshark.png",
+    "title": "Zero bit errors detected if you ignore the Frame Check Sequence!",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "error_ctrl"
+  },
+  "8b12c7cfc8d1aa19": {
+    "url": "/assets/memes/fine-exam.png",
+    "title": "Computing Hamming distance & parity bits manually on exam day.",
+    "subreddit": "Exam Pain",
+    "kind": "exam",
+    "pool": "error_ctrl"
+  },
+  "68440817db085414": {
+    "url": "/assets/memes/scrape-iiiiiiit-21.webp",
+    "title": "Checksums verified end-to-end: validated approach.",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "error_ctrl"
+  },
+  "83bb3c0073c0f392": {
+    "url": "/assets/memes/niche-crc-hamming.webp",
+    "title": "CRC polynomial division + Hamming parity bit formulas in Unit II.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "error_ctrl"
+  },
+  "d08ce8a690e56438": {
+    "url": "/assets/memes/rollsafe-wireshark.png",
+    "title": "Zero bit errors detected if you ignore the Frame Check Sequence!",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "error_ctrl"
+  },
+  "d8cdcfe0327f8f93": {
+    "url": "/assets/memes/fine-exam.png",
+    "title": "Computing Hamming distance & parity bits manually on exam day.",
+    "subreddit": "Exam Pain",
+    "kind": "exam",
+    "pool": "error_ctrl"
+  },
+  "800eb96608c4e989": {
+    "url": "/assets/memes/scrape-iiiiiiit-21.webp",
+    "title": "Checksums verified end-to-end: validated approach.",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "error_ctrl"
+  },
+  "dea1f3e7a4ce74da": {
+    "url": "/assets/memes/niche-stopwait.webp",
+    "title": "Stop-and-Wait waiting 1 RTT per frame vs Sliding Window pipeline!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "flow_window"
+  },
+  "89490134f97cd773": {
+    "url": "/assets/memes/dheere-dheere.jpg",
+    "title": "Window = 1 frame on a high-delay link: 'Dheere dheere chalao bhai'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "flow_window"
+  },
+  "c7fc3be332b1bbe0": {
+    "url": "/assets/memes/yeh-bhi-theek.jpg",
+    "title": "Nyquist 2B log2(L) vs Shannon B log2(1+SNR): Yeh bhi theek hai!",
+    "subreddit": "Exam Pain",
+    "kind": "exam",
+    "pool": "nyquist_latency"
+  },
+  "295229fd092daa11": {
+    "url": "/assets/memes/scrape-iiiiiiit-20.webp",
+    "title": "Bandwidth forecasting vs actual hostel Wi-Fi throughput.",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "nyquist_latency"
+  },
+  "5965cc61cf78d339": {
+    "url": "/assets/memes/niche-fiber.webp",
+    "title": "Copper twisted-pair attenuating vs Optical Fiber TIR speed!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "fiber_media"
+  },
+  "a41ab982d57a4e3c": {
+    "url": "/assets/memes/niche-duplex.webp",
+    "title": "Half-duplex taking turns vs Full-duplex sending both ways!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "duplex"
+  },
+  "1894340c21eb9c75": {
+    "url": "/assets/memes/niche-crc-hamming.webp",
+    "title": "CRC polynomial division + Hamming parity bit formulas in Unit II.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "error_ctrl"
+  },
+  "69833824f1e4fddc": {
+    "url": "/assets/memes/rollsafe-wireshark.png",
+    "title": "Zero bit errors detected if you ignore the Frame Check Sequence!",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "error_ctrl"
+  },
+  "e5ee5686da44907d": {
+    "url": "/assets/memes/niche-stopwait.webp",
+    "title": "Stop-and-Wait waiting 1 RTT per frame vs Sliding Window pipeline!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "flow_window"
+  },
+  "f7982cae5ecef3a9": {
+    "url": "/assets/memes/scrape-networki-12.webp",
+    "title": "Time to replace copper patch cords with optical fiber.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "fiber_media"
+  },
+  "dc4d89e93d4d78d7": {
+    "url": "/assets/memes/indian-ye-kya.webp",
+    "title": "Bluetooth + Wi-Fi interfering on 2.4 GHz channel: 'Ye sab kya dekhna pad raha hai'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "wifi_bt"
+  },
+  "07f8bdd64ca5c31e": {
+    "url": "/assets/memes/fine-exam.png",
+    "title": "Computing Hamming distance & parity bits manually on exam day.",
+    "subreddit": "Exam Pain",
+    "kind": "exam",
+    "pool": "error_ctrl"
+  },
+  "efb74eda6ebb305b": {
+    "url": "/assets/memes/scrape-iiiiiiit-21.webp",
+    "title": "Checksums verified end-to-end: validated approach.",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "error_ctrl"
+  },
+  "2e80da1a5f8737b8": {
+    "url": "/assets/memes/spiderman-osi.png",
+    "title": "OSI 7 Layers vs TCP/IP Suite pointing at Session & Presentation.",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "osi_tcpip"
+  },
+  "29c5d4dda0587f26": {
+    "url": "/assets/memes/scrape-sysadmin-25.webp",
+    "title": "Cable management expectation vs RJ-45 rack reality.",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "pool": "fiber_media"
+  },
+  "055d2c8cb67b53fb": {
+    "url": "/assets/memes/niche-fiber.webp",
+    "title": "Copper twisted-pair attenuating vs Optical Fiber TIR speed!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "fiber_media"
+  },
+  "3c3f7afe0af22043": {
+    "url": "/assets/memes/bhai-kya-kar.webp",
+    "title": "High bandwidth link but 900ms latency: 'Bhai kya kar raha hai!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "nyquist_latency"
+  },
+  "c41c2c141e6bd3b7": {
+    "url": "/assets/memes/scrape-programm-44.webp",
+    "title": "Latency vs Throughput tradeoff when waiting on slow servers.",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "pool": "nyquist_latency"
+  },
+  "111d3d9ebdd722b0": {
+    "url": "/assets/memes/niche-crc-hamming.webp",
+    "title": "CRC polynomial division + Hamming parity bit formulas in Unit II.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "error_ctrl"
+  },
+  "bbc4308bb2dc9a65": {
+    "url": "/assets/memes/scrape-networki-12.webp",
+    "title": "Time to replace copper patch cords with optical fiber.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "fiber_media"
+  },
+  "2a404bb49a5629d3": {
+    "url": "/assets/memes/yeh-bhi-theek.jpg",
+    "title": "Nyquist 2B log2(L) vs Shannon B log2(1+SNR): Yeh bhi theek hai!",
+    "subreddit": "Exam Pain",
+    "kind": "exam",
+    "pool": "nyquist_latency"
+  },
+  "6b9f2fe2a9f65749": {
+    "url": "/assets/memes/dheere-dheere.jpg",
+    "title": "Window = 1 frame on a high-delay link: 'Dheere dheere chalao bhai'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "flow_window"
+  },
+  "2372e9e754d0a41f": {
+    "url": "/assets/memes/niche-arp.webp",
+    "title": "ARP shouting 'Who has this IP?' at FF:FF:FF:FF:FF:FF broadcast!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "arp_mac"
+  },
+  "58a16ef70245c977": {
+    "url": "/assets/memes/band-kar.jpg",
+    "title": "Broadcast FF:FF:FF:FF:FF:FF flooding every port: 'Band kar bhai!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "arp_mac"
+  },
+  "52621f91a26e21f6": {
+    "url": "/assets/memes/niche-aloha.webp",
+    "title": "Pure ALOHA 18.4% vs Slotted ALOHA 36.8% peak channel efficiency!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "aloha_csma"
+  },
+  "f4d56f69397315c6": {
+    "url": "/assets/memes/niche-csma.webp",
+    "title": "CSMA/CD listening for collisions on wire vs CSMA/CA on Wi-Fi.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "aloha_csma"
+  },
+  "6efb3edecdf8410c": {
+    "url": "/assets/memes/scrape-iiiiiiit-18.webp",
+    "title": "Multiple nodes talking at once without carrier sense!",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "aloha_csma"
+  },
+  "5e2e6be0c1410eae": {
+    "url": "/assets/memes/niche-aloha.webp",
+    "title": "Pure ALOHA 18.4% vs Slotted ALOHA 36.8% peak channel efficiency!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "aloha_csma"
+  },
+  "5126083b601abac2": {
+    "url": "/assets/memes/niche-csma.webp",
+    "title": "CSMA/CD listening for collisions on wire vs CSMA/CA on Wi-Fi.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "aloha_csma"
+  },
+  "fa2d57bbcc6da802": {
+    "url": "/assets/memes/scrape-iiiiiiit-18.webp",
+    "title": "Multiple nodes talking at once without carrier sense!",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "aloha_csma"
+  },
+  "aed4f784effe7c7a": {
+    "url": "/assets/memes/scrape-sysadmin-28.webp",
+    "title": "When ARP cache resolves an unexpected rogue MAC address...",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "pool": "arp_mac"
+  },
+  "e1e3845f12bada02": {
+    "url": "/assets/memes/niche-arp.webp",
+    "title": "ARP shouting 'Who has this IP?' at FF:FF:FF:FF:FF:FF broadcast!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "arp_mac"
+  },
+  "85a15661ca44de64": {
+    "url": "/assets/memes/scrape-networki-10.webp",
+    "title": "Wireless security & WPA3 patching day yet again.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "wifi_bt"
+  },
+  "7b059dd0f4b5a232": {
+    "url": "/assets/memes/niche-bluetooth.webp",
+    "title": "Wi-Fi 802.11 at 2.4/5 GHz & MIMO vs Bluetooth 802.15 Piconet!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "wifi_bt"
+  },
+  "f8d1be8333fcc846": {
+    "url": "/assets/memes/band-kar.jpg",
+    "title": "Broadcast FF:FF:FF:FF:FF:FF flooding every port: 'Band kar bhai!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "arp_mac"
+  },
+  "14e834297a4ce231": {
+    "url": "/assets/memes/scrape-sysadmin-28.webp",
+    "title": "When ARP cache resolves an unexpected rogue MAC address...",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "pool": "arp_mac"
+  },
+  "bbffda627d2de524": {
+    "url": "/assets/memes/niche-arp.webp",
+    "title": "ARP shouting 'Who has this IP?' at FF:FF:FF:FF:FF:FF broadcast!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "arp_mac"
+  },
+  "ef4dbe6df588109e": {
+    "url": "/assets/memes/band-kar.jpg",
+    "title": "Broadcast FF:FF:FF:FF:FF:FF flooding every port: 'Band kar bhai!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "arp_mac"
+  },
+  "749b49bd069e48d7": {
+    "url": "/assets/memes/lakhon-barbaad.jpg",
+    "title": "VLSM saving IPs instead of wasting them with fixed /24 masks!",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "subnet_cidr"
+  },
+  "b2ab4721de636c96": {
+    "url": "/assets/memes/scrape-networki-6.webp",
+    "title": "Learning how Class A/B/C and CIDR split network + host bits.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "subnet_cidr"
+  },
+  "902bb4ed16589f54": {
+    "url": "/assets/memes/scrape-networki-2.webp",
+    "title": "Silver lining: at least /24 subnet math is fast to divide.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "subnet_cidr"
+  },
+  "077e045480cf5413": {
+    "url": "/assets/memes/anakin-subnet.png",
+    "title": "Using 2^h - 2 usable hosts on /26... you remembered -2 right?!",
+    "subreddit": "LPU Subnetting",
+    "kind": "niche",
+    "pool": "subnet_cidr"
+  },
+  "a026d84e0c95e3c0": {
+    "url": "/assets/memes/mordor-subnet.png",
+    "title": "Wildcard & CIDR masks /24, /26, /28 during a timed sprint.",
+    "subreddit": "Exam Pain",
+    "kind": "exam",
+    "pool": "subnet_cidr"
+  },
+  "e3e6b1c439dc7d4c": {
+    "url": "/assets/memes/lakhon-barbaad.jpg",
+    "title": "VLSM saving IPs instead of wasting them with fixed /24 masks!",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "subnet_cidr"
+  },
+  "87e48dd6ccc8c420": {
+    "url": "/assets/memes/scrape-networki-6.webp",
+    "title": "Learning how Class A/B/C and CIDR split network + host bits.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "subnet_cidr"
+  },
+  "c20c28ba8a2e0512": {
+    "url": "/assets/memes/scrape-networki-2.webp",
+    "title": "Silver lining: at least /24 subnet math is fast to divide.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "subnet_cidr"
+  },
+  "db2dd1c8d247e671": {
+    "url": "/assets/memes/anakin-subnet.png",
+    "title": "Using 2^h - 2 usable hosts on /26... you remembered -2 right?!",
+    "subreddit": "LPU Subnetting",
+    "kind": "niche",
+    "pool": "subnet_cidr"
+  },
+  "94b4558d7f0502c4": {
+    "url": "/assets/memes/mordor-subnet.png",
+    "title": "Wildcard & CIDR masks /24, /26, /28 during a timed sprint.",
+    "subreddit": "Exam Pain",
+    "kind": "exam",
+    "pool": "subnet_cidr"
+  },
+  "c05169f4bc00376b": {
+    "url": "/assets/memes/lakhon-barbaad.jpg",
+    "title": "VLSM saving IPs instead of wasting them with fixed /24 masks!",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "subnet_cidr"
+  },
+  "248c96345fda5dfd": {
+    "url": "/assets/memes/scrape-networki-6.webp",
+    "title": "Learning how Class A/B/C and CIDR split network + host bits.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "subnet_cidr"
+  },
+  "1bc925931277fa38": {
+    "url": "/assets/memes/scrape-networki-2.webp",
+    "title": "Silver lining: at least /24 subnet math is fast to divide.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "subnet_cidr"
+  },
+  "63d1d5c2f76b10b7": {
+    "url": "/assets/memes/anakin-subnet.png",
+    "title": "Using 2^h - 2 usable hosts on /26... you remembered -2 right?!",
+    "subreddit": "LPU Subnetting",
+    "kind": "niche",
+    "pool": "subnet_cidr"
+  },
+  "200f74e70e80d68c": {
+    "url": "/assets/memes/niche-aloha.webp",
+    "title": "Pure ALOHA 18.4% vs Slotted ALOHA 36.8% peak channel efficiency!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "aloha_csma"
+  },
+  "403bf7899236d026": {
+    "url": "/assets/memes/scrape-sysadmin-28.webp",
+    "title": "When ARP cache resolves an unexpected rogue MAC address...",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "pool": "arp_mac"
+  },
+  "a371a8306d076a8e": {
+    "url": "/assets/memes/indian-ye-kya.webp",
+    "title": "Bluetooth + Wi-Fi interfering on 2.4 GHz channel: 'Ye sab kya dekhna pad raha hai'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "wifi_bt"
+  },
+  "fafd6979ecacf1b6": {
+    "url": "/assets/memes/mordor-subnet.png",
+    "title": "Wildcard & CIDR masks /24, /26, /28 during a timed sprint.",
+    "subreddit": "Exam Pain",
+    "kind": "exam",
+    "pool": "subnet_cidr"
+  },
+  "60eb924a2db2726c": {
+    "url": "/assets/memes/lakhon-barbaad.jpg",
+    "title": "VLSM saving IPs instead of wasting them with fixed /24 masks!",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "subnet_cidr"
+  },
+  "ae67c547a0e20d5f": {
+    "url": "/assets/memes/scrape-networki-6.webp",
+    "title": "Learning how Class A/B/C and CIDR split network + host bits.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "subnet_cidr"
+  },
+  "5f15cc5aef868ba6": {
+    "url": "/assets/memes/scrape-networki-2.webp",
+    "title": "Silver lining: at least /24 subnet math is fast to divide.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "subnet_cidr"
+  },
+  "075b257f409a00b4": {
+    "url": "/assets/memes/scrape-networki-1.webp",
+    "title": "Two types of network admins during CSE306 lab.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "general_fallback"
+  },
+  "600259aed96aa248": {
+    "url": "/assets/memes/anakin-subnet.png",
+    "title": "Using 2^h - 2 usable hosts on /26... you remembered -2 right?!",
+    "subreddit": "LPU Subnetting",
+    "kind": "niche",
+    "pool": "subnet_cidr"
+  },
+  "b4659fc498bad813": {
+    "url": "/assets/memes/mordor-subnet.png",
+    "title": "Wildcard & CIDR masks /24, /26, /28 during a timed sprint.",
+    "subreddit": "Exam Pain",
+    "kind": "exam",
+    "pool": "subnet_cidr"
+  },
+  "ed11c39bd0683e60": {
+    "url": "/assets/memes/lakhon-barbaad.jpg",
+    "title": "VLSM saving IPs instead of wasting them with fixed /24 masks!",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "subnet_cidr"
+  },
+  "0faa70707c4eaa40": {
+    "url": "/assets/memes/scrape-networki-2.webp",
+    "title": "Finding a working path after 40 mins of debugging.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "general_fallback"
+  },
+  "a61d88db233a499b": {
+    "url": "/assets/memes/scrape-networki-6.webp",
+    "title": "Learning how Class A/B/C and CIDR split network + host bits.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "subnet_cidr"
+  },
+  "3ef805b6ef1dffce": {
+    "url": "/assets/memes/niche-arp.webp",
+    "title": "ARP shouting 'Who has this IP?' at FF:FF:FF:FF:FF:FF broadcast!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "arp_mac"
+  },
+  "6eaa6514f341934f": {
+    "url": "/assets/memes/band-kar.jpg",
+    "title": "Broadcast FF:FF:FF:FF:FF:FF flooding every port: 'Band kar bhai!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "arp_mac"
+  },
+  "e85ed5d67875f90f": {
+    "url": "/assets/memes/scrape-networki-2.webp",
+    "title": "Silver lining: at least /24 subnet math is fast to divide.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "subnet_cidr"
+  },
+  "6f8db168f76ccd0d": {
+    "url": "/assets/memes/scrape-sysadmin-28.webp",
+    "title": "When ARP cache resolves an unexpected rogue MAC address...",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "pool": "arp_mac"
+  },
+  "03824a902344b1de": {
+    "url": "/assets/memes/scrape-networki-8.webp",
+    "title": "New data-center switches dropping while Hubs still flood every port!",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "switch_hub"
+  },
+  "885a196a95895ef2": {
+    "url": "/assets/memes/anakin-subnet.png",
+    "title": "Using 2^h - 2 usable hosts on /26... you remembered -2 right?!",
+    "subreddit": "LPU Subnetting",
+    "kind": "niche",
+    "pool": "subnet_cidr"
+  },
+  "c6e0aaeee43221cb": {
+    "url": "/assets/memes/niche-csma.webp",
+    "title": "CSMA/CD listening for collisions on wire vs CSMA/CA on Wi-Fi.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "aloha_csma"
+  },
+  "9ff933684fe59894": {
+    "url": "/assets/memes/niche-bgp.webp",
+    "title": "BGP exchanging routes between Autonomous Systems across the Internet.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "dd869645cc2d39cc": {
+    "url": "/assets/memes/chai-laugh.webp",
+    "title": "OSPF converging calmly while RIP panics over a 16-hop routing loop.",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "routing_rip_ospf"
+  },
+  "833ff677a05e8c5a": {
+    "url": "/assets/memes/chalo-rangeela.webp",
+    "title": "Default route missing so router drops packet: 'Chalo rangeela ji'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "routing_rip_ospf"
+  },
+  "a12b4dd56a5cf4b5": {
+    "url": "/assets/memes/scrape-networki-11.webp",
+    "title": "No politics, just clean BGP Autonomous System peering.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "5aaaa1dea9631572": {
+    "url": "/assets/memes/scrape-iiiiiiit-16.webp",
+    "title": "Circular reference = textbook Distance-Vector routing loop!",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "66b4b04baa8573c7": {
+    "url": "/assets/memes/scrape-programm-40.webp",
+    "title": "Dynamic routing failing over cleanly when primary link goes down!",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "aaf73ed6704c7dd9": {
+    "url": "/assets/memes/niche-rip-hops.webp",
+    "title": "RIP marking hop 16 Unreachable (Infinity) \u2014 classic Distance Vector!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "a6a24b8c6436527d": {
+    "url": "/assets/memes/niche-ospf.webp",
+    "title": "OSPF running Dijkstra Shortest Path on Link-State LSAs cleanly.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "0c61f73f6b54fb18": {
+    "url": "/assets/memes/niche-bgp.webp",
+    "title": "BGP exchanging routes between Autonomous Systems across the Internet.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "2466775c3928b599": {
+    "url": "/assets/memes/chai-laugh.webp",
+    "title": "OSPF converging calmly while RIP panics over a 16-hop routing loop.",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "routing_rip_ospf"
+  },
+  "a6534b2d115cee4c": {
+    "url": "/assets/memes/chalo-rangeela.webp",
+    "title": "Default route missing so router drops packet: 'Chalo rangeela ji'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "routing_rip_ospf"
+  },
+  "22ca400e40f9d121": {
+    "url": "/assets/memes/scrape-networki-11.webp",
+    "title": "No politics, just clean BGP Autonomous System peering.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "a132f2598f2647dc": {
+    "url": "/assets/memes/scrape-iiiiiiit-16.webp",
+    "title": "Circular reference = textbook Distance-Vector routing loop!",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "ffd74e696a0aaaa9": {
+    "url": "/assets/memes/scrape-programm-40.webp",
+    "title": "Dynamic routing failing over cleanly when primary link goes down!",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "2e13049d1c597f75": {
+    "url": "/assets/memes/niche-rip-hops.webp",
+    "title": "RIP marking hop 16 Unreachable (Infinity) \u2014 classic Distance Vector!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "82682532d017c05c": {
+    "url": "/assets/memes/niche-ospf.webp",
+    "title": "OSPF running Dijkstra Shortest Path on Link-State LSAs cleanly.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "1e50b5efea3d17f2": {
+    "url": "/assets/memes/niche-bgp.webp",
+    "title": "BGP exchanging routes between Autonomous Systems across the Internet.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "f2c7d3b7afd116cd": {
+    "url": "/assets/memes/chai-laugh.webp",
+    "title": "OSPF converging calmly while RIP panics over a 16-hop routing loop.",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "routing_rip_ospf"
+  },
+  "0dc3366b9dac5005": {
+    "url": "/assets/memes/niche-ttl.webp",
+    "title": "TTL hits 0 -> Router drops packet -> ICMP Time Exceeded!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "ipv4_ttl_frag"
+  },
+  "6f33f5e5520700b5": {
+    "url": "/assets/memes/niche-fragment.webp",
+    "title": "IPv4 Identification, Flags & Fragment Offset slicing big packets.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "ipv4_ttl_frag"
+  },
+  "1837f9c7ca48dc71": {
+    "url": "/assets/memes/mujhe-kyu-toda.jpg",
+    "title": "Packet when TTL reaches 0 one hop before destination: 'Mujhe kyu toda?'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "ipv4_ttl_frag"
+  },
+  "f4fc83e2a2eb0502": {
+    "url": "/assets/memes/scrape-programm-39.webp",
+    "title": "I'd tell you a UDP joke... you might never ACK it.",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "pool": "udp_ports"
+  },
+  "612709eaaf2ff890": {
+    "url": "/assets/memes/niche-ttl.webp",
+    "title": "TTL hits 0 -> Router drops packet -> ICMP Time Exceeded!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "ipv4_ttl_frag"
+  },
+  "aa48135889f2b10c": {
+    "url": "/assets/memes/niche-fragment.webp",
+    "title": "IPv4 Identification, Flags & Fragment Offset slicing big packets.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "ipv4_ttl_frag"
+  },
+  "fb2d4fb185c5fbd3": {
+    "url": "/assets/memes/niche-ipv6.webp",
+    "title": "IPv6 128-bit space: ::1 loopback, FE80::/10 link-local, FF00::/8 multicast!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "ipv6"
+  },
+  "76baaa31fd79a032": {
+    "url": "/assets/memes/indian-thukra.webp",
+    "title": "IPv6 zero compression replacing 0000:0000:0000 with '::' \u2014 Maza aaya!",
+    "subreddit": "Indian Memes",
+    "kind": "desi",
+    "pool": "ipv6"
+  },
+  "bb45d9836070caa7": {
+    "url": "/assets/memes/niche-ipv6.webp",
+    "title": "IPv6 128-bit space: ::1 loopback, FE80::/10 link-local, FF00::/8 multicast!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "ipv6"
+  },
+  "19423fc97b08eb00": {
+    "url": "/assets/memes/indian-thukra.webp",
+    "title": "IPv6 zero compression replacing 0000:0000:0000 with '::' \u2014 Maza aaya!",
+    "subreddit": "Indian Memes",
+    "kind": "desi",
+    "pool": "ipv6"
+  },
+  "8ad5316c365900b1": {
+    "url": "/assets/memes/stonks-ipv4.png",
+    "title": "Putting 500 private LAN IPs behind 1 public IP via PAT/NAT: Stonks.",
+    "subreddit": "NAT & CIDR",
+    "kind": "niche",
+    "pool": "nat_pat"
+  },
+  "97dc89ea36a75f34": {
+    "url": "/assets/memes/mast-plan.jpg",
+    "title": "Engineers solving IPv4 shortage with NAT + CIDR: 'Mast plan hai!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "nat_pat"
+  },
+  "63ce2af22e39c96f": {
+    "url": "/assets/memes/chalo-rangeela.webp",
+    "title": "Default route missing so router drops packet: 'Chalo rangeela ji'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "routing_rip_ospf"
+  },
+  "6a46115aa20b448e": {
+    "url": "/assets/memes/scrape-networki-11.webp",
+    "title": "No politics, just clean BGP Autonomous System peering.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "2fb4731ec9c6c30e": {
+    "url": "/assets/memes/scrape-iiiiiiit-16.webp",
+    "title": "Circular reference = textbook Distance-Vector routing loop!",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "15092f1651713f13": {
+    "url": "/assets/memes/scrape-programm-40.webp",
+    "title": "Dynamic routing failing over cleanly when primary link goes down!",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "ab964454b19a03c4": {
+    "url": "/assets/memes/niche-rip-hops.webp",
+    "title": "RIP marking hop 16 Unreachable (Infinity) \u2014 classic Distance Vector!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "679b9253864c1fa1": {
+    "url": "/assets/memes/mujhe-kyu-toda.jpg",
+    "title": "Packet when TTL reaches 0 one hop before destination: 'Mujhe kyu toda?'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "ipv4_ttl_frag"
+  },
+  "d7a100d9b712fa76": {
+    "url": "/assets/memes/two-buttons-tcp.png",
+    "title": "TCP reliable ordered delivery vs UDP low-overhead speed.",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "udp_ports"
+  },
+  "95964e4b5e86d715": {
+    "url": "/assets/memes/niche-ttl.webp",
+    "title": "TTL hits 0 -> Router drops packet -> ICMP Time Exceeded!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "ipv4_ttl_frag"
+  },
+  "d8620e97189b5f4c": {
+    "url": "/assets/memes/niche-ipv6.webp",
+    "title": "IPv6 128-bit space: ::1 loopback, FE80::/10 link-local, FF00::/8 multicast!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "ipv6"
+  },
+  "0a9b9bb115fab253": {
+    "url": "/assets/memes/indian-thukra.webp",
+    "title": "IPv6 zero compression replacing 0000:0000:0000 with '::' \u2014 Maza aaya!",
+    "subreddit": "Indian Memes",
+    "kind": "desi",
+    "pool": "ipv6"
+  },
+  "649bcd2deb762528": {
+    "url": "/assets/memes/niche-ipv6.webp",
+    "title": "IPv6 128-bit space: ::1 loopback, FE80::/10 link-local, FF00::/8 multicast!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "ipv6"
+  },
+  "d962ccdf143a162f": {
+    "url": "/assets/memes/indian-thukra.webp",
+    "title": "IPv6 zero compression replacing 0000:0000:0000 with '::' \u2014 Maza aaya!",
+    "subreddit": "Indian Memes",
+    "kind": "desi",
+    "pool": "ipv6"
+  },
+  "fff6f5ef4d3e25ae": {
+    "url": "/assets/memes/patrick-cable.png",
+    "title": "Double NAT everything and hope inbound ports figure it out.",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "nat_pat"
+  },
+  "a01a97dfdc47055f": {
+    "url": "/assets/memes/scrape-sysadmin-36.webp",
+    "title": "Static NAT / PAT mapping private internal IPs safely.",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "pool": "nat_pat"
+  },
+  "a773720c7fc9c2d9": {
+    "url": "/assets/memes/niche-ospf.webp",
+    "title": "OSPF running Dijkstra Shortest Path on Link-State LSAs cleanly.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "8d3433db424be370": {
+    "url": "/assets/memes/niche-bgp.webp",
+    "title": "BGP exchanging routes between Autonomous Systems across the Internet.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "6ee31a3fb2acce44": {
+    "url": "/assets/memes/chai-laugh.webp",
+    "title": "OSPF converging calmly while RIP panics over a 16-hop routing loop.",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "routing_rip_ospf"
+  },
+  "b7c754d0d0c07356": {
+    "url": "/assets/memes/mordor-subnet.png",
+    "title": "Wildcard & CIDR masks /24, /26, /28 during a timed sprint.",
+    "subreddit": "Exam Pain",
+    "kind": "exam",
+    "pool": "subnet_cidr"
+  },
+  "906ea19fc68c56f9": {
+    "url": "/assets/memes/stonks-ipv4.png",
+    "title": "Putting 500 private LAN IPs behind 1 public IP via PAT/NAT: Stonks.",
+    "subreddit": "NAT & CIDR",
+    "kind": "niche",
+    "pool": "nat_pat"
+  },
+  "daf262ba5a392bb5": {
+    "url": "/assets/memes/chalo-rangeela.webp",
+    "title": "Default route missing so router drops packet: 'Chalo rangeela ji'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "routing_rip_ospf"
+  },
+  "ea4dcfbe86a9a920": {
+    "url": "/assets/memes/tu-jaa.jpg",
+    "title": "4-Way FIN Teardown after session finishes: 'Tu jaa re!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "tcp_handshake"
+  },
+  "6add97d043b1b5a7": {
+    "url": "/assets/memes/niche-mail.webp",
+    "title": "SMTP pushes outbound mail; POP3 downloads; IMAP syncs server folders!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "mail_ftp_http"
+  },
+  "c90c4a51959f3551": {
+    "url": "/assets/memes/niche-handshake.webp",
+    "title": "TCP 3-Way Handshake: SYN -> SYN-ACK -> ACK.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "tcp_handshake"
+  },
+  "03e850f0a33e15b4": {
+    "url": "/assets/memes/niche-ftp.webp",
+    "title": "FTP ports 20 (data) & 21 (control) vs SSH (22) & HTTPS (443)!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "mail_ftp_http"
+  },
+  "b714ea307262c51a": {
+    "url": "/assets/memes/tu-jaa.jpg",
+    "title": "4-Way FIN Teardown after session finishes: 'Tu jaa re!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "tcp_handshake"
+  },
+  "7f4a051529795eee": {
+    "url": "/assets/memes/niche-handshake.webp",
+    "title": "TCP 3-Way Handshake: SYN -> SYN-ACK -> ACK.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "tcp_handshake"
+  },
+  "5b8982ebaa1b03c7": {
+    "url": "/assets/memes/jaisi-soch.jpg",
+    "title": "TCP retransmits missing segments; UDP moves on. Jaisi jiski soch!",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "udp_ports"
+  },
+  "1ebefe48c6936627": {
+    "url": "/assets/memes/woman-cat-udp.png",
+    "title": "TCP yelling about Sequence/ACK numbers vs UDP sending unbothered.",
+    "subreddit": "Transport Wars",
+    "kind": "niche",
+    "pool": "udp_ports"
+  },
+  "a0f51ff75cecef99": {
+    "url": "/assets/memes/tu-jaa.jpg",
+    "title": "4-Way FIN Teardown after session finishes: 'Tu jaa re!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "tcp_handshake"
+  },
+  "54a44da65f08d25d": {
+    "url": "/assets/memes/niche-handshake.webp",
+    "title": "TCP 3-Way Handshake: SYN -> SYN-ACK -> ACK.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "tcp_handshake"
+  },
+  "55dd96d4c04e3c94": {
+    "url": "/assets/memes/tu-jaa.jpg",
+    "title": "4-Way FIN Teardown after session finishes: 'Tu jaa re!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "tcp_handshake"
+  },
+  "239619cf53502e98": {
+    "url": "/assets/memes/niche-handshake.webp",
+    "title": "TCP 3-Way Handshake: SYN -> SYN-ACK -> ACK.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "tcp_handshake"
+  },
+  "4237a1e3441f0759": {
+    "url": "/assets/memes/tu-jaa.jpg",
+    "title": "4-Way FIN Teardown after session finishes: 'Tu jaa re!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "tcp_handshake"
+  },
+  "6b1ceb9664791a82": {
+    "url": "/assets/memes/niche-handshake.webp",
+    "title": "TCP 3-Way Handshake: SYN -> SYN-ACK -> ACK.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "tcp_handshake"
+  },
+  "9f4abe9d2f1a791e": {
+    "url": "/assets/memes/tu-jaa.jpg",
+    "title": "4-Way FIN Teardown after session finishes: 'Tu jaa re!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "tcp_handshake"
+  },
+  "cc8c21d81b061adf": {
+    "url": "/assets/memes/niche-handshake.webp",
+    "title": "TCP 3-Way Handshake: SYN -> SYN-ACK -> ACK.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "tcp_handshake"
+  },
+  "f84e60d65df50e92": {
+    "url": "/assets/memes/niche-slowstart.webp",
+    "title": "Slow Start doubling cwnd exponentially until 3 Dup ACKs or Timeout!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "tcp_congestion"
+  },
+  "5ba95c01418f3c7c": {
+    "url": "/assets/memes/dheere-dheere.jpg",
+    "title": "TCP Reno halving window on Congestion Avoidance: 'Dheere dheere!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "tcp_congestion"
+  },
+  "e967ab2ee700588c": {
+    "url": "/assets/memes/scrape-programm-39.webp",
+    "title": "I'd tell you a UDP joke... you might never ACK it.",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "pool": "udp_ports"
+  },
+  "7834d53d20bbd5ee": {
+    "url": "/assets/memes/two-buttons-tcp.png",
+    "title": "TCP reliable ordered delivery vs UDP low-overhead speed.",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "udp_ports"
+  },
+  "f1ae02a717602bd4": {
+    "url": "/assets/memes/scrape-programm-43.webp",
+    "title": "Traffic shaping vs buffering when user bursts overload the link.",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "pool": "tcp_congestion"
+  },
+  "40abcecf0d5f0fe1": {
+    "url": "/assets/memes/niche-slowstart.webp",
+    "title": "Slow Start doubling cwnd exponentially until 3 Dup ACKs or Timeout!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "tcp_congestion"
+  },
+  "670296d2be84130f": {
+    "url": "/assets/memes/dheere-dheere.jpg",
+    "title": "TCP Reno halving window on Congestion Avoidance: 'Dheere dheere!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "tcp_congestion"
+  },
+  "5a6df748f1ebfde2": {
+    "url": "/assets/memes/scrape-programm-43.webp",
+    "title": "Traffic shaping vs buffering when user bursts overload the link.",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "pool": "tcp_congestion"
+  },
+  "e30127ee9702dd22": {
+    "url": "/assets/memes/niche-slowstart.webp",
+    "title": "Slow Start doubling cwnd exponentially until 3 Dup ACKs or Timeout!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "tcp_congestion"
+  },
+  "cf2ba6b3ac807fa9": {
+    "url": "/assets/memes/dheere-dheere.jpg",
+    "title": "TCP Reno halving window on Congestion Avoidance: 'Dheere dheere!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "tcp_congestion"
+  },
+  "7b8dc2d100a5ef48": {
+    "url": "/assets/memes/scrape-programm-43.webp",
+    "title": "Traffic shaping vs buffering when user bursts overload the link.",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "pool": "tcp_congestion"
+  },
+  "b2fe4ced875d3425": {
+    "url": "/assets/memes/niche-slowstart.webp",
+    "title": "Slow Start doubling cwnd exponentially until 3 Dup ACKs or Timeout!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "tcp_congestion"
+  },
+  "2bf04f96f46240f1": {
+    "url": "/assets/memes/dheere-dheere.jpg",
+    "title": "TCP Reno halving window on Congestion Avoidance: 'Dheere dheere!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "tcp_congestion"
+  },
+  "6a6f0b27741f7654": {
+    "url": "/assets/memes/scrape-programm-43.webp",
+    "title": "Traffic shaping vs buffering when user bursts overload the link.",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "pool": "tcp_congestion"
+  },
+  "818928e4dfdf656f": {
+    "url": "/assets/memes/tu-jaa.jpg",
+    "title": "4-Way FIN Teardown after session finishes: 'Tu jaa re!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "tcp_handshake"
+  },
+  "18820250660242ed": {
+    "url": "/assets/memes/jaisi-soch.jpg",
+    "title": "TCP retransmits missing segments; UDP moves on. Jaisi jiski soch!",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "udp_ports"
+  },
+  "a37209598a5d9a40": {
+    "url": "/assets/memes/niche-handshake.webp",
+    "title": "TCP 3-Way Handshake: SYN -> SYN-ACK -> ACK.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "tcp_handshake"
+  },
+  "cd31b7742b5785e1": {
+    "url": "/assets/memes/tu-jaa.jpg",
+    "title": "4-Way FIN Teardown after session finishes: 'Tu jaa re!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "tcp_handshake"
+  },
+  "f4194756e6879ffa": {
+    "url": "/assets/memes/niche-handshake.webp",
+    "title": "TCP 3-Way Handshake: SYN -> SYN-ACK -> ACK.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "tcp_handshake"
+  },
+  "5bcf75215f74c2cd": {
+    "url": "/assets/memes/tu-jaa.jpg",
+    "title": "4-Way FIN Teardown after session finishes: 'Tu jaa re!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "tcp_handshake"
+  },
+  "8bbf02127fe9985a": {
+    "url": "/assets/memes/niche-handshake.webp",
+    "title": "TCP 3-Way Handshake: SYN -> SYN-ACK -> ACK.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "tcp_handshake"
+  },
+  "388db4df6a6ca6e3": {
+    "url": "/assets/memes/niche-slowstart.webp",
+    "title": "Slow Start doubling cwnd exponentially until 3 Dup ACKs or Timeout!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "tcp_congestion"
+  },
+  "4d0d79ed69a57815": {
+    "url": "/assets/memes/woman-cat-udp.png",
+    "title": "TCP yelling about Sequence/ACK numbers vs UDP sending unbothered.",
+    "subreddit": "Transport Wars",
+    "kind": "niche",
+    "pool": "udp_ports"
+  },
+  "885923c7c88718bb": {
+    "url": "/assets/memes/tu-jaa.jpg",
+    "title": "4-Way FIN Teardown after session finishes: 'Tu jaa re!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "tcp_handshake"
+  },
+  "e7f31374a5568fd6": {
+    "url": "/assets/memes/dheere-dheere.jpg",
+    "title": "TCP Reno halving window on Congestion Avoidance: 'Dheere dheere!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "tcp_congestion"
+  },
+  "bb5dc98c957039ca": {
+    "url": "/assets/memes/scrape-programm-43.webp",
+    "title": "Traffic shaping vs buffering when user bursts overload the link.",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "pool": "tcp_congestion"
+  },
+  "24e7669af171dd8a": {
+    "url": "/assets/memes/niche-slowstart.webp",
+    "title": "Slow Start doubling cwnd exponentially until 3 Dup ACKs or Timeout!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "tcp_congestion"
+  },
+  "b337de75fe3668b0": {
+    "url": "/assets/memes/dheere-dheere.jpg",
+    "title": "TCP Reno halving window on Congestion Avoidance: 'Dheere dheere!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "tcp_congestion"
+  },
+  "3444a3cf8d4b9d7a": {
+    "url": "/assets/memes/scrape-programm-43.webp",
+    "title": "Traffic shaping vs buffering when user bursts overload the link.",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "pool": "tcp_congestion"
+  },
+  "6205df5dc6bfef89": {
+    "url": "/assets/memes/niche-handshake.webp",
+    "title": "TCP 3-Way Handshake: SYN -> SYN-ACK -> ACK.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "tcp_handshake"
+  },
+  "66834b4da6728ffe": {
+    "url": "/assets/memes/niche-slowstart.webp",
+    "title": "Slow Start doubling cwnd exponentially until 3 Dup ACKs or Timeout!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "tcp_congestion"
+  },
+  "46a9aac9553f729d": {
+    "url": "/assets/memes/scrape-iiiiiiit-17.webp",
+    "title": "When SMTP/Outlook goes down and they email you asking for proof.",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "mail_ftp_http"
+  },
+  "d0be5ac637c4c978": {
+    "url": "/assets/memes/scrape-programm-39.webp",
+    "title": "I'd tell you a UDP joke... you might never ACK it.",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "pool": "udp_ports"
+  },
+  "09a3909138a0cbdc": {
+    "url": "/assets/memes/dheere-dheere.jpg",
+    "title": "TCP Reno halving window on Congestion Avoidance: 'Dheere dheere!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "tcp_congestion"
+  },
+  "f0bbd714b41b39db": {
+    "url": "/assets/memes/sab-moh-maya.webp",
+    "title": "Memorized all 7 OSI layers cleanly and exam asks PDU names: Sab moh maya hai.",
+    "subreddit": "Desi Exam",
+    "kind": "exam",
+    "pool": "osi_tcpip"
+  },
+  "6eab57b41b10bac2": {
+    "url": "/assets/memes/mc-stan-latent.webp",
+    "title": "Port 443 HTTPS & Port 80 HTTP memorized cleanly for LPU exam!",
+    "subreddit": "Desi Exam",
+    "kind": "desi",
+    "pool": "mail_ftp_http"
+  },
+  "9ee5dd7b7b96bbda": {
+    "url": "/assets/memes/scrape-networki-9.webp",
+    "title": "It's always the DNS when resolution stops mid-lab!",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "dns"
+  },
+  "e2a3b5f22e33d70d": {
+    "url": "/assets/memes/midwit-dns.png",
+    "title": "Midwit bell curve: 'Maybe BGP flap?' vs 'Just check DNS!'",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "dns"
+  },
+  "ca6b939ab2330f1d": {
+    "url": "/assets/memes/always-dns.png",
+    "title": "When in doubt... it's ALWAYS DNS (A, AAAA, MX, CNAME).",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "dns"
+  },
+  "95a97cac61000bbb": {
+    "url": "/assets/memes/scrape-networki-9.webp",
+    "title": "It's always the DNS when resolution stops mid-lab!",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "dns"
+  },
+  "6ce3aa8b4bc743a6": {
+    "url": "/assets/memes/midwit-dns.png",
+    "title": "Midwit bell curve: 'Maybe BGP flap?' vs 'Just check DNS!'",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "dns"
+  },
+  "d65e965a6e1e51c4": {
+    "url": "/assets/memes/always-dns.png",
+    "title": "When in doubt... it's ALWAYS DNS (A, AAAA, MX, CNAME).",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "dns"
+  },
+  "41afc93bf3e45107": {
+    "url": "/assets/memes/scrape-networki-9.webp",
+    "title": "It's always the DNS when resolution stops mid-lab!",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "dns"
+  },
+  "c0b1edc8c53e5613": {
+    "url": "/assets/memes/midwit-dns.png",
+    "title": "Midwit bell curve: 'Maybe BGP flap?' vs 'Just check DNS!'",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "dns"
+  },
+  "6423830654e99a06": {
+    "url": "/assets/memes/always-dns.png",
+    "title": "When in doubt... it's ALWAYS DNS (A, AAAA, MX, CNAME).",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "dns"
+  },
+  "8b6091dec0820ca2": {
+    "url": "/assets/memes/scrape-networki-9.webp",
+    "title": "It's always the DNS when resolution stops mid-lab!",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "dns"
+  },
+  "fde102e92c7ae239": {
+    "url": "/assets/memes/scrape-iiiiiiit-19.webp",
+    "title": "Email clients trying to auto-suggest replies over SMTP/IMAP.",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "mail_ftp_http"
+  },
+  "6971237f75238fb5": {
+    "url": "/assets/memes/niche-mail.webp",
+    "title": "SMTP pushes outbound mail; POP3 downloads; IMAP syncs server folders!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "mail_ftp_http"
+  },
+  "d78152168afe727d": {
+    "url": "/assets/memes/niche-ftp.webp",
+    "title": "FTP ports 20 (data) & 21 (control) vs SSH (22) & HTTPS (443)!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "mail_ftp_http"
+  },
+  "b71328275687cb16": {
+    "url": "/assets/memes/scrape-iiiiiiit-17.webp",
+    "title": "When SMTP/Outlook goes down and they email you asking for proof.",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "mail_ftp_http"
+  },
+  "d1e2d7ba67f797fa": {
+    "url": "/assets/memes/mc-stan-latent.webp",
+    "title": "Port 443 HTTPS & Port 80 HTTP memorized cleanly for LPU exam!",
+    "subreddit": "Desi Exam",
+    "kind": "desi",
+    "pool": "mail_ftp_http"
+  },
+  "4b532b4d67e9a0ad": {
+    "url": "/assets/memes/scrape-iiiiiiit-19.webp",
+    "title": "Email clients trying to auto-suggest replies over SMTP/IMAP.",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "mail_ftp_http"
+  },
+  "969b0ea4a25a91b1": {
+    "url": "/assets/memes/niche-mail.webp",
+    "title": "SMTP pushes outbound mail; POP3 downloads; IMAP syncs server folders!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "mail_ftp_http"
+  },
+  "e8f498633aaa6f60": {
+    "url": "/assets/memes/niche-ftp.webp",
+    "title": "FTP ports 20 (data) & 21 (control) vs SSH (22) & HTTPS (443)!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "mail_ftp_http"
+  },
+  "62f9158f1ddcc4d4": {
+    "url": "/assets/memes/scrape-iiiiiiit-17.webp",
+    "title": "When SMTP/Outlook goes down and they email you asking for proof.",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "mail_ftp_http"
+  },
+  "643239e3b87b4664": {
+    "url": "/assets/memes/mc-stan-latent.webp",
+    "title": "Port 443 HTTPS & Port 80 HTTP memorized cleanly for LPU exam!",
+    "subreddit": "Desi Exam",
+    "kind": "desi",
+    "pool": "mail_ftp_http"
+  },
+  "f6aba1cc80ffe485": {
+    "url": "/assets/memes/scrape-networki-10.webp",
+    "title": "Wireless security & WPA3 patching day yet again.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "wifi_bt"
+  },
+  "0e3515555387605d": {
+    "url": "/assets/memes/niche-bluetooth.webp",
+    "title": "Wi-Fi 802.11 at 2.4/5 GHz & MIMO vs Bluetooth 802.15 Piconet!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "wifi_bt"
+  },
+  "68f6b1ba7b57197d": {
+    "url": "/assets/memes/indian-ye-kya.webp",
+    "title": "Bluetooth + Wi-Fi interfering on 2.4 GHz channel: 'Ye sab kya dekhna pad raha hai'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "wifi_bt"
+  },
+  "53765af7a133880a": {
+    "url": "/assets/memes/scrape-networki-10.webp",
+    "title": "Wireless security & WPA3 patching day yet again.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "wifi_bt"
+  },
+  "e48e632dc81f8619": {
+    "url": "/assets/memes/niche-bluetooth.webp",
+    "title": "Wi-Fi 802.11 at 2.4/5 GHz & MIMO vs Bluetooth 802.15 Piconet!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "wifi_bt"
+  },
+  "57a1d851117f4c3a": {
+    "url": "/assets/memes/indian-ye-kya.webp",
+    "title": "Bluetooth + Wi-Fi interfering on 2.4 GHz channel: 'Ye sab kya dekhna pad raha hai'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "wifi_bt"
+  },
+  "795e68d03e8c4d37": {
+    "url": "/assets/memes/scrape-networki-10.webp",
+    "title": "Wireless security & WPA3 patching day yet again.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "wifi_bt"
+  },
+  "12caf6d72d2380f6": {
+    "url": "/assets/memes/niche-bluetooth.webp",
+    "title": "Wi-Fi 802.11 at 2.4/5 GHz & MIMO vs Bluetooth 802.15 Piconet!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "wifi_bt"
+  },
+  "400b3cc9579b9fb7": {
+    "url": "/assets/memes/midwit-dns.png",
+    "title": "Midwit bell curve: 'Maybe BGP flap?' vs 'Just check DNS!'",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "dns"
+  },
+  "dce173b942179c9f": {
+    "url": "/assets/memes/always-dns.png",
+    "title": "When in doubt... it's ALWAYS DNS (A, AAAA, MX, CNAME).",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "dns"
+  },
+  "2e26dcccf3126a1c": {
+    "url": "/assets/memes/scrape-networki-9.webp",
+    "title": "It's always the DNS when resolution stops mid-lab!",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "dns"
+  },
+  "25b059f035087378": {
+    "url": "/assets/memes/midwit-dns.png",
+    "title": "Midwit bell curve: 'Maybe BGP flap?' vs 'Just check DNS!'",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "dns"
+  },
+  "02793e6228ee1c70": {
+    "url": "/assets/memes/scrape-iiiiiiit-19.webp",
+    "title": "Email clients trying to auto-suggest replies over SMTP/IMAP.",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "mail_ftp_http"
+  },
+  "9b68510d5b041884": {
+    "url": "/assets/memes/niche-mail.webp",
+    "title": "SMTP pushes outbound mail; POP3 downloads; IMAP syncs server folders!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "mail_ftp_http"
+  },
+  "25acbc6f82c80fd3": {
+    "url": "/assets/memes/niche-ftp.webp",
+    "title": "FTP ports 20 (data) & 21 (control) vs SSH (22) & HTTPS (443)!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "mail_ftp_http"
+  },
+  "2dc9e7cd8e765318": {
+    "url": "/assets/memes/scrape-iiiiiiit-17.webp",
+    "title": "When SMTP/Outlook goes down and they email you asking for proof.",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "mail_ftp_http"
+  },
+  "c85f2f34491c49ae": {
+    "url": "/assets/memes/mc-stan-latent.webp",
+    "title": "Port 443 HTTPS & Port 80 HTTP memorized cleanly for LPU exam!",
+    "subreddit": "Desi Exam",
+    "kind": "desi",
+    "pool": "mail_ftp_http"
+  },
+  "aa113693541bc0d1": {
+    "url": "/assets/memes/indian-ye-kya.webp",
+    "title": "Bluetooth + Wi-Fi interfering on 2.4 GHz channel: 'Ye sab kya dekhna pad raha hai'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "wifi_bt"
+  },
+  "3a7b5847a4848298": {
+    "url": "/assets/memes/scrape-networki-10.webp",
+    "title": "Wireless security & WPA3 patching day yet again.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "wifi_bt"
+  },
+  "a73405ce45e55ed3": {
+    "url": "/assets/memes/niche-bluetooth.webp",
+    "title": "Wi-Fi 802.11 at 2.4/5 GHz & MIMO vs Bluetooth 802.15 Piconet!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "wifi_bt"
+  },
+  "9f96408b2f3eecda": {
+    "url": "/assets/memes/indian-ye-kya.webp",
+    "title": "Bluetooth + Wi-Fi interfering on 2.4 GHz channel: 'Ye sab kya dekhna pad raha hai'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "wifi_bt"
+  },
+  "cb918827469c695f": {
+    "url": "/assets/memes/scrape-networki-10.webp",
+    "title": "Wireless security & WPA3 patching day yet again.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "wifi_bt"
+  },
+  "ff53f170ac8aca2d": {
+    "url": "/assets/memes/niche-bluetooth.webp",
+    "title": "Wi-Fi 802.11 at 2.4/5 GHz & MIMO vs Bluetooth 802.15 Piconet!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "wifi_bt"
+  },
+  "48a79c62271e43cc": {
+    "url": "/assets/memes/indian-ye-kya.webp",
+    "title": "Bluetooth + Wi-Fi interfering on 2.4 GHz channel: 'Ye sab kya dekhna pad raha hai'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "wifi_bt"
+  },
+  "552c91160efa4795": {
+    "url": "/assets/memes/always-dns.png",
+    "title": "When in doubt... it's ALWAYS DNS (A, AAAA, MX, CNAME).",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "dns"
+  },
+  "d030ec68c5cc69a5": {
+    "url": "/assets/memes/scrape-networki-9.webp",
+    "title": "It's always the DNS when resolution stops mid-lab!",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "dns"
+  },
+  "1f4653d8f15d0d69": {
+    "url": "/assets/memes/scrape-networki-10.webp",
+    "title": "Wireless security & WPA3 patching day yet again.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "wifi_bt"
+  },
+  "5b1520a0ca13769d": {
+    "url": "/assets/memes/niche-bluetooth.webp",
+    "title": "Wi-Fi 802.11 at 2.4/5 GHz & MIMO vs Bluetooth 802.15 Piconet!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "wifi_bt"
+  },
+  "c80ce0f1db237062": {
+    "url": "/assets/memes/scrape-networki-4.webp",
+    "title": "Please no networks down before viva!",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "general_fallback"
+  },
+  "9837245d1bfbf90e": {
+    "url": "/assets/memes/scrape-sysadmin-25.webp",
+    "title": "Cable management expectation vs RJ-45 rack reality.",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "pool": "fiber_media"
+  },
+  "bb5e9d4590292fdf": {
+    "url": "/assets/memes/buzz-vlans.png",
+    "title": "Hub = 1 collision domain everywhere; Switch isolates per port!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "switch_hub"
+  },
+  "ddd614825ac4cbe6": {
+    "url": "/assets/memes/tu-jaa.jpg",
+    "title": "4-Way FIN Teardown after session finishes: 'Tu jaa re!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "tcp_handshake"
+  },
+  "bcd80311a518c4f9": {
+    "url": "/assets/memes/niche-handshake.webp",
+    "title": "TCP 3-Way Handshake: SYN -> SYN-ACK -> ACK.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "tcp_handshake"
+  },
+  "959921d55675eb1f": {
+    "url": "/assets/memes/indian-choti-bachi.webp",
+    "title": "Confusing Simplex with Half-Duplex? Choti bachi ho kya!",
+    "subreddit": "Indian Memes",
+    "kind": "desi",
+    "pool": "duplex"
+  },
+  "08e7b944b9369d47": {
+    "url": "/assets/memes/scrape-sysadmin-35.webp",
+    "title": "Trying to keep OSI, TCP/IP, PDU, SAP acronyms straight!",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "pool": "osi_tcpip"
+  },
+  "4260fbe4dc90b004": {
+    "url": "/assets/memes/scrape-networki-1.webp",
+    "title": "Two types of CN students memorizing OSI layers bottom-up vs top-down.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "osi_tcpip"
+  },
+  "e0ce55498266726c": {
+    "url": "/assets/memes/scrape-iiiiiiit-18.webp",
+    "title": "Multiple nodes talking at once without carrier sense!",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "aloha_csma"
+  },
+  "cc98f03bdc8306dd": {
+    "url": "/assets/memes/niche-duplex.webp",
+    "title": "Half-duplex taking turns vs Full-duplex sending both ways!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "duplex"
+  },
+  "ab43e82fd2daa801": {
+    "url": "/assets/memes/niche-fiber.webp",
+    "title": "Copper twisted-pair attenuating vs Optical Fiber TIR speed!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "fiber_media"
+  },
+  "a368e77414bf899b": {
+    "url": "/assets/memes/scrape-iiiiiiit-20.webp",
+    "title": "Bandwidth forecasting vs actual hostel Wi-Fi throughput.",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "nyquist_latency"
+  },
+  "35d9d177f84beea3": {
+    "url": "/assets/memes/scrape-networki-12.webp",
+    "title": "Time to replace copper patch cords with optical fiber.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "fiber_media"
+  },
+  "155f57bd47eab4b7": {
+    "url": "/assets/memes/spiderman-osi.png",
+    "title": "OSI 7 Layers vs TCP/IP Suite pointing at Session & Presentation.",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "osi_tcpip"
+  },
+  "f57083e692505d38": {
+    "url": "/assets/memes/scrape-sysadmin-25.webp",
+    "title": "Cable management expectation vs RJ-45 rack reality.",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "pool": "fiber_media"
+  },
+  "0e8b30091ceefb05": {
+    "url": "/assets/memes/rollsafe-wireshark.png",
+    "title": "Zero bit errors detected if you ignore the Frame Check Sequence!",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "error_ctrl"
+  },
+  "4a5d069b5fffc0d6": {
+    "url": "/assets/memes/bhai-kya-kar.webp",
+    "title": "High bandwidth link but 900ms latency: 'Bhai kya kar raha hai!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "nyquist_latency"
+  },
+  "eb45c20a886aff64": {
+    "url": "/assets/memes/fine-exam.png",
+    "title": "Computing Hamming distance & parity bits manually on exam day.",
+    "subreddit": "Exam Pain",
+    "kind": "exam",
+    "pool": "error_ctrl"
+  },
+  "a1a33a4ee0d7ce6c": {
+    "url": "/assets/memes/scrape-iiiiiiit-21.webp",
+    "title": "Checksums verified end-to-end: validated approach.",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "error_ctrl"
+  },
+  "c58462cacb6c1d54": {
+    "url": "/assets/memes/niche-aloha.webp",
+    "title": "Pure ALOHA 18.4% vs Slotted ALOHA 36.8% peak channel efficiency!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "aloha_csma"
+  },
+  "fa3c657e07a3a337": {
+    "url": "/assets/memes/niche-csma.webp",
+    "title": "CSMA/CD listening for collisions on wire vs CSMA/CA on Wi-Fi.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "aloha_csma"
+  },
+  "c47981f71063aad6": {
+    "url": "/assets/memes/niche-arp.webp",
+    "title": "ARP shouting 'Who has this IP?' at FF:FF:FF:FF:FF:FF broadcast!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "arp_mac"
+  },
+  "e1047326ce6e61ec": {
+    "url": "/assets/memes/scrape-networki-11.webp",
+    "title": "No politics, just clean BGP Autonomous System peering.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "5527f6d05f2f40a8": {
+    "url": "/assets/memes/band-kar.jpg",
+    "title": "Broadcast FF:FF:FF:FF:FF:FF flooding every port: 'Band kar bhai!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "arp_mac"
+  },
+  "56eb56db8dce5b59": {
+    "url": "/assets/memes/scrape-iiiiiiit-18.webp",
+    "title": "Multiple nodes talking at once without carrier sense!",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "aloha_csma"
+  },
+  "27e6b48e98d08f44": {
+    "url": "/assets/memes/niche-aloha.webp",
+    "title": "Pure ALOHA 18.4% vs Slotted ALOHA 36.8% peak channel efficiency!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "aloha_csma"
+  },
+  "9c8306a61a5ac632": {
+    "url": "/assets/memes/lakhon-barbaad.jpg",
+    "title": "VLSM saving IPs instead of wasting them with fixed /24 masks!",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "subnet_cidr"
+  },
+  "e2466edc76586d52": {
+    "url": "/assets/memes/scrape-iiiiiiit-16.webp",
+    "title": "Circular reference = textbook Distance-Vector routing loop!",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "b02ffbcac1357338": {
+    "url": "/assets/memes/scrape-programm-40.webp",
+    "title": "Dynamic routing failing over cleanly when primary link goes down!",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "8e9faa65326aa19f": {
+    "url": "/assets/memes/two-buttons-tcp.png",
+    "title": "TCP reliable ordered delivery vs UDP low-overhead speed.",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "udp_ports"
+  },
+  "241261f219101aba": {
+    "url": "/assets/memes/niche-ipv6.webp",
+    "title": "IPv6 128-bit space: ::1 loopback, FE80::/10 link-local, FF00::/8 multicast!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "ipv6"
+  },
+  "d63b3e10d0602070": {
+    "url": "/assets/memes/jaisi-soch.jpg",
+    "title": "TCP retransmits missing segments; UDP moves on. Jaisi jiski soch!",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "udp_ports"
+  },
+  "5978e082064c9434": {
+    "url": "/assets/memes/indian-thukra.webp",
+    "title": "IPv6 zero compression replacing 0000:0000:0000 with '::' \u2014 Maza aaya!",
+    "subreddit": "Indian Memes",
+    "kind": "desi",
+    "pool": "ipv6"
+  },
+  "64c011300c5a10b9": {
+    "url": "/assets/memes/niche-fragment.webp",
+    "title": "IPv4 Identification, Flags & Fragment Offset slicing big packets.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "ipv4_ttl_frag"
+  },
+  "754918134fe86719": {
+    "url": "/assets/memes/tu-jaa.jpg",
+    "title": "4-Way FIN Teardown after session finishes: 'Tu jaa re!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "tcp_handshake"
+  },
+  "871d4f660fcdb860": {
+    "url": "/assets/memes/midwit-dns.png",
+    "title": "Midwit bell curve: 'Maybe BGP flap?' vs 'Just check DNS!'",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "dns"
+  },
+  "a3c49b82b989bf47": {
+    "url": "/assets/memes/niche-handshake.webp",
+    "title": "TCP 3-Way Handshake: SYN -> SYN-ACK -> ACK.",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "tcp_handshake"
+  },
+  "5381e41072cc397c": {
+    "url": "/assets/memes/scrape-programm-43.webp",
+    "title": "Traffic shaping vs buffering when user bursts overload the link.",
+    "subreddit": "r/ProgrammerHumor",
+    "kind": "niche",
+    "pool": "tcp_congestion"
+  },
+  "8764f17356da8234": {
+    "url": "/assets/memes/niche-slowstart.webp",
+    "title": "Slow Start doubling cwnd exponentially until 3 Dup ACKs or Timeout!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "tcp_congestion"
+  },
+  "a9c85e0c24cd4575": {
+    "url": "/assets/memes/dheere-dheere.jpg",
+    "title": "TCP Reno halving window on Congestion Avoidance: 'Dheere dheere!'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "tcp_congestion"
+  },
+  "94c968f851257ee2": {
+    "url": "/assets/memes/always-dns.png",
+    "title": "When in doubt... it's ALWAYS DNS (A, AAAA, MX, CNAME).",
+    "subreddit": "Niche Networking",
+    "kind": "niche",
+    "pool": "dns"
+  },
+  "a93d873affaa9ddc": {
+    "url": "/assets/memes/scrape-networki-9.webp",
+    "title": "It's always the DNS when resolution stops mid-lab!",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "dns"
+  },
+  "e1a7f28162060d83": {
+    "url": "/assets/memes/scrape-iiiiiiit-19.webp",
+    "title": "Email clients trying to auto-suggest replies over SMTP/IMAP.",
+    "subreddit": "r/iiiiiiitttttttttttt",
+    "kind": "niche",
+    "pool": "mail_ftp_http"
+  },
+  "07197b4fcad0b103": {
+    "url": "/assets/memes/niche-mail.webp",
+    "title": "SMTP pushes outbound mail; POP3 downloads; IMAP syncs server folders!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "mail_ftp_http"
+  },
+  "f02aaf1a2bd04ee4": {
+    "url": "/assets/memes/indian-ye-kya.webp",
+    "title": "Bluetooth + Wi-Fi interfering on 2.4 GHz channel: 'Ye sab kya dekhna pad raha hai'",
+    "subreddit": "Desi CN",
+    "kind": "desi",
+    "pool": "wifi_bt"
+  },
+  "5cc7eed2301c5f31": {
+    "url": "/assets/memes/scrape-networki-10.webp",
+    "title": "Wireless security & WPA3 patching day yet again.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "wifi_bt"
+  },
+  "e1d4d217a019f904": {
+    "url": "/assets/memes/niche-bluetooth.webp",
+    "title": "Wi-Fi 802.11 at 2.4/5 GHz & MIMO vs Bluetooth 802.15 Piconet!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "wifi_bt"
+  },
+  "180b305a2214b3e4": {
+    "url": "/assets/memes/scrape-sysadmin-28.webp",
+    "title": "When ARP cache resolves an unexpected rogue MAC address...",
+    "subreddit": "r/sysadminhumor",
+    "kind": "niche",
+    "pool": "arp_mac"
+  },
+  "d22ab40192493121": {
+    "url": "/assets/memes/scrape-networki-6.webp",
+    "title": "Learning how Class A/B/C and CIDR split network + host bits.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "subnet_cidr"
+  },
+  "6e11d257f04ec963": {
+    "url": "/assets/memes/niche-rip-hops.webp",
+    "title": "RIP marking hop 16 Unreachable (Infinity) \u2014 classic Distance Vector!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "routing_rip_ospf"
+  },
+  "54cd6960c903d293": {
+    "url": "/assets/memes/niche-ipv6.webp",
+    "title": "IPv6 128-bit space: ::1 loopback, FE80::/10 link-local, FF00::/8 multicast!",
+    "subreddit": "Niche CSE306",
+    "kind": "niche",
+    "pool": "ipv6"
+  },
+  "edd7ed8471902198": {
+    "url": "/assets/memes/netmeme-2.png",
+    "title": "Windows resetting your static NIC just when ping finally worked.",
+    "subreddit": "r/networkingmemes",
+    "kind": "niche",
+    "pool": "router_cli"
+  }
+}

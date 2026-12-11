@@ -70,7 +70,9 @@ const medLpuSet = generateQuestionSet({
 });
 assert.strictEqual(medLpuSet.questions.length, 15);
 assert.ok(medLpuSet.questions.every((q) => Array.isArray(q.options) && q.options.length === 4), "Medium LPU set should emit 4-option MCQs");
-console.log("   All unit generators, modes & graders passed!");
+assert.ok(easySet.questions.every((q) => q.meme && q.meme.url && q.meme.title), "Every generated question must include a topic-matched meme");
+assert.ok(medLpuSet.questions.every((q) => q.meme && q.meme.url && q.meme.title), "Every medium LPU question must include a topic-matched meme");
+console.log("   All unit generators, modes, memes & graders passed!");
 
 console.log("2. Testing CLI lab evaluator...");
 for (const cmd of ["ipconfig", "arp -a", "ping 192.168.10.1", "tracert 8.8.8.8", "nslookup forouzan.edu", "router rip", "version 2", "ipv6 unicast-routing"]) {
