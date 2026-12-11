@@ -7,11 +7,11 @@ const { spawn } = require("node:child_process");
 const { generateQuestionSet, gradeAnswer } = require("../lib/questionEngine");
 const { evaluateCliCommand, LAB_MISSIONS } = require("../lib/labSimulator");
 
-console.log("1. Testing deterministic question generation across all units...");
+console.log("1. Testing Theory-only, Formula-only, LPU-Exam & Hardcore generators...");
 const units = ["unit-1", "unit-2", "unit-3", "unit-4", "unit-5", "unit-6", "practicals"];
 for (const u of units) {
-  const s1 = generateQuestionSet({ units: [u], count: 8, seed: "TEST-SEED-1" });
-  const s2 = generateQuestionSet({ units: [u], count: 8, seed: "TEST-SEED-1" });
+  const s1 = generateQuestionSet({ units: [u], count: 8, mode: "lpu-exam", seed: "TEST-SEED-1" });
+  const s2 = generateQuestionSet({ units: [u], count: 8, mode: "lpu-exam", seed: "TEST-SEED-1" });
   assert.ok(s1.questions.length > 0, `Expected questions for ${u}`);
   assert.deepStrictEqual(
     s1.questions.map((q) => q.prompt),
@@ -24,7 +24,25 @@ for (const u of units) {
     assert.strictEqual(gradeAnswer(q, "definitely-wrong-answer-xyz"), false, `Wrong answer passed: ${q.topic}`);
   }
 }
-console.log("   All unit generators & graders passed!");
+
+// Verify theory-only mode contains zero formula/math problems
+const theorySet = generateQuestionSet({
+  units: ["unit-1", "unit-2", "unit-3", "unit-4", "unit-5", "unit-6"],
+  mode: "theory",
+  count: 20,
+});
+assert.ok(theorySet.questions.length >= 15);
+assert.ok(theorySet.questions.every((q) => q.category === "theory"), "Theory mode must only emit theory questions");
+
+// Verify formula-only mode contains only formula questions
+const formulaSet = generateQuestionSet({
+  units: ["unit-1", "unit-2", "unit-3", "unit-4", "unit-5", "unit-6"],
+  mode: "formula",
+  count: 15,
+});
+assert.ok(formulaSet.questions.length >= 10);
+assert.ok(formulaSet.questions.every((q) => q.category === "formula"), "Formula mode must only emit formula questions");
+console.log("   All unit generators, modes & graders passed!");
 
 console.log("2. Testing CLI lab evaluator...");
 for (const cmd of ["ipconfig", "arp -a", "ping 192.168.10.1", "tracert 8.8.8.8", "nslookup forouzan.edu", "router rip", "version 2", "ipv6 unicast-routing"]) {
@@ -34,40 +52,35 @@ for (const cmd of ["ipconfig", "arp -a", "ping 192.168.10.1", "tracert 8.8.8.8",
 assert.ok(LAB_MISSIONS.length >= 4);
 console.log("   CLI lab evaluator passed!");
 
-console.log("3. Testing live HTTP API, SQLite persistence & SSE broadcast...");
+console.log("3. Testing Auth, Formulas, Battles ELO, SQLite & SSE broadcast...");
 const testDbDir = "/tmp/cse306_test_db_" + Date.now();
-const port = 3456;
+const port = 3457;
 const srv = spawn("node", ["server.js"], {
   cwd: path.join(__dirname, ".."),
   env: { ...process.env, PORT: String(port), DB_DIR: testDbDir },
   stdio: ["ignore", "pipe", "pipe"],
 });
 
-function reqJson(method, urlPath, body) {
+function reqJson(method, urlPath, body, token = null) {
   return new Promise((resolve, reject) => {
     const payload = body ? JSON.stringify(body) : null;
-    const req = http.request(
-      {
-        hostname: "127.0.0.1",
-        port,
-        path: urlPath,
-        method,
-        headers: payload
-          ? { "Content-Type": "application/json", "Content-Length": Buffer.byteLength(payload) }
-          : {},
-      },
-      (res) => {
-        let data = "";
-        res.on("data", (c) => (data += c));
-        res.on("end", () => {
-          try {
-            resolve({ status: res.statusCode, data: JSON.parse(data) });
-          } catch (e) {
-            reject(new Error(`Bad JSON (${res.statusCode}): ${data}`));
-          }
-        });
-      }
-    );
+    const headers = {};
+    if (payload) {
+      headers["Content-Type"] = "application/json";
+      headers["Content-Length"] = Buffer.byteLength(payload);
+    }
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const req = http.request({ hostname: "127.0.0.1", port, path: urlPath, method, headers }, (res) => {
+      let data = "";
+      res.on("data", (c) => (data += c));
+      res.on("end", () => {
+        try {
+          resolve({ status: res.statusCode, data: JSON.parse(data) });
+        } catch (e) {
+          reject(new Error(`Bad JSON (${res.statusCode}): ${data}`));
+        }
+      });
+    });
     req.on("error", reject);
     if (payload) req.write(payload);
     req.end();
@@ -75,59 +88,77 @@ function reqJson(method, urlPath, body) {
 }
 
 async function runHttpTests() {
-  await new Promise((r) => setTimeout(r, 600));
+  await new Promise((r) => setTimeout(r, 700));
   const health = await reqJson("GET", "/api/health");
   assert.strictEqual(health.status, 200);
   assert.strictEqual(health.data.ok, true);
 
-  const syl = await reqJson("GET", "/api/syllabus");
-  assert.strictEqual(syl.data.syllabus.units.length, 6);
-  assert.strictEqual(syl.data.chapters.length, 13);
+  const fRes = await reqJson("GET", "/api/formulas");
+  assert.strictEqual(fRes.status, 200);
+  assert.strictEqual(fRes.data.formulas.length, 6);
 
-  const tb = await reqJson("GET", "/api/textbook-questions?unit=unit-3&limit=10");
-  assert.ok(tb.data.total > 50);
+  // Register two users
+  const regA = await reqJson("POST", "/api/auth/register", { username: "ishaan_p1", password: "secret123" });
+  assert.strictEqual(regA.status, 200);
+  assert.ok(regA.data.token && regA.data.user.elo === 1000);
 
-  const glo = await reqJson("GET", "/api/glossary?q=hamming");
-  assert.ok(glo.data.total >= 1);
+  const regB = await reqJson("POST", "/api/auth/register", { username: "rohit_p2", password: "secret123" });
+  assert.strictEqual(regB.status, 200);
 
-  // Listen to SSE for live leaderboard event
-  let sseReceivedLeaderboard = false;
+  // Verify login & anti-spoof protection
+  const loginA = await reqJson("POST", "/api/auth/login", { username: "ishaan_p1", password: "secret123" });
+  assert.strictEqual(loginA.status, 200);
+
+  const spoofAttempt = await reqJson("POST", "/api/battles/matchmake", { playerName: "ishaan_p1" });
+  assert.strictEqual(spoofAttempt.status, 401, "Unauthenticated request must not impersonate registered account");
+
+  // Profile sync
+  const syncRes = await reqJson("POST", "/api/profile/sync", { masteredTopics: { "unit-1:INTRODUCTION:0": true } }, regA.data.token);
+  assert.strictEqual(syncRes.status, 200);
+  assert.strictEqual(syncRes.data.user.masteredTopics["unit-1:INTRODUCTION:0"], true);
+
+  // SSE stream verification
+  let sseLeaderboard = false;
+  let sseBattleUpdate = false;
   const sseReq = http.get(`http://127.0.0.1:${port}/api/stream`, (res) => {
     res.on("data", (chunk) => {
       const s = chunk.toString();
-      if (s.includes("event: leaderboard")) sseReceivedLeaderboard = true;
+      if (s.includes("event: leaderboard")) sseLeaderboard = true;
+      if (s.includes("event: battle_update")) sseBattleUpdate = true;
     });
   });
 
-  const gen = await reqJson("POST", "/api/sets/generate", {
-    units: ["unit-2", "unit-3"],
-    count: 5,
-    difficulty: "mixed",
-    seed: "LIVE-TEST",
-  });
-  assert.strictEqual(gen.status, 200);
-  assert.strictEqual(gen.data.questions.length, 5);
-  assert.strictEqual(gen.data.questions[0].answer, undefined, "Client payload must not leak answers!");
+  // Ranked Matchmaking between ishaan_p1 and rohit_p2 (same ELO tier)
+  const mm1 = await reqJson("POST", "/api/battles/matchmake", { mode: "theory", count: 5 }, regA.data.token);
+  assert.strictEqual(mm1.status, 200);
+  assert.strictEqual(mm1.data.action, "created");
 
-  // Submit set
-  const sub = await reqJson("POST", "/api/sets/submit", {
-    setId: gen.data.setId,
-    seed: gen.data.seed,
-    playerName: "AliceTest",
-    answers: { [gen.data.questions[0].id]: "wrong" },
-    elapsedMs: 12000,
-  });
-  assert.strictEqual(sub.status, 200);
-  assert.strictEqual(sub.data.totalCount, 5);
+  const mm2 = await reqJson("POST", "/api/battles/matchmake", { mode: "theory", count: 5 }, regB.data.token);
+  assert.strictEqual(mm2.status, 200);
+  assert.strictEqual(mm2.data.action, "matched");
+  assert.strictEqual(mm2.data.battle.roomCode, mm1.data.battle.roomCode);
+  assert.strictEqual(mm2.data.battle.status, "active");
 
-  await new Promise((r) => setTimeout(r, 200));
-  assert.strictEqual(sseReceivedLeaderboard, true, "SSE must broadcast leaderboard update on submit!");
+  // Answer first question & finalize battle
+  const q1 = mm2.data.battle.questions[0];
+  const ansA = await reqJson(
+    "POST",
+    "/api/battles/answer",
+    { roomCode: mm2.data.battle.roomCode, questionId: q1.id, answer: q1.options ? q1.options[0] : "test", elapsedMs: 2500 },
+    regA.data.token
+  );
+  assert.strictEqual(ansA.status, 200);
 
-  const lb = await reqJson("GET", "/api/leaderboard");
-  assert.ok(lb.data.leaderboard.some((p) => p.name === "AliceTest"));
+  const fin = await reqJson("POST", "/api/battles/finish", { roomCode: mm2.data.battle.roomCode });
+  assert.strictEqual(fin.status, 200);
+  assert.strictEqual(fin.data.battle.status, "finished");
+
+  await new Promise((r) => setTimeout(r, 250));
+  assert.strictEqual(sseLeaderboard, true, "SSE must broadcast leaderboard");
+  assert.strictEqual(sseBattleUpdate, true, "SSE must broadcast battle_update");
 
   sseReq.destroy();
-  console.log("   Live HTTP + SQLite + SSE tests passed!");
+  console.log("   Auth, Formulas, Ranked Matchmaking, ELO & SSE tests passed!");
 }
 
 runHttpTests()

@@ -1,0 +1,133 @@
+[
+  {
+    "unit": "unit-1",
+    "unitTitle": "Unit I: Topologies & Network Models",
+    "formulas": [
+      {
+        "name": "Mesh Topology Links (Full-Duplex)",
+        "expr": "Links = n(n - 1) / 2",
+        "note": "Each of the n devices requires (n - 1) I/O ports."
+      },
+      {
+        "name": "Star / Ring Topology Links",
+        "expr": "Links = n",
+        "note": "Star uses n cables to central hub/switch; Ring uses n point-to-point links."
+      },
+      {
+        "name": "Bus Topology Cables",
+        "expr": "1 Backbone + n Drop Lines",
+        "note": "Multipoint link with n taps connecting devices to the backbone."
+      }
+    ]
+  },
+  {
+    "unit": "unit-2",
+    "unitTitle": "Unit II: Physical Layer & Error Control",
+    "formulas": [
+      {
+        "name": "Nyquist Bit Rate (Noiseless Channel)",
+        "expr": "BitRate = 2 × B × log₂(L)",
+        "note": "B = Bandwidth (Hz), L = number of discrete signal levels."
+      },
+      {
+        "name": "Shannon Channel Capacity (Noisy Channel)",
+        "expr": "Capacity = B × log₂(1 + SNR)",
+        "note": "SNR is linear ratio; convert dB via SNR = 10^(SNR_dB / 10)."
+      },
+      {
+        "name": "Transmission & Propagation Delay",
+        "expr": "T_trans = L / R ,   T_prop = d / v",
+        "note": "L = packet bits, R = bandwidth (bps), d = distance (m), v ≈ 2×10⁸ m/s."
+      },
+      {
+        "name": "Minimum Hamming Distance",
+        "expr": "Detect s errors: d_min = s + 1 | Correct t errors: d_min = 2t + 1",
+        "note": "Single-bit error correction requires d_min >= 3."
+      },
+      {
+        "name": "Hamming Code Parity Bits",
+        "expr": "2^r ≥ m + r + 1",
+        "note": "m = data bits, r = redundant parity bits placed at powers of 2 (1, 2, 4, 8...)."
+      }
+    ]
+  },
+  {
+    "unit": "unit-3",
+    "unitTitle": "Unit III: MAC Sublayer & IPv4 Subnetting",
+    "formulas": [
+      {
+        "name": "Pure ALOHA Throughput",
+        "expr": "S = G × e^(-2G) ,   Max S = 18.4% at G = 0.5",
+        "note": "Vulnerable time = 2 × T_fr."
+      },
+      {
+        "name": "Slotted ALOHA Throughput",
+        "expr": "S = G × e^(-G) ,   Max S = 36.8% at G = 1.0",
+        "note": "Vulnerable time = T_fr."
+      },
+      {
+        "name": "CSMA/CD Minimum Frame Size",
+        "expr": "L_min = 2 × T_prop × Bandwidth = 2 × (d / v) × R",
+        "note": "Standard 10 Mbps Ethernet minimum frame = 64 bytes (512 bits)."
+      },
+      {
+        "name": "CIDR Subnetting Hosts & Subnets",
+        "expr": "Usable Hosts = 2^(32 - p) - 2 ,   Subnets = 2^s",
+        "note": "p = CIDR prefix length; s = borrowed host bits; Block Size = 256 - mask_octet."
+      }
+    ]
+  },
+  {
+    "unit": "unit-4",
+    "unitTitle": "Unit IV: IPv4 Headers, Fragmentation & Routing",
+    "formulas": [
+      {
+        "name": "IPv4 Header Length (HLEN)",
+        "expr": "Header Bytes = HLEN × 4",
+        "note": "Minimum HLEN = 5 (20 bytes); Max HLEN = 15 (60 bytes); Options = Header - 20."
+      },
+      {
+        "name": "IPv4 Fragmentation Payload & Offset",
+        "expr": "MaxPayload = floor((MTU - 20) / 8) × 8 ,   Offset = StartByte / 8",
+        "note": "Every non-last fragment payload must be divisible by 8 bytes."
+      },
+      {
+        "name": "Distance Vector (Bellman-Ford)",
+        "expr": "D_x(y) = min_v { c(x,v) + D_v(y) }",
+        "note": "RIP max hop count = 15 (16 = infinity / unreachable)."
+      }
+    ]
+  },
+  {
+    "unit": "unit-5",
+    "unitTitle": "Unit V: Transport Layer & Congestion Control",
+    "formulas": [
+      {
+        "name": "TCP Sequence & Acknowledgment",
+        "expr": "NextSeq = Seq + PayloadBytes ,   SYN/FIN consumes 1 Seq",
+        "note": "Effective Window = min(rwnd, cwnd)."
+      },
+      {
+        "name": "TCP Congestion Control (Reno)",
+        "expr": "Slow Start: cwnd = cwnd × 2 per RTT | Timeout: ssthresh = cwnd/2, cwnd = 1 MSS",
+        "note": "3 Duplicate ACKs: ssthresh = cwnd/2, cwnd = ssthresh (Fast Recovery)."
+      }
+    ]
+  },
+  {
+    "unit": "unit-6",
+    "unitTitle": "Unit VI: Application Layer & Wireless",
+    "formulas": [
+      {
+        "name": "Key Ports Reference",
+        "expr": "FTP: 20/21 | SSH: 22 | SMTP: 25 | DNS: 53 | DHCP: 67/68 | HTTP: 80 | POP3: 110 | IMAP: 143 | HTTPS: 443",
+        "note": "Bluetooth Piconet: 1 Master + max 7 Active Slaves (2^3 - 1)."
+      },
+      {
+        "name": "IEEE 802.11 Standards",
+        "expr": "802.11b: 2.4GHz (11 Mbps) | 802.11a: 5GHz (54 Mbps) | 802.11g: 2.4GHz (54 Mbps) | 802.11n: 2.4/5GHz MIMO (600 Mbps)",
+        "note": "Uses CSMA/CA + ACK + optional RTS/CTS."
+      }
+    ]
+  }
+]

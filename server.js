@@ -13,6 +13,8 @@ if (process.env.VERCEL) {
   };
 } else {
 const db = require("./lib/db");
+const auth = require("./lib/auth");
+const battles = require("./lib/battles");
 const {
   generateQuestionSet,
   sanitizeQuestionForClient,
@@ -27,13 +29,33 @@ const PORT = Number(
 const HOST = process.env.HOST || "0.0.0.0";
 const DATA_DIR = path.join(__dirname, "data");
 
-// Load extracted syllabus, chapters, glossary, and textbook practice questions once at boot
+// Load extracted syllabus, chapters, glossary, formulas, and textbook practice questions once at boot
 const syllabusData = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "syllabus.json"), "utf8"));
 const chaptersData = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "chapters.json"), "utf8"));
 const glossaryData = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "glossary.json"), "utf8"));
+const formulasData = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "formulas.json"), "utf8"));
 const textbookQuestionsData = JSON.parse(
   fs.readFileSync(path.join(DATA_DIR, "textbook_questions.json"), "utf8")
 );
+
+function getAuthPayload(req) {
+  const hdr = req.headers.authorization || "";
+  if (!hdr.startsWith("Bearer ")) return null;
+  return auth.verifyToken(hdr.slice(7).trim());
+}
+
+function resolveActingPlayer(req, bodyPlayerName) {
+  const tok = getAuthPayload(req);
+  if (tok && tok.username) return { ok: true, name: tok.username, authenticated: true };
+  const candidate = String(bodyPlayerName || "Anonymous").trim().slice(0, 28) || "Anonymous";
+  if (db.isRegisteredUser(candidate)) {
+    return {
+      ok: false,
+      error: `Account "${candidate}" is password-protected. Please sign in to save scores under this username.`,
+    };
+  }
+  return { ok: true, name: candidate, authenticated: false };
+}
 
 // Real-time SSE clients and live presence map
 const sseClients = new Set();
@@ -136,7 +158,7 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(204, {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Allow-Headers": "Content-Type, Authorization",
     });
     res.end();
     return;
@@ -166,6 +188,7 @@ const server = http.createServer(async (req, res) => {
         events: db.getRecentEvents(25),
         presence: getPresenceSnapshot(),
         stats: db.getGlobalStats(),
+        battles: battles.listOpenBattles(),
       })}\n\n`);
       sseClients.add(res);
       req.on("close", () => {
@@ -174,12 +197,50 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    // -------- Syllabus & Chapters --------
+    // -------- Auth & Profile --------
+    if (req.method === "POST" && pathname === "/api/auth/register") {
+      const body = await readBody(req);
+      const user = db.registerUser(body.username, body.password);
+      const token = auth.signToken({ username: user.name });
+      return sendJson(res, 200, { token, user });
+    }
+
+    if (req.method === "POST" && pathname === "/api/auth/login") {
+      const body = await readBody(req);
+      const user = db.loginUser(body.username, body.password);
+      const token = auth.signToken({ username: user.name });
+      return sendJson(res, 200, { token, user });
+    }
+
+    if (req.method === "GET" && pathname === "/api/auth/me") {
+      const tok = getAuthPayload(req);
+      if (!tok || !tok.username) return sendJson(res, 401, { error: "Not authenticated" });
+      const user = db.getPlayer(tok.username);
+      if (!user) return sendJson(res, 404, { error: "User not found" });
+      return sendJson(res, 200, { user });
+    }
+
+    if (req.method === "POST" && pathname === "/api/profile/sync") {
+      const tok = getAuthPayload(req);
+      if (!tok || !tok.username) return sendJson(res, 401, { error: "Sign in to sync profile" });
+      const body = await readBody(req);
+      const user = db.syncUserProgress(tok.username, {
+        masteredTopics: body.masteredTopics,
+        completedLabs: body.completedLabs,
+      });
+      return sendJson(res, 200, { user });
+    }
+
+    // -------- Syllabus, Chapters & Formulas --------
     if (req.method === "GET" && pathname === "/api/syllabus") {
       return sendJson(res, 200, {
         syllabus: syllabusData,
         chapters: chaptersData,
       });
+    }
+
+    if (req.method === "GET" && pathname === "/api/formulas") {
+      return sendJson(res, 200, { formulas: formulasData });
     }
 
     // -------- Glossary / Flashcards --------
@@ -307,8 +368,10 @@ const server = http.createServer(async (req, res) => {
 
       let liveUpdate = null;
       if (recordScore && playerName) {
+        const actor = resolveActingPlayer(req, playerName);
+        if (!actor.ok) return sendJson(res, 401, { error: actor.error });
         liveUpdate = db.recordAnswer({
-          playerName,
+          playerName: actor.name,
           points: pointsAwarded,
           isCorrect: correct,
           unitId: question.unit,
@@ -338,6 +401,9 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "POST" && pathname === "/api/sets/submit") {
       const body = await readBody(req);
       const { setId, seed, answers = {}, playerName = "Anonymous", elapsedMs = 0 } = body;
+      const actor = resolveActingPlayer(req, playerName);
+      if (!actor.ok) return sendJson(res, 401, { error: actor.error });
+      const resolvedName = actor.name;
       const setObj = db.getGeneratedSet(setId || seed);
       if (!setObj) return sendJson(res, 404, { error: "Question set not found" });
 
@@ -358,7 +424,7 @@ const server = http.createServer(async (req, res) => {
         // Record per-question stats if not already individually recorded
         if (!body.alreadyCheckedPerQuestion) {
           db.recordAnswer({
-            playerName,
+            playerName: resolvedName,
             points: isCorrect ? pts : 0,
             isCorrect,
             unitId: q.unit,
@@ -382,7 +448,7 @@ const server = http.createServer(async (req, res) => {
       const update = db.recordSetCompletion({
         setId: setObj.setId,
         seed: setObj.seed,
-        playerName,
+        playerName: resolvedName,
         bonusPoints: completionBonus,
         score: totalScore,
         maxScore,
@@ -448,9 +514,10 @@ const server = http.createServer(async (req, res) => {
       const body = await readBody(req);
       const mission = LAB_MISSIONS.find((m) => m.id === body.missionId);
       if (!mission) return sendJson(res, 404, { error: "Mission not found" });
-      const playerName = body.playerName || "Anonymous";
+      const actor = resolveActingPlayer(req, body.playerName);
+      if (!actor.ok) return sendJson(res, 401, { error: actor.error });
       const update = db.recordAnswer({
-        playerName,
+        playerName: actor.name,
         points: mission.points,
         isCorrect: true,
         unitId: "practicals",
@@ -463,6 +530,108 @@ const server = http.createServer(async (req, res) => {
         stats: db.getGlobalStats(),
       });
       return sendJson(res, 200, { ok: true, pointsAwarded: mission.points, player: update.player });
+    }
+
+    // -------- Multiplayer & Ranked Battles --------
+    if (req.method === "GET" && pathname === "/api/battles") {
+      return sendJson(res, 200, { battles: battles.listOpenBattles() });
+    }
+
+    if (req.method === "POST" && pathname === "/api/battles/matchmake") {
+      const body = await readBody(req);
+      const actor = resolveActingPlayer(req, body.playerName);
+      if (!actor.ok) return sendJson(res, 401, { error: actor.error });
+      const resMatch = battles.findOrCreateRankedMatch({
+        playerName: actor.name,
+        mode: body.mode || "lpu-exam",
+        units: body.units,
+        count: body.count || 8,
+      });
+      broadcastEvent("battles", { battles: battles.listOpenBattles() });
+      broadcastEvent("battle_update", { battle: resMatch.battle });
+      return sendJson(res, 200, resMatch);
+    }
+
+    if (req.method === "POST" && pathname === "/api/battles/create") {
+      const body = await readBody(req);
+      const actor = resolveActingPlayer(req, body.playerName);
+      if (!actor.ok) return sendJson(res, 401, { error: actor.error });
+      const battle = battles.createBattle({
+        playerName: actor.name,
+        units: body.units,
+        mode: body.mode || "lpu-exam",
+        difficulty: body.difficulty || "mixed",
+        count: body.count || 8,
+        maxPlayers: body.maxPlayers || 4,
+        isRanked: body.isRanked !== false,
+      });
+      broadcastEvent("battles", { battles: battles.listOpenBattles() });
+      return sendJson(res, 200, { battle });
+    }
+
+    if (req.method === "POST" && pathname === "/api/battles/join") {
+      const body = await readBody(req);
+      const actor = resolveActingPlayer(req, body.playerName);
+      if (!actor.ok) return sendJson(res, 401, { error: actor.error });
+      const battle = battles.joinBattle({ roomCode: body.roomCode, playerName: actor.name });
+      broadcastEvent("battles", { battles: battles.listOpenBattles() });
+      broadcastEvent("battle_update", { battle });
+      return sendJson(res, 200, { battle });
+    }
+
+    if (req.method === "POST" && pathname === "/api/battles/start") {
+      const body = await readBody(req);
+      const actor = resolveActingPlayer(req, body.playerName);
+      if (!actor.ok) return sendJson(res, 401, { error: actor.error });
+      const battle = battles.startBattle({ roomCode: body.roomCode, playerName: actor.name });
+      broadcastEvent("battles", { battles: battles.listOpenBattles() });
+      broadcastEvent("battle_update", { battle });
+      return sendJson(res, 200, { battle });
+    }
+
+    if (req.method === "POST" && pathname === "/api/battles/answer") {
+      const body = await readBody(req);
+      const actor = resolveActingPlayer(req, body.playerName);
+      if (!actor.ok) return sendJson(res, 401, { error: actor.error });
+      const resAns = battles.submitBattleAnswer({
+        roomCode: body.roomCode,
+        playerName: actor.name,
+        questionId: body.questionId,
+        answer: body.answer,
+        elapsedMs: body.elapsedMs || 5000,
+      });
+      broadcastEvent("battle_update", { battle: resAns.battle });
+      if (resAns.event) {
+        broadcastEvent("leaderboard", {
+          leaderboard: db.getLeaderboard(30),
+          event: resAns.event,
+          stats: db.getGlobalStats(),
+        });
+      }
+      if (resAns.finalized) {
+        broadcastEvent("battles", { battles: battles.listOpenBattles() });
+      }
+      return sendJson(res, 200, resAns);
+    }
+
+    if (req.method === "POST" && pathname === "/api/battles/finish") {
+      const body = await readBody(req);
+      const battle = battles.finalizeBattle(body.roomCode);
+      broadcastEvent("battle_update", { battle });
+      broadcastEvent("battles", { battles: battles.listOpenBattles() });
+      broadcastEvent("leaderboard", {
+        leaderboard: db.getLeaderboard(30),
+        events: db.getRecentEvents(25),
+        stats: db.getGlobalStats(),
+      });
+      return sendJson(res, 200, { battle });
+    }
+
+    if (req.method === "GET" && pathname.startsWith("/api/battles/")) {
+      const code = decodeURIComponent(pathname.slice("/api/battles/".length));
+      const battle = battles.getBattle(code);
+      if (!battle) return sendJson(res, 404, { error: "Battle room not found" });
+      return sendJson(res, 200, { battle });
     }
 
     // Static assets
