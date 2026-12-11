@@ -354,7 +354,15 @@ async function runHttpTests() {
   const afterDel = await reqJson("GET", "/api/admin/users/neha_p3", null, admTok);
   assert.strictEqual(afterDel.status, 404);
 
-  // Verify Class Chat, Terms gate, Profanity/Slur filter ("fck"), User Self-Delete & Permanent DB History
+  // Verify Class Chat, Terms gate, Profanity/Slur filter ("fck", "fu*di", "l*n", etc.), User Self-Delete & Permanent DB History
+  const { checkCleanText } = require("../lib/moderation");
+  for (const badTerm of ["fu*di", "f*di", "l*n", "l*nd", "lun", "fuddi", "ph*ddi", "ch*tiya", "g*ndu", "bh*sdi"]) {
+    assert.strictEqual(checkCleanText(badTerm).ok, false, `Moderation must block masked/slur word "${badTerm}"`);
+  }
+  for (const safeTerm of ["FDDI ring", "LAN and VLAN trunking", "ln(2) propagation", "classless subnet link", "find band", "Dijkstra"]) {
+    assert.strictEqual(checkCleanText(safeTerm).ok, true, `Moderation must NOT false-positive on "${safeTerm}"`);
+  }
+
   const slurChat = await reqJson(
     "POST",
     "/api/chat",
@@ -747,6 +755,29 @@ async function runHttpTests() {
   const ovAfter = await reqJson("GET", "/api/admin/overview", null, admTok);
   assert.ok(ovAfter.data.bans.devices.some((d) => d.deviceId === "fp-slurbot999"));
   assert.ok(ovAfter.data.securitySettings.autoBanSlurs === true);
+
+  // Verify Chat Anti-Spam Guardrails (10s / 1m / 30m quotas + quota reporting)
+  for (let m = 0; m < 3; m++) {
+    const okMsg = await reqJson(
+      "POST",
+      "/api/chat",
+      { playerName: "SpamGuardGuest", room: "general", message: `Study question #${m + 1} on OSPF timers`, acceptedTerms: true },
+      null,
+      { "X-Device-Id": "fp-spamguard01" }
+    );
+    assert.strictEqual(okMsg.status, 200);
+    assert.strictEqual(okMsg.data.chatQuota.used1m, m + 1);
+    assert.strictEqual(okMsg.data.chatQuota.remaining30m, 30 - (m + 1));
+  }
+  const burstBlocked = await reqJson(
+    "POST",
+    "/api/chat",
+    { playerName: "SpamGuardGuest", room: "general", message: "Study question #4 too fast", acceptedTerms: true },
+    null,
+    { "X-Device-Id": "fp-spamguard01" }
+  );
+  assert.strictEqual(burstBlocked.status, 429, "4th message in 10s must trigger chat spam guardrail");
+  assert.ok(burstBlocked.data.chatQuota && burstBlocked.data.chatQuota.limits.per1m === 6 && burstBlocked.data.chatQuota.limits.per30m === 30);
 
   // Admin real-time SSE alert stream check
   const sseChunks = [];

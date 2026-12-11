@@ -449,6 +449,7 @@ async function api(url, opts = {}) {
       if (typeof data.chancesRemaining === "number") err.chancesRemaining = data.chancesRemaining;
       if (typeof data.autoBanned === "boolean") err.autoBanned = data.autoBanned;
       if (typeof data.autoBanSlurs === "boolean") err.autoBanSlurs = data.autoBanSlurs;
+      if (data.chatQuota) err.chatQuota = data.chatQuota;
     }
     throw err;
   }
@@ -2622,11 +2623,23 @@ document.getElementById("terms-agree-btn")?.addEventListener("click", async () =
   }
 });
 
+function updateChatQuotaUi(chatQuota) {
+  const pill = document.getElementById("chat-quota-pill");
+  if (!pill || !chatQuota || !chatQuota.limits) return;
+  const rem1m = Number(chatQuota.remaining1m ?? chatQuota.limits.per1m);
+  const rem30m = Number(chatQuota.remaining30m ?? chatQuota.limits.per30m);
+  const lim1m = Number(chatQuota.limits.per1m || 6);
+  const lim30m = Number(chatQuota.limits.per30m || 30);
+  const warnColor = rem1m <= 1 || rem30m <= 3 ? "var(--amber)" : "var(--muted)";
+  pill.innerHTML = `<span style="color:${warnColor}">Guardrail quota: <strong>${rem1m}/${lim1m}</strong> left this min • <strong>${rem30m}/${lim30m}</strong> left (30m)</span><span>Type <code>/help</code> or click <code>/</code></span>`;
+}
+
 async function loadChatMessages() {
   try {
-    const data = await api(`/api/chat?room=${encodeURIComponent(state.chatRoom)}&limit=60`);
+    const data = await api(`/api/chat?room=${encodeURIComponent(state.chatRoom)}&limit=60&playerName=${encodeURIComponent(state.playerName || "")}`);
     state.chatMessages = data.messages || [];
     updateChatStrikeBanner(data.strikeStatus);
+    updateChatQuotaUi(data.chatQuota);
     renderChatMessages();
   } catch {
     // ignore
@@ -2881,14 +2894,19 @@ async function handleChatSlashCommand(rawText) {
   }
 
   if (cmd === "/chances") {
-    const data = await api("/api/chat?room=general&limit=1");
+    const data = await api(`/api/chat?room=general&limit=1&playerName=${encodeURIComponent(state.playerName || "")}`);
     updateChatStrikeBanner(data.strikeStatus);
+    updateChatQuotaUi(data.chatQuota);
     const st = data.strikeStatus || { strikesUsed: 0, maxStrikes: 3, chancesRemaining: 3, autoBanSlurs: true };
+    const q = data.chatQuota;
+    const quotaLine = q
+      ? `\nMessage quota left: ${q.remaining1m}/${q.limits.per1m} (this min) • ${q.remaining30m}/${q.limits.per30m} (next 30m).`
+      : "";
     pushLocalChatNotice(
       "Moderation Status",
-      st.autoBanSlurs
+      (st.autoBanSlurs
         ? `Strikes used in last 30m: ${st.strikesUsed}/${st.maxStrikes}. You have ${st.chancesRemaining} ${st.chancesRemaining === 1 ? "chance" : "chances"} left before automatic ban.`
-        : `Strikes logged in last 30m: ${st.strikesUsed}. Keep chat respectful!`
+        : `Strikes logged in last 30m: ${st.strikesUsed}. Keep chat respectful!`) + quotaLine
     );
     return { handled: true };
   }
@@ -3046,6 +3064,7 @@ document.getElementById("chat-form")?.addEventListener("submit", async (e) => {
       }),
     });
     if (res.strikeStatus) updateChatStrikeBanner(res.strikeStatus);
+    if (res.chatQuota) updateChatQuotaUi(res.chatQuota);
     if (res.message) {
       saveMyChatId(res.message.id);
       if (!state.chatMessages.some((m) => m.id === res.message.id)) {
@@ -3055,6 +3074,7 @@ document.getElementById("chat-form")?.addEventListener("submit", async (e) => {
     }
     playTone("pop");
   } catch (err) {
+    if (err.chatQuota) updateChatQuotaUi(err.chatQuota);
     if (typeof err.strikesUsed === "number") {
       updateChatStrikeBanner({
         strikesUsed: err.strikesUsed,

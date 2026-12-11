@@ -867,6 +867,10 @@
               <input type="text" id="chat-input" class="input" maxlength="280" placeholder="Ask a CN doubt or type / for commands (/report, /profile, /help)..." autocomplete="off" />
               <button type="submit" class="btn-primary" id="chat-send-btn">Send</button>
             </form>
+            <div id="chat-quota-pill" class="muted" style="margin-top:6px;font-size:0.75rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+              <span>Chat limits: 6 msgs/min • 30 msgs/30m</span>
+              <span>Type <code>/help</code> for commands</span>
+            </div>
           </div>
         </div>
 
@@ -874,8 +878,8 @@
           <h3>Community Rules</h3>
           <ul class="terms-list">
             <li>Be helpful on Unit I–VI doubts, subnetting, and CLI lab questions.</li>
-            <li>Zero slurs, hate speech, or abusive language (English &amp; Hinglish filter active).</li>
-            <li>No spamming or account farming; repeat offenders are muted or suspended.</li>
+            <li>Zero slurs, hate speech, or abusive language (English, Hindi, Punjabi &amp; South Indian filters + 3-strike auto-ban active).</li>
+            <li>Anti-spam guardrail: max <strong>3 msgs/10s</strong>, <strong>6 msgs/min</strong>, and <strong>30 msgs/30min</strong> per student/device.</li>
           </ul>
           <button type="button" class="btn-outline full-width" id="chat-view-terms-btn" style="margin-top:10px">View Full Terms &amp; Privacy</button>
           <button type="button" class="btn-outline full-width" id="chat-report-any-btn" style="margin-top:8px;color:var(--red);border-color:var(--red)">🚩 Report a User / Guest</button>

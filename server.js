@@ -1107,10 +1107,13 @@ const server = http.createServer(async (req, res) => {
       const room = url.searchParams.get("room") || "all";
       const limit = Number(url.searchParams.get("limit") || 60);
       const devId = getRequestDeviceId(req);
+      const tok = getAuthPayload(req);
+      const viewerName = tok?.username || url.searchParams.get("playerName") || "";
       return sendJson(res, 200, {
         messages: db.getRecentChatMessages(room, limit),
         securitySettings: db.getSecuritySettings(),
         strikeStatus: db.getSlurStrikeStatus({ deviceId: devId, ip: clientIp }),
+        chatQuota: db.getChatRateQuotaStatus({ senderName: viewerName, deviceId: devId }),
       });
     }
 
@@ -1127,7 +1130,7 @@ const server = http.createServer(async (req, res) => {
       if (earlyBan.banned) {
         return sendJson(res, 403, { error: `Access blocked: this ${earlyBan.type === "device" ? "device" : "network"} has been banned by an administrator (${earlyBan.reason}).` });
       }
-      const cLim = rateLimit.checkRateLimit("chat", clientIp, 15, 30 * 1000);
+      const cLim = rateLimit.checkRateLimit("chat", clientIp, 30, 30 * 1000);
       if (!cLim.allowed) {
         const earlyDev = getRequestDeviceId(req);
         db.raiseSuspiciousFlag({
@@ -1136,11 +1139,11 @@ const server = http.createServer(async (req, res) => {
           subjectName: getAuthPayload(req)?.username || "Chat Flooder",
           ip: clientIp,
           deviceId: earlyDev,
-          summary: `Chat rate-limit flood hit (${clientIp})`,
-          details: `Exceeded 12 chat messages in 30 seconds.`,
+          summary: `Chat IP flood threshold hit (${clientIp})`,
+          details: `Exceeded 30 chat requests from IP in 30 seconds.`,
           dedupeKey: `flood:${earlyDev || clientIp}`,
         });
-        return sendJson(res, 429, { error: `Slow down! Chat limit reached. Wait ${cLim.retryAfterSec}s.` });
+        return sendJson(res, 429, { error: `Network chat limit reached. Wait ${cLim.retryAfterSec}s.` });
       }
       const body = await readBody(req);
       const sec = db.getSecuritySettings();
@@ -1173,6 +1176,7 @@ const server = http.createServer(async (req, res) => {
           ok: true,
           message: msg,
           strikeStatus: db.getSlurStrikeStatus({ deviceId: devId, ip: clientIp }),
+          chatQuota: db.getChatRateQuotaStatus({ senderName: actor.name, deviceId: devId }),
         });
       } catch (err) {
         return sendJson(res, err.statusCode || 400, {
@@ -1182,6 +1186,8 @@ const server = http.createServer(async (req, res) => {
           chancesRemaining: err.chancesRemaining,
           autoBanned: err.autoBanned,
           autoBanSlurs: err.autoBanSlurs,
+          retryAfterSec: err.retryAfterSec,
+          chatQuota: err.chatQuota,
         });
       }
     }
