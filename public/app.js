@@ -288,8 +288,20 @@ async function api(url, opts = {}) {
   const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
   if (state.token) headers.Authorization = `Bearer ${state.token}`;
   const res = await fetch(fullUrl, { ...opts, headers });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || "Request failed");
+  const raw = await res.text();
+  let data = null;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    const err = new Error(res.ok ? "Invalid server response." : `Server temporarily busy (${res.status}).`);
+    err.status = res.status;
+    throw err;
+  }
+  if (!res.ok) {
+    const err = new Error(data.error || "Request failed");
+    err.status = res.status;
+    throw err;
+  }
   return data;
 }
 
@@ -405,9 +417,35 @@ function getTierInfo(elo = 1000) {
   return { level: 1, name: "Rookie", badge: "🌱", min: 800, next: 1050 };
 }
 
+function saveCachedProfile(prof) {
+  if (!prof || !prof.name) return;
+  try {
+    localStorage.setItem("cse306_cached_player", JSON.stringify(prof));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+function getCachedProfile() {
+  try {
+    const raw = localStorage.getItem("cse306_cached_player");
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
 function getActiveProfile() {
   if (state.user) return state.user;
   const fromBoard = state.leaderboard.find((p) => p.name.toLowerCase() === state.playerName.toLowerCase());
+  if (fromBoard && !fromBoard.scoresHidden) {
+    saveCachedProfile(fromBoard);
+    return fromBoard;
+  }
+  const cached = getCachedProfile();
+  if (cached && cached.name && cached.name.toLowerCase() === state.playerName.toLowerCase()) {
+    return cached;
+  }
   return (
     fromBoard || {
       name: state.playerName,
@@ -470,6 +508,7 @@ function renderPlayerHeaderAndProfile() {
 
   const cta = document.getElementById("dash-auth-cta");
   cta.textContent = state.user ? "My Profile" : "Save Progress";
+  if (state.user) saveCachedProfile(state.user);
 
   renderUnitBars();
 }
@@ -489,6 +528,7 @@ function performSignOut() {
   state.user = null;
   state.playerName = "Guest-" + Math.floor(100 + Math.random() * 899);
   localStorage.removeItem("cse306_auth_token");
+  localStorage.removeItem("cse306_cached_player");
   localStorage.setItem("cse306_player_name", state.playerName);
   authModal.classList.add("hidden");
   document.getElementById("profile-modal")?.classList.add("hidden");
@@ -580,6 +620,7 @@ async function restoreSession() {
     const data = await api("/api/auth/me");
     state.user = data.user;
     state.playerName = data.user.name;
+    saveCachedProfile(data.user);
     if (data.user.acceptedTermsAt) {
       state.termsAccepted = true;
       localStorage.setItem("cse306_terms", "yes");
@@ -594,9 +635,18 @@ async function restoreSession() {
       state.completedLabs = { ...state.completedLabs, ...data.user.completedLabs };
       localStorage.setItem("cse306_labs_done", JSON.stringify(state.completedLabs));
     }
-  } catch {
-    state.token = "";
-    localStorage.removeItem("cse306_auth_token");
+  } catch (err) {
+    if (err && (err.status === 401 || err.status === 403)) {
+      state.token = "";
+      localStorage.removeItem("cse306_auth_token");
+    } else {
+      // Preserve locally cached profile & mastered topics if server is waking/redeploying
+      const cached = getCachedProfile();
+      if (cached && cached.name) {
+        state.user = cached;
+        state.playerName = cached.name;
+      }
+    }
   }
 }
 

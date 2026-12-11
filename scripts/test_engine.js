@@ -22,6 +22,10 @@ assert.strictEqual(checkCleanText("stfu", { kind: "message" }).ok, false);
 assert.strictEqual(checkCleanText("bhenchod_99", { kind: "username" }).ok, false);
 assert.strictEqual(checkCleanText("chut1ya", { kind: "message" }).ok, false);
 assert.strictEqual(checkCleanText("bhsdk", { kind: "message" }).ok, false);
+assert.strictEqual(checkCleanText("g*y", { kind: "message" }).ok, false);
+assert.strictEqual(checkCleanText("lesb*ian", { kind: "message" }).ok, false);
+assert.strictEqual(checkCleanText("bakch*od", { kind: "message" }).ok, false);
+assert.strictEqual(checkCleanText("stop this bakchodi", { kind: "message" }).ok, false);
 
 console.log("1. Testing Theory-only, Formula-only, LPU-Exam & Hardcore generators...");
 const units = ["unit-1", "unit-2", "unit-3", "unit-4", "unit-5", "unit-6", "practicals"];
