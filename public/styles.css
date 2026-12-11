@@ -1370,4 +1370,14 @@ html[data-ui-mode="meme"] .study-only { display: none !important; }
   .banner-sticker { width: 54px; height: 54px; }
   .lobby-item { flex-direction: column; align-items: flex-start; }
   .lobby-actions { width: 100%; justify-content: flex-end; }
+  .theme-menu { right: -36px; max-width: calc(100vw - 24px); }
+  .terminal-output { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 440px) {
+  .mode-pill { padding: 6px 5px; font-size: 0.71rem; }
+  .icon-btn, .theme-btn { width: 34px; height: 34px; }
+  .account-chip { padding: 3px 5px; gap: 6px; }
+  .account-info strong { max-width: 60px; }
+  .btn-chip { padding: 5px 8px; font-size: 0.74rem; }
 }
