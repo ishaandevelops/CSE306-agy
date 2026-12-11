@@ -3,6 +3,15 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { URL } = require("node:url");
 
+const PUBLIC_DIR = path.join(__dirname, "public");
+
+if (process.env.VERCEL) {
+  const indexHtml = fs.readFileSync(path.join(PUBLIC_DIR, "index.html"), "utf8");
+  module.exports = (req, res) => {
+    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+    res.end(indexHtml);
+  };
+} else {
 const db = require("./lib/db");
 const {
   generateQuestionSet,
@@ -16,7 +25,6 @@ const PORT = Number(
   (portArgIdx !== -1 && process.argv[portArgIdx + 1]) || process.env.PORT || 3000
 );
 const HOST = process.env.HOST || "0.0.0.0";
-const PUBLIC_DIR = path.join(__dirname, "public");
 const DATA_DIR = path.join(__dirname, "data");
 
 // Load extracted syllabus, chapters, glossary, and textbook practice questions once at boot
@@ -472,3 +480,4 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, HOST, () => {
   console.log(`CSE306 Computer Networks Arena running at http://${HOST}:${PORT}`);
 });
+}
