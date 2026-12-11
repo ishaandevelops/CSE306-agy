@@ -2603,15 +2603,30 @@ document.querySelectorAll("#chat-room-pills .meme-filter-pill").forEach((pill) =
   });
 });
 
+let isSendingChat = false;
+
+document.getElementById("chat-input")?.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && e.repeat) {
+    e.preventDefault();
+  }
+});
+
 document.getElementById("chat-form")?.addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (isSendingChat) return;
   const errEl = document.getElementById("chat-error");
   errEl.classList.add("hidden");
   if (!state.termsAccepted) return openTermsModal();
   const inp = document.getElementById("chat-input");
+  const sendBtn = document.getElementById("chat-send-btn");
   const room = document.getElementById("chat-send-room").value || "general";
   const msgText = inp.value.trim();
   if (!msgText) return;
+
+  isSendingChat = true;
+  if (sendBtn) sendBtn.disabled = true;
+  // Clear input immediately so rapid Enter presses cannot re-submit the same draft
+  inp.value = "";
   try {
     const res = await api("/api/chat", {
       method: "POST",
@@ -2623,7 +2638,6 @@ document.getElementById("chat-form")?.addEventListener("submit", async (e) => {
         acceptedTerms: state.termsAccepted,
       }),
     });
-    inp.value = "";
     if (res.message) {
       saveMyChatId(res.message.id);
       if (!state.chatMessages.some((m) => m.id === res.message.id)) {
@@ -2633,9 +2647,13 @@ document.getElementById("chat-form")?.addEventListener("submit", async (e) => {
     }
     playTone("pop");
   } catch (err) {
+    if (!inp.value.trim()) inp.value = msgText;
     errEl.textContent = err.message;
     errEl.classList.remove("hidden");
     playTone("bad");
+  } finally {
+    isSendingChat = false;
+    if (sendBtn) sendBtn.disabled = false;
   }
 });
 

@@ -1065,7 +1065,7 @@ const server = http.createServer(async (req, res) => {
       if (earlyBan.banned) {
         return sendJson(res, 403, { error: `Access blocked: this ${earlyBan.type === "device" ? "device" : "network"} has been banned by an administrator (${earlyBan.reason}).` });
       }
-      const cLim = rateLimit.checkRateLimit("chat", clientIp, 12, 30 * 1000);
+      const cLim = rateLimit.checkRateLimit("chat", clientIp, 15, 30 * 1000);
       if (!cLim.allowed) {
         const earlyDev = getRequestDeviceId(req);
         db.raiseSuspiciousFlag({

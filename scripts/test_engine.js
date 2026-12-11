@@ -26,6 +26,11 @@ assert.strictEqual(checkCleanText("g*y", { kind: "message" }).ok, false);
 assert.strictEqual(checkCleanText("lesb*ian", { kind: "message" }).ok, false);
 assert.strictEqual(checkCleanText("bakch*od", { kind: "message" }).ok, false);
 assert.strictEqual(checkCleanText("stop this bakchodi", { kind: "message" }).ok, false);
+assert.strictEqual(checkCleanText("Dijkstra bundle inbound outbound redundant", { kind: "message" }).ok, true);
+for (const sl of ["fuddu", "penchod", "phuddi", "thevdiya", "thayoli", "lanjakodaka", "erripuka", "myran", "poorimone", "sulemaga", "bewarsi"]) {
+  assert.strictEqual(checkCleanText(`hey ${sl}`, { kind: "message" }).ok, false, `Should block regional slur: ${sl}`);
+  assert.strictEqual(checkCleanText(`${sl}_01`, { kind: "username" }).ok, false, `Should block regional slur username: ${sl}`);
+}
 
 console.log("1. Testing Theory-only, Formula-only, LPU-Exam & Hardcore generators...");
 const units = ["unit-1", "unit-2", "unit-3", "unit-4", "unit-5", "unit-6", "practicals"];
@@ -363,6 +368,15 @@ async function runHttpTests() {
     regA.data.token
   );
   assert.strictEqual(okChat.status, 200);
+
+  // Rapid identical re-send (e.g. holding Enter) within 2s must be blocked cleanly
+  const dupChat = await reqJson(
+    "POST",
+    "/api/chat",
+    { room: "doubts", message: "Dijkstra finds shortest path in OSPF cleanly!", acceptedTerms: true, clientId: "cid-a" },
+    regA.data.token
+  );
+  assert.strictEqual(dupChat.status, 429, "Rapid duplicate message within 2s must be deduplicated");
 
   const chatList = await reqJson("GET", "/api/chat?room=doubts");
   assert.strictEqual(chatList.status, 200);
