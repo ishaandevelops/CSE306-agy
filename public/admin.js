@@ -264,29 +264,41 @@ async function loadOverview() {
       });
     });
 
-    // Chat Moderation list
+    // Chat Moderation list (permanent archive including deleted messages)
     const chatListEl = document.getElementById("adm-chat-list");
     if (chatListEl) {
       const msgs = data.chatMessages || [];
       chatListEl.innerHTML = msgs.length
         ? msgs
             .map(
-              (m) => `<div class="mini-row" style="gap:10px">
+              (m) => `<div class="mini-row" style="gap:10px;${m.isDeleted ? "opacity:0.72;" : ""}">
                 <div style="flex:1">
                   <strong>${esc(m.senderName)}</strong> <span class="badge blue">${esc(m.room)}</span>
+                  ${m.isDeleted ? `<span class="badge warn">Hidden (${esc(m.deletedBy || "deleted")})</span>` : `<span class="badge ok">Visible</span>`}
                   <span class="mono-sm muted">${esc(m.ip || "—")} • ${fmtDate(m.createdAt)}</span>
                   <div style="margin-top:3px">${esc(m.message)}</div>
                 </div>
-                <button class="act-btn danger del-chat-btn" data-id="${m.id}">Delete</button>
+                <div class="act-btns">
+                  ${
+                    m.isDeleted
+                      ? `<button class="act-btn chat-mod-btn" data-id="${m.id}" data-mode="restore">Restore</button>`
+                      : `<button class="act-btn warn chat-mod-btn" data-id="${m.id}" data-mode="hide">Hide</button>`
+                  }
+                  <button class="act-btn danger chat-mod-btn" data-id="${m.id}" data-mode="purge">Purge DB</button>
+                </div>
               </div>`
             )
             .join("")
         : `<p class="muted">No chat messages yet.</p>`;
-      chatListEl.querySelectorAll(".del-chat-btn").forEach((btn) => {
+      chatListEl.querySelectorAll(".chat-mod-btn").forEach((btn) => {
         btn.addEventListener("click", async () => {
+          const mode = btn.dataset.mode;
+          if (mode === "purge" && !confirm("Permanently remove this message from the SQLite database? (Recorded in audit log)")) {
+            return;
+          }
           await api("/api/admin/chat/delete", {
             method: "POST",
-            body: JSON.stringify({ id: Number(btn.dataset.id) }),
+            body: JSON.stringify({ id: Number(btn.dataset.id), mode }),
           });
           loadOverview();
         });

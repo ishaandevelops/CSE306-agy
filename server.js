@@ -890,6 +890,7 @@ const server = http.createServer(async (req, res) => {
           isRegistered: actor.authenticated,
           room: body.room || "general",
           message: body.message,
+          clientId: String(body.clientId || ""),
           ip: clientIp,
           userAgent: req.headers["user-agent"] || "",
         });
@@ -897,6 +898,29 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, { ok: true, message: msg });
       } catch (err) {
         return sendJson(res, 400, { error: err.message });
+      }
+    }
+
+    if (req.method === "POST" && pathname === "/api/chat/delete") {
+      const body = await readBody(req);
+      const tok = getAuthPayload(req);
+      if (tok?.username && db.isUserBanned(tok.username)) {
+        return sendJson(res, 403, { error: "This account has been suspended by an administrator." });
+      }
+      try {
+        const result = db.deleteOwnChatMessage({
+          id: body.id,
+          actingName: tok?.username || body.playerName || "",
+          isAuthenticated: Boolean(tok && tok.username),
+          clientId: String(body.clientId || ""),
+          ip: clientIp,
+          userAgent: req.headers["user-agent"] || "",
+        });
+        broadcastEvent("chat_delete", { id: Number(body.id) });
+        return sendJson(res, 200, result);
+      } catch (err) {
+        const status = err.statusCode || 400;
+        return sendJson(res, status, { error: err.message });
       }
     }
 
@@ -985,9 +1009,23 @@ const server = http.createServer(async (req, res) => {
 
       if (req.method === "POST" && pathname === "/api/admin/chat/delete") {
         const body = await readBody(req);
-        const r = db.adminDeleteChatMessage(body.id);
-        broadcastEvent("chat_delete", { id: Number(body.id) });
-        return sendJson(res, 200, r);
+        try {
+          const mode = body.mode || (body.purge ? "purge" : "hide");
+          const r = db.adminDeleteChatMessage(body.id, {
+            mode,
+            admin: adminTok.username,
+            ip: clientIp,
+            userAgent: ua,
+          });
+          if (r.mode === "restore" && r.message) {
+            broadcastEvent("chat", r.message);
+          } else {
+            broadcastEvent("chat_delete", { id: Number(body.id) });
+          }
+          return sendJson(res, 200, r);
+        } catch (err) {
+          return sendJson(res, 400, { error: err.message });
+        }
       }
 
       if (req.method === "POST" && pathname === "/api/admin/users/mute-chat") {

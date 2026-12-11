@@ -1136,6 +1136,18 @@ body {
 }
 .chat-msg.me { border-color: var(--primary); background: var(--primary-soft); }
 .chat-msg-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 0.78rem; }
+.chat-msg-meta { display: inline-flex; align-items: center; gap: 8px; }
+.chat-del-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--red);
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chat-del-btn:hover { background: var(--red-soft); border-color: var(--red); }
 .chat-input-bar { display: flex; gap: 8px; align-items: center; }
 @media (max-width: 560px) {
   .chat-input-bar { flex-wrap: wrap; }

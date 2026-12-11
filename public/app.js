@@ -40,6 +40,7 @@ const state = {
   termsAccepted: localStorage.getItem("cse306_terms") === "yes",
   chatMessages: [],
   chatRoom: "all",
+  myChatIds: new Set(JSON.parse(localStorage.getItem("cse306_my_chat_ids") || "[]")),
 };
 localStorage.setItem("cse306_client_id", state.clientId);
 localStorage.setItem("cse306_player_name", state.playerName);
@@ -2207,6 +2208,20 @@ async function loadChatMessages() {
   }
 }
 
+function saveMyChatId(id) {
+  state.myChatIds.add(Number(id));
+  const arr = [...state.myChatIds].slice(-120);
+  state.myChatIds = new Set(arr);
+  localStorage.setItem("cse306_my_chat_ids", JSON.stringify(arr));
+}
+
+function canDeleteChatMessage(m) {
+  if (m.isRegistered) {
+    return Boolean(state.user && m.senderKey === state.user.name.toLowerCase());
+  }
+  return state.myChatIds.has(Number(m.id));
+}
+
 function renderChatMessages() {
   const box = document.getElementById("chat-messages-box");
   if (!box) return;
@@ -2218,16 +2233,47 @@ function renderChatMessages() {
     ? list
         .map((m) => {
           const isMe = m.senderKey === myKey;
+          const showDelete = canDeleteChatMessage(m);
           return `<div class="chat-msg ${isMe ? "me" : ""}">
             <div class="chat-msg-head">
               <span><strong>${escHtml(m.senderName)}</strong> ${m.isRegistered ? "✅" : ""} <span class="q-tag">${escHtml(m.room || "general")}</span></span>
-              <span class="muted">${relTime(m.createdAt)}</span>
+              <span class="chat-msg-meta">
+                <span class="muted">${relTime(m.createdAt)}</span>
+                ${showDelete ? `<button type="button" class="chat-del-btn" data-chat-id="${m.id}" title="Delete your message">Delete</button>` : ""}
+              </span>
             </div>
             <div>${escHtml(m.message)}</div>
           </div>`;
         })
         .join("")
     : `<p class="muted" style="margin:auto">No messages in this room yet. Say hi or ask a CN doubt!</p>`;
+
+  box.querySelectorAll(".chat-del-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const msgId = Number(btn.dataset.chatId);
+      const errEl = document.getElementById("chat-error");
+      if (errEl) errEl.classList.add("hidden");
+      try {
+        await api("/api/chat/delete", {
+          method: "POST",
+          body: JSON.stringify({
+            id: msgId,
+            playerName: state.playerName,
+            clientId: state.clientId,
+          }),
+        });
+        state.chatMessages = state.chatMessages.filter((x) => Number(x.id) !== msgId);
+        renderChatMessages();
+        playTone("pop");
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent = err.message;
+          errEl.classList.remove("hidden");
+        }
+        playTone("bad");
+      }
+    });
+  });
   box.scrollTop = box.scrollHeight;
 }
 
@@ -2257,14 +2303,18 @@ document.getElementById("chat-form")?.addEventListener("submit", async (e) => {
       method: "POST",
       body: JSON.stringify({
         playerName: state.playerName,
+        clientId: state.clientId,
         room,
         message: msgText,
         acceptedTerms: state.termsAccepted,
       }),
     });
     inp.value = "";
-    if (res.message && !state.chatMessages.some((m) => m.id === res.message.id)) {
-      state.chatMessages.push(res.message);
+    if (res.message) {
+      saveMyChatId(res.message.id);
+      if (!state.chatMessages.some((m) => m.id === res.message.id)) {
+        state.chatMessages.push(res.message);
+      }
       renderChatMessages();
     }
     playTone("pop");

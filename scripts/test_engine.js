@@ -9,12 +9,19 @@ const { evaluateCliCommand, LAB_MISSIONS } = require("../lib/labSimulator");
 
 const { checkCleanText } = require("../lib/moderation");
 
-// Moderation filter unit checks (block slurs/leet, allow CN technical words)
+// Moderation filter unit checks (block slurs/leet/disemvoweled/masked, allow CN technical words)
 assert.strictEqual(checkCleanText("ishaan_lpu", { kind: "username" }).ok, true);
-assert.strictEqual(checkCleanText("Dijkstra classful subnetting", { kind: "message" }).ok, true);
+assert.strictEqual(checkCleanText("Dijkstra classful subnetting SYN-ACK socket packet", { kind: "message" }).ok, true);
 assert.strictEqual(checkCleanText("f.u.c.k this", { kind: "message" }).ok, false);
+assert.strictEqual(checkCleanText("fck", { kind: "message" }).ok, false);
+assert.strictEqual(checkCleanText("what the fck bro", { kind: "message" }).ok, false);
+assert.strictEqual(checkCleanText("f*ck", { kind: "message" }).ok, false);
+assert.strictEqual(checkCleanText("f**k off", { kind: "message" }).ok, false);
+assert.strictEqual(checkCleanText("fcuk this", { kind: "message" }).ok, false);
+assert.strictEqual(checkCleanText("stfu", { kind: "message" }).ok, false);
 assert.strictEqual(checkCleanText("bhenchod_99", { kind: "username" }).ok, false);
 assert.strictEqual(checkCleanText("chut1ya", { kind: "message" }).ok, false);
+assert.strictEqual(checkCleanText("bhsdk", { kind: "message" }).ok, false);
 
 console.log("1. Testing Theory-only, Formula-only, LPU-Exam & Hardcore generators...");
 const units = ["unit-1", "unit-2", "unit-3", "unit-4", "unit-5", "unit-6", "practicals"];
@@ -328,14 +335,14 @@ async function runHttpTests() {
   const afterDel = await reqJson("GET", "/api/admin/users/neha_p3", null, admTok);
   assert.strictEqual(afterDel.status, 404);
 
-  // Verify Class Chat, Terms gate, Profanity/Slur filter & Admin chat moderation
+  // Verify Class Chat, Terms gate, Profanity/Slur filter ("fck"), User Self-Delete & Permanent DB History
   const slurChat = await reqJson(
     "POST",
     "/api/chat",
-    { room: "general", message: "this f.u.c.k sucks", acceptedTerms: true },
+    { room: "general", message: "fck this question", acceptedTerms: true },
     regA.data.token
   );
-  assert.strictEqual(slurChat.status, 400, "Slur/profanity filter must reject offensive chat");
+  assert.strictEqual(slurChat.status, 400, "Slur/profanity filter must reject 'fck' in chat");
 
   const noTermsChat = await reqJson(
     "POST",
@@ -348,7 +355,7 @@ async function runHttpTests() {
   const okChat = await reqJson(
     "POST",
     "/api/chat",
-    { room: "doubts", message: "Dijkstra finds shortest path in OSPF cleanly!", acceptedTerms: true },
+    { room: "doubts", message: "Dijkstra finds shortest path in OSPF cleanly!", acceptedTerms: true, clientId: "cid-a" },
     regA.data.token
   );
   assert.strictEqual(okChat.status, 200);
@@ -356,6 +363,69 @@ async function runHttpTests() {
   const chatList = await reqJson("GET", "/api/chat?room=doubts");
   assert.strictEqual(chatList.status, 200);
   assert.ok(chatList.data.messages.some((m) => m.id === okChat.data.message.id));
+
+  // Unauthorized user cannot delete another user's message
+  const badDelOther = await reqJson(
+    "POST",
+    "/api/chat/delete",
+    { id: okChat.data.message.id, clientId: "cid-b" },
+    regB.data.token
+  );
+  assert.strictEqual(badDelOther.status, 403, "Other users must not delete someone else's message");
+
+  const badDelSpoof = await reqJson(
+    "POST",
+    "/api/chat/delete",
+    { id: okChat.data.message.id, playerName: "ishaan_p1", clientId: "cid-a" }
+  );
+  assert.strictEqual(badDelSpoof.status, 403, "Unauthenticated caller must not delete a registered user's message");
+
+  // Authorized owner CAN delete their message from chat view, while DB preserves history permanently
+  const selfDel = await reqJson(
+    "POST",
+    "/api/chat/delete",
+    { id: okChat.data.message.id, clientId: "cid-a" },
+    regA.data.token
+  );
+  assert.strictEqual(selfDel.status, 200);
+  assert.strictEqual(selfDel.data.softDeleted, true);
+
+  const chatAfterSelfDel = await reqJson("GET", "/api/chat?room=doubts");
+  assert.strictEqual(chatAfterSelfDel.status, 200);
+  assert.strictEqual(chatAfterSelfDel.data.messages.some((m) => m.id === okChat.data.message.id), false);
+
+  // Admin archive STILL holds the original message permanently
+  const ovAfterDel = await reqJson("GET", "/api/admin/overview", null, admTok);
+  const archivedMsg = ovAfterDel.data.chatMessages.find((m) => m.id === okChat.data.message.id);
+  assert.ok(archivedMsg, "User-deleted message must remain stored permanently in DB archive");
+  assert.strictEqual(archivedMsg.isDeleted, true);
+  assert.strictEqual(archivedMsg.message, "Dijkstra finds shortest path in OSPF cleanly!");
+
+  // Guest session self-delete check
+  const guestChat = await reqJson("POST", "/api/chat", {
+    room: "general",
+    playerName: "GuestStu12",
+    clientId: "guest-sess-1",
+    message: "What is RIP max hop count?",
+    acceptedTerms: true,
+  });
+  assert.strictEqual(guestChat.status, 200);
+  const badGuestDel = await reqJson("POST", "/api/chat/delete", {
+    id: guestChat.data.message.id,
+    playerName: "GuestStu12",
+    clientId: "wrong-sess-2",
+  });
+  assert.strictEqual(badGuestDel.status, 403, "Wrong session must not delete guest message");
+  const okGuestDel = await reqJson("POST", "/api/chat/delete", {
+    id: guestChat.data.message.id,
+    playerName: "GuestStu12",
+    clientId: "guest-sess-1",
+  });
+  assert.strictEqual(okGuestDel.status, 200);
+
+  // Regular student cannot hit admin chat purge/hide endpoint
+  const unauthPurge = await reqJson("POST", "/api/admin/chat/delete", { id: okChat.data.message.id, mode: "purge" }, regA.data.token);
+  assert.strictEqual(unauthPurge.status, 401);
 
   const muteRes = await reqJson("POST", "/api/admin/users/mute-chat", { nameKey: "ishaan_p1", muted: true }, admTok);
   assert.strictEqual(muteRes.status, 200);
@@ -367,7 +437,8 @@ async function runHttpTests() {
   );
   assert.strictEqual(mutedPost.status, 400);
 
-  const delChat = await reqJson("POST", "/api/admin/chat/delete", { id: okChat.data.message.id }, admTok);
+  // Admin can explicitly hide or purge with proper authorization
+  const delChat = await reqJson("POST", "/api/admin/chat/delete", { id: okChat.data.message.id, mode: "purge" }, admTok);
   assert.strictEqual(delChat.status, 200);
 
   console.log("   Auth, Formulas, Ranked Matchmaking, ELO, Feedback, Admin Console, Chat & Moderation tests passed!");
