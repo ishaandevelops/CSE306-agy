@@ -15,7 +15,7 @@
     ],
     "answer": "LAN",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "LAN is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A Local Area Network (LAN) connects computers and peripherals within a small geographic area such as a single room, building, or campus, typically offering high speed and low latency over Ethernet or Wi-Fi.",
     "points": 10
   },
   {
@@ -34,7 +34,7 @@
     ],
     "answer": "LAN",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "LAN is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A Local Area Network (LAN) connects computers and peripherals within a small geographic area such as a single room, building, or campus, typically offering high speed and low latency over Ethernet or Wi-Fi.",
     "points": 10
   },
   {
@@ -53,7 +53,7 @@
     ],
     "answer": "WAN",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "WAN is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A Wide Area Network (WAN) spans large geographic distances—connecting cities, states, or countries—typically using leased telecom links, MPLS, fiber backbones, and routers across service providers.",
     "points": 10
   },
   {
@@ -72,7 +72,7 @@
     ],
     "answer": "WAN",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "WAN is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A Wide Area Network (WAN) spans large geographic distances—connecting cities, states, or countries—typically using leased telecom links, MPLS, fiber backbones, and routers across service providers.",
     "points": 10
   },
   {
@@ -91,7 +91,7 @@
     ],
     "answer": "MAN",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "MAN is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A Metropolitan Area Network (MAN) interconnects multiple LANs across a city or metropolitan region (for example, linking municipal offices or university campuses).",
     "points": 10
   },
   {
@@ -110,7 +110,7 @@
     ],
     "answer": "MAN",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "MAN is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A Metropolitan Area Network (MAN) interconnects multiple LANs across a city or metropolitan region (for example, linking municipal offices or university campuses).",
     "points": 10
   },
   {
@@ -129,7 +129,7 @@
     ],
     "answer": "PAN",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "PAN is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A Personal Area Network (PAN) is a short-range network (typically within a few meters) connecting an individual's personal devices such as phones, laptops, smartwatches, and Bluetooth earbuds.",
     "points": 10
   },
   {
@@ -148,7 +148,7 @@
     ],
     "answer": "PAN",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "PAN is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A Personal Area Network (PAN) is a short-range network (typically within a few meters) connecting an individual's personal devices such as phones, laptops, smartwatches, and Bluetooth earbuds.",
     "points": 12
   },
   {
@@ -167,7 +167,7 @@
     ],
     "answer": "Bus topology",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "Bus topology is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "In a bus topology, all nodes tap into a single shared backbone cable with terminators at each end. Any open break or loose terminator disrupts communication across the entire shared segment.",
     "points": 10
   },
   {
@@ -186,7 +186,7 @@
     ],
     "answer": "Bus topology",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "Bus topology is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "In a bus topology, all nodes tap into a single shared backbone cable with terminators at each end. Any open break or loose terminator disrupts communication across the entire shared segment.",
     "points": 10
   },
   {
@@ -205,7 +205,7 @@
     ],
     "answer": "Star topology",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "Star topology is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "In a star topology, every end host has a dedicated point-to-point link to a central switch or hub. Failure of one host cable affects only that host, though the central device is a single point of failure.",
     "points": 10
   },
   {
@@ -224,7 +224,7 @@
     ],
     "answer": "Star topology",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "Star topology is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "In a star topology, every end host has a dedicated point-to-point link to a central switch or hub. Failure of one host cable affects only that host, though the central device is a single point of failure.",
     "points": 10
   },
   {
@@ -243,7 +243,7 @@
     ],
     "answer": "Ring topology",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "Ring topology is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "In a ring topology, each station connects directly to two neighbors to form a closed unidirectional or dual loop, where signals or tokens pass sequentially from node to node.",
     "points": 10
   },
   {
@@ -262,7 +262,7 @@
     ],
     "answer": "Ring topology",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "Ring topology is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "In a ring topology, each station connects directly to two neighbors to form a closed unidirectional or dual loop, where signals or tokens pass sequentially from node to node.",
     "points": 10
   },
   {
@@ -281,7 +281,7 @@
     ],
     "answer": "Mesh topology",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "Mesh topology is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "In a mesh topology, dedicated links provide redundant paths between devices (full mesh uses n(n - 1)/2 duplex links), improving fault tolerance because traffic reroutes if one link fails.",
     "points": 10
   },
   {
@@ -300,7 +300,7 @@
     ],
     "answer": "Mesh topology",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "Mesh topology is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "In a mesh topology, dedicated links provide redundant paths between devices (full mesh uses n(n - 1)/2 duplex links), improving fault tolerance because traffic reroutes if one link fails.",
     "points": 10
   },
   {
@@ -319,7 +319,7 @@
     ],
     "answer": "Hub",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "Hub is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A Hub is a Layer 1 (Physical layer) multiport repeater: it regenerates incoming electrical bits and broadcasts them out of all other ports without reading MAC addresses, keeping every port in one collision domain.",
     "points": 10
   },
   {
@@ -338,7 +338,7 @@
     ],
     "answer": "Hub",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "Hub is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A Hub is a Layer 1 (Physical layer) multiport repeater: it regenerates incoming electrical bits and broadcasts them out of all other ports without reading MAC addresses, keeping every port in one collision domain.",
     "points": 10
   },
   {
@@ -357,7 +357,7 @@
     ],
     "answer": "Switch",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "Switch is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A Link-Layer Switch operates at Layer 2 (Data-Link layer): it learns source MAC addresses in its CAM table and forwards frames selectively out the destination port, giving each port its own collision domain.",
     "points": 12
   },
   {
@@ -376,7 +376,7 @@
     ],
     "answer": "Switch",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "Switch is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A Link-Layer Switch operates at Layer 2 (Data-Link layer): it learns source MAC addresses in its CAM table and forwards frames selectively out the destination port, giving each port its own collision domain.",
     "points": 10
   },
   {
@@ -395,7 +395,7 @@
     ],
     "answer": "Router",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "Router is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A Router operates at Layer 3 (Network layer): it inspects destination IP addresses, consults its routing table, and forwards packets between separate IP networks or subnets.",
     "points": 10
   },
   {
@@ -414,7 +414,7 @@
     ],
     "answer": "Router",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "Router is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A Router operates at Layer 3 (Network layer): it inspects destination IP addresses, consults its routing table, and forwards packets between separate IP networks or subnets.",
     "points": 10
   },
   {
@@ -433,7 +433,7 @@
     ],
     "answer": "OSI model",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "OSI model is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The Open Systems Interconnection (OSI) model organizes network communication into 7 standard layers—Physical (1), Data-Link (2), Network (3), Transport (4), Session (5), Presentation (6), and Application (7).",
     "points": 10
   },
   {
@@ -452,7 +452,7 @@
     ],
     "answer": "OSI model",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "OSI model is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The Open Systems Interconnection (OSI) model organizes network communication into 7 standard layers—Physical (1), Data-Link (2), Network (3), Transport (4), Session (5), Presentation (6), and Application (7).",
     "points": 10
   },
   {
@@ -471,7 +471,7 @@
     ],
     "answer": "Physical layer",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "Physical layer is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The Physical layer (Layer 1) transmits raw unstructured bit streams (0s and 1s) as electrical, optical, or radio signals over cables or airwaves and defines bit rate, connectors, and line coding.",
     "points": 10
   },
   {
@@ -490,7 +490,7 @@
     ],
     "answer": "Physical layer",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "Physical layer is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The Physical layer (Layer 1) transmits raw unstructured bit streams (0s and 1s) as electrical, optical, or radio signals over cables or airwaves and defines bit rate, connectors, and line coding.",
     "points": 10
   },
   {
@@ -509,7 +509,7 @@
     ],
     "answer": "Network layer",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "Network layer is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The Network layer (Layer 3) handles logical (IP) addressing, packet forwarding, fragmentation (in IPv4), and host-to-host routing across interconnected networks.",
     "points": 10
   },
   {
@@ -528,7 +528,7 @@
     ],
     "answer": "Network layer",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "Network layer is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The Network layer (Layer 3) handles logical (IP) addressing, packet forwarding, fragmentation (in IPv4), and host-to-host routing across interconnected networks.",
     "points": 10
   },
   {
@@ -547,7 +547,7 @@
     ],
     "answer": "TCP/IP suite",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "TCP/IP suite is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The TCP/IP protocol suite powers the modern Internet across four/five practical layers (Link, Internet/IP, Transport TCP/UDP, and Application protocols such as HTTP, DNS, SMTP, and FTP).",
     "points": 12
   },
   {
@@ -566,7 +566,7 @@
     ],
     "answer": "TCP/IP suite",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "TCP/IP suite is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The TCP/IP protocol suite powers the modern Internet across four/five practical layers (Link, Internet/IP, Transport TCP/UDP, and Application protocols such as HTTP, DNS, SMTP, and FTP).",
     "points": 10
   },
   {
@@ -680,7 +680,7 @@
     ],
     "answer": "More shared collision activity",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "A hub repeats signals and shares one collision domain.",
+    "explanation": "A hub is a Layer 1 repeater without MAC filtering; every attached port shares one collision domain, so adding hosts increases collisions under load.",
     "points": 12
   },
   {
@@ -718,7 +718,7 @@
     ],
     "answer": "ping",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "Ping can test IP reachability to the default gateway.",
+    "explanation": "The `ping` utility sends ICMP Echo Request packets and waits for Echo Replies, verifying Layer 3 connectivity and round-trip time to the gateway.",
     "points": 10
   },
   {
@@ -756,7 +756,7 @@
     ],
     "answer": "tracert",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "tracert displays intermediate hops along a route.",
+    "explanation": "`tracert` (Windows) / `traceroute` (Linux & Cisco IOS) transmits probes with increasing TTL (1, 2, 3...) so each router along the path replies with ICMP Time Exceeded.",
     "points": 12
   },
   {
@@ -775,7 +775,7 @@
     ],
     "answer": "arp -a",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "arp -a displays cached IP-to-MAC address mappings.",
+    "explanation": "`arp -a` prints the local Address Resolution Protocol cache mapping known neighbor IPv4 addresses to 48-bit MAC addresses.",
     "points": 12
   },
   {
@@ -889,7 +889,7 @@
     ],
     "answer": "route print",
     "hint": "Focus on the UNIT-1 concept being described.",
-    "explanation": "route print displays the Windows IP routing table.",
+    "explanation": "`route print` (or `netstat -r`) displays Windows destination prefixes, masks, gateway next-hops, interface IPs, and route metrics.",
     "points": 12
   },
   {
@@ -965,7 +965,7 @@
     ],
     "answer": "Simplex",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Simplex is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "In simplex mode, communication is strictly unidirectional: only one device can transmit and the other can only receive (for example, a broadcast TV monitor or keyboard-to-host link).",
     "points": 10
   },
   {
@@ -984,7 +984,7 @@
     ],
     "answer": "Simplex",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Simplex is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "In simplex mode, communication is strictly unidirectional: only one device can transmit and the other can only receive (for example, a broadcast TV monitor or keyboard-to-host link).",
     "points": 12
   },
   {
@@ -1003,7 +1003,7 @@
     ],
     "answer": "Half-duplex",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Half-duplex is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "In half-duplex mode, both stations can transmit and receive, but not simultaneously—when one side sends, the other listens (similar to walkie-talkies or classic shared-medium Ethernet).",
     "points": 10
   },
   {
@@ -1022,7 +1022,7 @@
     ],
     "answer": "Half-duplex",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Half-duplex is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "In half-duplex mode, both stations can transmit and receive, but not simultaneously—when one side sends, the other listens (similar to walkie-talkies or classic shared-medium Ethernet).",
     "points": 12
   },
   {
@@ -1041,7 +1041,7 @@
     ],
     "answer": "Full-duplex",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Full-duplex is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "In full-duplex mode, both stations can send and receive simultaneously over separate channels or wires (such as switched Ethernet or a standard phone call), doubling effective link throughput.",
     "points": 10
   },
   {
@@ -1060,7 +1060,7 @@
     ],
     "answer": "Full-duplex",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Full-duplex is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "In full-duplex mode, both stations can send and receive simultaneously over separate channels or wires (such as switched Ethernet or a standard phone call), doubling effective link throughput.",
     "points": 12
   },
   {
@@ -1079,7 +1079,7 @@
     ],
     "answer": "Guided media",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Guided media is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Guided transmission media provide a physical conduit—such as twisted-pair copper, coaxial cable, or optical fiber—that directs signals along a bounded cable path.",
     "points": 10
   },
   {
@@ -1098,7 +1098,7 @@
     ],
     "answer": "Guided media",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Guided media is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Guided transmission media provide a physical conduit—such as twisted-pair copper, coaxial cable, or optical fiber—that directs signals along a bounded cable path.",
     "points": 12
   },
   {
@@ -1117,7 +1117,7 @@
     ],
     "answer": "Twisted-pair cable",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Twisted-pair cable is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Twisted-pair cabling (such as Cat5e/Cat6 UTP or STP) twists two insulated copper wires together so external electromagnetic interference affects both wires equally and cancels at the receiver.",
     "points": 10
   },
   {
@@ -1136,7 +1136,7 @@
     ],
     "answer": "Twisted-pair cable",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Twisted-pair cable is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Twisted-pair cabling (such as Cat5e/Cat6 UTP or STP) twists two insulated copper wires together so external electromagnetic interference affects both wires equally and cancels at the receiver.",
     "points": 12
   },
   {
@@ -1155,7 +1155,7 @@
     ],
     "answer": "Coaxial cable",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Coaxial cable is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Coaxial cable consists of a central copper conductor surrounded by dielectric insulation, a braided metallic shield to block interference, and an outer protective jacket.",
     "points": 10
   },
   {
@@ -1174,7 +1174,7 @@
     ],
     "answer": "Coaxial cable",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Coaxial cable is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Coaxial cable consists of a central copper conductor surrounded by dielectric insulation, a braided metallic shield to block interference, and an outer protective jacket.",
     "points": 10
   },
   {
@@ -1193,7 +1193,7 @@
     ],
     "answer": "Optical fiber",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Optical fiber is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Optical fiber carries data as light pulses inside a glass or plastic core surrounded by cladding of lower refractive index, enabling very high bandwidth, low attenuation, and immunity to EMI.",
     "points": 10
   },
   {
@@ -1212,7 +1212,7 @@
     ],
     "answer": "Optical fiber",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Optical fiber is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Optical fiber carries data as light pulses inside a glass or plastic core surrounded by cladding of lower refractive index, enabling very high bandwidth, low attenuation, and immunity to EMI.",
     "points": 10
   },
   {
@@ -1231,7 +1231,7 @@
     ],
     "answer": "Attenuation",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Attenuation is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Attenuation is the gradual loss of signal energy/amplitude as a wave travels over distance through a medium due to resistance or absorption, requiring amplifiers or repeaters on long runs.",
     "points": 10
   },
   {
@@ -1250,7 +1250,7 @@
     ],
     "answer": "Attenuation",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Attenuation is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Attenuation is the gradual loss of signal energy/amplitude as a wave travels over distance through a medium due to resistance or absorption, requiring amplifiers or repeaters on long runs.",
     "points": 10
   },
   {
@@ -1269,7 +1269,7 @@
     ],
     "answer": "Noise",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Noise is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Noise is unwanted random or external electromagnetic energy (thermal, crosstalk, impulse noise) that mixes with a transmitted signal and can corrupt received bits.",
     "points": 10
   },
   {
@@ -1288,7 +1288,7 @@
     ],
     "answer": "Noise",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Noise is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Noise is unwanted random or external electromagnetic energy (thermal, crosstalk, impulse noise) that mixes with a transmitted signal and can corrupt received bits.",
     "points": 10
   },
   {
@@ -1307,7 +1307,7 @@
     ],
     "answer": "Latency",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Latency is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Latency (total delay) is the time required for a message or signal to travel from source to destination, combining propagation delay, transmission delay, router queuing, and processing time.",
     "points": 12
   },
   {
@@ -1326,7 +1326,7 @@
     ],
     "answer": "Latency",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Latency is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Latency (total delay) is the time required for a message or signal to travel from source to destination, combining propagation delay, transmission delay, router queuing, and processing time.",
     "points": 12
   },
   {
@@ -1345,7 +1345,7 @@
     ],
     "answer": "Parity check",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Parity check is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A simple parity check appends a single redundant parity bit to make the total number of 1s either even or odd, allowing single-bit (or any odd number of bit) error detection.",
     "points": 10
   },
   {
@@ -1364,7 +1364,7 @@
     ],
     "answer": "Parity check",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Parity check is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A simple parity check appends a single redundant parity bit to make the total number of 1s either even or odd, allowing single-bit (or any odd number of bit) error detection.",
     "points": 10
   },
   {
@@ -1383,7 +1383,7 @@
     ],
     "answer": "Checksum",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Checksum is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Internet Checksum adds 8-bit or 16-bit data words using one's-complement arithmetic (wrapping end-around carries) and complements the sum; the receiver verifies that summing all words plus checksum yields all 1s.",
     "points": 12
   },
   {
@@ -1402,7 +1402,7 @@
     ],
     "answer": "Checksum",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Checksum is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Internet Checksum adds 8-bit or 16-bit data words using one's-complement arithmetic (wrapping end-around carries) and complements the sum; the receiver verifies that summing all words plus checksum yields all 1s.",
     "points": 12
   },
   {
@@ -1421,7 +1421,7 @@
     ],
     "answer": "CRC",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "CRC is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Cyclic Redundancy Check (CRC) treats a data frame as a binary polynomial, divides it modulo-2 (XOR without carries) by a generator polynomial, and appends the remainder so single, double, and burst errors up to degree r are detected.",
     "points": 12
   },
   {
@@ -1440,7 +1440,7 @@
     ],
     "answer": "CRC",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "CRC is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Cyclic Redundancy Check (CRC) treats a data frame as a binary polynomial, divides it modulo-2 (XOR without carries) by a generator polynomial, and appends the remainder so single, double, and burst errors up to degree r are detected.",
     "points": 12
   },
   {
@@ -1459,7 +1459,7 @@
     ],
     "answer": "Hamming code",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Hamming code is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Hamming code places redundant parity bits at powers of two (positions 1, 2, 4, 8...) covering overlapping bit subsets so the receiver computes a binary syndrome indicating the exact single-bit error position for correction.",
     "points": 10
   },
   {
@@ -1478,7 +1478,7 @@
     ],
     "answer": "Hamming code",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Hamming code is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Hamming code places redundant parity bits at powers of two (positions 1, 2, 4, 8...) covering overlapping bit subsets so the receiver computes a binary syndrome indicating the exact single-bit error position for correction.",
     "points": 10
   },
   {
@@ -1497,7 +1497,7 @@
     ],
     "answer": "Sliding window",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Sliding window is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Sliding window protocols (such as Go-Back-N and Selective Repeat) allow a sender to transmit multiple unacknowledged frames up to the window size W, keeping high bandwidth-delay links busy.",
     "points": 12
   },
   {
@@ -1516,7 +1516,7 @@
     ],
     "answer": "Sliding window",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Sliding window is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Sliding window protocols (such as Go-Back-N and Selective Repeat) allow a sender to transmit multiple unacknowledged frames up to the window size W, keeping high bandwidth-delay links busy.",
     "points": 12
   },
   {
@@ -1554,7 +1554,7 @@
     ],
     "answer": "Latency",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Latency measures the time delay in communication.",
+    "explanation": "Latency combines propagation time (distance / speed), transmission time (bits / bandwidth), queuing delay, and node processing delay.",
     "points": 12
   },
   {
@@ -1744,7 +1744,7 @@
     ],
     "answer": "Framing",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Framing defines data-link frame boundaries.",
+    "explanation": "Framing groups raw physical bits into distinct Data-Link frames using character/bit stuffing, byte counts, or flag delimiters so receivers detect start and end boundaries.",
     "points": 10
   },
   {
@@ -1801,7 +1801,7 @@
     ],
     "answer": "Throughput",
     "hint": "Focus on the UNIT-2 concept being described.",
-    "explanation": "Throughput measures actual useful data delivery rate.",
+    "explanation": "Throughput measures the actual amount of useful data successfully delivered per second over a path—always <= link bandwidth due to overhead, errors, and congestion.",
     "points": 12
   },
   {
@@ -1915,7 +1915,7 @@
     ],
     "answer": "MAC sublayer",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "MAC sublayer is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The Media Access Control (MAC) sublayer (lower Data-Link sublayer) regulates shared-medium access (CSMA/CD, CSMA/CA, ALOHA) and assigns 48-bit hardware MAC addresses for local framing.",
     "points": 10
   },
   {
@@ -1934,7 +1934,7 @@
     ],
     "answer": "MAC sublayer",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "MAC sublayer is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The Media Access Control (MAC) sublayer (lower Data-Link sublayer) regulates shared-medium access (CSMA/CD, CSMA/CA, ALOHA) and assigns 48-bit hardware MAC addresses for local framing.",
     "points": 12
   },
   {
@@ -1953,7 +1953,7 @@
     ],
     "answer": "Pure ALOHA",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "Pure ALOHA is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "In Pure ALOHA, any station transmits immediately whenever it has a frame. Because collisions can occur across a 2·T_fr vulnerable period, maximum normalized throughput is 1/(2e) ≈ 18.4% at load G = 0.5.",
     "points": 10
   },
   {
@@ -1972,7 +1972,7 @@
     ],
     "answer": "Pure ALOHA",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "Pure ALOHA is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "In Pure ALOHA, any station transmits immediately whenever it has a frame. Because collisions can occur across a 2·T_fr vulnerable period, maximum normalized throughput is 1/(2e) ≈ 18.4% at load G = 0.5.",
     "points": 12
   },
   {
@@ -1982,7 +1982,7 @@
     "topic": "Mac Sublayer, Multiple Access And Ip Addressing",
     "difficulty": "easy",
     "type": "mcq",
-    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: aLOHA in which transmissions begin only at defined time slots. Which networking concept or technology is being described?",
+    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: ALOHA in which transmissions begin only at defined time slots. Which networking concept or technology is being described?",
     "options": [
       "CSMA/CD",
       "Slotted ALOHA",
@@ -1991,7 +1991,7 @@
     ],
     "answer": "Slotted ALOHA",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "Slotted ALOHA is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Slotted ALOHA divides channel time into synchronized frame-length slots and permits stations to send only at slot boundaries, halving the vulnerable time to T_fr and doubling max throughput to 1/e ≈ 36.8% at G = 1.",
     "points": 10
   },
   {
@@ -2010,7 +2010,7 @@
     ],
     "answer": "Slotted ALOHA",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "Slotted ALOHA is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Slotted ALOHA divides channel time into synchronized frame-length slots and permits stations to send only at slot boundaries, halving the vulnerable time to T_fr and doubling max throughput to 1/e ≈ 36.8% at G = 1.",
     "points": 10
   },
   {
@@ -2029,7 +2029,7 @@
     ],
     "answer": "CSMA",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "CSMA is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Carrier Sense Multiple Access (CSMA) follows 'listen before talk': a station senses the shared channel for carrier energy before transmitting to cut collision probability compared to ALOHA.",
     "points": 12
   },
   {
@@ -2048,7 +2048,7 @@
     ],
     "answer": "CSMA",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "CSMA is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Carrier Sense Multiple Access (CSMA) follows 'listen before talk': a station senses the shared channel for carrier energy before transmitting to cut collision probability compared to ALOHA.",
     "points": 12
   },
   {
@@ -2067,7 +2067,7 @@
     ],
     "answer": "CSMA/CD",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "CSMA/CD is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "CSMA with Collision Detection (IEEE 802.3 wired Ethernet) listens while transmitting, aborts immediately upon detecting a collision, broadcasts a jam signal, and waits a random Binary Exponential Backoff before retrying.",
     "points": 12
   },
   {
@@ -2086,7 +2086,7 @@
     ],
     "answer": "CSMA/CD",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "CSMA/CD is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "CSMA with Collision Detection (IEEE 802.3 wired Ethernet) listens while transmitting, aborts immediately upon detecting a collision, broadcasts a jam signal, and waits a random Binary Exponential Backoff before retrying.",
     "points": 12
   },
   {
@@ -2105,7 +2105,7 @@
     ],
     "answer": "CSMA/CA",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "CSMA/CA is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "CSMA with Collision Avoidance (IEEE 802.11 Wi-Fi) uses DIFS/SIFS interframe gaps, random backoff timers, explicit link-layer ACKs, and optional RTS/CTS handshakes because wireless radios cannot easily detect collisions while transmitting.",
     "points": 12
   },
   {
@@ -2124,7 +2124,7 @@
     ],
     "answer": "CSMA/CA",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "CSMA/CA is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "CSMA with Collision Avoidance (IEEE 802.11 Wi-Fi) uses DIFS/SIFS interframe gaps, random backoff timers, explicit link-layer ACKs, and optional RTS/CTS handshakes because wireless radios cannot easily detect collisions while transmitting.",
     "points": 12
   },
   {
@@ -2143,7 +2143,7 @@
     ],
     "answer": "Ethernet",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "Ethernet is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Ethernet (IEEE 802.3) is the dominant wired LAN standard defining 48-bit MAC addressing, framing (64-byte minimum, 1500-byte standard MTU), CRC-32 error detection, and speeds from 10 Mbps to 400+ Gbps.",
     "points": 12
   },
   {
@@ -2162,7 +2162,7 @@
     ],
     "answer": "Ethernet",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "Ethernet is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Ethernet (IEEE 802.3) is the dominant wired LAN standard defining 48-bit MAC addressing, framing (64-byte minimum, 1500-byte standard MTU), CRC-32 error detection, and speeds from 10 Mbps to 400+ Gbps.",
     "points": 12
   },
   {
@@ -2181,7 +2181,7 @@
     ],
     "answer": "MAC address",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "MAC address is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A MAC address is a 48-bit (6-byte, e.g., AA:BB:CC:DD:EE:FF) hardware address burned into a NIC and used at Layer 2 to identify interfaces on the local broadcast domain.",
     "points": 10
   },
   {
@@ -2200,7 +2200,7 @@
     ],
     "answer": "MAC address",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "MAC address is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A MAC address is a 48-bit (6-byte, e.g., AA:BB:CC:DD:EE:FF) hardware address burned into a NIC and used at Layer 2 to identify interfaces on the local broadcast domain.",
     "points": 10
   },
   {
@@ -2219,7 +2219,7 @@
     ],
     "answer": "IPv4",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "IPv4 is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Internet Protocol version 4 (IPv4) uses 32-bit addresses written in dotted-decimal notation (4 octets, ~4.3 billion addresses) to route datagrams across networks.",
     "points": 12
   },
   {
@@ -2238,7 +2238,7 @@
     ],
     "answer": "IPv4",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "IPv4 is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Internet Protocol version 4 (IPv4) uses 32-bit addresses written in dotted-decimal notation (4 octets, ~4.3 billion addresses) to route datagrams across networks.",
     "points": 10
   },
   {
@@ -2257,7 +2257,7 @@
     ],
     "answer": "Class A",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "Class A is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Classful IPv4 Class A addresses have first bit 0 (first octet 1–126; 0 and 127 are reserved), default /8 mask (255.0.0.0), supporting up to ~16.7 million hosts per network.",
     "points": 10
   },
   {
@@ -2276,7 +2276,7 @@
     ],
     "answer": "Class A",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "Class A is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Classful IPv4 Class A addresses have first bit 0 (first octet 1–126; 0 and 127 are reserved), default /8 mask (255.0.0.0), supporting up to ~16.7 million hosts per network.",
     "points": 10
   },
   {
@@ -2295,7 +2295,7 @@
     ],
     "answer": "Class B",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "Class B is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Classful IPv4 Class B addresses start with bits 10 (first octet 128–191), default /16 mask (255.255.0.0), giving 16,384 networks of 65,534 usable hosts each.",
     "points": 10
   },
   {
@@ -2314,7 +2314,7 @@
     ],
     "answer": "Class B",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "Class B is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Classful IPv4 Class B addresses start with bits 10 (first octet 128–191), default /16 mask (255.255.0.0), giving 16,384 networks of 65,534 usable hosts each.",
     "points": 10
   },
   {
@@ -2333,7 +2333,7 @@
     ],
     "answer": "Class C",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "Class C is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Classful IPv4 Class C addresses start with bits 110 (first octet 192–223), default /24 mask (255.255.255.0), supporting 254 usable hosts per network.",
     "points": 10
   },
   {
@@ -2352,7 +2352,7 @@
     ],
     "answer": "Class C",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "Class C is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Classful IPv4 Class C addresses start with bits 110 (first octet 192–223), default /24 mask (255.255.255.0), supporting 254 usable hosts per network.",
     "points": 10
   },
   {
@@ -2371,7 +2371,7 @@
     ],
     "answer": "Subnet mask",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "Subnet mask is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A subnet mask is a 32-bit pattern of leading 1s followed by 0s (or prefix /p) that splits an IPv4 address via bitwise AND into its Network/Subnet ID and Host ID.",
     "points": 12
   },
   {
@@ -2390,7 +2390,7 @@
     ],
     "answer": "Subnet mask",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "Subnet mask is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A subnet mask is a 32-bit pattern of leading 1s followed by 0s (or prefix /p) that splits an IPv4 address via bitwise AND into its Network/Subnet ID and Host ID.",
     "points": 12
   },
   {
@@ -2409,7 +2409,7 @@
     ],
     "answer": "FLSM",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "FLSM is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Fixed-Length Subnet Masking (FLSM) divides a network into equal-sized subnets using the same prefix/mask length for every subnet, which is simple but can waste addresses on small point-to-point links.",
     "points": 10
   },
   {
@@ -2428,7 +2428,7 @@
     ],
     "answer": "FLSM",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "FLSM is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Fixed-Length Subnet Masking (FLSM) divides a network into equal-sized subnets using the same prefix/mask length for every subnet, which is simple but can waste addresses on small point-to-point links.",
     "points": 10
   },
   {
@@ -2447,7 +2447,7 @@
     ],
     "answer": "VLSM",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "VLSM is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Variable-Length Subnet Masking (VLSM) allows different subnets within the same major network to use different mask lengths (e.g., /25 for LAN hosts and /30 for WAN links), conserving IPv4 addresses.",
     "points": 12
   },
   {
@@ -2466,7 +2466,7 @@
     ],
     "answer": "VLSM",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "VLSM is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Variable-Length Subnet Masking (VLSM) allows different subnets within the same major network to use different mask lengths (e.g., /25 for LAN hosts and /30 for WAN links), conserving IPv4 addresses.",
     "points": 12
   },
   {
@@ -2485,7 +2485,7 @@
     ],
     "answer": "CSMA",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "CSMA senses the carrier before transmission.",
+    "explanation": "CSMA requires stations to sense the carrier before transmitting ('listen before talk') to avoid trampling ongoing transmissions.",
     "points": 12
   },
   {
@@ -2789,7 +2789,7 @@
     ],
     "answer": "48",
     "hint": "Focus on the UNIT-3 concept being described.",
-    "explanation": "A standard Ethernet MAC address is 48 bits long.",
+    "explanation": "An IEEE 802 Ethernet MAC address consists of 48 bits (6 bytes / 12 hex digits): a 24-bit OUI vendor prefix plus a 24-bit NIC identifier.",
     "points": 10
   },
   {
@@ -2865,7 +2865,7 @@
     ],
     "answer": "Static routing",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "Static routing is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Static routing uses routes manually entered by an administrator (such as `ip route`), adding zero routing-protocol bandwidth/CPU overhead but requiring manual updates when topology changes.",
     "points": 10
   },
   {
@@ -2884,7 +2884,7 @@
     ],
     "answer": "Static routing",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "Static routing is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Static routing uses routes manually entered by an administrator (such as `ip route`), adding zero routing-protocol bandwidth/CPU overhead but requiring manual updates when topology changes.",
     "points": 12
   },
   {
@@ -2903,7 +2903,7 @@
     ],
     "answer": "Dynamic routing",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "Dynamic routing is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Dynamic routing protocols (such as RIP, OSPF, and BGP) let routers automatically exchange reachability updates and recompute forwarding tables whenever links fail or recover.",
     "points": 10
   },
   {
@@ -2922,7 +2922,7 @@
     ],
     "answer": "Dynamic routing",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "Dynamic routing is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Dynamic routing protocols (such as RIP, OSPF, and BGP) let routers automatically exchange reachability updates and recompute forwarding tables whenever links fail or recover.",
     "points": 10
   },
   {
@@ -2941,7 +2941,7 @@
     ],
     "answer": "Shortest path",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "Shortest path is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A shortest path is the route between source and destination with the smallest total cumulative metric (hop count, inverse-bandwidth cost, or delay) in the network graph.",
     "points": 10
   },
   {
@@ -2960,7 +2960,7 @@
     ],
     "answer": "Shortest path",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "Shortest path is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A shortest path is the route between source and destination with the smallest total cumulative metric (hop count, inverse-bandwidth cost, or delay) in the network graph.",
     "points": 10
   },
   {
@@ -2979,7 +2979,7 @@
     ],
     "answer": "Dijkstra algorithm",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "Dijkstra algorithm is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Dijkstra's Shortest Path First (SPF) algorithm computes minimum-cost paths from a source router to all reachable nodes in a weighted graph with non-negative link costs (used by OSPF).",
     "points": 12
   },
   {
@@ -2998,7 +2998,7 @@
     ],
     "answer": "Dijkstra algorithm",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "Dijkstra algorithm is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Dijkstra's Shortest Path First (SPF) algorithm computes minimum-cost paths from a source router to all reachable nodes in a weighted graph with non-negative link costs (used by OSPF).",
     "points": 12
   },
   {
@@ -3017,7 +3017,7 @@
     ],
     "answer": "Distance-vector routing",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "Distance-vector routing is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Distance-vector routing (Bellman-Ford, used by RIP) has each router periodically share its full distance table solely with directly connected neighbors rather than flooding global link maps.",
     "points": 10
   },
   {
@@ -3036,7 +3036,7 @@
     ],
     "answer": "Distance-vector routing",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "Distance-vector routing is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Distance-vector routing (Bellman-Ford, used by RIP) has each router periodically share its full distance table solely with directly connected neighbors rather than flooding global link maps.",
     "points": 10
   },
   {
@@ -3055,7 +3055,7 @@
     ],
     "answer": "RIP",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "RIP is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Routing Information Protocol (RIP) is an interior distance-vector protocol using hop count (max 15 hops; 16 = unreachable), 30-second periodic updates, and Split Horizon / Poison Reverse loop prevention.",
     "points": 12
   },
   {
@@ -3074,7 +3074,7 @@
     ],
     "answer": "RIP",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "RIP is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Routing Information Protocol (RIP) is an interior distance-vector protocol using hop count (max 15 hops; 16 = unreachable), 30-second periodic updates, and Split Horizon / Poison Reverse loop prevention.",
     "points": 12
   },
   {
@@ -3084,7 +3084,7 @@
     "topic": "Routing, Ip Headers, Ipv6 And Nat",
     "difficulty": "medium",
     "type": "mcq",
-    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: the RIP metric value 16 represents an unreachable destination. Which networking concept or technology is being described?",
+    "prompt": "In RIP routing, what status does a hop-count metric value of 16 indicate for a destination route?",
     "options": [
       "Unreachable",
       "One hop away",
@@ -3093,7 +3093,7 @@
     ],
     "answer": "Unreachable",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "RIP unreachable metric is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "In RIP, hop counts 1–15 represent valid reachable paths; any metric of 16 is defined as infinity, telling routers the destination network is unreachable and preventing count-to-infinity loops.",
     "points": 12
   },
   {
@@ -3112,7 +3112,7 @@
     ],
     "answer": "Unreachable",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "RIP unreachable metric is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "In RIP, hop counts 1–15 represent valid reachable paths; any metric of 16 is defined as infinity, telling routers the destination network is unreachable and preventing count-to-infinity loops.",
     "points": 12
   },
   {
@@ -3131,7 +3131,7 @@
     ],
     "answer": "Link-state routing",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "Link-state routing is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Link-state routing (such as OSPF) floods Link State Advertisements (LSAs) describing each router's neighbor costs to all routers in an area so everyone builds an identical topology database and runs Dijkstra's SPF.",
     "points": 10
   },
   {
@@ -3150,7 +3150,7 @@
     ],
     "answer": "Link-state routing",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "Link-state routing is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Link-state routing (such as OSPF) floods Link State Advertisements (LSAs) describing each router's neighbor costs to all routers in an area so everyone builds an identical topology database and runs Dijkstra's SPF.",
     "points": 12
   },
   {
@@ -3169,7 +3169,7 @@
     ],
     "answer": "Convergence",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "Convergence is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Convergence occurs after a topology change once every router in the network has received updates, updated its routing table consistently, and stopped transient routing loops.",
     "points": 10
   },
   {
@@ -3188,7 +3188,7 @@
     ],
     "answer": "Convergence",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "Convergence is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Convergence occurs after a topology change once every router in the network has received updates, updated its routing table consistently, and stopped transient routing loops.",
     "points": 10
   },
   {
@@ -3207,7 +3207,7 @@
     ],
     "answer": "Time to Live (TTL)",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "IPv4 TTL is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "TTL is an 8-bit IPv4 header field decremented by 1 at each Layer 3 hop; when TTL reaches 0, the router discards the packet and sends an ICMP Time Exceeded message, preventing infinite loops.",
     "points": 10
   },
   {
@@ -3226,7 +3226,7 @@
     ],
     "answer": "Time to Live (TTL)",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "IPv4 TTL is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "TTL is an 8-bit IPv4 header field decremented by 1 at each Layer 3 hop; when TTL reaches 0, the router discards the packet and sends an ICMP Time Exceeded message, preventing infinite loops.",
     "points": 10
   },
   {
@@ -3245,7 +3245,7 @@
     ],
     "answer": "Protocol field",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "IPv4 protocol field is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The 8-bit IPv4 Protocol field (or IPv6 Next Header) tells the receiving host which upper-layer protocol handles the packet payload—for example, 1 = ICMP, 6 = TCP, and 17 = UDP.",
     "points": 12
   },
   {
@@ -3264,7 +3264,7 @@
     ],
     "answer": "Protocol field",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "IPv4 protocol field is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The 8-bit IPv4 Protocol field (or IPv6 Next Header) tells the receiving host which upper-layer protocol handles the packet payload—for example, 1 = ICMP, 6 = TCP, and 17 = UDP.",
     "points": 12
   },
   {
@@ -3274,7 +3274,7 @@
     "topic": "Routing, Ip Headers, Ipv6 And Nat",
     "difficulty": "medium",
     "type": "mcq",
-    "prompt": "During a network planning or troubleshooting task, an engineer encounters this situation: identification, Flags and Fragment Offset support IPv4 fragmentation and reassembly. Which networking concept or technology is being described?",
+    "prompt": "Which set of IPv4 header fields supports packet fragmentation and reassembly across links with different MTUs?",
     "options": [
       "Window and ACK number",
       "Identification, Flags and Fragment Offset",
@@ -3283,7 +3283,7 @@
     ],
     "answer": "Identification, Flags and Fragment Offset",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "IPv4 fragmentation fields is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "IPv4 routers/sources use the 16-bit Identification (matching fragments of one datagram), 3-bit Flags (DF/MF), and 13-bit Fragment Offset (in 8-byte blocks) to split and reassemble packets larger than MTU.",
     "points": 12
   },
   {
@@ -3302,7 +3302,7 @@
     ],
     "answer": "Identification, Flags and Fragment Offset",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "IPv4 fragmentation fields is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "IPv4 routers/sources use the 16-bit Identification (matching fragments of one datagram), 3-bit Flags (DF/MF), and 13-bit Fragment Offset (in 8-byte blocks) to split and reassemble packets larger than MTU.",
     "points": 12
   },
   {
@@ -3321,7 +3321,7 @@
     ],
     "answer": "IPv6",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "IPv6 is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "IPv6 solves IPv4 exhaustion using 128-bit addresses (eight 16-bit hex groups), a streamlined 40-byte fixed base header, built-in stateless autoconfiguration (SLAAC), and no NAT requirement.",
     "points": 10
   },
   {
@@ -3340,7 +3340,7 @@
     ],
     "answer": "IPv6",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "IPv6 is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "IPv6 solves IPv4 exhaustion using 128-bit addresses (eight 16-bit hex groups), a streamlined 40-byte fixed base header, built-in stateless autoconfiguration (SLAAC), and no NAT requirement.",
     "points": 10
   },
   {
@@ -3359,7 +3359,7 @@
     ],
     "answer": "::1",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "IPv6 loopback is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "In IPv6 compressed notation, ::1 (0000:...:0001) is the host loopback address equivalent to IPv4 127.0.0.1, letting a host send packets to itself for local testing.",
     "points": 10
   },
   {
@@ -3378,7 +3378,7 @@
     ],
     "answer": "::1",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "IPv6 loopback is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "In IPv6 compressed notation, ::1 (0000:...:0001) is the host loopback address equivalent to IPv4 127.0.0.1, letting a host send packets to itself for local testing.",
     "points": 10
   },
   {
@@ -3397,7 +3397,7 @@
     ],
     "answer": "NAT",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "NAT is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Network Address Translation (NAT / PAT) rewrites private RFC 1918 IP addresses (and often port numbers in NAT overload) into routable public IPv4 addresses at an organization's gateway router.",
     "points": 12
   },
   {
@@ -3416,7 +3416,7 @@
     ],
     "answer": "NAT",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "NAT is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Network Address Translation (NAT / PAT) rewrites private RFC 1918 IP addresses (and often port numbers in NAT overload) into routable public IPv4 addresses at an organization's gateway router.",
     "points": 12
   },
   {
@@ -3454,7 +3454,7 @@
     ],
     "answer": "RIP",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "RIP uses hop count to select routes.",
+    "explanation": "RIP selects the best path solely by lowest hop count (1 to 15 hops; 16 = unreachable), ignoring actual link bandwidth differences.",
     "points": 12
   },
   {
@@ -3587,7 +3587,7 @@
     ],
     "answer": "128",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "IPv6 uses 128-bit addresses.",
+    "explanation": "IPv6 expands addresses from IPv4's 32 bits to 128 bits (2^128 possible addresses), written as eight 16-bit hexadecimal groups separated by colons.",
     "points": 10
   },
   {
@@ -3606,7 +3606,7 @@
     ],
     "answer": "FE80::/10",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "IPv6 link-local unicast addresses use FE80::/10.",
+    "explanation": "Every IPv6 interface automatically generates a link-local address in `FE80::/10` for single-link neighbor discovery and routing without crossing routers.",
     "points": 10
   },
   {
@@ -3625,7 +3625,7 @@
     ],
     "answer": "FF00::/8",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "IPv6 multicast addresses begin with FF.",
+    "explanation": "IPv6 reserves `FF00::/8` (leading byte FF) exclusively for multicast groups (such as FF02::1 all-nodes and FF02::2 all-routers).",
     "points": 10
   },
   {
@@ -3644,7 +3644,7 @@
     ],
     "answer": "::1",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "The IPv6 loopback address is ::1.",
+    "explanation": "IPv6 `::1` (`0000:0000:0000:0000:0000:0000:0000:0001/128`) serves as the local loopback address, analogous to IPv4 `127.0.0.1`.",
     "points": 10
   },
   {
@@ -3701,7 +3701,7 @@
     ],
     "answer": "A next hop for destinations without a more specific route",
     "hint": "Focus on the UNIT-4 concept being described.",
-    "explanation": "The default route is used when no more specific route matches the destination.",
+    "explanation": "A default route (`0.0.0.0/0` in IPv4 or `::/0` in IPv6) acts as the gateway of last resort whenever the routing table lacks a more specific prefix match.",
     "points": 10
   },
   {
@@ -3806,7 +3806,7 @@
     "topic": "Transport Layer And Congestion Control",
     "difficulty": "easy",
     "type": "mcq",
-    "prompt": "The layer that provides process-to-process communication",
+    "prompt": "Which TCP/IP or OSI layer provides end-to-end, process-to-process communication using port numbers?",
     "options": [
       "Data Link layer",
       "Physical layer",
@@ -3815,7 +3815,7 @@
     ],
     "answer": "Transport layer",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "Transport layer is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The Transport layer (Layer 4) provides end-to-end, process-to-process communication using port numbers, multiplexing/demultiplexing, and (in TCP) reliability, flow control, and congestion control.",
     "points": 10
   },
   {
@@ -3834,7 +3834,7 @@
     ],
     "answer": "Transport layer",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "Transport layer is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The Transport layer (Layer 4) provides end-to-end, process-to-process communication using port numbers, multiplexing/demultiplexing, and (in TCP) reliability, flow control, and congestion control.",
     "points": 10
   },
   {
@@ -3844,7 +3844,7 @@
     "topic": "Transport Layer And Congestion Control",
     "difficulty": "easy",
     "type": "mcq",
-    "prompt": "A transport-layer identifier used to direct data to an application endpoint",
+    "prompt": "Which Transport-layer identifier directs incoming segments or datagrams to the right application process?",
     "options": [
       "Disk sector",
       "MAC vendor ID",
@@ -3853,7 +3853,7 @@
     ],
     "answer": "Port number",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "Port number is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A 16-bit Transport-layer port number (0–65535) identifies a specific application process or service endpoint on a host, separating concurrent HTTP, DNS, SSH, and other sessions.",
     "points": 10
   },
   {
@@ -3872,7 +3872,7 @@
     ],
     "answer": "Port number",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "Port number is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A 16-bit Transport-layer port number (0–65535) identifies a specific application process or service endpoint on a host, separating concurrent HTTP, DNS, SSH, and other sessions.",
     "points": 10
   },
   {
@@ -3882,7 +3882,7 @@
     "topic": "Transport Layer And Congestion Control",
     "difficulty": "medium",
     "type": "mcq",
-    "prompt": "A connection-oriented transport protocol providing reliable, ordered byte-stream delivery",
+    "prompt": "Which connection-oriented transport protocol provides reliable, ordered byte-stream delivery?",
     "options": [
       "IP",
       "UDP",
@@ -3891,7 +3891,7 @@
     ],
     "answer": "TCP",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "TCP is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Transmission Control Protocol (TCP) is a connection-oriented Transport protocol providing a reliable, in-order byte stream using 3-way handshake, sequence/ACK numbers, retransmissions, flow control, and congestion control.",
     "points": 12
   },
   {
@@ -3910,7 +3910,7 @@
     ],
     "answer": "TCP",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "TCP is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Transmission Control Protocol (TCP) is a connection-oriented Transport protocol providing a reliable, in-order byte stream using 3-way handshake, sequence/ACK numbers, retransmissions, flow control, and congestion control.",
     "points": 12
   },
   {
@@ -3920,7 +3920,7 @@
     "topic": "Transport Layer And Congestion Control",
     "difficulty": "medium",
     "type": "mcq",
-    "prompt": "A connectionless transport protocol with low overhead and no TCP-style reliability guarantee",
+    "prompt": "Which connectionless transport protocol offers low overhead without TCP-style handshakes or retransmissions?",
     "options": [
       "UDP",
       "RIP",
@@ -3929,7 +3929,7 @@
     ],
     "answer": "UDP",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "UDP is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "User Datagram Protocol (UDP) is a minimal, connectionless Transport protocol with a lightweight 8-byte header and no handshake or retransmission delay—ideal for DNS queries, DHCP, VoIP, and live streaming.",
     "points": 12
   },
   {
@@ -3948,7 +3948,7 @@
     ],
     "answer": "UDP",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "UDP is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "User Datagram Protocol (UDP) is a minimal, connectionless Transport protocol with a lightweight 8-byte header and no handshake or retransmission delay—ideal for DNS queries, DHCP, VoIP, and live streaming.",
     "points": 12
   },
   {
@@ -3958,7 +3958,7 @@
     "topic": "Transport Layer And Congestion Control",
     "difficulty": "easy",
     "type": "mcq",
-    "prompt": "The connection-establishment sequence SYN, SYN-ACK and ACK",
+    "prompt": "Which exact three-way handshake sequence establishes a reliable TCP connection?",
     "options": [
       "ACK, FIN, SYN",
       "FIN, FIN-ACK, ACK",
@@ -3967,7 +3967,7 @@
     ],
     "answer": "SYN, SYN-ACK, ACK",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "TCP handshake is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "TCP establishes a connection via the 3-way handshake: Client sends SYN (with its ISN), Server replies SYN+ACK (acknowledging ISN+1 and sending its own ISN), and Client completes with ACK.",
     "points": 10
   },
   {
@@ -3986,7 +3986,7 @@
     ],
     "answer": "SYN, SYN-ACK, ACK",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "TCP handshake is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "TCP establishes a connection via the 3-way handshake: Client sends SYN (with its ISN), Server replies SYN+ACK (acknowledging ISN+1 and sending its own ISN), and Client completes with ACK.",
     "points": 10
   },
   {
@@ -3996,7 +3996,7 @@
     "topic": "Transport Layer And Congestion Control",
     "difficulty": "easy",
     "type": "mcq",
-    "prompt": "The TCP flag used to indicate that a sender has no more data to send",
+    "prompt": "Which TCP header flag indicates that a sender has finished sending application data?",
     "options": [
       "RST",
       "FIN",
@@ -4005,7 +4005,7 @@
     ],
     "answer": "FIN",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "TCP FIN is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The TCP FIN (Finish) flag signals a graceful half-close indicating the sender has no more application data to send, though it can still receive data until the peer also sends FIN.",
     "points": 10
   },
   {
@@ -4024,7 +4024,7 @@
     ],
     "answer": "FIN",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "TCP FIN is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The TCP FIN (Finish) flag signals a graceful half-close indicating the sender has no more application data to send, though it can still receive data until the peer also sends FIN.",
     "points": 10
   },
   {
@@ -4034,7 +4034,7 @@
     "topic": "Transport Layer And Congestion Control",
     "difficulty": "easy",
     "type": "mcq",
-    "prompt": "A field identifying the byte position in the TCP stream",
+    "prompt": "Which TCP header field identifies the byte position of the segment in the data stream?",
     "options": [
       "Sequence number",
       "DNS query",
@@ -4043,7 +4043,7 @@
     ],
     "answer": "Sequence number",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "TCP sequence number is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The 32-bit TCP Sequence Number identifies the byte offset of the first payload byte inside the current segment within the sender's byte stream, enabling ordering and loss detection.",
     "points": 10
   },
   {
@@ -4062,7 +4062,7 @@
     ],
     "answer": "Sequence number",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "TCP sequence number is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The 32-bit TCP Sequence Number identifies the byte offset of the first payload byte inside the current segment within the sender's byte stream, enabling ordering and loss detection.",
     "points": 10
   },
   {
@@ -4072,7 +4072,7 @@
     "topic": "Transport Layer And Congestion Control",
     "difficulty": "easy",
     "type": "mcq",
-    "prompt": "A field indicating the next byte expected by the receiver",
+    "prompt": "Which TCP header field indicates the next byte sequence number expected by the receiver?",
     "options": [
       "IP TTL",
       "Window scale",
@@ -4081,7 +4081,7 @@
     ],
     "answer": "Acknowledgement number",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "TCP acknowledgement is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The 32-bit TCP Acknowledgement Number carries the next sequence number expected from the peer, cumulatively confirming receipt of all earlier bytes.",
     "points": 10
   },
   {
@@ -4100,7 +4100,7 @@
     ],
     "answer": "Acknowledgement number",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "TCP acknowledgement is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The 32-bit TCP Acknowledgement Number carries the next sequence number expected from the peer, cumulatively confirming receipt of all earlier bytes.",
     "points": 10
   },
   {
@@ -4110,7 +4110,7 @@
     "topic": "Transport Layer And Congestion Control",
     "difficulty": "medium",
     "type": "mcq",
-    "prompt": "A field supporting receiver flow control by advertising available buffer capacity",
+    "prompt": "Which TCP field supports receiver flow control by advertising available buffer capacity?",
     "options": [
       "DNS cache",
       "TCP receive window",
@@ -4119,7 +4119,7 @@
     ],
     "answer": "TCP receive window",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "TCP window is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The 16-bit TCP Receive Window (rwnd) field advertises how many free buffer bytes the receiver can currently accept, enforcing end-to-end flow control.",
     "points": 12
   },
   {
@@ -4138,7 +4138,7 @@
     ],
     "answer": "TCP receive window",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "TCP window is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The 16-bit TCP Receive Window (rwnd) field advertises how many free buffer bytes the receiver can currently accept, enforcing end-to-end flow control.",
     "points": 12
   },
   {
@@ -4148,7 +4148,7 @@
     "topic": "Transport Layer And Congestion Control",
     "difficulty": "medium",
     "type": "mcq",
-    "prompt": "A basic UDP header containing source port, destination port, length and checksum",
+    "prompt": "How many 16-bit header fields are present in a standard UDP header (Source Port, Destination Port, Length, and Checksum)?",
     "options": [
       "Four",
       "Six",
@@ -4157,7 +4157,7 @@
     ],
     "answer": "Four",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "UDP header is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A basic UDP header is fixed at 8 bytes (64 bits) and consists of exactly 4 fields of 16 bits (2 bytes) each: Source Port, Destination Port, UDP Length, and UDP Checksum.",
     "points": 12
   },
   {
@@ -4176,7 +4176,7 @@
     ],
     "answer": "Four",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "UDP header is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A basic UDP header is fixed at 8 bytes (64 bits) and consists of exactly 4 fields of 16 bits (2 bytes) each: Source Port, Destination Port, UDP Length, and UDP Checksum.",
     "points": 10
   },
   {
@@ -4186,7 +4186,7 @@
     "topic": "Transport Layer And Congestion Control",
     "difficulty": "easy",
     "type": "mcq",
-    "prompt": "A mechanism that prevents a sender from overwhelming a receiver",
+    "prompt": "Which transport mechanism prevents a fast sender from overwhelming a slower receiver's buffer?",
     "options": [
       "Flow control",
       "Address translation",
@@ -4195,7 +4195,7 @@
     ],
     "answer": "Flow control",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "Flow control is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Flow control prevents a fast sender from overflowing a slower receiver's memory buffers—implemented in TCP via the receiver's advertised Window Size (rwnd).",
     "points": 10
   },
   {
@@ -4214,7 +4214,7 @@
     ],
     "answer": "Flow control",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "Flow control is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Flow control prevents a fast sender from overflowing a slower receiver's memory buffers—implemented in TCP via the receiver's advertised Window Size (rwnd).",
     "points": 10
   },
   {
@@ -4224,7 +4224,7 @@
     "topic": "Transport Layer And Congestion Control",
     "difficulty": "medium",
     "type": "mcq",
-    "prompt": "A condition in which offered traffic exceeds available network resources",
+    "prompt": "What network condition occurs when offered traffic exceeds router queue and link capacity?",
     "options": [
       "Congestion",
       "Multiplexing",
@@ -4233,7 +4233,7 @@
     ],
     "answer": "Congestion",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "Congestion is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Network congestion happens when offered packet load exceeds router queue or link capacity, leading to rising queuing delays, buffer overflows, packet drops, and collapsed goodput.",
     "points": 12
   },
   {
@@ -4252,7 +4252,7 @@
     ],
     "answer": "Congestion",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "Congestion is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Network congestion happens when offered packet load exceeds router queue or link capacity, leading to rising queuing delays, buffer overflows, packet drops, and collapsed goodput.",
     "points": 12
   },
   {
@@ -4262,7 +4262,7 @@
     "topic": "Transport Layer And Congestion Control",
     "difficulty": "medium",
     "type": "mcq",
-    "prompt": "Techniques that prevent or reduce network overload",
+    "prompt": "Which set of techniques prevents or reduces router queue overload across a network?",
     "options": [
       "Permanent disabling of ACKs",
       "Congestion control",
@@ -4271,7 +4271,7 @@
     ],
     "answer": "Congestion control",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "Congestion control is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Congestion control dynamically regulates how much traffic enters the network (via TCP Slow Start, Congestion Avoidance/AIMD, Fast Retransmit, and Fast Recovery) to keep router queues stable.",
     "points": 12
   },
   {
@@ -4290,7 +4290,7 @@
     ],
     "answer": "Congestion control",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "Congestion control is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Congestion control dynamically regulates how much traffic enters the network (via TCP Slow Start, Congestion Avoidance/AIMD, Fast Retransmit, and Fast Recovery) to keep router queues stable.",
     "points": 12
   },
   {
@@ -4300,7 +4300,7 @@
     "topic": "Transport Layer And Congestion Control",
     "difficulty": "medium",
     "type": "mcq",
-    "prompt": "A TCP phase that increases the congestion window rapidly at the beginning",
+    "prompt": "Which TCP phase increases the congestion window rapidly (exponentially per RTT) at connection start?",
     "options": [
       "Slow start",
       "Fast retransmit",
@@ -4309,7 +4309,7 @@
     ],
     "answer": "Slow start",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "TCP slow start is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "TCP Slow Start begins with a small cwnd (typically 1–10 MSS) and grows cwnd by 1 MSS per received ACK (roughly doubling each RTT) until reaching ssthresh or packet loss.",
     "points": 12
   },
   {
@@ -4328,7 +4328,7 @@
     ],
     "answer": "Slow start",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "TCP slow start is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "TCP Slow Start begins with a small cwnd (typically 1–10 MSS) and grows cwnd by 1 MSS per received ACK (roughly doubling each RTT) until reaching ssthresh or packet loss.",
     "points": 12
   },
   {
@@ -4338,7 +4338,7 @@
     "topic": "Transport Layer And Congestion Control",
     "difficulty": "easy",
     "type": "mcq",
-    "prompt": "A TCP mechanism that retransmits a segment after multiple duplicate ACKs",
+    "prompt": "What action does TCP Fast Retransmit take after receiving three duplicate acknowledgements?",
     "options": [
       "Close the connection",
       "Restart DNS",
@@ -4347,7 +4347,7 @@
     ],
     "answer": "Retransmit the missing segment",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "Fast retransmit is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "TCP Fast Retransmit immediately resends the missing segment after receiving 3 duplicate ACKs (4 total ACKs for the same byte), avoiding a costly RTO timeout.",
     "points": 10
   },
   {
@@ -4366,7 +4366,7 @@
     ],
     "answer": "Retransmit the missing segment",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "Fast retransmit is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "TCP Fast Retransmit immediately resends the missing segment after receiving 3 duplicate ACKs (4 total ACKs for the same byte), avoiding a costly RTO timeout.",
     "points": 10
   },
   {
@@ -4385,7 +4385,7 @@
     ],
     "answer": "TCP",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "TCP provides reliable, ordered byte-stream delivery.",
+    "explanation": "TCP establishes connections via a 3-way handshake and guarantees in-order, error-free byte-stream delivery using ACKs, sequence numbers, and retransmissions.",
     "points": 12
   },
   {
@@ -4404,7 +4404,7 @@
     ],
     "answer": "UDP",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "UDP is connectionless and has an 8-byte header.",
+    "explanation": "UDP omits connection setup, ACKs, and congestion control and uses only an 8-byte (4-field) header, minimizing latency for small or real-time messages.",
     "points": 12
   },
   {
@@ -4632,7 +4632,7 @@
     ],
     "answer": "More gradually, approximately linearly",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "Congestion avoidance commonly uses additive increase.",
+    "explanation": "During TCP Congestion Avoidance (`cwnd >= ssthresh`), cwnd increases additively by roughly 1 MSS per RTT instead of doubling exponentially as in Slow Start.",
     "points": 10
   },
   {
@@ -4689,7 +4689,7 @@
     ],
     "answer": "The receiver from being overwhelmed by a sender",
     "hint": "Focus on the UNIT-5 concept being described.",
-    "explanation": "Flow control matches sending rate to receiver capacity.",
+    "explanation": "TCP flow control uses the receiver's advertised window (`rwnd`) so the sender never transmits more bytes than the receiver's buffer can currently hold.",
     "points": 10
   },
   {
@@ -4756,7 +4756,7 @@
     "topic": "Application Layer And Wireless Networks",
     "difficulty": "easy",
     "type": "mcq",
-    "prompt": "The layer that provides network services to end-user applications",
+    "prompt": "Which layer provides network protocols and services directly to user applications?",
     "options": [
       "Data Link layer",
       "Network layer",
@@ -4765,7 +4765,7 @@
     ],
     "answer": "Application layer",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "Application layer is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The Application layer provides direct network protocols and user-facing services—such as HTTP/HTTPS, DNS, SMTP, IMAP, POP3, FTP, and SSH.",
     "points": 10
   },
   {
@@ -4784,7 +4784,7 @@
     ],
     "answer": "Application layer",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "Application layer is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "The Application layer provides direct network protocols and user-facing services—such as HTTP/HTTPS, DNS, SMTP, IMAP, POP3, FTP, and SSH.",
     "points": 10
   },
   {
@@ -4794,7 +4794,7 @@
     "topic": "Application Layer And Wireless Networks",
     "difficulty": "medium",
     "type": "mcq",
-    "prompt": "A system that maps domain names to IP addresses and other resource records",
+    "prompt": "Which hierarchical system maps human-readable domain names to IP addresses and mail records?",
     "options": [
       "DHCP",
       "ARP",
@@ -4803,7 +4803,7 @@
     ],
     "answer": "DNS",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "DNS is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Domain Name System (DNS) is a hierarchical, distributed database translating human-friendly domain names (like www.example.com) into IP addresses and mail/alias records, primarily over UDP/TCP port 53.",
     "points": 12
   },
   {
@@ -4822,7 +4822,7 @@
     ],
     "answer": "DNS",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "DNS is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Domain Name System (DNS) is a hierarchical, distributed database translating human-friendly domain names (like www.example.com) into IP addresses and mail/alias records, primarily over UDP/TCP port 53.",
     "points": 12
   },
   {
@@ -4832,7 +4832,7 @@
     "topic": "Application Layer And Wireless Networks",
     "difficulty": "medium",
     "type": "mcq",
-    "prompt": "A DNS record that maps a hostname to an IPv4 address",
+    "prompt": "Which DNS resource record maps a hostname to a 32-bit IPv4 address?",
     "options": [
       "AAAA record",
       "A record",
@@ -4841,7 +4841,7 @@
     ],
     "answer": "A record",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "A record is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A DNS A (Address) record maps a fully qualified domain name directly to a 32-bit IPv4 address.",
     "points": 12
   },
   {
@@ -4860,7 +4860,7 @@
     ],
     "answer": "A record",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "A record is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A DNS A (Address) record maps a fully qualified domain name directly to a 32-bit IPv4 address.",
     "points": 10
   },
   {
@@ -4870,7 +4870,7 @@
     "topic": "Application Layer And Wireless Networks",
     "difficulty": "medium",
     "type": "mcq",
-    "prompt": "A DNS record that maps a hostname to an IPv6 address",
+    "prompt": "Which DNS resource record maps a hostname to a 128-bit IPv6 address?",
     "options": [
       "A record",
       "MX record",
@@ -4879,7 +4879,7 @@
     ],
     "answer": "AAAA record",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "AAAA record is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A DNS AAAA ('quad-A') record maps a domain name to its 128-bit IPv6 address (four times the size of IPv4).",
     "points": 12
   },
   {
@@ -4898,7 +4898,7 @@
     ],
     "answer": "AAAA record",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "AAAA record is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A DNS AAAA ('quad-A') record maps a domain name to its 128-bit IPv6 address (four times the size of IPv4).",
     "points": 12
   },
   {
@@ -4908,7 +4908,7 @@
     "topic": "Application Layer And Wireless Networks",
     "difficulty": "medium",
     "type": "mcq",
-    "prompt": "A DNS record identifying mail exchangers for a domain",
+    "prompt": "Which DNS resource record identifies mail exchange servers for a domain?",
     "options": [
       "A record",
       "PTR record",
@@ -4917,7 +4917,7 @@
     ],
     "answer": "MX record",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "MX record is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A DNS MX (Mail Exchanger) record specifies the priority-ordered mail servers responsible for receiving email for a domain.",
     "points": 12
   },
   {
@@ -4936,7 +4936,7 @@
     ],
     "answer": "MX record",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "MX record is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A DNS MX (Mail Exchanger) record specifies the priority-ordered mail servers responsible for receiving email for a domain.",
     "points": 10
   },
   {
@@ -4946,7 +4946,7 @@
     "topic": "Application Layer And Wireless Networks",
     "difficulty": "medium",
     "type": "mcq",
-    "prompt": "A DNS alias record pointing one name to another canonical name",
+    "prompt": "Which DNS record acts as an alias pointing one hostname to another canonical domain name?",
     "options": [
       "PTR record",
       "MX record",
@@ -4955,7 +4955,7 @@
     ],
     "answer": "CNAME record",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "CNAME record is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A DNS CNAME (Canonical Name) record creates an alias pointing one hostname (such as www.example.com) to another canonical domain name.",
     "points": 12
   },
   {
@@ -4974,7 +4974,7 @@
     ],
     "answer": "CNAME record",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "CNAME record is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A DNS CNAME (Canonical Name) record creates an alias pointing one hostname (such as www.example.com) to another canonical domain name.",
     "points": 12
   },
   {
@@ -4984,7 +4984,7 @@
     "topic": "Application Layer And Wireless Networks",
     "difficulty": "medium",
     "type": "mcq",
-    "prompt": "An application protocol used to send and relay email",
+    "prompt": "Which application-layer protocol is used to push and relay outgoing email between mail servers?",
     "options": [
       "POP3",
       "IMAP",
@@ -4993,7 +4993,7 @@
     ],
     "answer": "SMTP",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "SMTP is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Simple Mail Transfer Protocol (SMTP, TCP port 25/587) pushes outgoing email from a mail client to its server and relays messages between Mail Transfer Agents.",
     "points": 12
   },
   {
@@ -5012,7 +5012,7 @@
     ],
     "answer": "SMTP",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "SMTP is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Simple Mail Transfer Protocol (SMTP, TCP port 25/587) pushes outgoing email from a mail client to its server and relays messages between Mail Transfer Agents.",
     "points": 12
   },
   {
@@ -5022,7 +5022,7 @@
     "topic": "Application Layer And Wireless Networks",
     "difficulty": "medium",
     "type": "mcq",
-    "prompt": "An email retrieval protocol commonly used to download messages from a mailbox",
+    "prompt": "Which email retrieval protocol commonly downloads messages from a remote mailbox onto a local client?",
     "options": [
       "DNS",
       "SMTP",
@@ -5031,7 +5031,7 @@
     ],
     "answer": "POP3",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "POP3 is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Post Office Protocol v3 (POP3, TCP port 110 / 995 with TLS) retrieves emails from a remote mailbox onto a client device, traditionally downloading and removing them from the server.",
     "points": 12
   },
   {
@@ -5050,7 +5050,7 @@
     ],
     "answer": "POP3",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "POP3 is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Post Office Protocol v3 (POP3, TCP port 110 / 995 with TLS) retrieves emails from a remote mailbox onto a client device, traditionally downloading and removing them from the server.",
     "points": 12
   },
   {
@@ -5060,7 +5060,7 @@
     "topic": "Application Layer And Wireless Networks",
     "difficulty": "medium",
     "type": "mcq",
-    "prompt": "An email protocol that supports server-based mailbox access and synchronization",
+    "prompt": "Which email protocol supports server-based mailbox folders and multi-device synchronization?",
     "options": [
       "TFTP",
       "SMTP",
@@ -5069,7 +5069,7 @@
     ],
     "answer": "IMAP",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "IMAP is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Internet Message Access Protocol (IMAP, TCP port 143 / 993) leaves messages stored in server folders and synchronizes read/deleted flags seamlessly across multiple devices.",
     "points": 12
   },
   {
@@ -5088,7 +5088,7 @@
     ],
     "answer": "IMAP",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "IMAP is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "Internet Message Access Protocol (IMAP, TCP port 143 / 993) leaves messages stored in server folders and synchronizes read/deleted flags seamlessly across multiple devices.",
     "points": 12
   },
   {
@@ -5098,7 +5098,7 @@
     "topic": "Application Layer And Wireless Networks",
     "difficulty": "medium",
     "type": "mcq",
-    "prompt": "An application-layer protocol used to transfer files between client and server",
+    "prompt": "Which application-layer protocol uses separate control and data connections to transfer files between client and server?",
     "options": [
       "DNS",
       "SMTP",
@@ -5107,7 +5107,7 @@
     ],
     "answer": "FTP",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "FTP is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "File Transfer Protocol (FTP) transfers files reliably over TCP using two separate connections: port 21 for commands/control and port 20 (active) or ephemeral ports (passive) for file data.",
     "points": 12
   },
   {
@@ -5126,7 +5126,7 @@
     ],
     "answer": "FTP",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "FTP is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "File Transfer Protocol (FTP) transfers files reliably over TCP using two separate connections: port 21 for commands/control and port 20 (active) or ephemeral ports (passive) for file data.",
     "points": 12
   },
   {
@@ -5136,7 +5136,7 @@
     "topic": "Application Layer And Wireless Networks",
     "difficulty": "easy",
     "type": "mcq",
-    "prompt": "The traditional TCP port used by FTP for its control connection",
+    "prompt": "Which traditional TCP port number is reserved by FTP for its control connection?",
     "options": [
       "20",
       "21",
@@ -5145,7 +5145,7 @@
     ],
     "answer": "21",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "FTP control port is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "FTP reserves TCP port 21 exclusively for the persistent control connection (authentication and commands like LIST/RETR), while opening a separate TCP connection for actual data transfers.",
     "points": 10
   },
   {
@@ -5164,7 +5164,7 @@
     ],
     "answer": "21",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "FTP control port is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "FTP reserves TCP port 21 exclusively for the persistent control connection (authentication and commands like LIST/RETR), while opening a separate TCP connection for actual data transfers.",
     "points": 10
   },
   {
@@ -5174,7 +5174,7 @@
     "topic": "Application Layer And Wireless Networks",
     "difficulty": "easy",
     "type": "mcq",
-    "prompt": "A network that uses radio or other electromagnetic signals instead of a data cable",
+    "prompt": "What type of network uses radio or other electromagnetic signals instead of wired cables?",
     "options": [
       "Network without protocols",
       "Wireless network",
@@ -5183,7 +5183,7 @@
     ],
     "answer": "Wireless network",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "Wireless network is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A wireless network communicates without physical cables by modulating data onto unguided electromagnetic waves (radio, microwave, or infrared).",
     "points": 10
   },
   {
@@ -5202,7 +5202,7 @@
     ],
     "answer": "Wireless network",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "Wireless network is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "A wireless network communicates without physical cables by modulating data onto unguided electromagnetic waves (radio, microwave, or infrared).",
     "points": 10
   },
   {
@@ -5212,7 +5212,7 @@
     "topic": "Application Layer And Wireless Networks",
     "difficulty": "easy",
     "type": "mcq",
-    "prompt": "The IEEE standard family for wireless LANs commonly known as Wi-Fi",
+    "prompt": "Which IEEE standard family defines wireless LANs commonly known as Wi-Fi?",
     "options": [
       "IEEE 802.15.1",
       "IEEE 802.11",
@@ -5221,7 +5221,7 @@
     ],
     "answer": "IEEE 802.11",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "IEEE 802.11 is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "IEEE 802.11 is the LAN standard family underlying Wi-Fi, specifying wireless physical modulations, CSMA/CA channel access, RTS/CTS, and 802.11a/b/g/n/ac/ax amendments.",
     "points": 10
   },
   {
@@ -5240,7 +5240,7 @@
     ],
     "answer": "IEEE 802.11",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "IEEE 802.11 is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "IEEE 802.11 is the LAN standard family underlying Wi-Fi, specifying wireless physical modulations, CSMA/CA channel access, RTS/CTS, and 802.11a/b/g/n/ac/ax amendments.",
     "points": 10
   },
   {
@@ -5250,7 +5250,7 @@
     "topic": "Application Layer And Wireless Networks",
     "difficulty": "easy",
     "type": "mcq",
-    "prompt": "A Wi-Fi amendment operating in the 5 GHz band",
+    "prompt": "Which frequency band is used by the IEEE 802.11a Wi-Fi standard?",
     "options": [
       "5 GHz",
       "2.4 GHz only",
@@ -5259,7 +5259,7 @@
     ],
     "answer": "5 GHz",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "802.11a is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "IEEE 802.11a (up to 54 Mbps using OFDM) operates in the cleaner 5 GHz UNII band, providing more non-overlapping channels and less interference than 2.4 GHz, though with shorter range.",
     "points": 10
   },
   {
@@ -5269,7 +5269,7 @@
     "topic": "Application Layer And Wireless Networks",
     "difficulty": "easy",
     "type": "mcq",
-    "prompt": "A legacy Wi-Fi device uses 5 GHz and is identified as 802.11a. Which band does it use?",
+    "prompt": "A legacy Wi-Fi device supports IEEE 802.11a. Which frequency band does it operate on?",
     "options": [
       "900 MHz",
       "5 GHz",
@@ -5278,7 +5278,7 @@
     ],
     "answer": "5 GHz",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "802.11a is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "IEEE 802.11a (up to 54 Mbps using OFDM) operates in the cleaner 5 GHz UNII band, providing more non-overlapping channels and less interference than 2.4 GHz, though with shorter range.",
     "points": 10
   },
   {
@@ -5288,7 +5288,7 @@
     "topic": "Application Layer And Wireless Networks",
     "difficulty": "easy",
     "type": "mcq",
-    "prompt": "A Wi-Fi amendment operating in the 2.4 GHz band",
+    "prompt": "Which frequency band is used by IEEE 802.11b wireless LAN devices?",
     "options": [
       "60 GHz",
       "900 MHz",
@@ -5297,7 +5297,7 @@
     ],
     "answer": "2.4 GHz",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "802.11b is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "IEEE 802.11b (11 Mbps DSSS) and 802.11g (54 Mbps OFDM) operate in the unlicensed 2.4 GHz ISM band, offering wider wall penetration than 5 GHz but fewer non-overlapping channels (1, 6, 11).",
     "points": 10
   },
   {
@@ -5316,7 +5316,7 @@
     ],
     "answer": "2.4 GHz",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "802.11b is the correct answer because it matches the stated networking function or standard.",
+    "explanation": "IEEE 802.11b (11 Mbps DSSS) and 802.11g (54 Mbps OFDM) operate in the unlicensed 2.4 GHz ISM band, offering wider wall penetration than 5 GHz but fewer non-overlapping channels (1, 6, 11).",
     "points": 10
   },
   {
@@ -5354,7 +5354,7 @@
     ],
     "answer": "A",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "An A record maps a hostname to an IPv4 address.",
+    "explanation": "DNS `A` records resolve domain names to 32-bit IPv4 addresses (whereas `AAAA` maps to 128-bit IPv6 addresses).",
     "points": 10
   },
   {
@@ -5373,7 +5373,7 @@
     ],
     "answer": "AAAA",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "An AAAA record maps a hostname to an IPv6 address.",
+    "explanation": "DNS `AAAA` records resolve hostnames to 128-bit IPv6 addresses (`4 * 32 = 128` bits).",
     "points": 10
   },
   {
@@ -5392,7 +5392,7 @@
     ],
     "answer": "MX",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "MX records identify mail exchangers for a domain.",
+    "explanation": "DNS `MX` (Mail Exchanger) records return priority-ranked mail servers accepting SMTP email for that domain.",
     "points": 10
   },
   {
@@ -5411,7 +5411,7 @@
     ],
     "answer": "SMTP",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "SMTP is used to send and relay email.",
+    "explanation": "SMTP (TCP port 25/587) pushes outgoing messages from senders to mail servers and between MTAs, unlike POP3/IMAP which retrieve mail.",
     "points": 10
   },
   {
@@ -5468,7 +5468,7 @@
     ],
     "answer": "FTP",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "FTP is designed for file transfer.",
+    "explanation": "FTP uses dual TCP channels—port 21 for commands/control and port 20/ephemeral for bulk file transfer.",
     "points": 10
   },
   {
@@ -5506,7 +5506,7 @@
     ],
     "answer": "802.11",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "IEEE 802.11 defines wireless LAN standards.",
+    "explanation": "IEEE 802.11 defines the Wi-Fi wireless LAN family (802.11a/b/g/n/ac/ax), whereas 802.3 defines wired Ethernet and 802.15.1 defines Bluetooth.",
     "points": 10
   },
   {
@@ -5525,7 +5525,7 @@
     ],
     "answer": "5 GHz",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "802.11a operates in the 5 GHz band.",
+    "explanation": "IEEE 802.11a operates in the 5 GHz band using OFDM to reach up to 54 Mbps with minimal 2.4 GHz interference.",
     "points": 10
   },
   {
@@ -5544,7 +5544,7 @@
     ],
     "answer": "2.4 GHz",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "802.11b operates in the 2.4 GHz band.",
+    "explanation": "IEEE 802.11b uses the 2.4 GHz band (up to 11 Mbps via DSSS/CCK), sharing spectrum with Bluetooth and microwaves.",
     "points": 10
   },
   {
@@ -5563,7 +5563,7 @@
     ],
     "answer": "2.4 GHz",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "802.11g operates in the 2.4 GHz band.",
+    "explanation": "IEEE 802.11g brings 54 Mbps OFDM speed into the 2.4 GHz band while staying backward compatible with 802.11b.",
     "points": 10
   },
   {
@@ -5658,7 +5658,7 @@
     ],
     "answer": "CNAME",
     "hint": "Focus on the UNIT-6 concept being described.",
-    "explanation": "CNAME maps an alias to a canonical domain name.",
+    "explanation": "DNS `CNAME` records alias one domain name to a canonical hostname (whose A/AAAA record then resolves to the actual IP).",
     "points": 10
   },
   {

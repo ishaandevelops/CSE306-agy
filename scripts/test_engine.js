@@ -97,6 +97,24 @@ assert.strictEqual(medLpuSet.questions.length, 15);
 assert.ok(medLpuSet.questions.every((q) => Array.isArray(q.options) && q.options.length === 4), "Medium LPU set should emit 4-option MCQs");
 assert.ok(easySet.questions.every((q) => q.meme && q.meme.url && q.meme.title), "Every generated question must include a topic-matched meme");
 assert.ok(medLpuSet.questions.every((q) => q.meme && q.meme.url && q.meme.title), "Every medium LPU question must include a topic-matched meme");
+
+// Verify EVERY question in teacher_bank.json and generated sets has a concrete, non-generic explanation
+const teacherBank = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "teacher_bank.json"), "utf8"));
+assert.strictEqual(teacherBank.length, 300, "Teacher bank should contain 300 LPU questions");
+for (const q of teacherBank) {
+  assert.ok(q.prompt && q.prompt.trim().endsWith("?"), `Teacher question ${q.id} prompt must be a proper question ending with '?'`);
+  assert.ok(
+    q.explanation && q.explanation.length >= 45 && !q.explanation.includes("matches the stated"),
+    `Teacher question ${q.id} must have a detailed, non-generic explanation`
+  );
+  assert.ok(Array.isArray(q.options) && q.options.includes(q.answer), `Teacher question ${q.id} answer must exist in options`);
+}
+for (const q of [...easySet.questions, ...medLpuSet.questions]) {
+  assert.ok(
+    q.explanation && q.explanation.length >= 30 && !q.explanation.includes("matches the stated"),
+    `Generated question "${q.prompt}" must have a concrete explanation`
+  );
+}
 console.log("   All unit generators, modes, memes & graders passed!");
 
 console.log("2. Testing CLI lab evaluator...");
