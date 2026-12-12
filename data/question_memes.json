@@ -71,7 +71,8 @@
       "http",
       "aloha",
       "switch",
-      "hub"
+      "hub",
+      "arp"
     ]
   },
   "08e7b944b9369d47": {
@@ -144,12 +145,17 @@
     ]
   },
   "a368e77414bf899b": {
-    "url": "/assets/memes/fresh-sysadminhu-019.png",
-    "title": "M$ now downloads models straight to your disk!!!!",
-    "subreddit": "r/Sysadminhumor",
+    "url": "/assets/memes/meme_channel_capacity.jpg",
+    "title": "Noiseless Nyquist 2*B*log2(L) vs Noisy Shannon B*log2(1+SNR) channel capacity panic",
+    "subreddit": "CSE306 Originals",
     "tags": [
-      "delay",
-      "latency"
+      "nyquist",
+      "shannon",
+      "bandwidth",
+      "snr",
+      "latency",
+      "media",
+      "delay"
     ]
   },
   "35d9d177f84beea3": {
@@ -174,12 +180,7 @@
     "tags": [
       "error",
       "framing",
-      "ethernet",
-      "tcp",
-      "ospf",
-      "mail",
-      "media",
-      "port"
+      "ethernet"
     ]
   },
   "f57083e692505d38": {
@@ -198,18 +199,15 @@
     ]
   },
   "0e8b30091ceefb05": {
-    "url": "/assets/memes/meme-crc-hamming.jpg",
-    "title": "Doing Mod-2 CRC XOR division and Hamming syndrome checks with zero carries in the exam",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/fresh-iiiiiiittt-037.png",
+    "title": "Our MS partner is asking for an email from the Outlook outage proving we were affected by the Outlook outage.",
+    "subreddit": "r/iiiiiiitttttttttttt",
     "tags": [
-      "crc",
+      "delay",
+      "latency",
+      "mail",
       "hamming",
-      "checksum",
-      "parity",
-      "error",
-      "udp",
-      "tcp",
-      "wireshark"
+      "error"
     ]
   },
   "4a5d069b5fffc0d6": {
@@ -250,7 +248,8 @@
       "error",
       "udp",
       "tcp",
-      "wireshark"
+      "wireshark",
+      "cli"
     ]
   },
   "c58462cacb6c1d54": {
@@ -302,12 +301,7 @@
     "tags": [
       "error",
       "framing",
-      "ethernet",
-      "tcp",
-      "ospf",
-      "mail",
-      "media",
-      "port"
+      "ethernet"
     ]
   },
   "e1047326ce6e61ec": {
@@ -418,7 +412,8 @@
       "tcp",
       "ipv4",
       "dhcp",
-      "wireshark"
+      "wireshark",
+      "cli"
     ]
   },
   "241261f219101aba": {
@@ -504,7 +499,8 @@
       "error",
       "dhcp",
       "wireshark",
-      "port"
+      "port",
+      "cli"
     ]
   },
   "a3c49b82b989bf47": {
@@ -530,8 +526,7 @@
     "tags": [
       "tcp",
       "congestion",
-      "ftp",
-      "dhcp"
+      "ftp"
     ]
   },
   "8764f17356da8234": {
@@ -542,8 +537,6 @@
       "congestion",
       "tcp",
       "qos",
-      "routing",
-      "rip",
       "error"
     ]
   },
@@ -565,7 +558,8 @@
       "latency",
       "dhcp",
       "wireshark",
-      "delay"
+      "delay",
+      "cli"
     ]
   },
   "94c968f851257ee2": {
@@ -599,9 +593,7 @@
       "smtp",
       "http",
       "port",
-      "udp",
-      "tcp",
-      "wireshark"
+      "udp"
     ]
   },
   "07197b4fcad0b103": {
@@ -613,9 +605,7 @@
       "port",
       "http",
       "udp",
-      "nat",
-      "cli",
-      "osi"
+      "nat"
     ]
   },
   "f02aaf1a2bd04ee4": {
@@ -680,17 +670,14 @@
     ]
   },
   "6e11d257f04ec963": {
-    "url": "/assets/memes/patrick-cable.png",
-    "title": "Take 50 classful subnets and throw them all behind double NAT",
-    "subreddit": "Niche Networking",
+    "url": "/assets/memes/mast-plan.jpg",
+    "title": "IPv4 addresses running out? Engineers invent NAT + CIDR: 'Mast plan hai!'",
+    "subreddit": "Desi CN",
     "tags": [
       "nat",
-      "subnet",
       "cidr",
+      "subnet",
       "ipv4",
-      "media",
-      "topology",
-      "osi",
       "vlsm"
     ]
   },
@@ -705,17 +692,13 @@
     ]
   },
   "edd7ed8471902198": {
-    "url": "/assets/memes/net-meme-dhcp-dora.jpg",
-    "title": "DHCP DORA Trade Offer: Broadcast Discover/Request (UDP 67/68) -> Offer/ACK IP Lease & DNS",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/netmeme-2.png",
+    "title": "When Windows Update resets your static lab NIC adapter settings right before viva",
+    "subreddit": "r/networkingmemes",
     "tags": [
-      "dhcp",
-      "udp",
-      "port",
-      "broadcast",
-      "dns",
-      "tcp",
-      "arp"
+      "ip",
+      "cli",
+      "tcp"
     ]
   },
   "ec0dddeea9f658c0": {
@@ -769,30 +752,21 @@
     ]
   },
   "b7cb6cf5b480d8a1": {
-    "url": "/assets/memes/dheere-dheere.jpg",
-    "title": "TCP cwnd reset to 1 MSS after timeout: 'Dheere dheere chalao bhai'",
-    "subreddit": "Desi CN",
+    "url": "/assets/memes/net-meme-arq-brain.jpg",
+    "title": "Expanding Brain ARQ: No ARQ -> Stop-and-Wait -> Go-Back-N -> Selective Repeat + Piggybacking",
+    "subreddit": "CSE306 Originals",
     "tags": [
-      "tcp",
-      "congestion",
+      "arq",
       "delay",
       "latency"
     ]
   },
   "a4a8ce4b6df0b733": {
-    "url": "/assets/memes/niche-topology.webp",
-    "title": "I Heard You Like Redundancy In Mesh — So Here Is N*(N-1)/2 Links For 50 Routers",
-    "subreddit": "Niche CSE306",
+    "url": "/assets/memes/web-linuxmemes-119-after-2-years-on-lemmy-i.png",
+    "title": "After 2 years on Lemmy, I finally installed it this weekend.",
+    "subreddit": "lemmy/linuxmemes",
     "tags": [
-      "mesh",
-      "star",
-      "bus",
-      "ring",
-      "topology",
-      "media",
-      "osi",
-      "http",
-      "routing"
+      "http"
     ]
   },
   "ea185da6548576c4": {
@@ -802,8 +776,7 @@
     "tags": [
       "media",
       "ethernet",
-      "line-coding",
-      "topology"
+      "line-coding"
     ]
   },
   "8bf585fffb956671": {
@@ -813,8 +786,7 @@
     "tags": [
       "media",
       "ethernet",
-      "line-coding",
-      "topology"
+      "line-coding"
     ]
   },
   "2465907dd08745b7": {
@@ -852,9 +824,7 @@
     "tags": [
       "arq",
       "delay",
-      "latency",
-      "tcp",
-      "dhcp"
+      "latency"
     ]
   },
   "49ffda8db95b7b7f": {
@@ -864,12 +834,7 @@
     "tags": [
       "error",
       "framing",
-      "ethernet",
-      "tcp",
-      "ospf",
-      "mail",
-      "media",
-      "port"
+      "ethernet"
     ]
   },
   "f9854ccdfaeb799b": {
@@ -925,10 +890,7 @@
       "cli",
       "switch",
       "vlan",
-      "udp",
-      "arp",
-      "http",
-      "port"
+      "arp"
     ]
   },
   "3dbfb0590e60927a": {
@@ -990,7 +952,6 @@
       "rip",
       "bgp",
       "ipv6",
-      "nat",
       "mail",
       "port"
     ]
@@ -1074,7 +1035,8 @@
       "teardown",
       "tcp",
       "vlsm",
-      "dhcp"
+      "dhcp",
+      "subnet"
     ]
   },
   "4be136aa034db37a": {
@@ -1089,7 +1051,8 @@
       "error",
       "udp",
       "tcp",
-      "wireshark"
+      "wireshark",
+      "cli"
     ]
   },
   "24967ead9581732b": {
@@ -1110,22 +1073,21 @@
       "latency",
       "dhcp",
       "wireshark",
-      "delay"
+      "delay",
+      "cli"
     ]
   },
   "1d4a385b5d6bc52b": {
-    "url": "/assets/memes/meme-udp-4fields.jpg",
-    "title": "TCP carrying 20+ bytes of SYN/ACK/Window baggage vs UDP chillin with 4 fields (SrcPort, DstPort, Len, Checksum)",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/niche-ftp.webp",
+    "title": "Not Sure Why Control Used Port 21 — While Active Ftp Data Sneaked Out On Port 20",
+    "subreddit": "Niche CSE306",
     "tags": [
-      "udp",
-      "tcp",
-      "congestion",
-      "checksum",
-      "error",
-      "dhcp",
-      "wireshark",
-      "port"
+      "ftp",
+      "port",
+      "ssh",
+      "443",
+      "http",
+      "udp"
     ]
   },
   "07257122d8013a09": {
@@ -1136,8 +1098,6 @@
       "congestion",
       "tcp",
       "qos",
-      "routing",
-      "rip",
       "error"
     ]
   },
@@ -1172,17 +1132,10 @@
     ]
   },
   "b144b6ca9f0b8225": {
-    "url": "/assets/memes/niche-fiber.webp",
-    "title": "Twisted Pair Attenuating At 100 Meters — Optical Fiber Total Internal Reflection",
-    "subreddit": "Niche CSE306",
+    "url": "/assets/memes/web-linuxmemes-002-linux-source-code-leaked.webp",
+    "title": "Linux source code leaked",
+    "subreddit": "lemmy/linuxmemes",
     "tags": [
-      "fiber",
-      "optical",
-      "guided",
-      "media",
-      "physical",
-      "topology",
-      "osi",
       "http"
     ]
   },
@@ -1249,10 +1202,7 @@
       "cli",
       "switch",
       "vlan",
-      "udp",
-      "arp",
-      "http",
-      "port"
+      "arp"
     ]
   },
   "4945e476fbcdb81f": {
@@ -1303,7 +1253,8 @@
       "tcp",
       "udp",
       "dhcp",
-      "wireshark"
+      "wireshark",
+      "cli"
     ]
   },
   "bea6fd9221cda359": {
@@ -1403,9 +1354,7 @@
       "port",
       "http",
       "udp",
-      "nat",
-      "cli",
-      "osi"
+      "nat"
     ]
   },
   "6fc75c79e7121753": {
@@ -1423,7 +1372,10 @@
       "cidr",
       "dhcp",
       "wireshark",
-      "media"
+      "media",
+      "subnet",
+      "vlsm",
+      "cli"
     ]
   },
   "0686e1976c56831e": {
@@ -1447,8 +1399,7 @@
     "tags": [
       "media",
       "ethernet",
-      "line-coding",
-      "topology"
+      "line-coding"
     ]
   },
   "038581814e4d09f6": {
@@ -1557,7 +1508,8 @@
       "http",
       "aloha",
       "switch",
-      "hub"
+      "hub",
+      "arp"
     ]
   },
   "bd5580538e3e3472": {
@@ -1589,38 +1541,43 @@
     ]
   },
   "4fb95e6e6e894974": {
-    "url": "/assets/memes/net-meme-manchester-clock.jpg",
-    "title": "Receiver NIC preferring Manchester mid-bit transition over NRZ-L drifting on zeros",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/niche-arp.webp",
+    "title": "Who Has 192.168.1.1? — Tell Everyone With Ff:Ff:Ff:Ff:Ff:Ff Mac Broadcast!",
+    "subreddit": "Niche CSE306",
     "tags": [
-      "media",
+      "arp",
+      "mac",
       "ethernet",
-      "line-coding",
-      "topology"
+      "broadcast",
+      "http",
+      "cli",
+      "switch"
     ]
   },
   "217ad4b565e6d014": {
-    "url": "/assets/memes/mast-plan.jpg",
-    "title": "IPv4 addresses running out? Engineers invent NAT + CIDR: 'Mast plan hai!'",
-    "subreddit": "Desi CN",
+    "url": "/assets/memes/mordor-subnet.png",
+    "title": "One does not simply compute /21 wildcard mask in 10 seconds during a 1v1 duel",
+    "subreddit": "Exam Pain",
     "tags": [
-      "nat",
-      "cidr",
       "subnet",
+      "vlsm",
+      "cidr",
       "ipv4",
-      "vlsm"
+      "media",
+      "topology",
+      "osi"
     ]
   },
   "f005585dab475cda": {
-    "url": "/assets/memes/net-meme-vlsm-slash30.jpg",
-    "title": "Wasting a /24 on point-to-point WAN link vs crisp /30 VLSM (255.255.255.252)",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/drake-cn.png",
+    "title": "Teacher giving LPU 300-Set MCQs vs Surprise 9 AM Viva",
+    "subreddit": "Desi Exam",
     "tags": [
+      "osi",
+      "lan",
+      "wan",
       "vlsm",
-      "subnet",
-      "cidr",
-      "ipv4",
-      "topology"
+      "subnet"
     ]
   },
   "fdb6592d2d988ced": {
@@ -1682,8 +1639,6 @@
       "congestion",
       "tcp",
       "qos",
-      "routing",
-      "rip",
       "error"
     ]
   },
@@ -1695,30 +1650,18 @@
       "congestion",
       "tcp",
       "qos",
-      "routing",
-      "rip",
       "error"
     ]
   },
   "4230d41f09ffadc8": {
-    "url": "/assets/memes/niche-slowstart.webp",
-    "title": "Tcp Slow Start — Why You Doubling Cwnd Exponentially Until Packet Loss?!",
-    "subreddit": "Niche CSE306",
+    "url": "/assets/memes/dheere-dheere.jpg",
+    "title": "TCP cwnd reset to 1 MSS after timeout: 'Dheere dheere chalao bhai'",
+    "subreddit": "Desi CN",
     "tags": [
-      "slow start",
-      "congestion",
-      "cwnd",
-      "ssthresh",
-      "duplicate",
       "tcp",
-      "media",
-      "topology",
-      "osi",
-      "http",
-      "latency",
-      "dhcp",
-      "wireshark",
-      "delay"
+      "congestion",
+      "delay",
+      "latency"
     ]
   },
   "124b623c537d9a8a": {
@@ -1730,9 +1673,7 @@
       "smtp",
       "http",
       "port",
-      "udp",
-      "tcp",
-      "wireshark"
+      "udp"
     ]
   },
   "4c78b51f25910b2c": {
@@ -1830,20 +1771,18 @@
       "http",
       "aloha",
       "switch",
-      "hub"
+      "hub",
+      "arp"
     ]
   },
   "45cc646aca5434bd": {
-    "url": "/assets/memes/meme_channel_capacity.jpg",
-    "title": "Noiseless Nyquist 2*B*log2(L) vs Noisy Shannon B*log2(1+SNR) channel capacity panic",
+    "url": "/assets/memes/net-meme-bit-vs-baud.jpg",
+    "title": "Bit Rate (N = r * S) vs Baud Rate (S symbols/sec): only equal when r=1 bit/symbol!",
     "subreddit": "CSE306 Originals",
     "tags": [
       "nyquist",
-      "shannon",
-      "bandwidth",
-      "snr",
-      "latency",
       "media",
+      "latency",
       "delay"
     ]
   },
@@ -1920,8 +1859,7 @@
     "tags": [
       "media",
       "ethernet",
-      "line-coding",
-      "topology"
+      "line-coding"
     ]
   },
   "1a29863ced85ca35": {
@@ -1931,12 +1869,7 @@
     "tags": [
       "error",
       "framing",
-      "ethernet",
-      "tcp",
-      "ospf",
-      "mail",
-      "media",
-      "port"
+      "ethernet"
     ]
   },
   "fb2c762b50dc6eec": {
@@ -1946,9 +1879,7 @@
     "tags": [
       "arq",
       "delay",
-      "latency",
-      "tcp",
-      "dhcp"
+      "latency"
     ]
   },
   "74c4b26dce6ef3ae": {
@@ -2045,8 +1976,7 @@
     "tags": [
       "media",
       "ethernet",
-      "line-coding",
-      "topology"
+      "line-coding"
     ]
   },
   "b08eee35a4a50001": {
@@ -2070,7 +2000,6 @@
       "rip",
       "bgp",
       "ipv6",
-      "nat",
       "mail",
       "port"
     ]
@@ -2125,8 +2054,7 @@
     "tags": [
       "tcp",
       "congestion",
-      "ftp",
-      "dhcp"
+      "ftp"
     ]
   },
   "c1f02b6ec747b14c": {
@@ -2153,7 +2081,8 @@
       "wireshark",
       "ospf",
       "dhcp",
-      "cli"
+      "cli",
+      "routing"
     ]
   },
   "e6461b532c9b4320": {
@@ -2168,7 +2097,8 @@
       "error",
       "dhcp",
       "wireshark",
-      "port"
+      "port",
+      "cli"
     ]
   },
   "66eb28784e859ee1": {
@@ -2179,8 +2109,6 @@
       "congestion",
       "tcp",
       "qos",
-      "routing",
-      "rip",
       "error"
     ]
   },
@@ -2204,9 +2132,7 @@
       "port",
       "http",
       "udp",
-      "nat",
-      "cli",
-      "osi"
+      "nat"
     ]
   },
   "7ee924d91156b16a": {
@@ -2248,9 +2174,7 @@
       "smtp",
       "http",
       "port",
-      "udp",
-      "tcp",
-      "wireshark"
+      "udp"
     ]
   },
   "d5885aa40694da14": {
@@ -2287,10 +2211,7 @@
       "cli",
       "switch",
       "vlan",
-      "udp",
-      "arp",
-      "http",
-      "port"
+      "arp"
     ]
   },
   "0438ee341cddbd94": {
@@ -2303,7 +2224,8 @@
       "tcp",
       "http",
       "dhcp",
-      "wireshark"
+      "wireshark",
+      "cli"
     ]
   },
   "302c03f8a464b24f": {
@@ -2324,6 +2246,575 @@
       "dns",
       "arp",
       "osi"
+    ]
+  },
+  "9eceb8ac020bc862": {
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
+    "tags": [
+      "http",
+      "osi"
+    ]
+  },
+  "04bd89f3fb1222c5": {
+    "url": "/assets/memes/niche-crc-hamming.webp",
+    "title": "One Does Not Simply — Do Crc Polynomial Long Division Without Dropping A Bit",
+    "subreddit": "Niche CSE306",
+    "tags": [
+      "crc",
+      "hamming",
+      "checksum",
+      "parity",
+      "error",
+      "http",
+      "cli",
+      "udp"
+    ]
+  },
+  "5cbd41a3a12dbfaf": {
+    "url": "/assets/memes/niche-bgp.webp",
+    "title": "Routing Packets Inside One Lab Lan — Exchanging Prefixes Across Autonomous Systems With Bgp",
+    "subreddit": "Niche CSE306",
+    "tags": [
+      "bgp",
+      "dynamic routing",
+      "static routing",
+      "autonomous",
+      "routing",
+      "tcp",
+      "http",
+      "cidr",
+      "dhcp",
+      "wireshark",
+      "media",
+      "subnet",
+      "vlsm",
+      "cli"
+    ]
+  },
+  "da7b278d86632366": {
+    "url": "/assets/memes/net-meme-fiber-vs-utp.jpg",
+    "title": "Single-Mode Optical Fiber immunity vs Cat5e UTP crosstalk & 100m attenuation",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "media",
+      "fiber",
+      "topology"
+    ]
+  },
+  "9e1fa1bca2ebeae4": {
+    "url": "/assets/memes/niche-topology.webp",
+    "title": "I Heard You Like Redundancy In Mesh — So Here Is N*(N-1)/2 Links For 50 Routers",
+    "subreddit": "Niche CSE306",
+    "tags": [
+      "mesh",
+      "star",
+      "bus",
+      "ring",
+      "topology",
+      "media",
+      "osi",
+      "http",
+      "routing"
+    ]
+  },
+  "b27a7e50d6142983": {
+    "url": "/assets/memes/meme_osi_vs_tcpip.jpg",
+    "title": "OSI 7-layer wedding cake vs TCP/IP 4-layer practical burger",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "osi",
+      "tcp/ip",
+      "layers",
+      "encapsulation",
+      "pdu",
+      "tcp"
+    ]
+  },
+  "20896fb99e2b362f": {
+    "url": "/assets/memes/meme-nat-pat.jpg",
+    "title": "10,000 campus hostel devices sharing 1 public IPv4 — NAT Overload (PAT) working overtime",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "nat",
+      "ipv4",
+      "subnet",
+      "port",
+      "udp",
+      "arp",
+      "vlsm",
+      "topology"
+    ]
+  },
+  "9f9257ee197b8f02": {
+    "url": "/assets/memes/meme_channel_capacity.jpg",
+    "title": "Noiseless Nyquist 2*B*log2(L) vs Noisy Shannon B*log2(1+SNR) channel capacity panic",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "nyquist",
+      "shannon",
+      "bandwidth",
+      "snr",
+      "latency",
+      "media",
+      "delay"
+    ]
+  },
+  "c36602e169362ad1": {
+    "url": "/assets/memes/meme_channel_capacity.jpg",
+    "title": "Noiseless Nyquist 2*B*log2(L) vs Noisy Shannon B*log2(1+SNR) channel capacity panic",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "nyquist",
+      "shannon",
+      "bandwidth",
+      "snr",
+      "latency",
+      "media",
+      "delay"
+    ]
+  },
+  "fde8f64a23145947": {
+    "url": "/assets/memes/meme_channel_capacity.jpg",
+    "title": "Noiseless Nyquist 2*B*log2(L) vs Noisy Shannon B*log2(1+SNR) channel capacity panic",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "nyquist",
+      "shannon",
+      "bandwidth",
+      "snr",
+      "latency",
+      "media",
+      "delay"
+    ]
+  },
+  "209a7c8eda879e1f": {
+    "url": "/assets/memes/net-meme-manchester-clock.jpg",
+    "title": "Receiver NIC preferring Manchester mid-bit transition over NRZ-L drifting on zeros",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "media",
+      "ethernet",
+      "line-coding"
+    ]
+  },
+  "7793c063bb823e5c": {
+    "url": "/assets/memes/niche-duplex.webp",
+    "title": "Half-Duplex Walkie Talkie Collisions — Full-Duplex Simultaneous Send+Receive",
+    "subreddit": "Niche CSE306",
+    "tags": [
+      "duplex",
+      "simplex",
+      "half-duplex",
+      "full-duplex",
+      "http",
+      "aloha",
+      "switch",
+      "hub",
+      "arp"
+    ]
+  },
+  "0a21c5c6bb680aa9": {
+    "url": "/assets/memes/net-meme-error-codes-brain.jpg",
+    "title": "Error Detection & Correction tiers: 1D Parity -> 2D Parity -> CRC Mod-2 -> Hamming SEC",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "error",
+      "crc",
+      "hamming",
+      "checksum",
+      "udp"
+    ]
+  },
+  "d0eb9725eccf1c30": {
+    "url": "/assets/memes/niche-fiber.webp",
+    "title": "Twisted Pair Attenuating At 100 Meters — Optical Fiber Total Internal Reflection",
+    "subreddit": "Niche CSE306",
+    "tags": [
+      "fiber",
+      "optical",
+      "guided",
+      "media",
+      "physical",
+      "topology",
+      "osi",
+      "http"
+    ]
+  },
+  "f2d5d9fdcbd16c73": {
+    "url": "/assets/memes/niche-arp.webp",
+    "title": "Who Has 192.168.1.1? — Tell Everyone With Ff:Ff:Ff:Ff:Ff:Ff Mac Broadcast!",
+    "subreddit": "Niche CSE306",
+    "tags": [
+      "arp",
+      "mac",
+      "ethernet",
+      "broadcast",
+      "http",
+      "cli",
+      "switch"
+    ]
+  },
+  "2aa3b66ab86e714f": {
+    "url": "/assets/memes/net-meme-manchester-clock.jpg",
+    "title": "Receiver NIC preferring Manchester mid-bit transition over NRZ-L drifting on zeros",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "media",
+      "ethernet",
+      "line-coding"
+    ]
+  },
+  "6be2d7298d613168": {
+    "url": "/assets/memes/niche-csma.webp",
+    "title": "Csma/Ca Hidden Terminal Explained For The 4Th Time — And Station B Still Transmits",
+    "subreddit": "Niche CSE306",
+    "tags": [
+      "csma",
+      "wifi",
+      "802.11",
+      "wireless",
+      "collision",
+      "http",
+      "cli",
+      "latency",
+      "switch",
+      "mac",
+      "broadcast",
+      "arp",
+      "aloha",
+      "delay"
+    ]
+  },
+  "7b158349a20bbb2b": {
+    "url": "/assets/memes/net-meme-aloha-slotted.jpg",
+    "title": "Pure ALOHA 18.4% throughput vs Slotted ALOHA 36.8% waiting for slot boundary",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "aloha",
+      "mac",
+      "collision",
+      "csma",
+      "arp"
+    ]
+  },
+  "7e1a2090645c80f6": {
+    "url": "/assets/memes/niche-cli-netstat.webp",
+    "title": "Typing Ipconfig / Arp -A / Route Print In Lab Viva — Instant Network Engineer Aura",
+    "subreddit": "Niche CSE306",
+    "tags": [
+      "ipconfig",
+      "netstat",
+      "route",
+      "ping",
+      "nslookup",
+      "cli",
+      "http",
+      "switch",
+      "mac",
+      "broadcast",
+      "dns",
+      "arp",
+      "osi"
+    ]
+  },
+  "5a81487723b10730": {
+    "url": "/assets/memes/fresh-networking-004.png",
+    "title": "Wake up, babe. NVIDIA just dropped a new line of switches",
+    "subreddit": "r/networkingmemes",
+    "tags": [
+      "routing",
+      "cli",
+      "switch",
+      "mac",
+      "broadcast",
+      "arp",
+      "osi"
+    ]
+  },
+  "491553367caeed11": {
+    "url": "/assets/memes/binod.jpg",
+    "title": "Unicast, Multicast, Anycast... meanwhile packet payload says: 'Binod'",
+    "subreddit": "Desi CN",
+    "tags": [
+      "wrong",
+      "cli",
+      "tcp",
+      "ipv6",
+      "dhcp",
+      "wireshark"
+    ]
+  },
+  "802f985650742f7d": {
+    "url": "/assets/memes/meme-ipv6-128bit.jpg",
+    "title": "IPv6 128-bit futuristic robot vs dusty IPv4 wizard refusing to retire",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "ipv6",
+      "::1",
+      "fe80",
+      "ff00",
+      "ipv4"
+    ]
+  },
+  "be64dda2afeefe44": {
+    "url": "/assets/memes/scrape-networki-10.webp",
+    "title": "It's Severity 10 CVE patch day...again",
+    "subreddit": "r/networkingmemes",
+    "tags": [
+      "nat",
+      "http",
+      "osi"
+    ]
+  },
+  "05796bb1d26de449": {
+    "url": "/assets/memes/stonks-ipv4.png",
+    "title": "Selling the last IPv4 /16 block & putting 500 hostels behind 1 public IP via NAT: Stonks",
+    "subreddit": "NAT & CIDR",
+    "tags": [
+      "nat",
+      "subnet",
+      "cidr",
+      "ipv4",
+      "vlsm"
+    ]
+  },
+  "ac586ef3c87f0e9e": {
+    "url": "/assets/memes/spiderman-osi.png",
+    "title": "OSI 7 Layers vs TCP/IP 4 Layers pointing at who handles Session & Presentation",
+    "subreddit": "Niche Networking",
+    "tags": [
+      "osi",
+      "tcp/ip",
+      "session",
+      "tcp"
+    ]
+  },
+  "833d21e97979adee": {
+    "url": "/assets/memes/fine-exam.png",
+    "title": "Writing /27 subnet masks on my admit card 4 minutes before CSE306 exam: 'This is fine.'",
+    "subreddit": "Exam Pain",
+    "tags": [
+      "subnet",
+      "cidr",
+      "ipv4",
+      "tcp",
+      "vlsm"
+    ]
+  },
+  "63529df9a1e4f045": {
+    "url": "/assets/memes/net-meme-qos-ecn.jpg",
+    "title": "Leaky Bucket constant drip rate vs Token Bucket burst credits + ECN congestion marking",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "congestion",
+      "tcp",
+      "qos",
+      "error"
+    ]
+  },
+  "7f2909fd8bda34b8": {
+    "url": "/assets/memes/niche-slowstart.webp",
+    "title": "Tcp Slow Start — Why You Doubling Cwnd Exponentially Until Packet Loss?!",
+    "subreddit": "Niche CSE306",
+    "tags": [
+      "slow start",
+      "congestion",
+      "cwnd",
+      "ssthresh",
+      "duplicate",
+      "tcp",
+      "media",
+      "topology",
+      "osi",
+      "http",
+      "latency",
+      "dhcp",
+      "wireshark",
+      "delay",
+      "cli"
+    ]
+  },
+  "e31991548307af50": {
+    "url": "/assets/memes/net-meme-qos-ecn.jpg",
+    "title": "Leaky Bucket constant drip rate vs Token Bucket burst credits + ECN congestion marking",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "congestion",
+      "tcp",
+      "qos",
+      "error"
+    ]
+  },
+  "a4d99e6f0959eae7": {
+    "url": "/assets/memes/net-meme-qos-ecn.jpg",
+    "title": "Leaky Bucket constant drip rate vs Token Bucket burst credits + ECN congestion marking",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "congestion",
+      "tcp",
+      "qos",
+      "error"
+    ]
+  },
+  "e92b3889b214c5d1": {
+    "url": "/assets/memes/net-meme-email-mime.jpg",
+    "title": "POP3 downloading and deleting forever vs IMAP4 folder sync + MIME base64 + SMTP 587",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "mail",
+      "smtp",
+      "http",
+      "port",
+      "udp"
+    ]
+  },
+  "1b9f9c10fdf8512a": {
+    "url": "/assets/memes/net-meme-email-mime.jpg",
+    "title": "POP3 downloading and deleting forever vs IMAP4 folder sync + MIME base64 + SMTP 587",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "mail",
+      "smtp",
+      "http",
+      "port",
+      "udp"
+    ]
+  },
+  "37efcb795252f5c7": {
+    "url": "/assets/memes/net-meme-bluetooth-l2cap.jpg",
+    "title": "IEEE 802.15.1 Bluetooth Piconet (7 active slaves + L2CAP/Baseband/RFCOMM) vs 802.11n MIMO",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "bluetooth",
+      "wifi",
+      "wireless"
+    ]
+  },
+  "9f4fd25595fa2f05": {
+    "url": "/assets/memes/net-meme-bluetooth-l2cap.jpg",
+    "title": "IEEE 802.15.1 Bluetooth Piconet (7 active slaves + L2CAP/Baseband/RFCOMM) vs 802.11n MIMO",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "bluetooth",
+      "wifi",
+      "wireless"
+    ]
+  },
+  "38f18da074394d6c": {
+    "url": "/assets/memes/net-meme-bluetooth-l2cap.jpg",
+    "title": "IEEE 802.15.1 Bluetooth Piconet (7 active slaves + L2CAP/Baseband/RFCOMM) vs 802.11n MIMO",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "bluetooth",
+      "wifi",
+      "wireless"
+    ]
+  },
+  "482d9db051d746d5": {
+    "url": "/assets/memes/meme-wifi-hidden.jpg",
+    "title": "802.11 Hidden Terminal Problem: Stations A & C colliding at AP B without RTS/CTS",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "wifi",
+      "802.11",
+      "wireless",
+      "csma",
+      "collision",
+      "aloha"
+    ]
+  },
+  "b0eb458c698037b1": {
+    "url": "/assets/memes/net-meme-t568ab-pinout.jpg",
+    "title": "RJ-45 Straight-Through T568B-T568B (Switch to PC) vs Crossover T568A-T568B crimping",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "cli",
+      "ethernet",
+      "media",
+      "arp",
+      "switch"
+    ]
+  },
+  "fde1c814d4b222f1": {
+    "url": "/assets/memes/net-meme-t568ab-pinout.jpg",
+    "title": "RJ-45 Straight-Through T568B-T568B (Switch to PC) vs Crossover T568A-T568B crimping",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "cli",
+      "ethernet",
+      "media",
+      "arp",
+      "switch"
+    ]
+  },
+  "5f7477fe5f9f83b5": {
+    "url": "/assets/memes/fresh-linuxmemes-048.png",
+    "title": "why not... why shouldn't i configure <insert thing here> in nix?",
+    "subreddit": "r/linuxmemes",
+    "tags": [
+      "routing",
+      "cli"
+    ]
+  },
+  "c464bbb90e216cf1": {
+    "url": "/assets/memes/fresh-linuxmemes-052.png",
+    "title": "Donating",
+    "subreddit": "r/linuxmemes",
+    "tags": [
+      "routing",
+      "cli",
+      "nat"
+    ]
+  },
+  "7a4fb1c84cd59a61": {
+    "url": "/assets/memes/meme_osi_vs_tcpip.jpg",
+    "title": "OSI 7-layer wedding cake vs TCP/IP 4-layer practical burger",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "osi",
+      "tcp/ip",
+      "layers",
+      "encapsulation",
+      "pdu",
+      "tcp"
+    ]
+  },
+  "fbf85d5ef1ac3f96": {
+    "url": "/assets/memes/mordor-subnet.png",
+    "title": "One does not simply compute /21 wildcard mask in 10 seconds during a 1v1 duel",
+    "subreddit": "Exam Pain",
+    "tags": [
+      "subnet",
+      "vlsm",
+      "cidr",
+      "ipv4",
+      "media",
+      "topology",
+      "osi"
+    ]
+  },
+  "d168df3960d1c131": {
+    "url": "/assets/memes/chai-laugh.webp",
+    "title": "OSPF converging cleanly while you sip chai watching RIP drop hops after 15",
+    "subreddit": "Desi CN",
+    "tags": [
+      "ospf",
+      "rip",
+      "routing",
+      "win",
+      "http"
+    ]
+  },
+  "d153201fdde505db": {
+    "url": "/assets/memes/fresh-linuxmemes-043.png",
+    "title": "The last 24 hours in Linux gaming were like",
+    "subreddit": "r/linuxmemes",
+    "tags": [
+      "routing",
+      "cli",
+      "media"
     ]
   },
   "2671eaa4537e556b": {
@@ -2347,7 +2838,8 @@
       "osi",
       "lan",
       "wan",
-      "vlsm"
+      "vlsm",
+      "subnet"
     ]
   },
   "5617acdebc9358c0": {
@@ -2358,7 +2850,8 @@
       "osi",
       "lan",
       "wan",
-      "vlsm"
+      "vlsm",
+      "subnet"
     ]
   },
   "6ed333f3a1a80659": {
@@ -2369,7 +2862,8 @@
       "osi",
       "lan",
       "wan",
-      "vlsm"
+      "vlsm",
+      "subnet"
     ]
   },
   "4bab4559a692ee96": {
@@ -2382,19 +2876,12 @@
     ]
   },
   "34977793964855c9": {
-    "url": "/assets/memes/niche-topology.webp",
-    "title": "I Heard You Like Redundancy In Mesh — So Here Is N*(N-1)/2 Links For 50 Routers",
-    "subreddit": "Niche CSE306",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "mesh",
-      "star",
-      "bus",
-      "ring",
-      "topology",
-      "media",
-      "osi",
       "http",
-      "routing"
+      "osi"
     ]
   },
   "d961b7a8742691ab": {
@@ -2413,13 +2900,17 @@
     ]
   },
   "8dbbab8c4e9c20a9": {
-    "url": "/assets/memes/net-meme-bluetooth-l2cap.jpg",
-    "title": "IEEE 802.15.1 Bluetooth Piconet (7 active slaves + L2CAP/Baseband/RFCOMM) vs 802.11n MIMO",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/niche-bluetooth.webp",
+    "title": "Wi-Fi 802.11 Access Point At 5 Ghz — Tiny Bluetooth 802.15 Piconet Around 1 Master",
+    "subreddit": "Niche CSE306",
     "tags": [
       "bluetooth",
+      "piconet",
+      "802.15",
+      "mimo",
       "wifi",
-      "wireless"
+      "wireless",
+      "http"
     ]
   },
   "7a42ca94e93dbb51": {
@@ -2468,13 +2959,19 @@
     ]
   },
   "cb88dbad516ecf77": {
-    "url": "/assets/memes/fresh-sysadminhu-022.png",
-    "title": "Cable management goals vs reality",
-    "subreddit": "r/Sysadminhumor",
+    "url": "/assets/memes/niche-topology.webp",
+    "title": "I Heard You Like Redundancy In Mesh — So Here Is N*(N-1)/2 Links For 50 Routers",
+    "subreddit": "Niche CSE306",
     "tags": [
-      "media",
+      "mesh",
+      "star",
+      "bus",
+      "ring",
       "topology",
-      "osi"
+      "media",
+      "osi",
+      "http",
+      "routing"
     ]
   },
   "4a3e090375771364": {
@@ -2595,16 +3092,12 @@
     ]
   },
   "89348b85d292e65b": {
-    "url": "/assets/memes/system-hil.jpg",
-    "title": "When OSPF converges in 1ms with zero packet loss: 'System hil gaya!'",
-    "subreddit": "Desi CN",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "win",
-      "ospf",
-      "routing",
-      "tcp",
-      "dhcp",
-      "wireshark"
+      "http",
+      "osi"
     ]
   },
   "5726a41d0e41d3d0": {
@@ -2617,7 +3110,8 @@
       "routing",
       "tcp",
       "dhcp",
-      "wireshark"
+      "wireshark",
+      "cli"
     ]
   },
   "3b7fb0e1e721f1c4": {
@@ -2630,13 +3124,14 @@
     ]
   },
   "5653f11c856bf12f": {
-    "url": "/assets/memes/control-uday.jpg",
-    "title": "Calming yourself down after losing a 1v1 by 1 question: 'Control Uday, Control!'",
-    "subreddit": "Desi CN",
+    "url": "/assets/memes/spiderman-osi.png",
+    "title": "OSI 7 Layers vs TCP/IP 4 Layers pointing at who handles Session & Presentation",
+    "subreddit": "Niche Networking",
     "tags": [
-      "wrong",
-      "ftp",
-      "osi"
+      "osi",
+      "tcp/ip",
+      "session",
+      "tcp"
     ]
   },
   "4195668fd18296e8": {
@@ -2649,27 +3144,22 @@
     ]
   },
   "f6724e4e66ddee10": {
-    "url": "/assets/memes/scrape-sysadmin-25.webp",
+    "url": "/assets/memes/fresh-sysadminhu-022.png",
     "title": "Cable management goals vs reality",
-    "subreddit": "r/sysadminhumor",
+    "subreddit": "r/Sysadminhumor",
     "tags": [
       "media",
       "topology",
-      "osi",
-      "http"
+      "osi"
     ]
   },
   "8c3b15a2f47dd064": {
-    "url": "/assets/memes/fresh-networking-002.png",
-    "title": "Time to replace all your copper patches with fiber",
-    "subreddit": "r/networkingmemes",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "media",
-      "topology",
-      "osi",
-      "latency",
-      "nat",
-      "delay"
+      "http",
+      "osi"
     ]
   },
   "00dbbdfdcdec8e45": {
@@ -2864,39 +3354,26 @@
     ]
   },
   "8f28c0b61fea5ef5": {
-    "url": "/assets/memes/anakin-subnet.png",
-    "title": "Calculating 2^h in /26: Wait, you subtracted 2 for network & broadcast right?",
-    "subreddit": "LPU Subnetting",
+    "url": "/assets/memes/fresh-linuxmemes-047.png",
+    "title": "MY BODY IS A MACHINE THAT TURNS WINDOWS INTO DEBIAN",
+    "subreddit": "r/linuxmemes",
     "tags": [
-      "subnet",
-      "cidr",
-      "ipv4",
+      "routing",
+      "cli",
+      "tcp",
       "switch",
       "mac",
       "broadcast",
-      "arp",
-      "vlsm",
-      "osi"
+      "arp"
     ]
   },
   "8549ea9be79412a5": {
-    "url": "/assets/memes/niche-cli-netstat.webp",
-    "title": "Typing Ipconfig / Arp -A / Route Print In Lab Viva — Instant Network Engineer Aura",
-    "subreddit": "Niche CSE306",
+    "url": "/assets/memes/web-linuxmemes-068-comment-on-a-yt-video-ab.png",
+    "title": "Comment on a YT video about Windows on ARM",
+    "subreddit": "lemmy/linuxmemes",
     "tags": [
-      "ipconfig",
-      "netstat",
-      "route",
-      "ping",
-      "nslookup",
-      "cli",
-      "http",
-      "switch",
-      "mac",
-      "broadcast",
-      "dns",
-      "arp",
-      "osi"
+      "tcp",
+      "http"
     ]
   },
   "d8017674e40f3646": {
@@ -2920,19 +3397,12 @@
     ]
   },
   "58db0e7addaa3475": {
-    "url": "/assets/memes/meme-cli-noshut.jpg",
-    "title": "Packet Tracer link triangles turning bright green the second you remember `no shutdown`",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "cli",
-      "routing",
-      "static",
-      "ospf",
-      "switch",
-      "tcp",
-      "arp",
-      "dhcp",
-      "wireshark"
+      "http",
+      "osi"
     ]
   },
   "a6396c4403365f1c": {
@@ -2990,19 +3460,18 @@
     ]
   },
   "744bfc7fe0cefdf2": {
-    "url": "/assets/memes/niche-topology.webp",
-    "title": "I Heard You Like Redundancy In Mesh — So Here Is N*(N-1)/2 Links For 50 Routers",
-    "subreddit": "Niche CSE306",
+    "url": "/assets/memes/meme-nat-pat.jpg",
+    "title": "10,000 campus hostel devices sharing 1 public IPv4 — NAT Overload (PAT) working overtime",
+    "subreddit": "CSE306 Originals",
     "tags": [
-      "mesh",
-      "star",
-      "bus",
-      "ring",
-      "topology",
-      "media",
-      "osi",
-      "http",
-      "routing"
+      "nat",
+      "ipv4",
+      "subnet",
+      "port",
+      "udp",
+      "arp",
+      "vlsm",
+      "topology"
     ]
   },
   "9b23fcb838897746": {
@@ -3016,19 +3485,12 @@
     ]
   },
   "7882ed8b903bb3e5": {
-    "url": "/assets/memes/niche-topology.webp",
-    "title": "I Heard You Like Redundancy In Mesh — So Here Is N*(N-1)/2 Links For 50 Routers",
-    "subreddit": "Niche CSE306",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "mesh",
-      "star",
-      "bus",
-      "ring",
-      "topology",
-      "media",
-      "osi",
       "http",
-      "routing"
+      "osi"
     ]
   },
   "1de7385a2ac4298a": {
@@ -3045,18 +3507,13 @@
     ]
   },
   "b5e426b8ecc2e3b7": {
-    "url": "/assets/memes/niche-duplex.webp",
-    "title": "Half-Duplex Walkie Talkie Collisions — Full-Duplex Simultaneous Send+Receive",
-    "subreddit": "Niche CSE306",
+    "url": "/assets/memes/control-uday.jpg",
+    "title": "Calming yourself down after losing a 1v1 by 1 question: 'Control Uday, Control!'",
+    "subreddit": "Desi CN",
     "tags": [
-      "duplex",
-      "simplex",
-      "half-duplex",
-      "full-duplex",
-      "http",
-      "aloha",
-      "switch",
-      "hub"
+      "wrong",
+      "ftp",
+      "osi"
     ]
   },
   "6a78d757d015e2af": {
@@ -3084,7 +3541,8 @@
       "http",
       "aloha",
       "switch",
-      "hub"
+      "hub",
+      "arp"
     ]
   },
   "92015fcd068a9134": {
@@ -3099,7 +3557,8 @@
       "http",
       "aloha",
       "switch",
-      "hub"
+      "hub",
+      "arp"
     ]
   },
   "2056c7d340bc65d1": {
@@ -3114,7 +3573,8 @@
       "http",
       "aloha",
       "switch",
-      "hub"
+      "hub",
+      "arp"
     ]
   },
   "12f257620b83b735": {
@@ -3293,12 +3753,16 @@
     ]
   },
   "e33f0b713a516d88": {
-    "url": "/assets/memes/scrape-networki-1.webp",
-    "title": "two types of people",
+    "url": "/assets/memes/fresh-networking-002.png",
+    "title": "Time to replace all your copper patches with fiber",
     "subreddit": "r/networkingmemes",
     "tags": [
-      "http",
-      "osi"
+      "media",
+      "topology",
+      "osi",
+      "latency",
+      "nat",
+      "delay"
     ]
   },
   "b8a7dcc987a5a68d": {
@@ -3321,27 +3785,30 @@
     ]
   },
   "68440817db085414": {
-    "url": "/assets/memes/control-uday.jpg",
-    "title": "Calming yourself down after losing a 1v1 by 1 question: 'Control Uday, Control!'",
-    "subreddit": "Desi CN",
-    "tags": [
-      "wrong",
-      "ftp",
-      "osi"
-    ]
-  },
-  "83bb3c0073c0f392": {
-    "url": "/assets/memes/niche-crc-hamming.webp",
-    "title": "One Does Not Simply — Do Crc Polynomial Long Division Without Dropping A Bit",
-    "subreddit": "Niche CSE306",
+    "url": "/assets/memes/meme-crc-hamming.jpg",
+    "title": "Doing Mod-2 CRC XOR division and Hamming syndrome checks with zero carries in the exam",
+    "subreddit": "CSE306 Originals",
     "tags": [
       "crc",
       "hamming",
       "checksum",
       "parity",
       "error",
-      "http",
-      "cli",
+      "udp",
+      "tcp",
+      "wireshark",
+      "cli"
+    ]
+  },
+  "83bb3c0073c0f392": {
+    "url": "/assets/memes/net-meme-error-codes-brain.jpg",
+    "title": "Error Detection & Correction tiers: 1D Parity -> 2D Parity -> CRC Mod-2 -> Hamming SEC",
+    "subreddit": "CSE306 Originals",
+    "tags": [
+      "error",
+      "crc",
+      "hamming",
+      "checksum",
       "udp"
     ]
   },
@@ -3398,15 +3865,17 @@
     ]
   },
   "89490134f97cd773": {
-    "url": "/assets/memes/net-meme-arq-brain.jpg",
-    "title": "Expanding Brain ARQ: No ARQ -> Stop-and-Wait -> Go-Back-N -> Selective Repeat + Piggybacking",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/niche-stopwait.webp",
+    "title": "Stop-And-Wait Sender — Waiting 1 Full Rtt After Sending Every 1 Frame",
+    "subreddit": "Niche CSE306",
     "tags": [
-      "arq",
-      "delay",
-      "latency",
+      "stop-and-wait",
+      "sliding window",
+      "flow control",
+      "http",
       "tcp",
-      "dhcp"
+      "ftp",
+      "delay"
     ]
   },
   "c7fc3be332b1bbe0": {
@@ -3460,7 +3929,8 @@
       "http",
       "aloha",
       "switch",
-      "hub"
+      "hub",
+      "arp"
     ]
   },
   "1894340c21eb9c75": {
@@ -3530,14 +4000,17 @@
     ]
   },
   "07f8bdd64ca5c31e": {
-    "url": "/assets/memes/net-meme-error-codes-brain.jpg",
-    "title": "Error Detection & Correction tiers: 1D Parity -> 2D Parity -> CRC Mod-2 -> Hamming SEC",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/niche-crc-hamming.webp",
+    "title": "One Does Not Simply — Do Crc Polynomial Long Division Without Dropping A Bit",
+    "subreddit": "Niche CSE306",
     "tags": [
-      "error",
       "crc",
       "hamming",
       "checksum",
+      "parity",
+      "error",
+      "http",
+      "cli",
       "udp"
     ]
   },
@@ -3554,26 +4027,21 @@
     ]
   },
   "2e80da1a5f8737b8": {
-    "url": "/assets/memes/net-meme-bit-stuffing.jpg",
-    "title": "HDLC bit stuffing: inserting 0 after five consecutive 1s (0111110) or Draw 25",
-    "subreddit": "CSE306 Originals",
-    "tags": [
-      "error",
-      "framing",
-      "ethernet",
-      "tcp",
-      "ospf",
-      "mail",
-      "media",
-      "port"
-    ]
-  },
-  "29c5d4dda0587f26": {
     "url": "/assets/memes/scrape-networki-1.webp",
     "title": "two types of people",
     "subreddit": "r/networkingmemes",
     "tags": [
       "http",
+      "osi"
+    ]
+  },
+  "29c5d4dda0587f26": {
+    "url": "/assets/memes/control-uday.jpg",
+    "title": "Calming yourself down after losing a 1v1 by 1 question: 'Control Uday, Control!'",
+    "subreddit": "Desi CN",
+    "tags": [
+      "wrong",
+      "ftp",
       "osi"
     ]
   },
@@ -3609,18 +4077,13 @@
     ]
   },
   "111d3d9ebdd722b0": {
-    "url": "/assets/memes/niche-crc-hamming.webp",
-    "title": "One Does Not Simply — Do Crc Polynomial Long Division Without Dropping A Bit",
-    "subreddit": "Niche CSE306",
+    "url": "/assets/memes/net-meme-bit-stuffing.jpg",
+    "title": "HDLC bit stuffing: inserting 0 after five consecutive 1s (0111110) or Draw 25",
+    "subreddit": "CSE306 Originals",
     "tags": [
-      "crc",
-      "hamming",
-      "checksum",
-      "parity",
       "error",
-      "http",
-      "cli",
-      "udp"
+      "framing",
+      "ethernet"
     ]
   },
   "bbc4308bb2dc9a65": {
@@ -3635,13 +4098,14 @@
     ]
   },
   "2a404bb49a5629d3": {
-    "url": "/assets/memes/control-uday.jpg",
-    "title": "Calming yourself down after losing a 1v1 by 1 question: 'Control Uday, Control!'",
-    "subreddit": "Desi CN",
+    "url": "/assets/memes/spiderman-osi.png",
+    "title": "OSI 7 Layers vs TCP/IP 4 Layers pointing at who handles Session & Presentation",
+    "subreddit": "Niche Networking",
     "tags": [
-      "wrong",
-      "ftp",
-      "osi"
+      "osi",
+      "tcp/ip",
+      "session",
+      "tcp"
     ]
   },
   "6b9f2fe2a9f65749": {
@@ -3655,16 +4119,12 @@
     ]
   },
   "2372e9e754d0a41f": {
-    "url": "/assets/memes/fresh-networking-002.png",
-    "title": "Time to replace all your copper patches with fiber",
-    "subreddit": "r/networkingmemes",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "media",
-      "topology",
-      "osi",
-      "latency",
-      "nat",
-      "delay"
+      "http",
+      "osi"
     ]
   },
   "58a16ef70245c977": {
@@ -3782,17 +4242,12 @@
     ]
   },
   "aed4f784effe7c7a": {
-    "url": "/assets/memes/niche-arp.webp",
-    "title": "Who Has 192.168.1.1? — Tell Everyone With Ff:Ff:Ff:Ff:Ff:Ff Mac Broadcast!",
-    "subreddit": "Niche CSE306",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "arp",
-      "mac",
-      "ethernet",
-      "broadcast",
       "http",
-      "cli",
-      "switch"
+      "osi"
     ]
   },
   "e1e3845f12bada02": {
@@ -3843,18 +4298,13 @@
     ]
   },
   "f8d1be8333fcc846": {
-    "url": "/assets/memes/meme-arp-broadcast.jpg",
-    "title": "ARP Request screaming WHO HAS 192.168.1.1 on FF:FF:FF:FF:FF:FF vs calm unicast MAC Reply",
+    "url": "/assets/memes/net-meme-bit-stuffing.jpg",
+    "title": "HDLC bit stuffing: inserting 0 after five consecutive 1s (0111110) or Draw 25",
     "subreddit": "CSE306 Originals",
     "tags": [
-      "arp",
-      "broadcast",
-      "switch",
-      "hub",
-      "mac",
-      "ethernet",
-      "dhcp",
-      "media"
+      "error",
+      "framing",
+      "ethernet"
     ]
   },
   "14e834297a4ce231": {
@@ -3873,22 +4323,11 @@
     ]
   },
   "bbffda627d2de524": {
-    "url": "/assets/memes/niche-cli-netstat.webp",
-    "title": "Typing Ipconfig / Arp -A / Route Print In Lab Viva — Instant Network Engineer Aura",
-    "subreddit": "Niche CSE306",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "ipconfig",
-      "netstat",
-      "route",
-      "ping",
-      "nslookup",
-      "cli",
       "http",
-      "switch",
-      "mac",
-      "broadcast",
-      "dns",
-      "arp",
       "osi"
     ]
   },
@@ -3907,34 +4346,21 @@
     ]
   },
   "749b49bd069e48d7": {
-    "url": "/assets/memes/anakin-subnet.png",
-    "title": "Calculating 2^h in /26: Wait, you subtracted 2 for network & broadcast right?",
-    "subreddit": "LPU Subnetting",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "subnet",
-      "cidr",
-      "ipv4",
-      "switch",
-      "mac",
-      "broadcast",
-      "arp",
-      "vlsm",
+      "http",
       "osi"
     ]
   },
   "b2ab4721de636c96": {
-    "url": "/assets/memes/meme-nat-pat.jpg",
-    "title": "10,000 campus hostel devices sharing 1 public IPv4 — NAT Overload (PAT) working overtime",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "nat",
-      "ipv4",
-      "subnet",
-      "port",
-      "udp",
-      "arp",
-      "vlsm",
-      "topology"
+      "http",
+      "osi"
     ]
   },
   "902bb4ed16589f54": {
@@ -3970,12 +4396,17 @@
     ]
   },
   "a026d84e0c95e3c0": {
-    "url": "/assets/memes/scrape-networki-6.webp",
-    "title": "Was learning how my computer gets an Ip and this was all i could think of",
-    "subreddit": "r/networkingmemes",
+    "url": "/assets/memes/anakin-subnet.png",
+    "title": "Calculating 2^h in /26: Wait, you subtracted 2 for network & broadcast right?",
+    "subreddit": "LPU Subnetting",
     "tags": [
       "subnet",
-      "http",
+      "cidr",
+      "ipv4",
+      "switch",
+      "mac",
+      "broadcast",
+      "arp",
       "vlsm",
       "osi"
     ]
@@ -4058,17 +4489,27 @@
     ]
   },
   "248c96345fda5dfd": {
-    "url": "/assets/memes/net-meme-ipv4-frag-offset.jpg",
-    "title": "IPv4 Fragmentation MTU meme: Remember to exclude the 20B IP header & divide offset by 8",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "ipv4",
-      "routing",
-      "subnet",
-      "vlsm"
+      "http",
+      "osi"
     ]
   },
   "1bc925931277fa38": {
+    "url": "/assets/memes/drake-cn.png",
+    "title": "Teacher giving LPU 300-Set MCQs vs Surprise 9 AM Viva",
+    "subreddit": "Desi Exam",
+    "tags": [
+      "osi",
+      "lan",
+      "wan",
+      "vlsm",
+      "subnet"
+    ]
+  },
+  "63d1d5c2f76b10b7": {
     "url": "/assets/memes/anakin-subnet.png",
     "title": "Calculating 2^h in /26: Wait, you subtracted 2 for network & broadcast right?",
     "subreddit": "LPU Subnetting",
@@ -4082,18 +4523,6 @@
       "arp",
       "vlsm",
       "osi"
-    ]
-  },
-  "63d1d5c2f76b10b7": {
-    "url": "/assets/memes/mast-plan.jpg",
-    "title": "IPv4 addresses running out? Engineers invent NAT + CIDR: 'Mast plan hai!'",
-    "subreddit": "Desi CN",
-    "tags": [
-      "nat",
-      "cidr",
-      "subnet",
-      "ipv4",
-      "vlsm"
     ]
   },
   "200f74e70e80d68c": {
@@ -4170,18 +4599,11 @@
     ]
   },
   "ae67c547a0e20d5f": {
-    "url": "/assets/memes/anakin-subnet.png",
-    "title": "Calculating 2^h in /26: Wait, you subtracted 2 for network & broadcast right?",
-    "subreddit": "LPU Subnetting",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "subnet",
-      "cidr",
-      "ipv4",
-      "switch",
-      "mac",
-      "broadcast",
-      "arp",
-      "vlsm",
+      "http",
       "osi"
     ]
   },
@@ -4200,33 +4622,24 @@
     ]
   },
   "075b257f409a00b4": {
-    "url": "/assets/memes/fresh-linuxmemes-047.png",
-    "title": "MY BODY IS A MACHINE THAT TURNS WINDOWS INTO DEBIAN",
-    "subreddit": "r/linuxmemes",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "routing",
-      "cli",
-      "tcp",
-      "switch",
-      "mac",
-      "broadcast",
-      "arp"
+      "http",
+      "osi"
     ]
   },
   "600259aed96aa248": {
-    "url": "/assets/memes/anakin-subnet.png",
-    "title": "Calculating 2^h in /26: Wait, you subtracted 2 for network & broadcast right?",
-    "subreddit": "LPU Subnetting",
+    "url": "/assets/memes/drake-cn.png",
+    "title": "Teacher giving LPU 300-Set MCQs vs Surprise 9 AM Viva",
+    "subreddit": "Desi Exam",
     "tags": [
-      "subnet",
-      "cidr",
-      "ipv4",
-      "switch",
-      "mac",
-      "broadcast",
-      "arp",
+      "osi",
+      "lan",
+      "wan",
       "vlsm",
-      "osi"
+      "subnet"
     ]
   },
   "b4659fc498bad813": {
@@ -4246,31 +4659,21 @@
     ]
   },
   "ed11c39bd0683e60": {
-    "url": "/assets/memes/fresh-linuxmemes-047.png",
-    "title": "MY BODY IS A MACHINE THAT TURNS WINDOWS INTO DEBIAN",
-    "subreddit": "r/linuxmemes",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "routing",
-      "cli",
-      "tcp",
-      "switch",
-      "mac",
-      "broadcast",
-      "arp"
+      "http",
+      "osi"
     ]
   },
   "0faa70707c4eaa40": {
-    "url": "/assets/memes/fresh-linuxmemes-047.png",
-    "title": "MY BODY IS A MACHINE THAT TURNS WINDOWS INTO DEBIAN",
-    "subreddit": "r/linuxmemes",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "routing",
-      "cli",
-      "tcp",
-      "switch",
-      "mac",
-      "broadcast",
-      "arp"
+      "http",
+      "osi"
     ]
   },
   "a61d88db233a499b": {
@@ -4285,17 +4688,18 @@
     ]
   },
   "3ef805b6ef1dffce": {
-    "url": "/assets/memes/niche-arp.webp",
-    "title": "Who Has 192.168.1.1? — Tell Everyone With Ff:Ff:Ff:Ff:Ff:Ff Mac Broadcast!",
-    "subreddit": "Niche CSE306",
+    "url": "/assets/memes/meme-arp-broadcast.jpg",
+    "title": "ARP Request screaming WHO HAS 192.168.1.1 on FF:FF:FF:FF:FF:FF vs calm unicast MAC Reply",
+    "subreddit": "CSE306 Originals",
     "tags": [
       "arp",
+      "broadcast",
+      "switch",
+      "hub",
       "mac",
       "ethernet",
-      "broadcast",
-      "http",
-      "cli",
-      "switch"
+      "dhcp",
+      "media"
     ]
   },
   "6eaa6514f341934f": {
@@ -4313,17 +4717,12 @@
     ]
   },
   "e85ed5d67875f90f": {
-    "url": "/assets/memes/niche-ipv6.webp",
-    "title": "128 Bits Of Address Space + ::1 Loopback — Zero Compression Rules Everywhere",
-    "subreddit": "Niche CSE306",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "ipv6",
-      "::1",
-      "fe80",
-      "ff00",
-      "tcp",
       "http",
-      "dhcp"
+      "osi"
     ]
   },
   "6f8db168f76ccd0d": {
@@ -4341,22 +4740,11 @@
     ]
   },
   "03824a902344b1de": {
-    "url": "/assets/memes/niche-cli-netstat.webp",
-    "title": "Typing Ipconfig / Arp -A / Route Print In Lab Viva — Instant Network Engineer Aura",
-    "subreddit": "Niche CSE306",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "ipconfig",
-      "netstat",
-      "route",
-      "ping",
-      "nslookup",
-      "cli",
       "http",
-      "switch",
-      "mac",
-      "broadcast",
-      "dns",
-      "arp",
       "osi"
     ]
   },
@@ -4413,33 +4801,35 @@
     ]
   },
   "833ff677a05e8c5a": {
-    "url": "/assets/memes/net-meme-ospf-bellman.jpg",
-    "title": "RIPv1 Bellman-Ford 15-hop limit vs OSPFv2 Dijkstra Shortest Path First (AD 110)",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/niche-topology.webp",
+    "title": "I Heard You Like Redundancy In Mesh — So Here Is N*(N-1)/2 Links For 50 Routers",
+    "subreddit": "Niche CSE306",
     "tags": [
-      "routing",
-      "ospf",
-      "rip",
-      "bgp",
-      "ipv6",
-      "nat",
-      "mail",
-      "port"
+      "mesh",
+      "star",
+      "bus",
+      "ring",
+      "topology",
+      "media",
+      "osi",
+      "http",
+      "routing"
     ]
   },
   "a12b4dd56a5cf4b5": {
-    "url": "/assets/memes/net-meme-ospf-bellman.jpg",
-    "title": "RIPv1 Bellman-Ford 15-hop limit vs OSPFv2 Dijkstra Shortest Path First (AD 110)",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/niche-ospf.webp",
+    "title": "No Count-To-Infinity Loops — If Every Router Runs Dijkstra Shortest Path On Full Lsa Graph",
+    "subreddit": "Niche CSE306",
     "tags": [
-      "routing",
       "ospf",
+      "dijkstra",
+      "link-state",
+      "shortest path",
+      "routing",
       "rip",
-      "bgp",
-      "ipv6",
-      "nat",
-      "mail",
-      "port"
+      "http",
+      "tcp",
+      "nat"
     ]
   },
   "5aaaa1dea9631572": {
@@ -4516,24 +4906,25 @@
       "rip",
       "bgp",
       "ipv6",
-      "nat",
       "mail",
       "port"
     ]
   },
   "2466775c3928b599": {
-    "url": "/assets/memes/net-meme-ospf-bellman.jpg",
-    "title": "RIPv1 Bellman-Ford 15-hop limit vs OSPFv2 Dijkstra Shortest Path First (AD 110)",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/niche-rip-hops.webp",
+    "title": "Oh Your Packet Needs 16 Hops? — Rip Already Marked It Infinity / Unreachable",
+    "subreddit": "Niche CSE306",
     "tags": [
-      "routing",
-      "ospf",
       "rip",
-      "bgp",
-      "ipv6",
-      "nat",
-      "mail",
-      "port"
+      "distance-vector",
+      "count-to-infinity",
+      "hop",
+      "routing",
+      "tcp",
+      "http",
+      "dhcp",
+      "wireshark",
+      "cli"
     ]
   },
   "a6534b2d115cee4c": {
@@ -4816,7 +5207,6 @@
       "rip",
       "bgp",
       "ipv6",
-      "nat",
       "mail",
       "port"
     ]
@@ -4851,18 +5241,16 @@
     ]
   },
   "ab964454b19a03c4": {
-    "url": "/assets/memes/net-meme-ospf-bellman.jpg",
-    "title": "RIPv1 Bellman-Ford 15-hop limit vs OSPFv2 Dijkstra Shortest Path First (AD 110)",
+    "url": "/assets/memes/meme-rip-loop.jpg",
+    "title": "RIP Count-to-Infinity Loop with Split Horizon OFF: Metric 16 = Unreachable!",
     "subreddit": "CSE306 Originals",
     "tags": [
       "routing",
-      "ospf",
       "rip",
-      "bgp",
-      "ipv6",
-      "nat",
-      "mail",
-      "port"
+      "loop",
+      "distance-vector",
+      "unreachable",
+      "tcp"
     ]
   },
   "679b9253864c1fa1": {
@@ -4916,33 +5304,26 @@
     ]
   },
   "0a9b9bb115fab253": {
-    "url": "/assets/memes/net-meme-ospf-bellman.jpg",
-    "title": "RIPv1 Bellman-Ford 15-hop limit vs OSPFv2 Dijkstra Shortest Path First (AD 110)",
+    "url": "/assets/memes/net-meme-ipv4-nat-vs-ipv6.jpg",
+    "title": "Network admin choosing IPv4 double-NAT/PAT over clean IPv6 /64 SLAAC",
     "subreddit": "CSE306 Originals",
     "tags": [
-      "routing",
-      "ospf",
-      "rip",
-      "bgp",
-      "ipv6",
       "nat",
-      "mail",
-      "port"
+      "ipv4",
+      "ipv6",
+      "osi"
     ]
   },
   "649bcd2deb762528": {
-    "url": "/assets/memes/net-meme-ospf-bellman.jpg",
-    "title": "RIPv1 Bellman-Ford 15-hop limit vs OSPFv2 Dijkstra Shortest Path First (AD 110)",
+    "url": "/assets/memes/meme-ipv6-128bit.jpg",
+    "title": "IPv6 128-bit futuristic robot vs dusty IPv4 wizard refusing to retire",
     "subreddit": "CSE306 Originals",
     "tags": [
-      "routing",
-      "ospf",
-      "rip",
-      "bgp",
       "ipv6",
-      "nat",
-      "mail",
-      "port"
+      "::1",
+      "fe80",
+      "ff00",
+      "ipv4"
     ]
   },
   "d962ccdf143a162f": {
@@ -5004,16 +5385,19 @@
     ]
   },
   "6ee31a3fb2acce44": {
-    "url": "/assets/memes/meme-rip-loop.jpg",
-    "title": "RIP Count-to-Infinity Loop with Split Horizon OFF: Metric 16 = Unreachable!",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/niche-ospf.webp",
+    "title": "No Count-To-Infinity Loops — If Every Router Runs Dijkstra Shortest Path On Full Lsa Graph",
+    "subreddit": "Niche CSE306",
     "tags": [
+      "ospf",
+      "dijkstra",
+      "link-state",
+      "shortest path",
       "routing",
       "rip",
-      "loop",
-      "distance-vector",
-      "unreachable",
-      "tcp"
+      "http",
+      "tcp",
+      "nat"
     ]
   },
   "b7c754d0d0c07356": {
@@ -5066,17 +5450,6 @@
     ]
   },
   "6add97d043b1b5a7": {
-    "url": "/assets/memes/spiderman-osi.png",
-    "title": "OSI 7 Layers vs TCP/IP 4 Layers pointing at who handles Session & Presentation",
-    "subreddit": "Niche Networking",
-    "tags": [
-      "osi",
-      "tcp/ip",
-      "session",
-      "tcp"
-    ]
-  },
-  "30e296461b9b9ede": {
     "url": "/assets/memes/meme-udp-4fields.jpg",
     "title": "TCP carrying 20+ bytes of SYN/ACK/Window baggage vs UDP chillin with 4 fields (SrcPort, DstPort, Len, Checksum)",
     "subreddit": "CSE306 Originals",
@@ -5088,20 +5461,30 @@
       "error",
       "dhcp",
       "wireshark",
-      "port"
+      "port",
+      "cli"
+    ]
+  },
+  "30e296461b9b9ede": {
+    "url": "/assets/memes/mc-stan-latent.webp",
+    "title": "Walking into CSE306 viva knowing only 'HTTP port 80, HTTPS port 443'",
+    "subreddit": "Desi Exam",
+    "tags": [
+      "port",
+      "http",
+      "application",
+      "win",
+      "udp",
+      "osi"
     ]
   },
   "03e850f0a33e15b4": {
-    "url": "/assets/memes/niche-ftp.webp",
-    "title": "Not Sure Why Control Used Port 21 — While Active Ftp Data Sneaked Out On Port 20",
-    "subreddit": "Niche CSE306",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "ftp",
-      "port",
-      "ssh",
-      "443",
       "http",
-      "udp"
+      "osi"
     ]
   },
   "cb8ce1b6608950df": {
@@ -5138,7 +5521,8 @@
       "error",
       "dhcp",
       "wireshark",
-      "port"
+      "port",
+      "cli"
     ]
   },
   "1ebefe48c6936627": {
@@ -5155,7 +5539,9 @@
       "http",
       "vlsm",
       "dhcp",
-      "wireshark"
+      "wireshark",
+      "subnet",
+      "cli"
     ]
   },
   "3605f5390bf94b44": {
@@ -5224,7 +5610,8 @@
       "error",
       "dhcp",
       "wireshark",
-      "port"
+      "port",
+      "cli"
     ]
   },
   "6b1ceb9664791a82": {
@@ -5239,18 +5626,19 @@
       "error",
       "dhcp",
       "wireshark",
-      "port"
+      "port",
+      "cli"
     ]
   },
   "3774f48d0872eb08": {
-    "url": "/assets/memes/spiderman-osi.png",
-    "title": "OSI 7 Layers vs TCP/IP 4 Layers pointing at who handles Session & Presentation",
-    "subreddit": "Niche Networking",
+    "url": "/assets/memes/net-meme-tcp-3way-handshake.jpg",
+    "title": "Always Has Been: TCP 3-way handshake SYN -> SYN-ACK -> ACK & 2xMSL TIME_WAIT",
+    "subreddit": "CSE306 Originals",
     "tags": [
-      "osi",
-      "tcp/ip",
-      "session",
-      "tcp"
+      "tcp",
+      "handshake",
+      "dhcp",
+      "wireshark"
     ]
   },
   "cc8c21d81b061adf": {
@@ -5303,7 +5691,8 @@
       "error",
       "dhcp",
       "wireshark",
-      "port"
+      "port",
+      "cli"
     ]
   },
   "7834d53d20bbd5ee": {
@@ -5318,7 +5707,8 @@
       "error",
       "dhcp",
       "wireshark",
-      "port"
+      "port",
+      "cli"
     ]
   },
   "3f1ebf494a8ac3dc": {
@@ -5350,14 +5740,13 @@
     ]
   },
   "1fe7531d86b16150": {
-    "url": "/assets/memes/spiderman-osi.png",
-    "title": "OSI 7 Layers vs TCP/IP 4 Layers pointing at who handles Session & Presentation",
-    "subreddit": "Niche Networking",
+    "url": "/assets/memes/control-uday.jpg",
+    "title": "Calming yourself down after losing a 1v1 by 1 question: 'Control Uday, Control!'",
+    "subreddit": "Desi CN",
     "tags": [
-      "osi",
-      "tcp/ip",
-      "session",
-      "tcp"
+      "wrong",
+      "ftp",
+      "osi"
     ]
   },
   "5a6df748f1ebfde2": {
@@ -5400,7 +5789,8 @@
       "latency",
       "dhcp",
       "wireshark",
-      "delay"
+      "delay",
+      "cli"
     ]
   },
   "d4714c1ba6ef42bb": {
@@ -5421,7 +5811,8 @@
       "latency",
       "dhcp",
       "wireshark",
-      "delay"
+      "delay",
+      "cli"
     ]
   },
   "b2fe4ced875d3425": {
@@ -5442,7 +5833,8 @@
       "latency",
       "dhcp",
       "wireshark",
-      "delay"
+      "delay",
+      "cli"
     ]
   },
   "cffa602fffa1f264": {
@@ -5452,8 +5844,7 @@
     "tags": [
       "tcp",
       "congestion",
-      "ftp",
-      "dhcp"
+      "ftp"
     ]
   },
   "6a6f0b27741f7654": {
@@ -5463,8 +5854,7 @@
     "tags": [
       "tcp",
       "congestion",
-      "ftp",
-      "dhcp"
+      "ftp"
     ]
   },
   "818928e4dfdf656f": {
@@ -5517,14 +5907,14 @@
     ]
   },
   "f4194756e6879ffa": {
-    "url": "/assets/memes/net-meme-tcp-3way-handshake.jpg",
-    "title": "Always Has Been: TCP 3-way handshake SYN -> SYN-ACK -> ACK & 2xMSL TIME_WAIT",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/spiderman-osi.png",
+    "title": "OSI 7 Layers vs TCP/IP 4 Layers pointing at who handles Session & Presentation",
+    "subreddit": "Niche Networking",
     "tags": [
-      "tcp",
-      "handshake",
-      "dhcp",
-      "wireshark"
+      "osi",
+      "tcp/ip",
+      "session",
+      "tcp"
     ]
   },
   "5bcf75215f74c2cd": {
@@ -5539,7 +5929,8 @@
       "error",
       "dhcp",
       "wireshark",
-      "port"
+      "port",
+      "cli"
     ]
   },
   "8bbf02127fe9985a": {
@@ -5579,7 +5970,8 @@
       "error",
       "dhcp",
       "wireshark",
-      "port"
+      "port",
+      "cli"
     ]
   },
   "885923c7c88718bb": {
@@ -5634,7 +6026,8 @@
       "latency",
       "dhcp",
       "wireshark",
-      "delay"
+      "delay",
+      "cli"
     ]
   },
   "b337de75fe3668b0": {
@@ -5655,7 +6048,8 @@
       "latency",
       "dhcp",
       "wireshark",
-      "delay"
+      "delay",
+      "cli"
     ]
   },
   "3444a3cf8d4b9d7a": {
@@ -5665,8 +6059,7 @@
     "tags": [
       "tcp",
       "congestion",
-      "ftp",
-      "dhcp"
+      "ftp"
     ]
   },
   "6205df5dc6bfef89": {
@@ -5676,8 +6069,7 @@
     "tags": [
       "tcp",
       "congestion",
-      "ftp",
-      "dhcp"
+      "ftp"
     ]
   },
   "66834b4da6728ffe": {
@@ -5708,14 +6100,16 @@
     ]
   },
   "d0be5ac637c4c978": {
-    "url": "/assets/memes/dheere-dheere.jpg",
-    "title": "TCP cwnd reset to 1 MSS after timeout: 'Dheere dheere chalao bhai'",
-    "subreddit": "Desi CN",
+    "url": "/assets/memes/fresh-networking-002.png",
+    "title": "Time to replace all your copper patches with fiber",
+    "subreddit": "r/networkingmemes",
     "tags": [
-      "tcp",
-      "congestion",
-      "delay",
-      "latency"
+      "media",
+      "topology",
+      "osi",
+      "latency",
+      "nat",
+      "delay"
     ]
   },
   "09a3909138a0cbdc": {
@@ -5738,126 +6132,90 @@
     ]
   },
   "6eab57b41b10bac2": {
-    "url": "/assets/memes/scrape-networki-2.webp",
-    "title": "silver lining",
-    "subreddit": "r/networkingmemes",
+    "url": "/assets/memes/niche-bluetooth.webp",
+    "title": "Wi-Fi 802.11 Access Point At 5 Ghz — Tiny Bluetooth 802.15 Piconet Around 1 Master",
+    "subreddit": "Niche CSE306",
+    "tags": [
+      "bluetooth",
+      "piconet",
+      "802.15",
+      "mimo",
+      "wifi",
+      "wireless",
+      "http"
+    ]
+  },
+  "ef99537fa272ae80": {
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
       "http",
       "osi"
     ]
   },
-  "ef99537fa272ae80": {
-    "url": "/assets/memes/net-meme-dns-recursive.jpg",
-    "title": "DNS Recursive query (Host to Local Resolver) vs Iterative referrals (Root -> TLD -> Authoritative)",
-    "subreddit": "CSE306 Originals",
-    "tags": [
-      "dns",
-      "port",
-      "udp",
-      "vlsm"
-    ]
-  },
   "e2a3b5f22e33d70d": {
-    "url": "/assets/memes/net-meme-dhcp-dora.jpg",
-    "title": "DHCP DORA Trade Offer: Broadcast Discover/Request (UDP 67/68) -> Offer/ACK IP Lease & DNS",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "dhcp",
-      "udp",
-      "port",
-      "broadcast",
-      "dns",
-      "tcp",
-      "arp"
+      "http",
+      "osi"
     ]
   },
   "630926a8497a522d": {
-    "url": "/assets/memes/fresh-networking-002.png",
-    "title": "Time to replace all your copper patches with fiber",
-    "subreddit": "r/networkingmemes",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "media",
-      "topology",
-      "osi",
-      "latency",
-      "nat",
-      "delay"
+      "http",
+      "osi"
     ]
   },
   "95a97cac61000bbb": {
-    "url": "/assets/memes/scrape-sysadmin-25.webp",
-    "title": "Cable management goals vs reality",
-    "subreddit": "r/sysadminhumor",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "media",
-      "topology",
-      "osi",
-      "http"
+      "http",
+      "osi"
     ]
   },
   "70d1839826359357": {
-    "url": "/assets/memes/meme-ipv6-128bit.jpg",
-    "title": "IPv6 128-bit futuristic robot vs dusty IPv4 wizard refusing to retire",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/web-programmer-h-023-have-you-been-exposed-to.png",
+    "title": "Have you been exposed to an IPv6 address at work?",
+    "subreddit": "lemmy/programmer",
     "tags": [
       "ipv6",
-      "::1",
-      "fe80",
-      "ff00",
-      "ipv4"
+      "http"
     ]
   },
   "d65e965a6e1e51c4": {
-    "url": "/assets/memes/niche-cli-netstat.webp",
-    "title": "Typing Ipconfig / Arp -A / Route Print In Lab Viva — Instant Network Engineer Aura",
-    "subreddit": "Niche CSE306",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "ipconfig",
-      "netstat",
-      "route",
-      "ping",
-      "nslookup",
-      "cli",
       "http",
-      "switch",
-      "mac",
-      "broadcast",
-      "dns",
-      "arp",
       "osi"
     ]
   },
   "be5f1518c0a44921": {
-    "url": "/assets/memes/niche-mail.webp",
-    "title": "Smtp Only Pushes Outbound Mail While Imap Syncs Server Folders — Change My Mind",
-    "subreddit": "Niche CSE306",
+    "url": "/assets/memes/scrape-networki-9.webp",
+    "title": "It's always the DNS",
+    "subreddit": "r/networkingmemes",
     "tags": [
-      "smtp",
-      "pop3",
-      "imap",
-      "mail",
+      "dns",
       "http",
-      "tcp",
-      "wireshark"
+      "osi"
     ]
   },
   "c0b1edc8c53e5613": {
-    "url": "/assets/memes/niche-cli-netstat.webp",
-    "title": "Typing Ipconfig / Arp -A / Route Print In Lab Viva — Instant Network Engineer Aura",
-    "subreddit": "Niche CSE306",
+    "url": "/assets/memes/scrape-networki-9.webp",
+    "title": "It's always the DNS",
+    "subreddit": "r/networkingmemes",
     "tags": [
-      "ipconfig",
-      "netstat",
-      "route",
-      "ping",
-      "nslookup",
-      "cli",
-      "http",
-      "switch",
-      "mac",
-      "broadcast",
       "dns",
-      "arp",
+      "http",
       "osi"
     ]
   },
@@ -5873,22 +6231,11 @@
     ]
   },
   "8b6091dec0820ca2": {
-    "url": "/assets/memes/niche-cli-netstat.webp",
-    "title": "Typing Ipconfig / Arp -A / Route Print In Lab Viva — Instant Network Engineer Aura",
-    "subreddit": "Niche CSE306",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "ipconfig",
-      "netstat",
-      "route",
-      "ping",
-      "nslookup",
-      "cli",
       "http",
-      "switch",
-      "mac",
-      "broadcast",
-      "dns",
-      "arp",
       "osi"
     ]
   },
@@ -5901,31 +6248,34 @@
       "smtp",
       "http",
       "port",
-      "udp",
-      "tcp",
-      "wireshark"
+      "udp"
     ]
   },
   "6971237f75238fb5": {
-    "url": "/assets/memes/net-meme-email-mime.jpg",
-    "title": "POP3 downloading and deleting forever vs IMAP4 folder sync + MIME base64 + SMTP 587",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/niche-mail.webp",
+    "title": "Smtp Only Pushes Outbound Mail While Imap Syncs Server Folders — Change My Mind",
+    "subreddit": "Niche CSE306",
     "tags": [
-      "mail",
       "smtp",
+      "pop3",
+      "imap",
+      "mail",
       "http",
-      "port",
-      "udp",
       "tcp",
-      "wireshark"
+      "wireshark",
+      "cli"
     ]
   },
   "00444326f54b36cc": {
-    "url": "/assets/memes/scrape-networki-2.webp",
-    "title": "silver lining",
-    "subreddit": "r/networkingmemes",
+    "url": "/assets/memes/mc-stan-latent.webp",
+    "title": "Walking into CSE306 viva knowing only 'HTTP port 80, HTTPS port 443'",
+    "subreddit": "Desi Exam",
     "tags": [
+      "port",
       "http",
+      "application",
+      "win",
+      "udp",
       "osi"
     ]
   },
@@ -5940,7 +6290,8 @@
       "mail",
       "http",
       "tcp",
-      "wireshark"
+      "wireshark",
+      "cli"
     ]
   },
   "a9e7ba331ff9b870": {
@@ -5954,20 +6305,21 @@
       "mail",
       "http",
       "tcp",
-      "wireshark"
+      "wireshark",
+      "cli"
     ]
   },
   "4b532b4d67e9a0ad": {
-    "url": "/assets/memes/meme_osi_vs_tcpip.jpg",
-    "title": "OSI 7-layer wedding cake vs TCP/IP 4-layer practical burger",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/mc-stan-latent.webp",
+    "title": "Walking into CSE306 viva knowing only 'HTTP port 80, HTTPS port 443'",
+    "subreddit": "Desi Exam",
     "tags": [
-      "osi",
-      "tcp/ip",
-      "layers",
-      "encapsulation",
-      "pdu",
-      "tcp"
+      "port",
+      "http",
+      "application",
+      "win",
+      "udp",
+      "osi"
     ]
   },
   "613bfcf1edc520eb": {
@@ -6014,27 +6366,23 @@
     ]
   },
   "e60bccd76fa5ceaf": {
-    "url": "/assets/memes/fresh-sysadminhu-022.png",
+    "url": "/assets/memes/scrape-sysadmin-25.webp",
     "title": "Cable management goals vs reality",
-    "subreddit": "r/Sysadminhumor",
+    "subreddit": "r/sysadminhumor",
     "tags": [
       "media",
       "topology",
-      "osi"
+      "osi",
+      "http"
     ]
   },
   "0e3515555387605d": {
-    "url": "/assets/memes/niche-bluetooth.webp",
-    "title": "Wi-Fi 802.11 Access Point At 5 Ghz — Tiny Bluetooth 802.15 Piconet Around 1 Master",
-    "subreddit": "Niche CSE306",
+    "url": "/assets/memes/scrape-networki-1.webp",
+    "title": "two types of people",
+    "subreddit": "r/networkingmemes",
     "tags": [
-      "bluetooth",
-      "piconet",
-      "802.15",
-      "mimo",
-      "wifi",
-      "wireless",
-      "http"
+      "http",
+      "osi"
     ]
   },
   "5928324b453c2b49": {
@@ -6074,13 +6422,17 @@
     ]
   },
   "8ce53b3ca24aac50": {
-    "url": "/assets/memes/net-meme-bluetooth-l2cap.jpg",
-    "title": "IEEE 802.15.1 Bluetooth Piconet (7 active slaves + L2CAP/Baseband/RFCOMM) vs 802.11n MIMO",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/niche-bluetooth.webp",
+    "title": "Wi-Fi 802.11 Access Point At 5 Ghz — Tiny Bluetooth 802.15 Piconet Around 1 Master",
+    "subreddit": "Niche CSE306",
     "tags": [
       "bluetooth",
+      "piconet",
+      "802.15",
+      "mimo",
       "wifi",
-      "wireless"
+      "wireless",
+      "http"
     ]
   },
   "c9d57b34c0d3b5e6": {
@@ -6091,7 +6443,8 @@
       "osi",
       "lan",
       "wan",
-      "vlsm"
+      "vlsm",
+      "subnet"
     ]
   },
   "12caf6d72d2380f6": {
@@ -6109,42 +6462,34 @@
     ]
   },
   "400b3cc9579b9fb7": {
-    "url": "/assets/memes/net-meme-dhcp-dora.jpg",
-    "title": "DHCP DORA Trade Offer: Broadcast Discover/Request (UDP 67/68) -> Offer/ACK IP Lease & DNS",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "dhcp",
-      "udp",
-      "port",
-      "broadcast",
-      "dns",
-      "tcp",
-      "arp"
+      "http",
+      "osi"
     ]
   },
   "dce173b942179c9f": {
-    "url": "/assets/memes/meme-ipv6-128bit.jpg",
-    "title": "IPv6 128-bit futuristic robot vs dusty IPv4 wizard refusing to retire",
-    "subreddit": "CSE306 Originals",
+    "url": "/assets/memes/midwit-dns.png",
+    "title": "Midwit bell curve: 'Maybe BGP flap or asymmetric MTU blackhole' vs 'Did you flush DNS?'",
+    "subreddit": "Niche Networking",
     "tags": [
-      "ipv6",
-      "::1",
-      "fe80",
-      "ff00",
-      "ipv4"
+      "dns",
+      "routing",
+      "bgp",
+      "tcp",
+      "ipv4",
+      "dhcp"
     ]
   },
   "2e26dcccf3126a1c": {
-    "url": "/assets/memes/fresh-networking-002.png",
-    "title": "Time to replace all your copper patches with fiber",
-    "subreddit": "r/networkingmemes",
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
     "tags": [
-      "media",
-      "topology",
-      "osi",
-      "latency",
-      "nat",
-      "delay"
+      "http",
+      "osi"
     ]
   },
   "25b059f035087378": {
@@ -6158,7 +6503,8 @@
       "mail",
       "http",
       "tcp",
-      "wireshark"
+      "wireshark",
+      "cli"
     ]
   },
   "02793e6228ee1c70": {
@@ -6170,31 +6516,25 @@
       "smtp",
       "http",
       "port",
-      "udp",
-      "tcp",
-      "wireshark"
+      "udp"
     ]
   },
   "9b68510d5b041884": {
-    "url": "/assets/memes/drake-cn.png",
-    "title": "Teacher giving LPU 300-Set MCQs vs Surprise 9 AM Viva",
-    "subreddit": "Desi Exam",
+    "url": "/assets/memes/scrape-networki-2.webp",
+    "title": "silver lining",
+    "subreddit": "r/networkingmemes",
     "tags": [
-      "osi",
-      "lan",
-      "wan",
-      "vlsm"
+      "http",
+      "osi"
     ]
   },
   "25acbc6f82c80fd3": {
-    "url": "/assets/memes/drake-cn.png",
-    "title": "Teacher giving LPU 300-Set MCQs vs Surprise 9 AM Viva",
-    "subreddit": "Desi Exam",
+    "url": "/assets/memes/scrape-networki-2.webp",
+    "title": "silver lining",
+    "subreddit": "r/networkingmemes",
     "tags": [
-      "osi",
-      "lan",
-      "wan",
-      "vlsm"
+      "http",
+      "osi"
     ]
   },
   "2dc9e7cd8e765318": {

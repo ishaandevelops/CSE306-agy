@@ -44,7 +44,9 @@
       "syn",
       "ack",
       "fin",
-      "window"
+      "window",
+      "rwnd",
+      "cwnd"
     ],
     "ups": 990,
     "source": "curated-refresh"
@@ -62,7 +64,8 @@
       "error",
       "dhcp",
       "wireshark",
-      "port"
+      "port",
+      "cli"
     ],
     "ups": 980,
     "source": "curated-refresh",
@@ -98,7 +101,9 @@
       "rwnd",
       "cwnd",
       "ssthresh",
-      "slow start"
+      "slow start",
+      "error",
+      "dhcp"
     ]
   },
   {
@@ -147,7 +152,9 @@
       "tdm",
       "fdm",
       "wdm",
-      "delay"
+      "delay",
+      "transmission",
+      "propagation"
     ],
     "ups": 975,
     "source": "curated-refresh"
@@ -201,7 +208,9 @@
       "recursive",
       "iterative",
       "root",
-      "tld"
+      "tld",
+      "53",
+      "udp"
     ],
     "ups": 970,
     "source": "curated-refresh"
@@ -298,7 +307,9 @@
       "cache",
       "switch",
       "cam",
-      "cidr"
+      "cidr",
+      "vlsm",
+      "topology"
     ]
   },
   {
@@ -312,7 +323,6 @@
       "rip",
       "bgp",
       "ipv6",
-      "nat",
       "mail",
       "port"
     ],
@@ -348,7 +358,9 @@
       "128-bit",
       "::1",
       "fe80",
-      "ff00"
+      "ff00",
+      "hop limit",
+      "flow label"
     ],
     "ups": 960,
     "source": "curated-refresh"
@@ -361,8 +373,7 @@
     "tags": [
       "tcp",
       "congestion",
-      "ftp",
-      "dhcp"
+      "ftp"
     ],
     "keywords": [
       "tcp",
@@ -396,7 +407,9 @@
       "silly window",
       "time_wait",
       "msl",
-      "rtt"
+      "rtt",
+      "ftp",
+      "tftp"
     ],
     "ups": 960,
     "source": "curated-refresh"
@@ -445,7 +458,9 @@
       "4 fields",
       "8 bytes",
       "connectionless",
-      "port"
+      "port",
+      "modulo-2",
+      "remainder"
     ],
     "ups": 960,
     "source": "curated-refresh"
@@ -494,7 +509,9 @@
       "classful",
       "class a",
       "class b",
-      "class c"
+      "class c",
+      "class d",
+      "class e"
     ],
     "ups": 955,
     "source": "curated-refresh"
@@ -507,9 +524,7 @@
     "tags": [
       "arq",
       "delay",
-      "latency",
-      "tcp",
-      "dhcp"
+      "latency"
     ],
     "keywords": [
       "arq",
@@ -534,16 +549,10 @@
       "net",
       "delay",
       "latency",
-      "tcp",
-      "segment",
-      "handshake",
-      "syn",
-      "ack",
-      "fin",
-      "window",
-      "rwnd",
-      "cwnd",
-      "ssthresh"
+      "transmission",
+      "propagation",
+      "queuing",
+      "processing"
     ],
     "ups": 955,
     "source": "curated-refresh"
@@ -598,7 +607,9 @@
       "congestion",
       "nagle",
       "silly window",
-      "time_wait"
+      "time_wait",
+      "arp",
+      "dhcp"
     ]
   },
   {
@@ -644,7 +655,9 @@
       "checksum",
       "vlsm",
       "subnet",
-      "cidr"
+      "cidr",
+      "wan",
+      "/30"
     ],
     "ups": 950,
     "source": "curated-refresh"
@@ -692,7 +705,9 @@
       "nagle",
       "silly window",
       "dhcp",
-      "dora"
+      "dora",
+      "discover",
+      "offer"
     ],
     "ups": 950,
     "source": "curated-refresh"
@@ -743,7 +758,9 @@
       "cname",
       "aaaa",
       "mx",
-      "resolver"
+      "resolver",
+      "recursive",
+      "iterative"
     ],
     "ups": 950,
     "source": "curated-refresh"
@@ -758,9 +775,7 @@
       "smtp",
       "http",
       "port",
-      "udp",
-      "tcp",
-      "wireshark"
+      "udp"
     ],
     "keywords": [
       "smtp",
@@ -794,7 +809,9 @@
       "4 fields",
       "8 bytes",
       "connectionless",
-      "checksum"
+      "checksum",
+      "https",
+      "tls"
     ],
     "ups": 945,
     "source": "curated-refresh"
@@ -842,7 +859,9 @@
       "vlsm",
       "mask",
       "slash",
-      "/24"
+      "/24",
+      "/25",
+      "/26"
     ],
     "ups": 945,
     "source": "curated-refresh"
@@ -894,7 +913,9 @@
       "router",
       "longest prefix",
       "ripng",
-      "ospf"
+      "ospf",
+      "ospfv3",
+      "bgp"
     ]
   },
   {
@@ -940,7 +961,9 @@
       "header",
       "::1",
       "fe80",
-      "ff00"
+      "ff00",
+      "hop limit",
+      "flow label"
     ],
     "ups": 940,
     "source": "curated-refresh"
@@ -988,7 +1011,9 @@
       "coaxial",
       "twisted pair",
       "shannon",
-      "manchester"
+      "manchester",
+      "nrz",
+      "ami"
     ],
     "ups": 940,
     "source": "curated-refresh"
@@ -1035,7 +1060,9 @@
       "n*(n-1)/2",
       "nyquist",
       "shannon",
-      "decibel"
+      "decibel",
+      "baud",
+      "manchester"
     ],
     "ups": 935,
     "source": "curated-refresh"
@@ -1049,10 +1076,7 @@
       "cli",
       "switch",
       "vlan",
-      "udp",
-      "arp",
-      "http",
-      "port"
+      "arp"
     ],
     "keywords": [
       "vlan",
@@ -1080,13 +1104,15 @@
       "net",
       "cli",
       "switch",
-      "udp",
-      "datagram",
-      "pseudo-header",
-      "4 fields",
-      "8 bytes",
-      "connectionless",
-      "checksum"
+      "arp",
+      "mac",
+      "broadcast",
+      "ff:ff:ff:ff:ff:ff",
+      "gratuitous",
+      "rarp",
+      "cache",
+      "cam",
+      "collision domain"
     ],
     "ups": 935,
     "source": "curated-refresh"
@@ -1140,7 +1166,9 @@
       "half-duplex",
       "shared medium",
       "layer 1",
-      "802.3"
+      "802.3",
+      "dhcp",
+      "media"
     ]
   },
   {
@@ -1153,9 +1181,7 @@
       "port",
       "http",
       "udp",
-      "nat",
-      "cli",
-      "osi"
+      "nat"
     ],
     "keywords": [
       "ftp",
@@ -1189,7 +1215,9 @@
       "pseudo-header",
       "4 fields",
       "8 bytes",
-      "connectionless"
+      "connectionless",
+      "checksum",
+      "pat"
     ],
     "ups": 930,
     "source": "curated-refresh"
@@ -1203,8 +1231,6 @@
       "congestion",
       "tcp",
       "qos",
-      "routing",
-      "rip",
       "error"
     ],
     "keywords": [
@@ -1239,7 +1265,9 @@
       "fin",
       "window",
       "rwnd",
-      "cwnd"
+      "cwnd",
+      "ssthresh",
+      "slow start"
     ],
     "ups": 930,
     "source": "curated-refresh"
@@ -1252,8 +1280,7 @@
     "tags": [
       "media",
       "ethernet",
-      "line-coding",
-      "topology"
+      "line-coding"
     ],
     "keywords": [
       "manchester",
@@ -1287,7 +1314,9 @@
       "csma/cd",
       "jam signal",
       "1000base",
-      "gigabit"
+      "gigabit",
+      "fast ethernet",
+      "fiber"
     ],
     "ups": 925,
     "source": "curated-refresh"
@@ -1300,12 +1329,7 @@
     "tags": [
       "error",
       "framing",
-      "ethernet",
-      "tcp",
-      "ospf",
-      "mail",
-      "media",
-      "port"
+      "ethernet"
     ],
     "keywords": [
       "bit stuffing",
@@ -1334,12 +1358,14 @@
       "stuffing",
       "error",
       "ethernet",
-      "tcp",
-      "segment",
-      "handshake",
-      "syn",
-      "ack",
-      "fin"
+      "parity",
+      "2d parity",
+      "crc",
+      "hamming",
+      "checksum",
+      "burst",
+      "bit flip",
+      "802.3"
     ],
     "ups": 925,
     "source": "curated-refresh"
@@ -1435,7 +1461,9 @@
       "ff:ff:ff:ff:ff:ff",
       "gratuitous",
       "rarp",
-      "cache"
+      "cache",
+      "cam",
+      "vlan"
     ],
     "ups": 920,
     "source": "curated-refresh"
@@ -1550,7 +1578,8 @@
       "error",
       "udp",
       "tcp",
-      "wireshark"
+      "wireshark",
+      "cli"
     ],
     "ups": 895,
     "source": "curated-refresh",
@@ -1586,7 +1615,9 @@
       "window",
       "rwnd",
       "cwnd",
-      "ssthresh"
+      "ssthresh",
+      "wireshark",
+      "slow start"
     ]
   },
   {
@@ -1599,7 +1630,8 @@
       "tcp",
       "routing",
       "rip",
-      "wireshark"
+      "wireshark",
+      "cli"
     ],
     "ups": 16278,
     "source": "fresh-reddit",
@@ -1635,7 +1667,9 @@
       "ospf",
       "ospfv3",
       "bgp",
-      "dijkstra"
+      "dijkstra",
+      "wireshark",
+      "bellman-ford"
     ]
   },
   {
@@ -1741,7 +1775,9 @@
       "silly window",
       "time_wait",
       "msl",
-      "rtt"
+      "rtt",
+      "https",
+      "tls"
     ]
   },
   {
@@ -1837,7 +1873,9 @@
       "ios",
       "packet tracer",
       "show ip",
-      "no shutdown"
+      "no shutdown",
+      "copy running-config",
+      "ipconfig"
     ]
   },
   {
@@ -2068,7 +2106,9 @@
       "count-to-infinity",
       "vlan",
       "trunk",
-      "802.1q"
+      "802.1q",
+      "stp",
+      "spanning tree"
     ]
   },
   {
@@ -2194,7 +2234,9 @@
       "tls",
       "persistent",
       "keep-alive",
-      "non-persistent"
+      "non-persistent",
+      "status code",
+      "get"
     ]
   },
   {
@@ -2244,7 +2286,9 @@
       "handshake",
       "syn",
       "ack",
-      "fin"
+      "fin",
+      "ipv4",
+      "dhcp"
     ]
   },
   {
@@ -2258,7 +2302,8 @@
       "wireshark",
       "ospf",
       "dhcp",
-      "cli"
+      "cli",
+      "routing"
     ],
     "ups": 1710,
     "source": "local",
@@ -2294,7 +2339,9 @@
       "ospfv2",
       "ospfv3",
       "link-state",
-      "dijkstra"
+      "dijkstra",
+      "dhcp",
+      "cli"
     ]
   },
   {
@@ -2343,7 +2390,9 @@
       "class a",
       "class b",
       "class c",
-      "class d"
+      "class d",
+      "class e",
+      "hosts"
     ]
   },
   {
@@ -2421,7 +2470,9 @@
       "web",
       "tcp/ip",
       "7 layers",
-      "layer"
+      "layer",
+      "session",
+      "presentation"
     ]
   },
   {
@@ -2474,7 +2525,9 @@
       "dijkstra",
       "bellman-ford",
       "hop count",
-      "15 hops"
+      "15 hops",
+      "split horizon",
+      "count-to-infinity"
     ]
   },
   {
@@ -2490,7 +2543,8 @@
       "http",
       "aloha",
       "switch",
-      "hub"
+      "hub",
+      "arp"
     ],
     "ups": 1650,
     "source": "local",
@@ -2526,7 +2580,9 @@
       "repeater",
       "shared medium",
       "layer 1",
-      "https"
+      "https",
+      "arp",
+      "mac"
     ]
   },
   {
@@ -2578,7 +2634,9 @@
       "vlan",
       "trunk",
       "802.1q",
-      "stp"
+      "stp",
+      "spanning tree",
+      "collision domain"
     ]
   },
   {
@@ -2636,7 +2694,9 @@
       "slotted aloha",
       "18.4",
       "36.8",
-      "vulnerable"
+      "vulnerable",
+      "delay",
+      "wi-fi"
     ]
   },
   {
@@ -2688,7 +2748,9 @@
       "d_min",
       "2t+1",
       "s+1",
-      "single bit error"
+      "single bit error",
+      "fec",
+      "syndrome"
     ]
   },
   {
@@ -2739,7 +2801,9 @@
       "https",
       "tls",
       "persistent",
-      "keep-alive"
+      "keep-alive",
+      "ftp",
+      "delay"
     ]
   },
   {
@@ -2790,7 +2854,9 @@
       "64 bytes",
       "csma/cd",
       "jam signal",
-      "1000base"
+      "1000base",
+      "gigabit",
+      "fast ethernet"
     ]
   },
   {
@@ -2807,7 +2873,8 @@
       "tcp",
       "http",
       "dhcp",
-      "wireshark"
+      "wireshark",
+      "cli"
     ],
     "ups": 1650,
     "source": "local",
@@ -2843,7 +2910,9 @@
       "congestion",
       "nagle",
       "silly window",
-      "time_wait"
+      "time_wait",
+      "dhcp",
+      "wireshark"
     ]
   },
   {
@@ -2896,7 +2965,9 @@
       "cwnd",
       "ssthresh",
       "slow start",
-      "congestion"
+      "congestion",
+      "nat",
+      "nagle"
     ]
   },
   {
@@ -2915,7 +2986,10 @@
       "cidr",
       "dhcp",
       "wireshark",
-      "media"
+      "media",
+      "subnet",
+      "vlsm",
+      "cli"
     ],
     "ups": 1650,
     "source": "local",
@@ -2951,7 +3025,9 @@
       "silly window",
       "time_wait",
       "msl",
-      "rtt"
+      "rtt",
+      "cidr",
+      "dhcp"
     ]
   },
   {
@@ -3005,7 +3081,9 @@
       "persistent",
       "keep-alive",
       "non-persistent",
-      "status code"
+      "status code",
+      "cli",
+      "delay"
     ]
   },
   {
@@ -3056,7 +3134,9 @@
       "nagle",
       "silly window",
       "time_wait",
-      "msl"
+      "msl",
+      "dhcp",
+      "rtt"
     ]
   },
   {
@@ -3110,7 +3190,9 @@
       "df",
       "private ip",
       "rfc 1918",
-      "header"
+      "header",
+      "ftp",
+      "delay"
     ]
   },
   {
@@ -3163,7 +3245,9 @@
       "tls",
       "persistent",
       "keep-alive",
-      "non-persistent"
+      "non-persistent",
+      "dhcp",
+      "wireshark"
     ]
   },
   {
@@ -3178,7 +3262,8 @@
       "mail",
       "http",
       "tcp",
-      "wireshark"
+      "wireshark",
+      "cli"
     ],
     "ups": 1650,
     "source": "local",
@@ -3214,7 +3299,9 @@
       "silly window",
       "time_wait",
       "msl",
-      "rtt"
+      "rtt",
+      "wireshark",
+      "https"
     ]
   },
   {
@@ -3264,7 +3351,9 @@
       "status code",
       "get",
       "post",
-      "80"
+      "80",
+      "web",
+      "tftp"
     ]
   },
   {
@@ -3315,7 +3404,9 @@
       "baseband",
       "rfcomm",
       "fhss",
-      "parked"
+      "parked",
+      "https",
+      "tls"
     ]
   },
   {
@@ -3372,7 +3463,9 @@
       "resolver",
       "recursive",
       "iterative",
-      "root"
+      "root",
+      "osi",
+      "tld"
     ]
   },
   {
@@ -3394,7 +3487,8 @@
       "latency",
       "dhcp",
       "wireshark",
-      "delay"
+      "delay",
+      "cli"
     ],
     "ups": 1650,
     "source": "local",
@@ -3430,7 +3524,9 @@
       "silly window",
       "time_wait",
       "msl",
-      "rtt"
+      "rtt",
+      "dhcp",
+      "wireshark"
     ]
   },
   {
@@ -3448,7 +3544,9 @@
       "http",
       "vlsm",
       "dhcp",
-      "wireshark"
+      "wireshark",
+      "subnet",
+      "cli"
     ],
     "ups": 1640,
     "source": "local",
@@ -3484,7 +3582,9 @@
       "cwnd",
       "ssthresh",
       "slow start",
-      "congestion"
+      "congestion",
+      "vlsm",
+      "dhcp"
     ]
   },
   {
@@ -3537,7 +3637,9 @@
       "/29",
       "/30",
       "classful",
-      "class a"
+      "class a",
+      "osi",
+      "class b"
     ]
   },
   {
@@ -3587,7 +3689,9 @@
       "web",
       "osi",
       "tcp/ip",
-      "7 layers"
+      "7 layers",
+      "layer",
+      "session"
     ]
   },
   {
@@ -3636,7 +3740,9 @@
       "congestion",
       "nagle",
       "silly window",
-      "time_wait"
+      "time_wait",
+      "dhcp",
+      "wireshark"
     ]
   },
   {
@@ -3688,7 +3794,9 @@
       "class a",
       "class b",
       "class c",
-      "class d"
+      "class d",
+      "class e",
+      "hosts"
     ]
   },
   {
@@ -3705,7 +3813,8 @@
       "tcp",
       "ipv4",
       "dhcp",
-      "wireshark"
+      "wireshark",
+      "cli"
     ],
     "ups": 1580,
     "source": "local",
@@ -3741,7 +3850,9 @@
       "nagle",
       "silly window",
       "time_wait",
-      "msl"
+      "msl",
+      "ipv4",
+      "dhcp"
     ]
   },
   {
@@ -3813,7 +3924,9 @@
       "class a",
       "class b",
       "class c",
-      "class d"
+      "class d",
+      "class e",
+      "hosts"
     ]
   },
   {
@@ -3862,7 +3975,9 @@
       "16",
       "route poisoning",
       "ospfv2",
-      "link-state"
+      "link-state",
+      "lsa",
+      "spf"
     ]
   },
   {
@@ -3913,7 +4028,9 @@
       "class a",
       "class b",
       "class c",
-      "class d"
+      "class d",
+      "http",
+      "class e"
     ]
   },
   {
@@ -3964,7 +4081,9 @@
       "802.1q",
       "stp",
       "spanning tree",
-      "collision domain"
+      "collision domain",
+      "mac table",
+      "full-duplex"
     ]
   },
   {
@@ -4015,7 +4134,9 @@
       "classful",
       "class a",
       "class b",
-      "class c"
+      "class c",
+      "class d",
+      "class e"
     ]
   },
   {
@@ -4063,7 +4184,9 @@
       "queuing",
       "processing",
       "bdp",
-      "stop-and-wait"
+      "stop-and-wait",
+      "go-back-n",
+      "selective repeat"
     ]
   },
   {
@@ -4077,7 +4200,8 @@
       "tcp",
       "http",
       "dhcp",
-      "wireshark"
+      "wireshark",
+      "cli"
     ],
     "ups": 1490,
     "source": "local",
@@ -4113,7 +4237,9 @@
       "nagle",
       "silly window",
       "time_wait",
-      "msl"
+      "msl",
+      "dhcp",
+      "wireshark"
     ]
   },
   {
@@ -4164,7 +4290,39 @@
       "53",
       "arp",
       "ff:ff:ff:ff:ff:ff",
-      "gratuitous"
+      "gratuitous",
+      "rarp",
+      "cache"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-104-new-watch-face.webp",
+    "title": "New watch face",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 1466,
+    "source": "web-scraped",
+    "keywords": [
+      "new",
+      "watch",
+      "face",
+      "web",
+      "linuxmemes",
+      "104",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
     ]
   },
   {
@@ -4211,7 +4369,9 @@
       "time_wait",
       "msl",
       "rtt",
-      "cisco"
+      "cisco",
+      "ios",
+      "packet tracer"
     ]
   },
   {
@@ -4260,7 +4420,38 @@
       "hosts",
       "block size",
       "host",
-      "wan"
+      "wan",
+      "wastage",
+      "classless"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-105-fk-n-legend.jpg",
+    "title": "Fk'n Legend",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 1464,
+    "source": "web-scraped",
+    "keywords": [
+      "fk",
+      "legend",
+      "web",
+      "linuxmemes",
+      "105",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
     ]
   },
   {
@@ -4274,7 +4465,8 @@
       "routing",
       "tcp",
       "dhcp",
-      "wireshark"
+      "wireshark",
+      "cli"
     ],
     "ups": 1450,
     "source": "local",
@@ -4310,7 +4502,56 @@
       "rtt",
       "router",
       "longest prefix",
-      "rip"
+      "rip",
+      "dhcp",
+      "wireshark"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-106-ditch-discord.jpg",
+    "title": "ditch discord!",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 1446,
+    "source": "web-scraped",
+    "keywords": [
+      "ditch",
+      "discord",
+      "person",
+      "backing",
+      "up",
+      "his",
+      "car",
+      "exploitable",
+      "https://knowyourmeme.com/memes/backing-up-the-car",
+      "following",
+      "four",
+      "panels:",
+      "1.",
+      "looking",
+      "ahead.",
+      "text",
+      "below",
+      "him",
+      "says",
+      "wow",
+      "cool",
+      "software.",
+      "let",
+      "check",
+      "community",
+      "2.",
+      "screens",
+      "web",
+      "linuxmemes",
+      "106",
+      "http",
+      "https",
+      "tls",
+      "persistent"
     ]
   },
   {
@@ -4359,7 +4600,71 @@
       "slow start",
       "congestion",
       "nagle",
-      "silly window"
+      "silly window",
+      "vlsm",
+      "time_wait"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-107-i-heard-it-s-starting-to.jpg",
+    "title": "I heard it's starting to get better",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 1437,
+    "source": "web-scraped",
+    "keywords": [
+      "heard",
+      "it",
+      "starting",
+      "to",
+      "better",
+      "web",
+      "linuxmemes",
+      "107",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-108-that-s-ltt-in-the-bottom.webp",
+    "title": "That's LTT in the bottom",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 1435,
+    "source": "web-scraped",
+    "keywords": [
+      "ltt",
+      "in",
+      "bottom",
+      "web",
+      "linuxmemes",
+      "108",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
     ]
   },
   {
@@ -4411,7 +4716,9 @@
       "class b",
       "class c",
       "class d",
-      "class e"
+      "class e",
+      "hosts",
+      "block size"
     ]
   },
   {
@@ -4443,7 +4750,8 @@
       "osi",
       "lan",
       "wan",
-      "vlsm"
+      "vlsm",
+      "subnet"
     ],
     "ups": 1420,
     "source": "local",
@@ -4478,7 +4786,10 @@
       "data link",
       "physical",
       "encapsulation",
-      "pdu"
+      "pdu",
+      "mask",
+      "slash",
+      "/24"
     ]
   },
   {
@@ -4543,6 +4854,87 @@
       "iiiiiiittt",
       "028",
       "general"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-110-free-license-key-include.png",
+    "title": "free license key included",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "ospf",
+      "http",
+      "mail",
+      "port"
+    ],
+    "ups": 1418,
+    "source": "web-scraped",
+    "keywords": [
+      "free",
+      "license",
+      "key",
+      "included",
+      "web",
+      "linuxmemes",
+      "110",
+      "include",
+      "ospf",
+      "ospfv2",
+      "ospfv3",
+      "link-state",
+      "dijkstra",
+      "lsa",
+      "spf",
+      "cost",
+      "area",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80",
+      "smtp",
+      "pop3",
+      "imap",
+      "mime",
+      "email",
+      "mail"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-112-one-big-happy-family.jpg",
+    "title": "One big happy family.",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 1415,
+    "source": "web-scraped",
+    "keywords": [
+      "big",
+      "happy",
+      "family.",
+      "web",
+      "linuxmemes",
+      "112",
+      "family",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
     ]
   },
   {
@@ -4768,7 +5160,9 @@
       "layer",
       "application",
       "transport",
-      "network"
+      "network",
+      "data link",
+      "physical"
     ]
   },
   {
@@ -4816,7 +5210,40 @@
       "congestion",
       "nagle",
       "silly window",
-      "time_wait"
+      "time_wait",
+      "delay",
+      "msl"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-113-it-s-ok-if-you-cry.webp",
+    "title": "It's OK if you cry",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 1381,
+    "source": "web-scraped",
+    "keywords": [
+      "it",
+      "ok",
+      "if",
+      "cry",
+      "web",
+      "linuxmemes",
+      "113",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
     ]
   },
   {
@@ -4903,7 +5330,9 @@
       "128-bit",
       "::1",
       "fe80",
-      "ff00"
+      "ff00",
+      "dhcp",
+      "wireshark"
     ]
   },
   {
@@ -4913,7 +5342,8 @@
     "kind": "niche",
     "tags": [
       "http",
-      "hamming"
+      "hamming",
+      "error"
     ],
     "ups": 1374,
     "source": "scraped",
@@ -4941,7 +5371,42 @@
       "post",
       "443",
       "80",
-      "web"
+      "web",
+      "error",
+      "2d parity",
+      "crc",
+      "checksum",
+      "burst",
+      "bit flip"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-114-ctrl-alt-t.jpg",
+    "title": "Ctrl+Alt+T",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 1373,
+    "source": "web-scraped",
+    "keywords": [
+      "ctrl",
+      "alt",
+      "web",
+      "linuxmemes",
+      "114",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
     ]
   },
   {
@@ -4984,7 +5449,8 @@
       "tcp",
       "udp",
       "dhcp",
-      "wireshark"
+      "wireshark",
+      "cli"
     ],
     "ups": 1370,
     "source": "local",
@@ -5020,7 +5486,117 @@
       "congestion",
       "nagle",
       "silly window",
-      "time_wait"
+      "time_wait",
+      "dhcp",
+      "wireshark"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-115-steve-balmer-quotes.webp",
+    "title": "Steve Balmer quotes",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 1370,
+    "source": "web-scraped",
+    "keywords": [
+      "steve",
+      "balmer",
+      "quotes",
+      "web",
+      "linuxmemes",
+      "115",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-116-windows-updating-just-be.jpg",
+    "title": "Windows updating just before thesis defense",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "tcp",
+      "http"
+    ],
+    "ups": 1362,
+    "source": "web-scraped",
+    "keywords": [
+      "windows",
+      "updating",
+      "before",
+      "thesis",
+      "defense",
+      "web",
+      "linuxmemes",
+      "116",
+      "be",
+      "tcp",
+      "segment",
+      "handshake",
+      "syn",
+      "ack",
+      "fin",
+      "window",
+      "rwnd",
+      "cwnd",
+      "ssthresh",
+      "slow start",
+      "congestion",
+      "nagle",
+      "silly window",
+      "time_wait",
+      "msl",
+      "rtt",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-117-spy.jpg",
+    "title": "Spy",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 1361,
+    "source": "web-scraped",
+    "keywords": [
+      "spy",
+      "old",
+      "trendy",
+      "web",
+      "linuxmemes",
+      "117",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
     ]
   },
   {
@@ -5067,7 +5643,142 @@
       "osi",
       "tcp/ip",
       "7 layers",
-      "layer"
+      "layer",
+      "session",
+      "presentation"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-118-windows-12.jpg",
+    "title": "Windows 12",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "tcp",
+      "http"
+    ],
+    "ups": 1356,
+    "source": "web-scraped",
+    "keywords": [
+      "windows",
+      "12",
+      "web",
+      "linuxmemes",
+      "118",
+      "tcp",
+      "segment",
+      "handshake",
+      "syn",
+      "ack",
+      "fin",
+      "window",
+      "rwnd",
+      "cwnd",
+      "ssthresh",
+      "slow start",
+      "congestion",
+      "nagle",
+      "silly window",
+      "time_wait",
+      "msl",
+      "rtt",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-119-after-2-years-on-lemmy-i.png",
+    "title": "After 2 years on Lemmy, I finally installed it this weekend.",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 1346,
+    "source": "web-scraped",
+    "keywords": [
+      "years",
+      "on",
+      "lemmy",
+      "finally",
+      "installed",
+      "it",
+      "weekend.",
+      "...and",
+      "went",
+      "very",
+      "smoothly.",
+      "spare",
+      "pc",
+      "now",
+      "could",
+      "absolutely",
+      "see",
+      "becoming",
+      "my",
+      "daily",
+      "driver.",
+      "mostly",
+      "surprised",
+      "at",
+      "snappy",
+      "responsive",
+      "is",
+      "even",
+      "10",
+      "year",
+      "old",
+      "hardware",
+      "web",
+      "linuxmemes"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-121-documenting-the-descent-.png",
+    "title": "Documenting the descent into madness",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 1342,
+    "source": "web-scraped",
+    "keywords": [
+      "documenting",
+      "descent",
+      "madness",
+      "my",
+      "wife",
+      "asked",
+      "me",
+      "to",
+      "turn",
+      "house",
+      "tech",
+      "junkyard.",
+      "web",
+      "linuxmemes",
+      "121",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
     ]
   },
   {
@@ -5113,6 +5824,118 @@
     ]
   },
   {
+    "url": "/assets/memes/web-linuxmemes-123-i-feel-seen.jpg",
+    "title": "I feel seen",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http",
+      "port"
+    ],
+    "ups": 1327,
+    "source": "web-scraped",
+    "keywords": [
+      "feel",
+      "seen",
+      "web",
+      "linuxmemes",
+      "123",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80",
+      "port",
+      "20",
+      "21",
+      "22",
+      "23",
+      "25",
+      "53",
+      "67",
+      "68",
+      "69",
+      "110",
+      "143",
+      "161",
+      "3389",
+      "well-known",
+      "ephemeral"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-124-facts.jpg",
+    "title": "Facts",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 1326,
+    "source": "web-scraped",
+    "keywords": [
+      "facts",
+      "if",
+      "where",
+      "stole",
+      "love",
+      "you.",
+      "web",
+      "linuxmemes",
+      "124",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-125-systemd-is-all-you-need.jpg",
+    "title": "`systemd` is all you need",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 1318,
+    "source": "web-scraped",
+    "keywords": [
+      "systemd",
+      "is",
+      "need",
+      "original",
+      "https://chaos.social/",
+      "rixx/113381352980372544",
+      "web",
+      "linuxmemes",
+      "125",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
     "url": "/assets/memes/tu-jaa.jpg",
     "title": "Host: FIN -> Server: ACK+FIN. Stateful firewall: 'Tu jaa re!'",
     "subreddit": "Desi CN",
@@ -5122,7 +5945,8 @@
       "teardown",
       "tcp",
       "vlsm",
-      "dhcp"
+      "dhcp",
+      "subnet"
     ],
     "ups": 1310,
     "source": "local",
@@ -5158,7 +5982,117 @@
       "cidr",
       "host",
       "wan",
-      "/30"
+      "/30",
+      "dhcp",
+      "mask"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-127-like-windows-explorer-bu.webp",
+    "title": "Like Windows explorer but better",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "tcp",
+      "http"
+    ],
+    "ups": 1309,
+    "source": "web-scraped",
+    "keywords": [
+      "windows",
+      "explorer",
+      "better",
+      "dolphin",
+      "https://apps.kde.org/dolphin/",
+      "download-link",
+      "people",
+      "too",
+      "lazy",
+      "to",
+      "scroll",
+      "down",
+      "above",
+      "page:",
+      "nightly",
+      "builds",
+      "https://cdn.kde.org/ci-builds/system/dolphin/master/windows/",
+      "web",
+      "linuxmemes",
+      "127",
+      "bu",
+      "tcp",
+      "segment",
+      "handshake",
+      "syn",
+      "ack",
+      "fin",
+      "window",
+      "rwnd",
+      "cwnd",
+      "ssthresh",
+      "slow start",
+      "congestion",
+      "nagle"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-129-it-s-been-84-years.jpg",
+    "title": "It's been 84 years…",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 1306,
+    "source": "web-scraped",
+    "keywords": [
+      "it",
+      "been",
+      "84",
+      "years",
+      "web",
+      "linuxmemes",
+      "129",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-103-linux-tips.jpg",
+    "title": "Linux tips",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "networking",
+    "tags": [
+      "http"
+    ],
+    "ups": 1299,
+    "source": "web-scraped",
+    "keywords": [
+      "linux",
+      "tips",
+      "web",
+      "linuxmemes",
+      "103",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
     ]
   },
   {
@@ -5238,7 +6172,9 @@
       "rip",
       "ripng",
       "ospf",
-      "ospfv3"
+      "ospfv3",
+      "osi",
+      "bgp"
     ]
   },
   {
@@ -5286,7 +6222,9 @@
       "keep-alive",
       "non-persistent",
       "status code",
-      "get"
+      "get",
+      "osi",
+      "post"
     ]
   },
   {
@@ -5332,7 +6270,9 @@
       "status code",
       "get",
       "post",
-      "443"
+      "443",
+      "80",
+      "web"
     ]
   },
   {
@@ -5382,7 +6322,9 @@
       "full-duplex",
       "https",
       "tls",
-      "persistent"
+      "persistent",
+      "osi",
+      "keep-alive"
     ]
   },
   {
@@ -5433,7 +6375,9 @@
       "ospfv3",
       "bgp",
       "dijkstra",
-      "bellman-ford"
+      "bellman-ford",
+      "osi",
+      "hop count"
     ]
   },
   {
@@ -5547,7 +6491,9 @@
       "no shutdown",
       "copy running-config",
       "ipconfig",
-      "ping"
+      "ping",
+      "media",
+      "tracert"
     ]
   },
   {
@@ -5703,7 +6649,9 @@
       "twisted pair",
       "nyquist",
       "shannon",
-      "attenuation"
+      "attenuation",
+      "decibel",
+      "baud"
     ]
   },
   {
@@ -5823,7 +6771,9 @@
       "ebgp",
       "ibgp",
       "port 179",
-      "cisco"
+      "cisco",
+      "osi",
+      "ios"
     ]
   },
   {
@@ -5871,7 +6821,9 @@
       "ebgp",
       "ibgp",
       "port 179",
-      "https"
+      "https",
+      "osi",
+      "tls"
     ]
   },
   {
@@ -5918,7 +6870,9 @@
       "169.254",
       "osi",
       "tcp/ip",
-      "7 layers"
+      "7 layers",
+      "layer",
+      "session"
     ]
   },
   {
@@ -5964,7 +6918,9 @@
       "traceroute",
       "arp -a",
       "netstat",
-      "wireshark"
+      "wireshark",
+      "t568a",
+      "t568b"
     ]
   },
   {
@@ -6012,7 +6968,2045 @@
       "class d",
       "class e",
       "hosts",
-      "block size"
+      "block size",
+      "osi",
+      "host"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-animemes-029-explanation-of-tcp-and-u.jpg",
+    "title": "Explanation of TCP and UDP",
+    "subreddit": "lemmy/animemes",
+    "kind": "networking",
+    "tags": [
+      "udp",
+      "tcp",
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "explanation",
+      "of",
+      "tcp",
+      "udp",
+      "web",
+      "animemes",
+      "029",
+      "datagram",
+      "pseudo-header",
+      "4 fields",
+      "8 bytes",
+      "connectionless",
+      "checksum",
+      "port",
+      "segment",
+      "handshake",
+      "syn",
+      "ack",
+      "fin",
+      "window",
+      "rwnd",
+      "cwnd",
+      "ssthresh",
+      "slow start",
+      "congestion",
+      "nagle",
+      "silly window",
+      "time_wait",
+      "msl",
+      "rtt",
+      "http",
+      "https",
+      "tls",
+      "persistent"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-comicstrips-009-the-wifi-god-demands-it.jpg",
+    "title": "The Wifi God Demands it",
+    "subreddit": "lemmy/comicstrips",
+    "kind": "networking",
+    "tags": [
+      "wifi",
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "wifi",
+      "god",
+      "demands",
+      "it",
+      "web",
+      "comicstrips",
+      "009",
+      "wi-fi",
+      "802.11",
+      "csma/ca",
+      "hidden terminal",
+      "exposed terminal",
+      "rts",
+      "cts",
+      "nav",
+      "difs",
+      "sifs",
+      "mimo",
+      "ssid",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-funny-008-time-for-a-new-cable-or.jpg",
+    "title": "Time for a new cable or a clean",
+    "subreddit": "lemmy/funny",
+    "kind": "networking",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "time",
+      "new",
+      "cable",
+      "or",
+      "clean",
+      "web",
+      "funny",
+      "008",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-iiiiiiittttt-031-have-some-connectivity-i.png",
+    "title": "have some connectivity issues? just open every UDP port.",
+    "subreddit": "lemmy/iiiiiiittttt",
+    "kind": "networking",
+    "tags": [
+      "udp",
+      "http",
+      "port"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "some",
+      "connectivity",
+      "issues",
+      "open",
+      "udp",
+      "port.",
+      "web",
+      "iiiiiiittttt",
+      "031",
+      "datagram",
+      "pseudo-header",
+      "4 fields",
+      "8 bytes",
+      "connectionless",
+      "checksum",
+      "port",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80",
+      "20",
+      "21",
+      "22",
+      "23",
+      "25",
+      "53",
+      "67"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-lemmyshitpos-007-when-a-cave-has-better-w.webp",
+    "title": "When a cave has better wifi than I do",
+    "subreddit": "lemmy/lemmyshitpos",
+    "kind": "networking",
+    "tags": [
+      "wifi",
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "cave",
+      "better",
+      "wifi",
+      "than",
+      "do",
+      "web",
+      "lemmyshitpos",
+      "007",
+      "wi-fi",
+      "802.11",
+      "csma/ca",
+      "hidden terminal",
+      "exposed terminal",
+      "rts",
+      "cts",
+      "nav",
+      "difs",
+      "sifs",
+      "mimo",
+      "ssid",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-lemmyshitpos-020-i-love-the-shitty-wifi-i.jpg",
+    "title": "I love the shitty wifi in my apartment",
+    "subreddit": "lemmy/lemmyshitpos",
+    "kind": "networking",
+    "tags": [
+      "wifi",
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "love",
+      "shitty",
+      "wifi",
+      "in",
+      "my",
+      "apartment",
+      "web",
+      "lemmyshitpos",
+      "020",
+      "wi-fi",
+      "802.11",
+      "csma/ca",
+      "hidden terminal",
+      "exposed terminal",
+      "rts",
+      "cts",
+      "nav",
+      "difs",
+      "sifs",
+      "mimo",
+      "ssid",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linux-005-where-there-s-a-will.jpg",
+    "title": "Where there's a will...",
+    "subreddit": "lemmy/linux",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "where",
+      "there",
+      "will...",
+      "web",
+      "linux",
+      "005",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linux-019-building-a-linux-phone.webp",
+    "title": "Building a Linux Phone",
+    "subreddit": "lemmy/linux",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "building",
+      "linux",
+      "phone",
+      "web",
+      "019",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linux-024-saved-my-parents-2015-mb.jpg",
+    "title": "Saved my parents 2015 MBA",
+    "subreddit": "lemmy/linux",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "saved",
+      "my",
+      "parents",
+      "2015",
+      "mba",
+      "web",
+      "linux",
+      "024",
+      "mb",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linux-033-cursed-setup-proxmox-ve.png",
+    "title": "Cursed setup - Proxmox VE on a laptop, with KDE Plasma on top of",
+    "subreddit": "lemmy/linux",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "cursed",
+      "setup",
+      "proxmox",
+      "ve",
+      "on",
+      "laptop",
+      "kde",
+      "plasma",
+      "top",
+      "of",
+      "web",
+      "linux",
+      "033",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-001-there-s-still-room-for-i.png",
+    "title": "There's still room for improvement, but Linux gaming has come a l",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "there",
+      "room",
+      "improvement",
+      "linux",
+      "gaming",
+      "come",
+      "web",
+      "linuxmemes",
+      "001",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-002-linux-source-code-leaked.webp",
+    "title": "Linux source code leaked",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "linux",
+      "source",
+      "code",
+      "leaked",
+      "web",
+      "linuxmemes",
+      "002",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-013-ipv4-is-hard.jpg",
+    "title": "IPv4 is hard",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "networking",
+    "tags": [
+      "ipv4",
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "ipv4",
+      "is",
+      "hard",
+      "web",
+      "linuxmemes",
+      "013",
+      "fragmentation",
+      "offset",
+      "mtu",
+      "hlen",
+      "ihl",
+      "ttl",
+      "mf",
+      "df",
+      "private ip",
+      "rfc 1918",
+      "header",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-026-subnet-mask.png",
+    "title": "Subnet Mask",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "networking",
+    "tags": [
+      "subnet",
+      "vlsm",
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "subnet",
+      "mask",
+      "web",
+      "linuxmemes",
+      "026",
+      "cidr",
+      "vlsm",
+      "slash",
+      "/24",
+      "/25",
+      "/26",
+      "/27",
+      "/28",
+      "/29",
+      "/30",
+      "classful",
+      "class a",
+      "class b",
+      "class c",
+      "class d",
+      "class e",
+      "hosts",
+      "block size",
+      "host",
+      "wan",
+      "wastage",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-035-linux-gaming.png",
+    "title": "Linux gaming 🗿",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "linux",
+      "gaming",
+      "web",
+      "linuxmemes",
+      "035",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-036-i-always-love-it-when-th.png",
+    "title": "I always love it when the Windows/Microsoft twitter gets roasted",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "tcp",
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "always",
+      "love",
+      "it",
+      "windows/microsoft",
+      "twitter",
+      "gets",
+      "roasted",
+      "web",
+      "linuxmemes",
+      "036",
+      "th",
+      "tcp",
+      "segment",
+      "handshake",
+      "syn",
+      "ack",
+      "fin",
+      "window",
+      "rwnd",
+      "cwnd",
+      "ssthresh",
+      "slow start",
+      "congestion",
+      "nagle",
+      "silly window",
+      "time_wait",
+      "msl",
+      "rtt",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-037-yeah-hugs-are-cool-and-a.png",
+    "title": "Yeah hugs are cool and all, but Linux kernel",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "yeah",
+      "hugs",
+      "cool",
+      "linux",
+      "kernel",
+      "web",
+      "linuxmemes",
+      "037",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-038-but-mac-os-just-works.png",
+    "title": "BuT mAc Os JuSt WoRkS!!!",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "arp",
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "bu",
+      "ac",
+      "os",
+      "ju",
+      "st",
+      "wo",
+      "rk",
+      "web",
+      "linuxmemes",
+      "038",
+      "mac",
+      "works",
+      "arp",
+      "broadcast",
+      "ff:ff:ff:ff:ff:ff",
+      "gratuitous",
+      "rarp",
+      "cache",
+      "switch",
+      "cam",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-039-what-s-a-linux-some-wind.png",
+    "title": "\"What's a Linux?\" - Some windows user",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "tcp",
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "linux",
+      "some",
+      "windows",
+      "user",
+      "web",
+      "linuxmemes",
+      "039",
+      "wind",
+      "tcp",
+      "segment",
+      "handshake",
+      "syn",
+      "ack",
+      "fin",
+      "window",
+      "rwnd",
+      "cwnd",
+      "ssthresh",
+      "slow start",
+      "congestion",
+      "nagle",
+      "silly window",
+      "time_wait",
+      "msl",
+      "rtt",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-048-some-trouble.webp",
+    "title": "Some trouble",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "some",
+      "trouble",
+      "web",
+      "linuxmemes",
+      "048",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-052-windows-11.jpg",
+    "title": "Windows 11",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "tcp",
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "windows",
+      "11",
+      "web",
+      "linuxmemes",
+      "052",
+      "tcp",
+      "segment",
+      "handshake",
+      "syn",
+      "ack",
+      "fin",
+      "window",
+      "rwnd",
+      "cwnd",
+      "ssthresh",
+      "slow start",
+      "congestion",
+      "nagle",
+      "silly window",
+      "time_wait",
+      "msl",
+      "rtt",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-056-victory.jpg",
+    "title": "Victory 🙌",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "victory",
+      "web",
+      "linuxmemes",
+      "056",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-058-there-be.jpg",
+    "title": "There be 🐇🐰",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "there",
+      "be",
+      "web",
+      "linuxmemes",
+      "058",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-060-what-is-spying.jpg",
+    "title": "What is spying?",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "is",
+      "spying",
+      "web",
+      "linuxmemes",
+      "060",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-061-never-again.webp",
+    "title": "Never again",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "never",
+      "again",
+      "web",
+      "linuxmemes",
+      "061",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-063-well-that-didn-t-go-as-e.jpg",
+    "title": "Well that didn't go as expected...",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "well",
+      "didn",
+      "go",
+      "as",
+      "expected...",
+      "web",
+      "linuxmemes",
+      "063",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-065-two-moods.jpg",
+    "title": "Two moods",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "two",
+      "moods",
+      "web",
+      "linuxmemes",
+      "065",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-067-i-m-writing-this-from-a.jpg",
+    "title": "I'm writing this from a crappy laptop with 2GB of RAM and a dull",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "writing",
+      "crappy",
+      "laptop",
+      "2gb",
+      "of",
+      "ram",
+      "dull",
+      "web",
+      "linuxmemes",
+      "067",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-068-comment-on-a-yt-video-ab.png",
+    "title": "Comment on a YT video about Windows on ARM",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "tcp",
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "comment",
+      "on",
+      "yt",
+      "video",
+      "windows",
+      "arm",
+      "web",
+      "linuxmemes",
+      "068",
+      "ab",
+      "tcp",
+      "segment",
+      "handshake",
+      "syn",
+      "ack",
+      "fin",
+      "window",
+      "rwnd",
+      "cwnd",
+      "ssthresh",
+      "slow start",
+      "congestion",
+      "nagle",
+      "silly window",
+      "time_wait",
+      "msl",
+      "rtt",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-069-oh-here-is-terminal-for.jpg",
+    "title": "Oh! Here is terminal for you",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "oh",
+      "here",
+      "is",
+      "terminal",
+      "web",
+      "linuxmemes",
+      "069",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-070-solid-advice.webp",
+    "title": "Solid advice",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "solid",
+      "advice",
+      "web",
+      "linuxmemes",
+      "070",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-071-good-friend.webp",
+    "title": "Good friend",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "good",
+      "friend",
+      "web",
+      "linuxmemes",
+      "071",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-073-of-course.png",
+    "title": "Of course",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "of",
+      "course",
+      "web",
+      "linuxmemes",
+      "073",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-076-hot-take.png",
+    "title": "Hot take",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "hot",
+      "take",
+      "web",
+      "linuxmemes",
+      "076",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-078-about-that.jpg",
+    "title": "About that...",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "that...",
+      "web",
+      "linuxmemes",
+      "078",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-linuxmemes-079-oh-no.jpg",
+    "title": "Oh no ...",
+    "subreddit": "lemmy/linuxmemes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "oh",
+      "no",
+      "...",
+      "web",
+      "linuxmemes",
+      "079",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-memes-022-maybe-we-can-get-good-ip.png",
+    "title": "Maybe we can get good IPv6 support now",
+    "subreddit": "lemmy/memes",
+    "kind": "networking",
+    "tags": [
+      "ipv6",
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "maybe",
+      "we",
+      "good",
+      "ipv6",
+      "support",
+      "now",
+      "web",
+      "memes",
+      "022",
+      "ip",
+      "128-bit",
+      "::1",
+      "fe80",
+      "ff00",
+      "hop limit",
+      "flow label",
+      "anycast",
+      "slaac",
+      "zero compression",
+      "40-byte",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-memes-055-ad-blocker.webp",
+    "title": "ad blocker",
+    "subreddit": "lemmy/memes",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "ad",
+      "blocker",
+      "web",
+      "memes",
+      "055",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-nostupidques-028-i-found-a-weird-ip-addre.png",
+    "title": "I found a weird IP address on my network that had transmitted an",
+    "subreddit": "lemmy/nostupidques",
+    "kind": "networking",
+    "tags": [
+      "http",
+      "osi"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "found",
+      "weird",
+      "ip",
+      "address",
+      "on",
+      "my",
+      "network",
+      "had",
+      "transmitted",
+      "an",
+      "web",
+      "nostupidques",
+      "028",
+      "addre",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80",
+      "osi",
+      "tcp/ip",
+      "7 layers",
+      "layer",
+      "session",
+      "presentation",
+      "application",
+      "transport",
+      "data link"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-onehundredni-032-tcp-infographic.png",
+    "title": "TCP infographic",
+    "subreddit": "lemmy/onehundredni",
+    "kind": "networking",
+    "tags": [
+      "tcp",
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "tcp",
+      "infographic",
+      "web",
+      "onehundredni",
+      "032",
+      "segment",
+      "handshake",
+      "syn",
+      "ack",
+      "fin",
+      "window",
+      "rwnd",
+      "cwnd",
+      "ssthresh",
+      "slow start",
+      "congestion",
+      "nagle",
+      "silly window",
+      "time_wait",
+      "msl",
+      "rtt",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-programmer-h-010-it-s-not-dns.jpg",
+    "title": "It's not DNS",
+    "subreddit": "lemmy/programmer",
+    "kind": "networking",
+    "tags": [
+      "dns",
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "it",
+      "dns",
+      "web",
+      "programmer",
+      "010",
+      "domain",
+      "nslookup",
+      "dig",
+      "cname",
+      "aaaa",
+      "mx",
+      "resolver",
+      "recursive",
+      "iterative",
+      "root",
+      "tld",
+      "53",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-programmer-h-011-roses-are-red-violets-ar.png",
+    "title": "Roses are red, violets are blue, everyone is using IPv6, why aren",
+    "subreddit": "lemmy/programmer",
+    "kind": "networking",
+    "tags": [
+      "ipv6",
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "roses",
+      "red",
+      "violets",
+      "blue",
+      "everyone",
+      "is",
+      "using",
+      "ipv6",
+      "aren",
+      "web",
+      "programmer",
+      "011",
+      "ar",
+      "128-bit",
+      "::1",
+      "fe80",
+      "ff00",
+      "hop limit",
+      "flow label",
+      "anycast",
+      "slaac",
+      "zero compression",
+      "40-byte",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-programmer-h-018-tcp-vs-udp.png",
+    "title": "TCP vs UDP",
+    "subreddit": "lemmy/programmer",
+    "kind": "networking",
+    "tags": [
+      "udp",
+      "tcp",
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "tcp",
+      "udp",
+      "web",
+      "programmer",
+      "018",
+      "datagram",
+      "pseudo-header",
+      "4 fields",
+      "8 bytes",
+      "connectionless",
+      "checksum",
+      "port",
+      "segment",
+      "handshake",
+      "syn",
+      "ack",
+      "fin",
+      "window",
+      "rwnd",
+      "cwnd",
+      "ssthresh",
+      "slow start",
+      "congestion",
+      "nagle",
+      "silly window",
+      "time_wait",
+      "msl",
+      "rtt",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-programmer-h-021-context-docker-bypasses.png",
+    "title": "Context: Docker bypasses all UFW firewall rules",
+    "subreddit": "lemmy/programmer",
+    "kind": "networking",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "context:",
+      "docker",
+      "bypasses",
+      "ufw",
+      "firewall",
+      "rules",
+      "web",
+      "programmer",
+      "021",
+      "context",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-programmer-h-023-have-you-been-exposed-to.png",
+    "title": "Have you been exposed to an IPv6 address at work?",
+    "subreddit": "lemmy/programmer",
+    "kind": "networking",
+    "tags": [
+      "ipv6",
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "been",
+      "exposed",
+      "to",
+      "an",
+      "ipv6",
+      "address",
+      "at",
+      "work",
+      "web",
+      "programmer",
+      "023",
+      "128-bit",
+      "::1",
+      "fe80",
+      "ff00",
+      "hop limit",
+      "flow label",
+      "anycast",
+      "slaac",
+      "zero compression",
+      "40-byte",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-programmer-h-027-firewall-alignment-chart.jpg",
+    "title": "Firewall Alignment Chart",
+    "subreddit": "lemmy/programmer",
+    "kind": "networking",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "firewall",
+      "alignment",
+      "chart",
+      "web",
+      "programmer",
+      "027",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-programmerhu-012-thanks-tcp-ip.jpg",
+    "title": "Thanks, TCP/IP",
+    "subreddit": "lemmy/programmerhu",
+    "kind": "networking",
+    "tags": [
+      "tcp",
+      "http",
+      "osi"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "thanks",
+      "tcp/ip",
+      "web",
+      "programmerhu",
+      "012",
+      "tcp",
+      "ip",
+      "segment",
+      "handshake",
+      "syn",
+      "ack",
+      "fin",
+      "window",
+      "rwnd",
+      "cwnd",
+      "ssthresh",
+      "slow start",
+      "congestion",
+      "nagle",
+      "silly window",
+      "time_wait",
+      "msl",
+      "rtt",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-programmerhu-014-firewall.jpg",
+    "title": "Firewall",
+    "subreddit": "lemmy/programmerhu",
+    "kind": "networking",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "firewall",
+      "web",
+      "programmerhu",
+      "014",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-programmerhu-015-basically-the-extent-of.png",
+    "title": "Basically the extent of my IPv6 knowledge",
+    "subreddit": "lemmy/programmerhu",
+    "kind": "networking",
+    "tags": [
+      "ipv6",
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "basically",
+      "extent",
+      "of",
+      "my",
+      "ipv6",
+      "knowledge",
+      "web",
+      "programmerhu",
+      "015",
+      "128-bit",
+      "::1",
+      "fe80",
+      "ff00",
+      "hop limit",
+      "flow label",
+      "anycast",
+      "slaac",
+      "zero compression",
+      "40-byte",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-science-meme-003-recognize-the-mother-of.jpg",
+    "title": "Recognize the mother of Wifi",
+    "subreddit": "lemmy/science",
+    "kind": "networking",
+    "tags": [
+      "wifi",
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "recognize",
+      "mother",
+      "of",
+      "wifi",
+      "web",
+      "science",
+      "003",
+      "wi-fi",
+      "802.11",
+      "csma/ca",
+      "hidden terminal",
+      "exposed terminal",
+      "rts",
+      "cts",
+      "nav",
+      "difs",
+      "sifs",
+      "mimo",
+      "ssid",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-selfhosted-025-write-up-my-multi-purpos.webp",
+    "title": "Write-Up:  My Multi-Purpose Travel Server",
+    "subreddit": "lemmy/selfhosted",
+    "kind": "niche",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "write-up:",
+      "my",
+      "multi-purpose",
+      "travel",
+      "server",
+      "web",
+      "selfhosted",
+      "025",
+      "write",
+      "up",
+      "multi",
+      "purpos",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-selfhosted-030-finally-got-my-server-to.jpg",
+    "title": "Finally got my server to work properly. (Routing with custom loca",
+    "subreddit": "lemmy/selfhosted",
+    "kind": "niche",
+    "tags": [
+      "routing",
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "finally",
+      "my",
+      "server",
+      "to",
+      "work",
+      "properly.",
+      "routing",
+      "custom",
+      "loca",
+      "web",
+      "selfhosted",
+      "030",
+      "router",
+      "longest prefix",
+      "rip",
+      "ripng",
+      "ospf",
+      "ospfv3",
+      "bgp",
+      "dijkstra",
+      "bellman-ford",
+      "hop count",
+      "15 hops",
+      "split horizon",
+      "count-to-infinity",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-selfhosted-034-help-with-iptables-using.png",
+    "title": "Help with iptables, using nixos setting up a wiregaurd server for",
+    "subreddit": "lemmy/selfhosted",
+    "kind": "networking",
+    "tags": [
+      "http"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "help",
+      "iptables",
+      "using",
+      "nixos",
+      "setting",
+      "up",
+      "wiregaurd",
+      "server",
+      "web",
+      "selfhosted",
+      "034",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "post",
+      "443",
+      "80"
+    ]
+  },
+  {
+    "url": "/assets/memes/web-selfhosted-042-this-should-be-a-pinned.png",
+    "title": "This should be a pinned post as it really captures the essence of",
+    "subreddit": "lemmy/selfhosted",
+    "kind": "niche",
+    "tags": [
+      "http",
+      "wireshark"
+    ],
+    "ups": 420,
+    "source": "web-scraped",
+    "keywords": [
+      "should",
+      "be",
+      "pinned",
+      "post",
+      "as",
+      "it",
+      "really",
+      "captures",
+      "essence",
+      "of",
+      "web",
+      "selfhosted",
+      "042",
+      "http",
+      "https",
+      "tls",
+      "persistent",
+      "keep-alive",
+      "non-persistent",
+      "status code",
+      "get",
+      "443",
+      "80",
+      "wireshark",
+      "pcap",
+      "display filter",
+      "tcp.flags",
+      "syn",
+      "capture",
+      "packet",
+      "dissector"
     ]
   },
   {
@@ -6059,7 +9053,9 @@
       "web",
       "osi",
       "tcp/ip",
-      "7 layers"
+      "7 layers",
+      "layer",
+      "session"
     ]
   },
   {
@@ -6105,7 +9101,9 @@
       "no shutdown",
       "copy running-config",
       "ipconfig",
-      "ping"
+      "ping",
+      "tracert",
+      "traceroute"
     ]
   },
   {
@@ -6510,7 +9508,9 @@
       "get",
       "post",
       "443",
-      "80"
+      "80",
+      "delay",
+      "web"
     ]
   },
   {
@@ -6589,7 +9589,9 @@
       "network",
       "data link",
       "physical",
-      "encapsulation"
+      "encapsulation",
+      "delay",
+      "pdu"
     ]
   },
   {
@@ -6808,7 +9810,9 @@
       "rarp",
       "cache",
       "cam",
-      "vlan"
+      "vlan",
+      "dhcp",
+      "trunk"
     ]
   },
   {
@@ -6854,7 +9858,9 @@
       "traceroute",
       "arp -a",
       "netstat",
-      "wireshark"
+      "wireshark",
+      "t568a",
+      "t568b"
     ]
   },
   {
@@ -6935,7 +9941,9 @@
       "copy running-config",
       "ipconfig",
       "ping",
-      "tracert"
+      "tracert",
+      "traceroute",
+      "arp -a"
     ]
   },
   {
@@ -6981,7 +9989,9 @@
       "traceroute",
       "arp -a",
       "netstat",
-      "wireshark"
+      "wireshark",
+      "t568a",
+      "t568b"
     ]
   },
   {
@@ -7016,7 +10026,8 @@
       "delay",
       "latency",
       "mail",
-      "hamming"
+      "hamming",
+      "error"
     ],
     "ups": 151,
     "source": "fresh-reddit",
@@ -7052,7 +10063,9 @@
       "pop3",
       "imap",
       "mime",
-      "base64"
+      "base64",
+      "error",
+      "2d parity"
     ]
   },
   {
@@ -7082,7 +10095,8 @@
     "tags": [
       "mail",
       "http",
-      "hamming"
+      "hamming",
+      "error"
     ],
     "ups": 148,
     "source": "scraped",
@@ -7118,7 +10132,9 @@
       "persistent",
       "keep-alive",
       "non-persistent",
-      "status code"
+      "status code",
+      "error",
+      "2d parity"
     ]
   },
   {
@@ -7228,7 +10244,9 @@
       "packet tracer",
       "show ip",
       "no shutdown",
-      "copy running-config"
+      "copy running-config",
+      "ipconfig",
+      "ping"
     ]
   },
   {
@@ -7238,7 +10256,8 @@
     "kind": "niche",
     "tags": [
       "http",
-      "vlsm"
+      "vlsm",
+      "subnet"
     ],
     "ups": 123,
     "source": "scraped",
@@ -7270,7 +10289,13 @@
       "post",
       "443",
       "80",
-      "web"
+      "web",
+      "mask",
+      "slash",
+      "/24",
+      "/25",
+      "/26",
+      "/27"
     ]
   },
   {
@@ -7317,7 +10342,9 @@
       "point-to-point",
       "multipoint",
       "n*(n-1)/2",
-      "fiber"
+      "fiber",
+      "optical",
+      "utp"
     ]
   },
   {
@@ -7365,7 +10392,9 @@
       "transport",
       "network",
       "data link",
-      "physical"
+      "physical",
+      "encapsulation",
+      "pdu"
     ]
   },
   {
@@ -7413,7 +10442,9 @@
       "overload",
       "static nat",
       "dynamic nat",
-      "port address translation"
+      "port address translation",
+      "dhcp",
+      "private"
     ]
   },
   {
@@ -7464,7 +10495,9 @@
       "silly window",
       "time_wait",
       "msl",
-      "rtt"
+      "rtt",
+      "arp",
+      "ff:ff:ff:ff:ff:ff"
     ]
   },
   {
@@ -7721,7 +10754,9 @@
       "copy running-config",
       "ipconfig",
       "ping",
-      "tracert"
+      "tracert",
+      "traceroute",
+      "arp -a"
     ]
   },
   {
@@ -7884,7 +10919,9 @@
       "tls",
       "persistent",
       "keep-alive",
-      "non-persistent"
+      "non-persistent",
+      "status code",
+      "get"
     ]
   },
   {
@@ -7931,7 +10968,9 @@
       "status code",
       "get",
       "post",
-      "443"
+      "443",
+      "osi",
+      "80"
     ]
   }
 ]

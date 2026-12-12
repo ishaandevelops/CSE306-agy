@@ -1089,7 +1089,7 @@ async function runHttpTests() {
   const syllabus = require("../data/syllabus.json");
   const memesCatalog = require("../data/memes_catalog.json");
   const allStatic = [...CURATED_QUESTIONS, ...teacherBank];
-  assert.ok(CURATED_QUESTIONS.length >= 165, `Expected 165+ curated questions, got ${CURATED_QUESTIONS.length}`);
+  assert.ok(CURATED_QUESTIONS.length >= 210, `Expected 210+ curated questions, got ${CURATED_QUESTIONS.length}`);
   assert.strictEqual(teacherBank.length, 300, "Teacher 300 bank preserved");
   const badExplanations = allStatic.filter(
     (q) => !q.explanation || q.explanation.length < 30 || /matches the stated networking function/i.test(q.explanation)
@@ -1110,7 +1110,7 @@ async function runHttpTests() {
   }
 
   // Memes catalog integrity & keyword coverage
-  assert.ok(memesCatalog.length >= 180, `Expected 180+ memes in catalog, got ${memesCatalog.length}`);
+  assert.ok(memesCatalog.length >= 250, `Expected 250+ memes in catalog, got ${memesCatalog.length}`);
   for (const m of memesCatalog) {
     assert.ok(Array.isArray(m.keywords) && m.keywords.length >= 4, `Meme ${m.url} must define keywords array`);
     const fileOnDisk = path.join(__dirname, "../public", m.url.replace(/^\/+/, ""));
@@ -1152,7 +1152,35 @@ async function runHttpTests() {
   }
   assert.strictEqual(m10.size, 10, "All 10 questions in a generated set must get distinct keyword-matched memes");
 
-  console.log("   Auth, Formulas, Ranked Matchmaking, ELO, Feedback, Admin Console, Device/IP Bans, Guest-Lock, User Reports, Suspicious Flags, Balanced Unit Distribution & Keyword Meme Matching tests passed!");
+  // Proportional topic spread inside a single unit (never clustered on 1 subtopic)
+  const u2Set = await reqJson("POST", "/api/sets/generate", {
+    units: ["unit-2"],
+    difficulty: "mixed",
+    count: 10,
+    mode: "lpu-exam",
+    seed: "TOPICU2",
+  });
+  assert.strictEqual(u2Set.status, 200);
+  const u2Topics = new Set(u2Set.data.questions.map((q) => String(q.topic || "").toLowerCase().slice(0, 14)));
+  assert.ok(u2Topics.size >= 7, `Single-unit 10-question quiz must spread proportionally across >=7 topics, got ${u2Topics.size}`);
+
+  // All 7 units with count=14 gives exact 2 questions per unit (including practicals)
+  const sevenUnits = ["unit-1", "unit-2", "unit-3", "unit-4", "unit-5", "unit-6", "practicals"];
+  const bal14Res = await reqJson("POST", "/api/sets/generate", {
+    units: sevenUnits,
+    difficulty: "mixed",
+    count: 14,
+    mode: "lpu-exam",
+    seed: "STRATA14",
+  });
+  assert.strictEqual(bal14Res.status, 200);
+  const c14 = {};
+  for (const q of bal14Res.data.questions) c14[q.unit] = (c14[q.unit] || 0) + 1;
+  for (const u of sevenUnits) {
+    assert.strictEqual(c14[u], 2, `14 questions across 7 units must give exact 2 for ${u}, got ${c14[u]}`);
+  }
+
+  console.log("   Auth, Formulas, Ranked Matchmaking, ELO, Feedback, Admin Console, Device/IP Bans, Guest-Lock, User Reports, Suspicious Flags, Balanced Unit/Topic Distribution & Keyword Meme Matching tests passed!");
 }
 
 runHttpTests()
