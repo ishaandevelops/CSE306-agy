@@ -1084,7 +1084,75 @@ async function runHttpTests() {
   assert.strictEqual(fbCsv.status, 200);
   assert.ok(fbCsv.body.includes("SubmittedBy") && fbCsv.body.includes("OSI Layers"));
 
-  console.log("   Auth, Formulas, Ranked Matchmaking, ELO, Feedback, Admin Console, Device/IP Bans, Guest-Lock, User Reports, Suspicious Flags & Real-Time Admin SSE tests passed!");
+  // Verify comprehensive question quality, full syllabus coverage, stratified unit balancing, and keyword meme mapping
+  const teacherBank = require("../data/teacher_bank.json");
+  const syllabus = require("../data/syllabus.json");
+  const memesCatalog = require("../data/memes_catalog.json");
+  const allStatic = [...CURATED_QUESTIONS, ...teacherBank];
+  assert.ok(CURATED_QUESTIONS.length >= 165, `Expected 165+ curated questions, got ${CURATED_QUESTIONS.length}`);
+  assert.strictEqual(teacherBank.length, 300, "Teacher 300 bank preserved");
+  const badExplanations = allStatic.filter(
+    (q) => !q.explanation || q.explanation.length < 30 || /matches the stated networking function/i.test(q.explanation)
+  );
+  assert.strictEqual(badExplanations.length, 0, "Zero generic or short explanations allowed");
+
+  // Every syllabus subtopic across Units 1-6 and Practicals must have >=2 questions
+  const allSearchable = allStatic.map((q) => `${q.unit} ${q.topic} ${q.prompt} ${q.answer} ${q.explanation}`.toLowerCase());
+  const stopWords = new Set(["with","from","into","over","based","type","types","using","and","the","for","lab","layer","layers","network","networks","protocol","protocols","packet","packets","method","methods","concept","concepts","introduction","overview","basics","uses","their","model","control","data","services"]);
+  for (const u of syllabus.units || []) {
+    for (const sec of u.sections || []) {
+      for (const topic of sec.topics || []) {
+        const words = String(topic).toLowerCase().replace(/[()\/,-:]/g, " ").split(/\s+/).filter((w) => w.length >= 3 && !stopWords.has(w));
+        const hits = allSearchable.filter((txt) => words.some((w) => new RegExp(`\\b${w.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&")}`, "i").test(txt))).length;
+        assert.ok(hits >= 2, `Syllabus topic "${topic}" in ${u.id} needs >=2 questions, got ${hits}`);
+      }
+    }
+  }
+
+  // Memes catalog integrity & keyword coverage
+  assert.ok(memesCatalog.length >= 180, `Expected 180+ memes in catalog, got ${memesCatalog.length}`);
+  for (const m of memesCatalog) {
+    assert.ok(Array.isArray(m.keywords) && m.keywords.length >= 4, `Meme ${m.url} must define keywords array`);
+    const fileOnDisk = path.join(__dirname, "../public", m.url.replace(/^\/+/, ""));
+    assert.ok(fs.existsSync(fileOnDisk), `Meme asset missing on disk: ${fileOnDisk}`);
+  }
+
+  // Stratified unit balancing via HTTP /api/sets/generate
+  const sixUnits = ["unit-1", "unit-2", "unit-3", "unit-4", "unit-5", "unit-6"];
+  const bal12Res = await reqJson("POST", "/api/sets/generate", {
+    units: sixUnits,
+    difficulty: "mixed",
+    count: 12,
+    mode: "lpu-exam",
+    seed: "STRATA12",
+  });
+  assert.strictEqual(bal12Res.status, 200);
+  const c12 = {};
+  for (const q of bal12Res.data.questions) c12[q.unit] = (c12[q.unit] || 0) + 1;
+  for (const u of sixUnits) {
+    assert.strictEqual(c12[u], 2, `12 questions across 6 units must give 2 for ${u}, got ${c12[u]}`);
+  }
+
+  const bal10Res = await reqJson("POST", "/api/sets/generate", {
+    units: sixUnits,
+    difficulty: "mixed",
+    count: 10,
+    mode: "lpu-exam",
+    seed: "STRATA10",
+  });
+  assert.strictEqual(bal10Res.status, 200);
+  const c10 = {};
+  const m10 = new Set();
+  for (const q of bal10Res.data.questions) {
+    c10[q.unit] = (c10[q.unit] || 0) + 1;
+    if (q.meme && q.meme.url) m10.add(q.meme.url);
+  }
+  for (const u of sixUnits) {
+    assert.ok(c10[u] >= 1 && c10[u] <= 2, `10 questions across 6 units must give 1-2 for ${u}, got ${c10[u]}`);
+  }
+  assert.strictEqual(m10.size, 10, "All 10 questions in a generated set must get distinct keyword-matched memes");
+
+  console.log("   Auth, Formulas, Ranked Matchmaking, ELO, Feedback, Admin Console, Device/IP Bans, Guest-Lock, User Reports, Suspicious Flags, Balanced Unit Distribution & Keyword Meme Matching tests passed!");
 }
 
 runHttpTests()
