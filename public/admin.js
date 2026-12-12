@@ -60,7 +60,7 @@ function connectAdminStream() {
           if (title) title.textContent = `🚨 [${String(f.severity || "medium").toUpperCase()}] ${f.flagType}: ${f.subjectName}`;
           if (desc) desc.textContent = f.summary;
         }
-        banner?.classList.remove("hidden");
+        banner?.classList.remove("is-collapsed");
         playAdminPing();
         loadOverview();
       } catch {
@@ -303,9 +303,9 @@ async function loadOverview() {
         document.getElementById("adm-live-alert-title").textContent = `🚨 ${openReportsList.length} Open User Report(s) • ${openFlagsList.length} Suspicious Activity Flag(s)`;
         const topItem = openFlagsList[0]?.summary || (openReportsList[0] ? `${openReportsList[0].targetName} reported for ${openReportsList[0].reason}` : "");
         document.getElementById("adm-live-alert-desc").textContent = topItem;
-        alertBanner.classList.remove("hidden");
+        alertBanner.classList.remove("is-collapsed");
       } else {
-        alertBanner.classList.add("hidden");
+        alertBanner.classList.add("is-collapsed");
       }
     }
 
@@ -330,7 +330,7 @@ async function loadOverview() {
                   <span class="muted" style="font-size:0.74rem">${fmtDate(f.updatedAt)}</span>
                 </div>
                 <div>${esc(f.summary)}</div>
-                ${f.details ? `<div class="muted" style="font-size:0.78rem">${esc(f.details)}</div>` : ""}
+                ${f.details ? `<div class="muted" style="font-size:0.78rem;white-space:pre-line">${esc(f.details)}</div>` : ""}
                 <div class="mono-sm muted" style="font-size:0.74rem">IP: ${esc(f.ip || "—")} • Device: ${esc(f.deviceId || "—")}</div>
                 <div class="act-btns">
                   ${f.deviceId ? `<button class="act-btn danger q-ban-dev" data-dev="${esc(f.deviceId)}" data-name="${esc(f.subjectName)}" data-ip="${esc(f.ip || "")}">Ban Device</button>` : ""}
@@ -346,11 +346,16 @@ async function loadOverview() {
       if (setHtmlIfChanged(flagsEl, flagsHtml)) {
         flagsEl.querySelectorAll(".flag-act").forEach((btn) => {
           btn.addEventListener("click", async () => {
-            await api("/api/admin/suspicious-flags/status", {
-              method: "POST",
-              body: JSON.stringify({ id: Number(btn.dataset.id), action: btn.dataset.act }),
-            });
-            loadOverview();
+            btn.disabled = true;
+            try {
+              await api("/api/admin/suspicious-flags/status", {
+                method: "POST",
+                body: JSON.stringify({ id: Number(btn.dataset.id), action: btn.dataset.act }),
+              });
+              await loadOverview();
+            } finally {
+              btn.disabled = false;
+            }
           });
         });
       }
@@ -390,11 +395,16 @@ async function loadOverview() {
       if (setHtmlIfChanged(urepEl, urepHtml)) {
         urepEl.querySelectorAll(".urep-act").forEach((btn) => {
           btn.addEventListener("click", async () => {
-            await api("/api/admin/user-reports/status", {
-              method: "POST",
-              body: JSON.stringify({ id: Number(btn.dataset.id), action: btn.dataset.act }),
-            });
-            loadOverview();
+            btn.disabled = true;
+            try {
+              await api("/api/admin/user-reports/status", {
+                method: "POST",
+                body: JSON.stringify({ id: Number(btn.dataset.id), action: btn.dataset.act }),
+              });
+              await loadOverview();
+            } finally {
+              btn.disabled = false;
+            }
           });
         });
       }

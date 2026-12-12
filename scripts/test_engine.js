@@ -759,13 +759,14 @@ async function runHttpTests() {
   );
   assert.strictEqual(regChatOk.status, 200, "Signed-in student must still post when requireAuthChat is enabled");
 
-  // Auto-ban repeat slur offenders after 3 hits, warning with remaining chances on strikes 1 & 2
+  // Auto-ban repeat slur offenders after 3 hits, warning with remaining chances on strikes 1 & 2, AND preserving every attempt in admin flag details
   await reqJson("POST", "/api/admin/security-settings", { requireAuthChat: false, requireAuthBattles: false, autoBanSlurs: true }, admTok);
+  const slurPhrases = ["slur attempt fu*di 1", "slur attempt l*n 2", "slur attempt bc 3"];
   for (let i = 0; i < 3; i++) {
     const slurTry = await reqJson(
       "POST",
       "/api/chat",
-      { playerName: "SlurTester", room: "general", message: `slur attempt bc ${i}`, acceptedTerms: true },
+      { playerName: "SlurTester", room: "general", message: slurPhrases[i], acceptedTerms: true },
       null,
       { "X-Device-Id": "fp-slurbot999" }
     );
@@ -780,6 +781,10 @@ async function runHttpTests() {
       assert.strictEqual(slurTry.data.chancesRemaining, 0);
     }
   }
+  const ovSlurHistory = await reqJson("GET", "/api/admin/overview", null, admTok);
+  const slurBotFlag = (ovSlurHistory.data.suspiciousFlags || []).find((f) => f.deviceId === "fp-slurbot999" && f.flagType === "slur_abuse");
+  assert.ok(slurBotFlag && slurBotFlag.hitCount >= 3, "Slur abuse flag must track hit count");
+  assert.ok(slurBotFlag.details.includes("fu*di 1") && slurBotFlag.details.includes("l*n 2"), "Suspicious flag must keep earlier slur attempts instead of overwriting with only the last message");
   const chatStrikeCheck = await reqJson("GET", "/api/chat?room=general&limit=5", null, null, { "X-Device-Id": "fp-slurbot999" });
   assert.strictEqual(chatStrikeCheck.status, 200);
   assert.strictEqual(chatStrikeCheck.data.strikeStatus.strikesUsed, 3);

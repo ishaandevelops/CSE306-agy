@@ -525,13 +525,25 @@ function syncMemesUi() {
   if (state.battle) renderBattleStage();
 }
 
+let uiModeSwitchTimer = null;
 function setUiMode(mode) {
   const wantMeme = mode === "meme";
   if (state.memesEnabled === wantMeme) return;
   state.memesEnabled = wantMeme;
   localStorage.setItem("cse306_memes", state.memesEnabled ? "on" : "off");
   playTone("pop");
-  syncMemesUi();
+  const wrap = document.querySelector(".page-wrap");
+  if (!wrap) {
+    syncMemesUi();
+    return;
+  }
+  if (uiModeSwitchTimer) clearTimeout(uiModeSwitchTimer);
+  wrap.classList.add("ui-switching");
+  uiModeSwitchTimer = setTimeout(() => {
+    syncMemesUi();
+    requestAnimationFrame(() => wrap.classList.remove("ui-switching"));
+    uiModeSwitchTimer = null;
+  }, 115);
 }
 
 document.getElementById("mode-btn-study")?.addEventListener("click", () => setUiMode("study"));
@@ -579,8 +591,14 @@ function initScrollEffects() {
 function switchTab(tabId) {
   document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
   document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
-  document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabId}`));
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const activeTab = document.getElementById(`tab-${tabId}`);
+  document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p === activeTab));
+  if (activeTab) {
+    activeTab.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("revealed"));
+  }
+  if (window.scrollY > 40) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
   requestAnimationFrame(revealInView);
   sendPresence(`In ${tabId}`);
 }
@@ -1598,6 +1616,9 @@ function enterBattleRoom(battle) {
   document.getElementById("battle-stage").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+let lastClashSig = "";
+let lastBattleQSig = "";
+
 function renderBattleStage() {
   const b = state.battle;
   if (!b) return;
@@ -1614,7 +1635,7 @@ function renderBattleStage() {
   document.getElementById("bat-finish-btn").classList.toggle("hidden", b.status !== "active");
 
   const totalQ = b.totalQuestions || (b.questions ? b.questions.length : 8);
-  document.getElementById("clash-bars").innerHTML = b.participants
+  const clashHtml = b.participants
     .map((p) => {
       const isMe = p.nameKey === myKey;
       const prog = Math.round((p.answeredCount / Math.max(1, totalQ)) * 100);
@@ -1630,12 +1651,19 @@ function renderBattleStage() {
       </div>`;
     })
     .join("");
+  if (clashHtml !== lastClashSig) {
+    lastClashSig = clashHtml;
+    document.getElementById("clash-bars").innerHTML = clashHtml;
+  }
 
   const qArea = document.getElementById("bat-question-area");
   const resArea = document.getElementById("bat-results-area");
 
   if (b.status === "waiting") {
     resArea.classList.add("hidden");
+    const waitSig = `waiting:${b.roomCode}:${b.participants.length}:${totalQ}`;
+    if (waitSig === lastBattleQSig) return;
+    lastBattleQSig = waitSig;
     qArea.innerHTML = `
       <div style="text-align:center;padding:18px">
         <h3>Waiting for another player to join room <code>${escHtml(b.roomCode)}</code>...</h3>
@@ -1647,6 +1675,9 @@ function renderBattleStage() {
   }
 
   if (b.status === "finished") {
+    const finSig = `finished:${b.roomCode}:${b.winnerKey || ""}:${b.participants.map((p) => `${p.nameKey}:${p.score}`).join(",")}`;
+    if (finSig === lastBattleQSig) return;
+    lastBattleQSig = finSig;
     qArea.innerHTML = "";
     resArea.classList.remove("hidden");
     const winner = b.participants[0];
@@ -1681,6 +1712,9 @@ function renderBattleStage() {
   resArea.classList.add("hidden");
   const qs = b.questions || [];
   if (state.battleIdx >= qs.length) {
+    const doneSig = `done:${b.roomCode}:${qs.length}`;
+    if (doneSig === lastBattleQSig) return;
+    lastBattleQSig = doneSig;
     qArea.innerHTML = `<div style="text-align:center;padding:18px">
       <h3>You finished all ${qs.length} questions!</h3>
       <p class="muted">Waiting for your opponent to finish, or click "End &amp; Score Match" if someone left.</p>
@@ -1690,6 +1724,9 @@ function renderBattleStage() {
 
   const q = qs[state.battleIdx];
   const answeredObj = state.battleAnswers[q.id];
+  const activeSig = `active:${b.roomCode}:${state.battleIdx}:${q.id}:${answeredObj ? "ans" : "open"}:${state.memesEnabled}`;
+  if (activeSig === lastBattleQSig) return;
+  lastBattleQSig = activeSig;
   const batMeme = getInlineQuestionMeme(q);
   qArea.innerHTML = `
     <div class="quiz-stage-split ${batMeme ? "" : "no-meme"}">
@@ -1971,7 +2008,7 @@ function renderActiveQuestion() {
   qCard.querySelectorAll(".option-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       quiz.answers[q.id] = btn.dataset.opt;
-      renderActiveQuestion();
+      qCard.querySelectorAll(".option-btn").forEach((b) => b.classList.toggle("selected", b === btn));
     });
   });
 

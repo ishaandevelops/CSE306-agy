@@ -6,7 +6,7 @@
   <title>CSE306 Admin Command Console</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     (function () {
       var saved = localStorage.getItem("cse306_theme") || "dark";
@@ -87,7 +87,32 @@
     }
     .admin-tab.active { background: var(--primary); color: #fff; border-color: transparent; }
     .admin-pane { display: none; }
-    .admin-pane.active { display: block; }
+    .admin-pane.active { display: block; animation: admFadeIn 0.16s ease; }
+    @keyframes admFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .adm-alert-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      max-height: 180px;
+      opacity: 1;
+      overflow: hidden;
+      border-color: var(--red);
+      background: var(--red-soft);
+      transition: max-height 0.24s ease, opacity 0.2s ease, margin-bottom 0.24s ease, padding 0.24s ease, border-width 0.24s ease;
+    }
+    .adm-alert-banner.is-collapsed {
+      max-height: 0;
+      opacity: 0;
+      margin-bottom: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      border-width: 0;
+      pointer-events: none;
+    }
 
     .badge {
       display: inline-block;
@@ -170,7 +195,7 @@
 
     <!-- Authenticated Console -->
     <section id="admin-console-view" class="hidden">
-      <div id="adm-live-alert-banner" class="panel-card hidden" style="border-color:var(--red);background:var(--red-soft);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+      <div id="adm-live-alert-banner" class="panel-card adm-alert-banner is-collapsed">
         <div>
           <strong style="color:var(--red)" id="adm-live-alert-title">🚨 New Security Alert</strong>
           <div class="muted" style="font-size:0.84rem" id="adm-live-alert-desc">Suspicious activity or user report waiting for review.</div>
