@@ -3,7 +3,25 @@ const API_BASE = String(window.NETLAB_API_BASE || "").replace(/\/+$/, "");
 let adminToken = sessionStorage.getItem("cse306_admin_token") || "";
 let pollTimer = null;
 let adminStream = null;
+let lastOverviewData = null;
+let adminLogViewMode = "grouped";
 const adminHtmlCache = new WeakMap();
+
+async function downloadAdminExport(urlPath, fallbackName) {
+  const res = await fetch(`${API_BASE}${urlPath}`, {
+    headers: adminToken ? { Authorization: `Bearer ${adminToken}` } : {},
+  });
+  if (!res.ok) {
+    const txt = await res.text();
+    throw new Error(txt || `Export failed (${res.status})`);
+  }
+  const blob = await res.blob();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = fallbackName;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
 
 function setHtmlIfChanged(targetOrId, nextHtml) {
   const el = typeof targetOrId === "string" ? document.getElementById(targetOrId) : targetOrId;
@@ -206,6 +224,7 @@ async function refreshAll() {
 async function loadOverview() {
   try {
     const data = await api("/api/admin/overview");
+    lastOverviewData = data;
     const s = data.stats || {};
     const a = data.analytics || {};
     const onlineNow = (data.livePresence || []).length;
@@ -466,21 +485,8 @@ async function loadOverview() {
       )
       .join(""));
 
-    // Audit logs
-    setHtmlIfChanged("adm-logs-tbody", (data.recentAuthLogs || [])
-      .map((l) => {
-        const bCls = l.eventType.includes("fail") || l.eventType.includes("ban") || l.eventType.includes("delete") || l.eventType.includes("blocked") ? "bad" : l.eventType.includes("reset") ? "warn" : "blue";
-        return `<tr>
-          <td class="muted" style="font-size:0.76rem;white-space:nowrap">${fmtDate(l.createdAt)}</td>
-          <td><span class="badge ${bCls}">${esc(l.eventType)}</span></td>
-          <td><strong>${esc(l.displayName)}</strong></td>
-          <td class="mono-sm">${esc(l.ip || "—")}</td>
-          <td class="mono-sm" style="font-size:0.74rem">${esc(l.deviceId || "—")}</td>
-          <td>${esc(l.details || "")}</td>
-          <td class="muted" style="font-size:0.75rem">${esc(shortUa(l.userAgent))}</td>
-        </tr>`;
-      })
-      .join(""));
+    // Grouped & Raw Audit logs
+    renderAdminAuditLogs(data);
 
     // Feedback list
     const fbHtml = (data.feedback || []).length
@@ -621,6 +627,10 @@ async function loadUsers() {
             </td>
             <td>
               ${u.isRegistered ? `<span class="badge ok">Registered (Hash)</span>` : `<span class="badge">Guest</span>`}
+              ${u.distinctIpCount > 1 ? `<span class="badge warn" title="Distinct IPs observed">🌐 ${u.distinctIpCount} IPs</span>` : ""}
+              ${u.openFlagsCount > 0 ? `<span class="badge bad">🚨 ${u.openFlagsCount} flags</span>` : ""}
+              ${u.openReportsCount > 0 ? `<span class="badge warn">🚩 ${u.openReportsCount} rep</span>` : ""}
+              ${u.chatCount > 0 ? `<span class="badge blue">💬 ${u.chatCount}</span>` : ""}
               ${u.isBanned ? `<div><span class="badge bad" style="margin-top:3px">ACCT BANNED</span></div>` : ""}
               ${u.isDeviceBanned ? `<div><span class="badge bad" style="margin-top:3px">DEV BANNED</span></div>` : ""}
               ${u.isIpBanned ? `<div><span class="badge warn" style="margin-top:3px">IP BANNED</span></div>` : ""}
@@ -637,7 +647,7 @@ async function loadUsers() {
             </td>
             <td>
               <div class="act-btns">
-                <button class="act-btn u-inspect" data-key="${esc(u.nameKey)}">Inspect</button>
+                <button class="act-btn u-inspect" data-key="${esc(u.nameKey)}">Full Report</button>
                 ${u.isRegistered ? `<button class="act-btn u-pw" data-key="${esc(u.nameKey)}" data-name="${esc(u.name)}">Reset Pass</button>` : ""}
                 <button class="act-btn u-stats" data-key="${esc(u.nameKey)}" data-name="${esc(u.name)}">Reset Stats</button>
                 ${u.isRegistered ? `<button class="act-btn u-mute" data-key="${esc(u.nameKey)}" data-mute="${u.isChatMuted ? "0" : "1"}">${u.isChatMuted ? "Unmute" : "Mute Chat"}</button>` : ""}
@@ -661,29 +671,175 @@ async function loadUsers() {
   }
 }
 
+function renderAdminAuditLogs(data = lastOverviewData) {
+  if (!data) return;
+  const term = (document.getElementById("adm-log-filter")?.value || "").trim().toLowerCase();
+  const groupedList = document.getElementById("adm-grouped-logs-list");
+  const rawWrap = document.getElementById("adm-raw-logs-wrap");
+  const btnGrp = document.getElementById("adm-log-mode-grouped");
+  const btnRaw = document.getElementById("adm-log-mode-raw");
+
+  if (btnGrp) {
+    btnGrp.style.background = adminLogViewMode === "grouped" ? "var(--primary)" : "";
+    btnGrp.style.color = adminLogViewMode === "grouped" ? "#fff" : "";
+  }
+  if (btnRaw) {
+    btnRaw.style.background = adminLogViewMode === "raw" ? "var(--primary)" : "";
+    btnRaw.style.color = adminLogViewMode === "raw" ? "#fff" : "";
+  }
+  if (groupedList) groupedList.classList.toggle("hidden", adminLogViewMode !== "grouped");
+  if (rawWrap) rawWrap.classList.toggle("hidden", adminLogViewMode !== "raw");
+
+  const groups = (data.groupedAuthLogs || []).filter((g) => {
+    if (!term) return true;
+    return (
+      String(g.displayName || "").toLowerCase().includes(term) ||
+      String(g.nameKey || "").includes(term) ||
+      (g.distinctIps || []).some((ip) => ip.toLowerCase().includes(term)) ||
+      (g.deviceIds || []).some((d) => d.toLowerCase().includes(term))
+    );
+  });
+
+  if (groupedList) {
+    const grpHtml = groups.length
+      ? groups
+          .map(
+            (g) => `<div class="grouped-user-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+                <div>
+                  <strong style="font-size:0.96rem">${esc(g.displayName)}</strong>
+                  <span class="badge blue">${g.totalEvents} events</span>
+                  <span class="badge ${g.distinctIps.length > 1 ? "warn" : ""}">🌐 ${g.distinctIps.length} IP${g.distinctIps.length === 1 ? "" : "s"}</span>
+                  ${g.ipChangesCount > 0 ? `<span class="badge bad">⚠️ ${g.ipChangesCount} IP change${g.ipChangesCount === 1 ? "" : "s"}</span>` : ""}
+                  <span class="badge">Last: ${esc(g.latestEvent)}</span>
+                </div>
+                <div class="act-btns">
+                  <button type="button" class="act-btn grp-inspect" data-key="${esc(g.nameKey)}">📊 Extensive Report →</button>
+                </div>
+              </div>
+              <div style="margin-bottom:6px">
+                ${(g.distinctIps || []).map((ip) => `<span class="ip-chip">IP: ${esc(ip)}</span>`).join("")}
+                ${(g.deviceIds || []).map((d) => `<span class="ip-chip">Dev: ${esc(d)}</span>`).join("")}
+              </div>
+              <div class="mini-list" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 8px">
+                ${(g.events || [])
+                  .slice(0, 4)
+                  .map(
+                    (ev) => `<div class="trail-row" style="padding:4px 2px">
+                      <span><strong>${esc(ev.eventType)}</strong> <span class="muted">${esc(ev.details || "")}</span></span>
+                      <span class="mono-sm muted" style="white-space:nowrap">${esc(ev.ip)} • ${fmtDate(ev.createdAt)}</span>
+                    </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>`
+          )
+          .join("")
+      : `<p class="muted">No user activity trails matched your filter.</p>`;
+
+    if (setHtmlIfChanged(groupedList, grpHtml)) {
+      groupedList.querySelectorAll(".grp-inspect").forEach((b) => {
+        b.addEventListener("click", () => openDossier(b.dataset.key));
+      });
+    }
+  }
+
+  const rawRows = (data.recentAuthLogs || []).filter((l) => {
+    if (!term) return true;
+    return (
+      String(l.displayName || "").toLowerCase().includes(term) ||
+      String(l.ip || "").toLowerCase().includes(term) ||
+      String(l.eventType || "").toLowerCase().includes(term)
+    );
+  });
+  setHtmlIfChanged(
+    "adm-logs-tbody",
+    rawRows.length
+      ? rawRows
+          .map((l) => {
+            const bCls = l.eventType.includes("fail") || l.eventType.includes("ban") || l.eventType.includes("delete") || l.eventType.includes("blocked") ? "bad" : l.eventType.includes("reset") ? "warn" : "blue";
+            return `<tr>
+              <td class="muted" style="font-size:0.76rem;white-space:nowrap">${fmtDate(l.createdAt)}</td>
+              <td><span class="badge ${bCls}">${esc(l.eventType)}</span></td>
+              <td><strong>${esc(l.displayName)}</strong></td>
+              <td class="mono-sm">${esc(l.ip || "—")}</td>
+              <td class="mono-sm" style="font-size:0.74rem">${esc(l.deviceId || "—")}</td>
+              <td>${esc(l.details || "")}</td>
+              <td class="muted" style="font-size:0.75rem">${esc(shortUa(l.userAgent))}</td>
+            </tr>`;
+          })
+          .join("")
+      : `<tr><td colspan="7" class="muted">No raw auth logs match.</td></tr>`
+  );
+}
+
+document.getElementById("adm-log-mode-grouped")?.addEventListener("click", () => {
+  adminLogViewMode = "grouped";
+  renderAdminAuditLogs();
+});
+document.getElementById("adm-log-mode-raw")?.addEventListener("click", () => {
+  adminLogViewMode = "raw";
+  renderAdminAuditLogs();
+});
+document.getElementById("adm-log-filter")?.addEventListener("input", () => renderAdminAuditLogs());
+
+document.getElementById("adm-export-users-csv")?.addEventListener("click", () => {
+  const q = document.getElementById("adm-user-search").value.trim();
+  const filter = document.getElementById("adm-user-filter").value;
+  downloadAdminExport(`/api/admin/users/export?format=csv&q=${encodeURIComponent(q)}&filter=${encodeURIComponent(filter)}`, `cse306-users-report-${new Date().toISOString().slice(0, 10)}.csv`).catch((err) => alert(err.message));
+});
+document.getElementById("adm-export-users-json")?.addEventListener("click", () => {
+  const q = document.getElementById("adm-user-search").value.trim();
+  const filter = document.getElementById("adm-user-filter").value;
+  downloadAdminExport(`/api/admin/users/export?format=json&q=${encodeURIComponent(q)}&filter=${encodeURIComponent(filter)}`, `cse306-users-report-${new Date().toISOString().slice(0, 10)}.json`).catch((err) => alert(err.message));
+});
+
 async function openDossier(nameKey) {
   const modal = document.getElementById("adm-dossier-modal");
   const body = document.getElementById("dos-body");
   modal.classList.remove("hidden");
-  body.innerHTML = "Loading user dossier...";
+  body.innerHTML = "Loading extensive user dossier...";
   try {
     const d = await api(`/api/admin/users/${encodeURIComponent(nameKey)}`);
     const u = d.user;
+    const m = d.summaryMetrics || {};
     document.getElementById("dos-title").textContent = `${u.name} (${u.isRegistered ? "Registered" : "Guest"})`;
-    document.getElementById("dos-subtitle").textContent = `Key: ${u.nameKey} • Created: ${fmtDate(u.createdAt)} • Status: ${u.isBanned ? "SUSPENDED" : "Active"}`;
+    document.getElementById("dos-subtitle").textContent = `Key: ${u.nameKey} • Joined: ${fmtDate(u.createdAt)} • Status: ${u.isBanned ? "SUSPENDED" : "Active"} • ${m.distinctIps || 0} IP(s), ${m.ipChangesCount || 0} IP change(s)`;
+
+    const renderTimelineRows = (catFilter = "all") => {
+      const rows = (d.timeline || []).filter((t) => catFilter === "all" || t.category === catFilter);
+      if (!rows.length) return `<p class="muted" style="padding:10px">No matching trail entries recorded.</p>`;
+      return rows
+        .map((t) => {
+          const bCls = t.severity === "bad" ? "bad" : t.severity === "warn" ? "warn" : t.severity === "ok" ? "ok" : "blue";
+          return `<div class="trail-row">
+            <div style="flex:1;min-width:0">
+              <span class="badge ${bCls}">${esc(t.kind)}</span> <strong>${esc(t.title)}</strong>
+              ${t.details ? `<div class="muted" style="font-size:0.78rem;margin-top:2px;white-space:pre-line">${esc(t.details)}</div>` : ""}
+            </div>
+            <div class="mono-sm muted" style="text-align:right;white-space:nowrap;font-size:0.74rem">
+              ${t.ip ? `<div>${esc(t.ip)}</div>` : ""}
+              ${t.deviceId ? `<div>${esc(t.deviceId)}</div>` : ""}
+              <div>${fmtDate(t.at)}</div>
+            </div>
+          </div>`;
+        })
+        .join("");
+    };
 
     body.innerHTML = `
       <div class="dossier-grid">
-        <div class="dossier-stat"><small>Password Status</small><strong>${u.passwordSet ? "Protected (scrypt hash)" : "Guest (No pass)"}</strong></div>
-        <div class="dossier-stat"><small>Last Login</small><strong>${fmtDate(u.lastLoginAt)}</strong></div>
+        <div class="dossier-stat"><small>Distinct IPs / Changes</small><strong>${m.distinctIps || 0} IPs • ${m.ipChangesCount || 0} hops</strong></div>
         <div class="dossier-stat"><small>Last IP / Signup IP</small><strong class="mono-sm">${esc(u.lastIp)} / ${esc(u.signupIp)}</strong></div>
-        <div class="dossier-stat"><small>Device Fingerprint ID</small><strong class="mono-sm">${esc(u.lastDeviceId || u.signupDeviceId || "—")}</strong></div>
+        <div class="dossier-stat"><small>Devices / Linked Aliases</small><strong>${m.distinctDevices || 0} dev • ${m.linkedAccountsCount || 0} alts</strong></div>
         <div class="dossier-stat"><small>ELO / Score</small><strong>${u.elo} (${esc(u.tier?.name || "")}) • ${u.totalScore} pts</strong></div>
         <div class="dossier-stat"><small>Solved / Sets</small><strong>${u.questionsSolved}/${u.questionsAttempted} (${u.accuracy}%) • ${u.setsCompleted} sets</strong></div>
-        <div class="dossier-stat"><small>Device / Browser</small><strong>${esc(shortUa(u.userAgent))}</strong></div>
+        <div class="dossier-stat"><small>Chats / Flags / Reports</small><strong>${m.chatsCount || 0} / ${m.flagsCount || 0} / ${m.reportsAgainstCount || 0}</strong></div>
       </div>
 
-      <div class="act-btns" style="margin-bottom:14px">
+      <div class="act-btns" style="margin-bottom:10px">
+        <button type="button" class="btn-primary" id="dos-export-json">📥 Export Full Report (JSON)</button>
+        <button type="button" class="btn-outline" id="dos-export-csv">📊 Export Trail (CSV)</button>
         ${u.isRegistered ? `<button class="btn-outline" id="dos-reset-pw">🔑 Reset Password</button>` : ""}
         <button class="btn-outline" id="dos-reset-stats">↺ Reset Stats &amp; ELO</button>
         ${u.isRegistered ? `<button class="btn-outline" id="dos-ban-btn">${u.isBanned ? "✅ Unban Account" : "⛔ Suspend Account"}</button>` : ""}
@@ -692,16 +848,102 @@ async function openDossier(nameKey) {
         <button class="btn-danger" id="dos-del-btn">🗑️ Delete Account</button>
       </div>
 
-      <h4 style="margin:10px 0 6px">Auth &amp; IP History</h4>
-      <div class="mini-list" style="max-height:140px;overflow-y:auto;margin-bottom:12px">
-        ${d.authLogs.length ? d.authLogs.map((l) => `<div class="mini-row"><span><strong>${esc(l.eventType)}</strong> (${esc(l.details || "")})</span><span class="mono-sm muted">${esc(l.ip || "—")} • ${fmtDate(l.createdAt)}</span></div>`).join("") : `<div class="muted">No auth logs recorded.</div>`}
+      <div class="dossier-tabs">
+        <button type="button" class="dossier-tab active" data-dtab="overview">🌐 IPs, Changes &amp; Devices</button>
+        <button type="button" class="dossier-tab" data-dtab="trail">🕒 Full Activity Trail (${(d.timeline || []).length})</button>
+        <button type="button" class="dossier-tab" data-dtab="chats">💬 Chats &amp; Moderation (${(d.chatMessages || []).length + (d.suspiciousFlags || []).length})</button>
+        <button type="button" class="dossier-tab" data-dtab="quizzes">🎯 Quizzes &amp; 1v1s (${(d.attempts || []).length + (d.battles || []).length})</button>
       </div>
 
-      <h4 style="margin:10px 0 6px">Recent Quiz &amp; Solve Activity</h4>
-      <div class="mini-list" style="max-height:160px;overflow-y:auto">
-        ${d.events.length ? d.events.map((e) => `<div class="mini-row"><span>${esc(e.summary)}</span><span class="muted">${fmtDate(e.createdAt)}</span></div>`).join("") : `<div class="muted">No solved events yet.</div>`}
+      <div id="dos-pane-overview" class="dos-pane">
+        <h4 style="margin:6px 0">Detected IP Changes (${(d.ipChanges || []).length})</h4>
+        <div class="mini-list" style="max-height:130px;overflow-y:auto;margin-bottom:10px">
+          ${(d.ipChanges || []).length
+            ? d.ipChanges.map((c) => `<div class="mini-row"><span><strong>${esc(c.fromIp)} → ${esc(c.toIp)}</strong> <span class="muted">(${esc(c.source)})</span></span><span class="muted">${fmtDate(c.at)}</span></div>`).join("")
+            : `<div class="muted">No IP address changes detected for this user yet.</div>`}
+        </div>
+
+        <h4 style="margin:8px 0 6px">All Observed IP Addresses (${(d.ipHistory || []).length})</h4>
+        <div class="mini-list" style="max-height:140px;overflow-y:auto;margin-bottom:10px">
+          ${(d.ipHistory || []).length
+            ? d.ipHistory.map((ipr) => `<div class="mini-row"><span><strong class="mono-sm">${esc(ipr.ip)}</strong> <span class="badge">${ipr.hits} hits</span> <span class="muted" style="font-size:0.75rem">${esc((ipr.sources || []).join(", "))}</span></span><span class="muted" style="font-size:0.75rem">${fmtDate(ipr.firstSeen)} → ${fmtDate(ipr.lastSeen)}</span></div>`).join("")
+            : `<div class="muted">No IP telemetry recorded.</div>`}
+        </div>
+
+        <h4 style="margin:8px 0 6px">Device Fingerprints (${(d.deviceHistory || []).length}) &amp; Linked Aliases (${(d.linkedAccounts || []).length})</h4>
+        <div class="mini-list" style="max-height:140px;overflow-y:auto">
+          ${(d.deviceHistory || []).map((dv) => `<div class="mini-row"><span><strong class="mono-sm">${esc(dv.deviceId)}</strong> <span class="badge">${dv.hits} hits</span></span><span class="muted" style="font-size:0.75rem">${esc((dv.userAgents || []).map(shortUa).join(", ") || "—")}</span></div>`).join("")}
+          ${(d.linkedAccounts || []).length
+            ? d.linkedAccounts.map((la) => `<div class="mini-row"><span>⚠️ Same device alias: <strong>${esc(la.name)}</strong> ${la.isRegistered ? `<span class="badge ok">Registered</span>` : `<span class="badge">Guest</span>`}</span><button type="button" class="act-btn dos-jump-user" data-key="${esc(la.nameKey)}">Inspect Alias →</button></div>`).join("")
+            : `<div class="muted">No other usernames seen on this user's devices.</div>`}
+        </div>
+      </div>
+
+      <div id="dos-pane-trail" class="dos-pane hidden">
+        <div class="act-btns" style="margin-bottom:8px">
+          <button type="button" class="act-btn dos-trail-filter" data-cat="all">All (${(d.timeline || []).length})</button>
+          <button type="button" class="act-btn dos-trail-filter" data-cat="auth">IP &amp; Auth</button>
+          <button type="button" class="act-btn dos-trail-filter" data-cat="quiz">Quiz &amp; 1v1</button>
+          <button type="button" class="act-btn dos-trail-filter" data-cat="chat">Chat</button>
+          <button type="button" class="act-btn dos-trail-filter" data-cat="moderation">Flags &amp; Reports</button>
+        </div>
+        <div id="dos-trail-list" style="max-height:330px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;background:var(--surface-2)">
+          ${renderTimelineRows("all")}
+        </div>
+      </div>
+
+      <div id="dos-pane-chats" class="dos-pane hidden">
+        <h4 style="margin:6px 0">Permanent Chat History (${(d.chatMessages || []).length})</h4>
+        <div class="mini-list" style="max-height:180px;overflow-y:auto;margin-bottom:10px">
+          ${(d.chatMessages || []).length
+            ? d.chatMessages.map((m) => `<div class="mini-row"><span><span class="badge blue">${esc(m.room)}</span> ${m.isDeleted ? `<span class="badge warn">Hidden</span>` : ""} ${esc(m.message)}</span><span class="mono-sm muted">${esc(m.ip || "—")} • ${fmtDate(m.createdAt)}</span></div>`).join("")
+            : `<div class="muted">No chat messages from this user.</div>`}
+        </div>
+        <h4 style="margin:8px 0 6px">Auto-Flags &amp; User Reports</h4>
+        <div class="mini-list" style="max-height:150px;overflow-y:auto">
+          ${(d.suspiciousFlags || []).map((f) => `<div class="mini-row" style="flex-direction:column;align-items:flex-start"><span><span class="badge bad">${esc(f.flagType)}</span> <strong>${esc(f.summary)}</strong> (${f.hitCount}x)</span>${f.details ? `<span class="muted" style="font-size:0.76rem;white-space:pre-line">${esc(f.details)}</span>` : ""}</div>`).join("")}
+          ${(d.reportsAgainst || []).map((r) => `<div class="mini-row"><span><span class="badge warn">Reported: ${esc(r.reason)}</span> by <strong>${esc(r.reporterName)}</strong> ${esc(r.details || "")}</span><span class="muted">${fmtDate(r.createdAt)}</span></div>`).join("")}
+          ${!(d.suspiciousFlags || []).length && !(d.reportsAgainst || []).length ? `<div class="muted">Clean record — no flags or user reports.</div>` : ""}
+        </div>
+      </div>
+
+      <div id="dos-pane-quizzes" class="dos-pane hidden">
+        <h4 style="margin:6px 0">Recent Quiz Set Attempts (${(d.attempts || []).length})</h4>
+        <div class="mini-list" style="max-height:170px;overflow-y:auto;margin-bottom:10px">
+          ${(d.attempts || []).length
+            ? d.attempts.map((a) => `<div class="mini-row"><span>Seed <strong>${esc(a.seed)}</strong> • ${a.correctCount}/${a.totalCount} correct • <strong>${a.score}/${a.maxScore} pts</strong></span><span class="muted">${Math.round((a.elapsedMs || 0) / 1000)}s • ${fmtDate(a.createdAt)}</span></div>`).join("")
+            : `<div class="muted">No full set submissions recorded yet.</div>`}
+        </div>
+        <h4 style="margin:8px 0 6px">1v1 Battle Matches (${(d.battles || []).length})</h4>
+        <div class="mini-list" style="max-height:150px;overflow-y:auto">
+          ${(d.battles || []).length
+            ? d.battles.map((b) => `<div class="mini-row"><span>Room <strong>${esc(b.roomCode)}</strong> (${esc(b.status)}) • ${b.score} pts • ELO ${b.eloBefore} → ${b.eloAfter ?? b.eloBefore}</span><span class="muted">${fmtDate(b.createdAt)}</span></div>`).join("")
+            : `<div class="muted">No 1v1 matches played yet.</div>`}
+        </div>
       </div>
     `;
+
+    body.querySelectorAll(".dossier-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        body.querySelectorAll(".dossier-tab").forEach((b) => b.classList.toggle("active", b === btn));
+        body.querySelectorAll(".dos-pane").forEach((p) => p.classList.toggle("hidden", p.id !== `dos-pane-${btn.dataset.dtab}`));
+      });
+    });
+    body.querySelectorAll(".dos-trail-filter").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const listEl = document.getElementById("dos-trail-list");
+        if (listEl) listEl.innerHTML = renderTimelineRows(btn.dataset.cat);
+      });
+    });
+    body.querySelectorAll(".dos-jump-user").forEach((btn) => {
+      btn.addEventListener("click", () => openDossier(btn.dataset.key));
+    });
+    document.getElementById("dos-export-json")?.addEventListener("click", () => {
+      downloadAdminExport(`/api/admin/users/${encodeURIComponent(u.nameKey)}/export?format=json`, `cse306-dossier-${u.nameKey}.json`).catch((err) => alert(err.message));
+    });
+    document.getElementById("dos-export-csv")?.addEventListener("click", () => {
+      downloadAdminExport(`/api/admin/users/${encodeURIComponent(u.nameKey)}/export?format=csv`, `cse306-dossier-${u.nameKey}.csv`).catch((err) => alert(err.message));
+    });
 
     document.getElementById("dos-reset-pw")?.addEventListener("click", async () => {
       await resetPasswordPrompt(u.nameKey, u.name);

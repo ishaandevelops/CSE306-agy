@@ -1366,7 +1366,8 @@ const server = http.createServer(async (req, res) => {
           analytics,
           livePresence,
           recentEvents: db.getRecentEvents(45),
-          recentAuthLogs: db.adminGetAuthLogs(60),
+          recentAuthLogs: db.adminGetAuthLogs(80),
+          groupedAuthLogs: db.adminGetGroupedAuthTrails(80),
           feedback: db.getRecentFeedback(50),
           userReports: db.adminGetUserReports(100),
           suspiciousFlags: db.adminGetSuspiciousFlags(100),
@@ -1517,6 +1518,106 @@ const server = http.createServer(async (req, res) => {
         const filter = url.searchParams.get("filter") || "all";
         const limit = Number(url.searchParams.get("limit") || 150);
         return sendJson(res, 200, { users: db.adminSearchUsers({ q, filter, limit }) });
+      }
+
+      if (req.method === "GET" && pathname === "/api/admin/users/export") {
+        const q = url.searchParams.get("q") || "";
+        const filter = url.searchParams.get("filter") || "all";
+        const format = (url.searchParams.get("format") || "json").toLowerCase();
+        const users = db.adminSearchUsers({ q, filter, limit: 300 });
+        const csvCell = (val) => {
+          let s = String(val ?? "");
+          if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+          return `"${s.replace(/"/g, '""')}"`;
+        };
+        if (format === "csv") {
+          const headers = ["Username", "NameKey", "Type", "ELO", "Score", "Solved", "Attempted", "Accuracy%", "DistinctIPs", "SignupIP", "LastIP", "LastDeviceId", "OpenFlags", "Chats", "Status", "LastLogin", "LastActive"];
+          const rows = users.map((u) =>
+            [
+              u.name,
+              u.nameKey,
+              u.isRegistered ? "Registered" : "Guest",
+              u.elo,
+              u.totalScore,
+              u.questionsSolved,
+              u.questionsAttempted,
+              u.accuracy,
+              u.distinctIpCount ?? 0,
+              u.signupIp,
+              u.lastIp,
+              u.lastDeviceId,
+              u.openFlagsCount ?? 0,
+              u.chatCount ?? 0,
+              u.isBanned ? "BANNED" : u.isDeviceBanned ? "DEV_BANNED" : "Active",
+              u.lastLoginAt ? new Date(u.lastLoginAt).toISOString() : "",
+              u.lastActiveAt ? new Date(u.lastActiveAt).toISOString() : "",
+            ]
+              .map(csvCell)
+              .join(",")
+          );
+          res.writeHead(200, {
+            "Content-Type": "text/csv; charset=utf-8",
+            "Content-Disposition": `attachment; filename="cse306-users-report-${new Date().toISOString().slice(0, 10)}.csv"`,
+            "Cache-Control": "no-store",
+            "Access-Control-Allow-Origin": "*",
+          });
+          res.end([headers.map(csvCell).join(","), ...rows].join("\n"));
+          return;
+        }
+        res.writeHead(200, {
+          "Content-Type": "application/json; charset=utf-8",
+          "Content-Disposition": `attachment; filename="cse306-users-report-${new Date().toISOString().slice(0, 10)}.json"`,
+          "Cache-Control": "no-store",
+          "Access-Control-Allow-Origin": "*",
+        });
+        res.end(JSON.stringify({ exportedAt: Date.now(), count: users.length, users }, null, 2));
+        return;
+      }
+
+      if (req.method === "GET" && pathname.startsWith("/api/admin/users/") && pathname.endsWith("/export")) {
+        const targetKey = decodeURIComponent(pathname.slice("/api/admin/users/".length, -"/export".length));
+        const dossier = db.adminGetUserDossier(targetKey);
+        if (!dossier) return sendJson(res, 404, { error: "User not found" });
+        const format = (url.searchParams.get("format") || "json").toLowerCase();
+        const safeSlug = String(dossier.user?.nameKey || "user").replace(/[^a-z0-9_-]/gi, "_");
+        const csvCell = (val) => {
+          let s = String(val ?? "");
+          if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+          return `"${s.replace(/"/g, '""')}"`;
+        };
+        if (format === "csv") {
+          const headers = ["TimestampISO", "Category", "EventKind", "Title", "Details", "IP", "DeviceId", "Severity"];
+          const rows = (dossier.timeline || []).map((t) =>
+            [
+              t.at ? new Date(t.at).toISOString() : "",
+              t.category,
+              t.kind,
+              t.title,
+              t.details,
+              t.ip || "",
+              t.deviceId || "",
+              t.severity || "",
+            ]
+              .map(csvCell)
+              .join(",")
+          );
+          res.writeHead(200, {
+            "Content-Type": "text/csv; charset=utf-8",
+            "Content-Disposition": `attachment; filename="cse306-dossier-${safeSlug}.csv"`,
+            "Cache-Control": "no-store",
+            "Access-Control-Allow-Origin": "*",
+          });
+          res.end([headers.map(csvCell).join(","), ...rows].join("\n"));
+          return;
+        }
+        res.writeHead(200, {
+          "Content-Type": "application/json; charset=utf-8",
+          "Content-Disposition": `attachment; filename="cse306-dossier-${safeSlug}.json"`,
+          "Cache-Control": "no-store",
+          "Access-Control-Allow-Origin": "*",
+        });
+        res.end(JSON.stringify(dossier, null, 2));
+        return;
       }
 
       if (req.method === "GET" && pathname.startsWith("/api/admin/users/")) {

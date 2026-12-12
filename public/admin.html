@@ -146,6 +146,13 @@
     .dossier-stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
     .dossier-stat small { display: block; color: var(--muted); font-size: 0.72rem; text-transform: uppercase; font-weight: 700; }
     .dossier-stat strong { font-size: 0.96rem; overflow-wrap: anywhere; }
+    .dossier-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .dossier-tab { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .dossier-tab.active { background: var(--primary); color: #fff; border-color: transparent; }
+    .grouped-user-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+    .ip-chip { display: inline-block; font-family: var(--mono); font-size: 0.72rem; padding: 2px 7px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); margin: 2px 4px 2px 0; }
+    .trail-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 0.82rem; }
+    .trail-row:last-child { border-bottom: none; }
   </style>
 </head>
 <body>
@@ -332,6 +339,8 @@
                 <option value="banned">Banned Only</option>
               </select>
               <button id="adm-search-btn" class="btn-primary">Search</button>
+              <button type="button" class="btn-outline" id="adm-export-users-csv" title="Download full users & telemetry CSV">📥 Export CSV</button>
+              <button type="button" class="btn-outline" id="adm-export-users-json" title="Download full users report JSON">📥 JSON</button>
               <button type="button" class="btn-outline" id="adm-goto-sec-btn">🛡️ Security &amp; Bans →</button>
             </div>
           </div>
@@ -341,7 +350,7 @@
               <thead>
                 <tr>
                   <th>Username</th>
-                  <th>Type &amp; Status</th>
+                  <th>Type &amp; Telemetry</th>
                   <th>ELO &amp; Score</th>
                   <th>Accuracy / W-L</th>
                   <th>Last Login / Active</th>
@@ -425,13 +434,19 @@
         </div>
 
         <div class="panel-card">
-          <div class="panel-head">
+          <div class="panel-head" style="flex-wrap:wrap;gap:10px">
             <div>
-              <h3>Authentication, IP &amp; Admin Audit Trail</h3>
-              <p class="muted">Tracks registrations, logins, failed attempts, password resets, bans, and deletions with exact IPs.</p>
+              <h3>Authentication, IP &amp; User Activity Trails</h3>
+              <p class="muted">Grouped by student/username so IP changes, multi-device usage, and actions stay organized cleanly.</p>
+            </div>
+            <div class="inline-group" style="flex-wrap:wrap;max-width:100%">
+              <input type="text" id="adm-log-filter" class="input" style="width:min(210px,100%)" placeholder="Filter by username or IP..." />
+              <button type="button" class="act-btn active" id="adm-log-mode-grouped" style="background:var(--primary);color:#fff;border-color:transparent">👥 Grouped by User</button>
+              <button type="button" class="act-btn" id="adm-log-mode-raw">📜 Raw Logs</button>
             </div>
           </div>
-          <div class="table-wrap">
+          <div id="adm-grouped-logs-list" class="mini-list" style="max-height:540px;overflow-y:auto"></div>
+          <div class="table-wrap hidden" id="adm-raw-logs-wrap">
             <table class="lb-table">
               <thead>
                 <tr>
@@ -489,7 +504,7 @@
 
   <!-- User Dossier Modal -->
   <div class="modal-backdrop hidden" id="adm-dossier-modal">
-    <div class="modal-card modal-card-wide" style="max-width:740px">
+    <div class="modal-card modal-card-wide" style="max-width:960px">
       <div class="panel-head">
         <div>
           <h3 id="dos-title" style="margin:0 0 2px">User Dossier</h3>

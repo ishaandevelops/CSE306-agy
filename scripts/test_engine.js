@@ -983,6 +983,71 @@ async function runHttpTests() {
   assert.ok(Array.isArray(bkWithAlerts.data.user_reports) && bkWithAlerts.data.user_reports.length >= 2);
   assert.ok(Array.isArray(bkWithAlerts.data.suspicious_flags) && bkWithAlerts.data.suspicious_flags.length >= 4);
 
+  // Verify grouped audit trails, IP change tracking, linked aliases & admin export endpoints
+  assert.ok(Array.isArray(ovAlerts.data.groupedAuthLogs) && ovAlerts.data.groupedAuthLogs.length > 0, "Admin overview must provide groupedAuthLogs");
+
+  // Simulate multi-IP logins for ishaan_p1 via X-Forwarded-For to verify IP change detection in dossier
+  const loginIp1 = await reqJson("POST", "/api/auth/login", { username: "ishaan_p1", password: "secret123" }, null, {
+    "X-Forwarded-For": "198.51.100.10",
+    "X-Device-Id": "fp-ishaan-ipcheck",
+  });
+  assert.strictEqual(loginIp1.status, 200);
+  const loginIp2 = await reqJson("POST", "/api/auth/login", { username: "ishaan_p1", password: "secret123" }, null, {
+    "X-Forwarded-For": "203.0.113.42",
+    "X-Device-Id": "fp-ishaan-ipcheck",
+  });
+  assert.strictEqual(loginIp2.status, 200);
+
+  const extDossier = await reqJson("GET", "/api/admin/users/ishaan_p1", null, admTok);
+  assert.strictEqual(extDossier.status, 200);
+  assert.ok(Array.isArray(extDossier.data.ipHistory) && extDossier.data.ipHistory.length >= 2, "Extensive dossier must track distinct IPs");
+  assert.ok(Array.isArray(extDossier.data.ipChanges) && extDossier.data.ipChanges.length >= 1, "Extensive dossier must detect IP changes");
+  assert.ok(
+    extDossier.data.ipChanges.some((c) => c.fromIp === "198.51.100.10" && c.toIp === "203.0.113.42"),
+    "IP change transition must record fromIp -> toIp"
+  );
+  assert.ok(Array.isArray(extDossier.data.timeline) && extDossier.data.timeline.length >= 4, "Dossier timeline must merge user activity");
+
+  const hopperDossier = await reqJson("GET", "/api/admin/users/rohit_p2", null, admTok);
+  assert.strictEqual(hopperDossier.status, 200);
+  assert.ok(
+    (hopperDossier.data.linkedAccounts || []).some((la) => la.nameKey === "ishaan_p1" || la.nameKey === "hopperguest"),
+    "Dossier must surface linked aliases sharing the same device ID"
+  );
+
+  // Verify Export endpoints (require admin token & emit valid JSON/CSV)
+  const unauthExp = await reqJson("GET", "/api/admin/users/ishaan_p1/export?format=json");
+  assert.strictEqual(unauthExp.status, 401);
+  const jsonExp = await reqJson("GET", "/api/admin/users/ishaan_p1/export?format=json", null, admTok);
+  assert.strictEqual(jsonExp.status, 200);
+  assert.strictEqual(jsonExp.data.user.nameKey, "ishaan_p1");
+
+  const csvStatusAndBody = await new Promise((resolve, reject) => {
+    http.get(
+      { hostname: "127.0.0.1", port, path: "/api/admin/users/ishaan_p1/export?format=csv", headers: { Authorization: `Bearer ${admTok}` } },
+      (res) => {
+        let out = "";
+        res.on("data", (c) => (out += c));
+        res.on("end", () => resolve({ status: res.statusCode, body: out }));
+      }
+    ).on("error", reject);
+  });
+  assert.strictEqual(csvStatusAndBody.status, 200);
+  assert.ok(csvStatusAndBody.body.includes("TimestampISO") && csvStatusAndBody.body.includes("203.0.113.42"));
+
+  const allCsv = await new Promise((resolve, reject) => {
+    http.get(
+      { hostname: "127.0.0.1", port, path: "/api/admin/users/export?format=csv", headers: { Authorization: `Bearer ${admTok}` } },
+      (res) => {
+        let out = "";
+        res.on("data", (c) => (out += c));
+        res.on("end", () => resolve({ status: res.statusCode, body: out }));
+      }
+    ).on("error", reject);
+  });
+  assert.strictEqual(allCsv.status, 200);
+  assert.ok(allCsv.body.includes("Username") && allCsv.body.includes("ishaan_p1"));
+
   console.log("   Auth, Formulas, Ranked Matchmaking, ELO, Feedback, Admin Console, Device/IP Bans, Guest-Lock, User Reports, Suspicious Flags & Real-Time Admin SSE tests passed!");
 }
 
