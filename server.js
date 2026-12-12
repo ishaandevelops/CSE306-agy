@@ -1360,10 +1360,16 @@ const server = http.createServer(async (req, res) => {
         const livePresence = getAdminPresenceSnapshot();
         db.updatePeakOnline(livePresence.length);
         const analytics = db.adminGetAnalytics(livePresence.length);
+        const attentionUsers = db
+          .adminSearchUsers({ limit: 300 })
+          .filter((u) => u.distinctIpCount > 1 || u.openFlagsCount > 0 || u.openReportsCount > 0 || u.isBanned)
+          .sort((a, b) => (b.openFlagsCount * 10 + b.openReportsCount * 6 + b.distinctIpCount * 3) - (a.openFlagsCount * 10 + a.openReportsCount * 6 + a.distinctIpCount * 3))
+          .slice(0, 15);
         return sendJson(res, 200, {
           admin: { username: adminTok.username },
           stats: db.getGlobalStats(),
           analytics,
+          attentionUsers,
           livePresence,
           recentEvents: db.getRecentEvents(45),
           recentAuthLogs: db.adminGetAuthLogs(80),
@@ -1377,6 +1383,40 @@ const server = http.createServer(async (req, res) => {
           securitySettings: db.getSecuritySettings(),
           backupStatus: cloudBackup.getBackupStatus(),
         });
+      }
+
+      if (req.method === "GET" && pathname === "/api/admin/feedback/export") {
+        const format = (url.searchParams.get("format") || "csv").toLowerCase();
+        const rows = db.getRecentFeedback(50);
+        const csvCell = (val) => {
+          let s = String(val ?? "");
+          if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+          return `"${s.replace(/"/g, '""')}"`;
+        };
+        if (format === "json") {
+          res.writeHead(200, {
+            "Content-Type": "application/json; charset=utf-8",
+            "Content-Disposition": `attachment; filename="cse306-feedback-${new Date().toISOString().slice(0, 10)}.json"`,
+            "Cache-Control": "no-store",
+            "Access-Control-Allow-Origin": "*",
+          });
+          res.end(JSON.stringify({ exportedAt: Date.now(), reports: rows }, null, 2));
+          return;
+        }
+        const headers = ["Id", "SubmittedBy", "Category", "QuestionId", "Topic", "Message", "Status", "CreatedAt"];
+        const csvLines = rows.map((r) =>
+          [r.id, r.playerName, r.category, r.questionId || "", r.questionTopic || "", r.message, r.status, new Date(r.createdAt).toISOString()]
+            .map(csvCell)
+            .join(",")
+        );
+        res.writeHead(200, {
+          "Content-Type": "text/csv; charset=utf-8",
+          "Content-Disposition": `attachment; filename="cse306-feedback-${new Date().toISOString().slice(0, 10)}.csv"`,
+          "Cache-Control": "no-store",
+          "Access-Control-Allow-Origin": "*",
+        });
+        res.end([headers.map(csvCell).join(","), ...csvLines].join("\n"));
+        return;
       }
 
       if (req.method === "POST" && pathname === "/api/admin/user-reports/status") {

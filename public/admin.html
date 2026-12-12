@@ -213,12 +213,12 @@
       <div class="kpi-grid" id="adm-kpis"></div>
 
       <div class="admin-tabs">
-        <button class="admin-tab active" data-apane="analytics">📊 Analytics, Peak Hours &amp; Recommendations</button>
-        <button class="admin-tab" data-apane="alerts" id="adm-tab-alerts">🚨 Troublemakers &amp; Flags <span class="badge bad hidden" id="adm-alert-pill">0</span></button>
-        <button class="admin-tab" data-apane="live">🟢 Live Users Radar</button>
-        <button class="admin-tab" data-apane="users">👥 All Users &amp; Accounts</button>
-        <button class="admin-tab" data-apane="logs">🛡️ Security, Bans &amp; IP Logs</button>
-        <button class="admin-tab" data-apane="feedback">🚩 Feedback &amp; Battles</button>
+        <button class="admin-tab active" data-apane="analytics">📊 Command Overview</button>
+        <button class="admin-tab" data-apane="users">👥 Users (Grouped)</button>
+        <button class="admin-tab" data-apane="logs">🛡️ Security, Bans &amp; User Logs</button>
+        <button class="admin-tab" data-apane="alerts" id="adm-tab-alerts">🚨 Flags &amp; Reports <span class="badge bad hidden" id="adm-alert-pill">0</span></button>
+        <button class="admin-tab" data-apane="live">🟢 Live Radar</button>
+        <button class="admin-tab" data-apane="feedback">💬 Chats, Feedback &amp; 1v1s</button>
       </div>
 
       <!-- Troublemakers, User Reports & Suspicious Flags -->
@@ -283,6 +283,17 @@
             <div id="adm-unit-stats"></div>
           </div>
         </div>
+
+        <div class="panel-card">
+          <div class="panel-head" style="flex-wrap:wrap;gap:8px">
+            <div>
+              <h3>⚠️ Users Needing Attention (Multi-IP, Flagged or Reported)</h3>
+              <p class="muted">Click any student to inspect their IP changes, linked devices, and full activity trail.</p>
+            </div>
+            <button type="button" class="btn-outline" id="adm-export-overview-json">📥 Export Overview JSON</button>
+          </div>
+          <div id="adm-attention-users" class="mini-list"></div>
+        </div>
       </div>
 
       <!-- Live Radar -->
@@ -332,10 +343,12 @@
             </div>
             <div class="inline-group" style="flex-wrap:wrap;max-width:100%">
               <input type="text" id="adm-user-search" class="input" style="width:min(240px,100%);flex:1" placeholder="Search name or IP..." />
-              <select id="adm-user-filter" class="input" style="width:145px">
+              <select id="adm-user-filter" class="input" style="width:165px">
                 <option value="all">All Users</option>
                 <option value="registered">Registered Only</option>
                 <option value="guests">Guests Only</option>
+                <option value="multi_ip">Multi-IP (2+ IPs)</option>
+                <option value="flagged">Flagged / Reported</option>
                 <option value="banned">Banned Only</option>
               </select>
               <button id="adm-search-btn" class="btn-primary">Search</button>
@@ -479,11 +492,12 @@
 
         <div class="two-col-home">
           <div class="panel-card">
-            <div class="panel-head">
+            <div class="panel-head" style="flex-wrap:wrap;gap:8px">
               <div>
                 <h3>Student Feedback &amp; Flagged Questions</h3>
-                <p class="muted">Resolve or remove submitted reports.</p>
+                <p class="muted">Private reports visible only to administrators. Resolve, remove, or export.</p>
               </div>
+              <button type="button" class="btn-outline" id="adm-export-feedback-csv">📥 Export CSV</button>
             </div>
             <div id="adm-feedback-list" class="mini-list"></div>
           </div>

@@ -282,14 +282,42 @@ async function loadOverview() {
       })
       .join(""));
 
+    // Top Attention Users (Multi-IP, Flagged, Reported)
+    const attEl = document.getElementById("adm-attention-users");
+    if (attEl) {
+      const att = data.attentionUsers || [];
+      const attHtml = att.length
+        ? att
+            .map(
+              (u) => `<div class="mini-row">
+                <div>
+                  <strong>${esc(u.name)}</strong>
+                  ${u.isRegistered ? `<span class="badge ok">Registered</span>` : `<span class="badge">Guest</span>`}
+                  ${u.distinctIpCount > 1 ? `<span class="badge warn">🌐 ${u.distinctIpCount} IPs</span>` : ""}
+                  ${u.openFlagsCount > 0 ? `<span class="badge bad">🚨 ${u.openFlagsCount} flags</span>` : ""}
+                  ${u.openReportsCount > 0 ? `<span class="badge warn">🚩 ${u.openReportsCount} reports</span>` : ""}
+                  <span class="mono-sm muted">${esc(u.lastIp)} • ${fmtDate(u.lastActiveAt)}</span>
+                </div>
+                <button type="button" class="act-btn att-inspect-btn" data-key="${esc(u.nameKey)}">📊 Full Report →</button>
+              </div>`
+            )
+            .join("")
+        : `<p class="muted">Zero multi-IP anomalies, open flags, or suspended users right now.</p>`;
+      if (setHtmlIfChanged(attEl, attHtml)) {
+        attEl.querySelectorAll(".att-inspect-btn").forEach((b) => {
+          b.addEventListener("click", () => openDossier(b.dataset.key));
+        });
+      }
+    }
+
     // Live radar table
     const liveCntEl = document.getElementById("adm-live-count");
     if (liveCntEl && liveCntEl.textContent !== `${onlineNow} ONLINE`) liveCntEl.textContent = `${onlineNow} ONLINE`;
-    setHtmlIfChanged("adm-live-tbody", onlineNow
+    if (setHtmlIfChanged("adm-live-tbody", onlineNow
       ? data.livePresence
           .map(
             (u) => `<tr>
-              <td><strong>${esc(u.name)}</strong></td>
+              <td><button type="button" class="act-btn live-inspect-btn" data-key="${esc(String(u.name || "").toLowerCase())}"><strong>${esc(u.name)}</strong> 📊</button></td>
               <td>${u.isRegistered ? `<span class="badge ok">Registered</span>` : `<span class="badge">Guest</span>`}</td>
               <td>${esc(u.activity)}</td>
               <td class="mono-sm">${esc(u.ip || "—")}</td>
@@ -305,7 +333,11 @@ async function loadOverview() {
             </tr>`
           )
           .join("")
-      : `<tr><td colspan="8" class="muted">No active users pinging right now.</td></tr>`);
+      : `<tr><td colspan="8" class="muted">No active users pinging right now.</td></tr>`)) {
+      document.querySelectorAll(".live-inspect-btn").forEach((b) => {
+        b.addEventListener("click", () => openDossier(b.dataset.key));
+      });
+    }
 
     // Security settings & active bans
     const openFlagsList = (data.suspiciousFlags || []).filter((f) => f.status === "open");
@@ -792,6 +824,17 @@ document.getElementById("adm-export-users-json")?.addEventListener("click", () =
   const q = document.getElementById("adm-user-search").value.trim();
   const filter = document.getElementById("adm-user-filter").value;
   downloadAdminExport(`/api/admin/users/export?format=json&q=${encodeURIComponent(q)}&filter=${encodeURIComponent(filter)}`, `cse306-users-report-${new Date().toISOString().slice(0, 10)}.json`).catch((err) => alert(err.message));
+});
+document.getElementById("adm-export-feedback-csv")?.addEventListener("click", () => {
+  downloadAdminExport(`/api/admin/feedback/export?format=csv`, `cse306-feedback-${new Date().toISOString().slice(0, 10)}.csv`).catch((err) => alert(err.message));
+});
+document.getElementById("adm-export-overview-json")?.addEventListener("click", () => {
+  if (!lastOverviewData) return;
+  const blob = new Blob([JSON.stringify(lastOverviewData, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `cse306-admin-overview-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
 });
 
 async function openDossier(nameKey) {

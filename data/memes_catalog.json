@@ -1,12 +1,132 @@
 [
   {
+    "url": "/assets/memes/meme-udp-4fields.jpg",
+    "title": "TCP carrying 20+ bytes of SYN/ACK/Window baggage vs UDP chillin with 4 fields (SrcPort, DstPort, Len, Checksum)",
+    "subreddit": "CSE306 Originals",
+    "kind": "exam",
+    "tags": [
+      "udp",
+      "tcp",
+      "congestion"
+    ],
+    "ups": 980,
+    "source": "curated-refresh"
+  },
+  {
+    "url": "/assets/memes/meme-rip-loop.jpg",
+    "title": "RIP Count-to-Infinity Loop with Split Horizon OFF: Metric 16 = Unreachable!",
+    "subreddit": "CSE306 Originals",
+    "kind": "exam",
+    "tags": [
+      "routing",
+      "rip",
+      "loop",
+      "distance-vector",
+      "unreachable"
+    ],
+    "ups": 940,
+    "source": "curated-refresh"
+  },
+  {
+    "url": "/assets/memes/meme-nat-pat.jpg",
+    "title": "10,000 campus hostel devices sharing 1 public IPv4 — NAT Overload (PAT) working overtime",
+    "subreddit": "CSE306 Originals",
+    "kind": "exam",
+    "tags": [
+      "nat",
+      "ipv4",
+      "subnet",
+      "port"
+    ],
+    "ups": 960,
+    "source": "curated-refresh"
+  },
+  {
+    "url": "/assets/memes/meme-ipv6-128bit.jpg",
+    "title": "IPv6 128-bit futuristic robot vs dusty IPv4 wizard refusing to retire",
+    "subreddit": "CSE306 Originals",
+    "kind": "exam",
+    "tags": [
+      "ipv6",
+      "::1",
+      "fe80",
+      "ff00",
+      "ipv4"
+    ],
+    "ups": 910,
+    "source": "curated-refresh"
+  },
+  {
+    "url": "/assets/memes/meme-arp-broadcast.jpg",
+    "title": "ARP Request screaming WHO HAS 192.168.1.1 on FF:FF:FF:FF:FF:FF vs calm unicast MAC Reply",
+    "subreddit": "CSE306 Originals",
+    "kind": "exam",
+    "tags": [
+      "arp",
+      "broadcast",
+      "switch",
+      "hub",
+      "mac",
+      "ethernet"
+    ],
+    "ups": 930,
+    "source": "curated-refresh"
+  },
+  {
+    "url": "/assets/memes/meme-wifi-hidden.jpg",
+    "title": "802.11 Hidden Terminal Problem: Stations A & C colliding at AP B without RTS/CTS",
+    "subreddit": "CSE306 Originals",
+    "kind": "exam",
+    "tags": [
+      "wifi",
+      "802.11",
+      "wireless",
+      "csma",
+      "collision",
+      "aloha"
+    ],
+    "ups": 905,
+    "source": "curated-refresh"
+  },
+  {
+    "url": "/assets/memes/meme-crc-hamming.jpg",
+    "title": "Doing Mod-2 CRC XOR division and Hamming syndrome checks with zero carries in the exam",
+    "subreddit": "CSE306 Originals",
+    "kind": "exam",
+    "tags": [
+      "crc",
+      "hamming",
+      "checksum",
+      "parity",
+      "error"
+    ],
+    "ups": 895,
+    "source": "curated-refresh"
+  },
+  {
+    "url": "/assets/memes/meme-cli-noshut.jpg",
+    "title": "Packet Tracer link triangles turning bright green the second you remember `no shutdown`",
+    "subreddit": "CSE306 Originals",
+    "kind": "exam",
+    "tags": [
+      "cli",
+      "routing",
+      "static",
+      "ospf",
+      "switch"
+    ],
+    "ups": 950,
+    "source": "curated-refresh"
+  },
+  {
     "url": "/assets/memes/fresh-networking-001.png",
     "title": "No politics, just BGP (I giggled, don't ban me pls)",
     "subreddit": "r/networkingmemes",
     "kind": "niche",
     "tags": [
       "routing",
-      "cli"
+      "cli",
+      "bgp"
     ],
     "ups": 523,
     "source": "fresh-reddit"
@@ -17,7 +137,10 @@
     "subreddit": "r/networkingmemes",
     "kind": "niche",
     "tags": [
-      "general"
+      "media",
+      "topology",
+      "osi",
+      "latency"
     ],
     "ups": 232,
     "source": "fresh-reddit"
@@ -41,7 +164,10 @@
     "kind": "niche",
     "tags": [
       "routing",
-      "cli"
+      "cli",
+      "switch",
+      "mac",
+      "broadcast"
     ],
     "ups": 1051,
     "source": "fresh-reddit"
@@ -85,7 +211,7 @@
     "subreddit": "r/ProgrammerHumor",
     "kind": "niche",
     "tags": [
-      "general"
+      "udp"
     ],
     "ups": 9688,
     "source": "fresh-reddit"
@@ -107,7 +233,7 @@
     "subreddit": "r/ProgrammerHumor",
     "kind": "niche",
     "tags": [
-      "general"
+      "error"
     ],
     "ups": 2031,
     "source": "fresh-reddit"
@@ -240,7 +366,9 @@
     "subreddit": "r/Sysadminhumor",
     "kind": "niche",
     "tags": [
-      "general"
+      "media",
+      "topology",
+      "osi"
     ],
     "ups": 120,
     "source": "fresh-reddit"
@@ -372,7 +500,7 @@
     "subreddit": "r/iiiiiiitttttttttttt",
     "kind": "niche",
     "tags": [
-      "general"
+      "mail"
     ],
     "ups": 80,
     "source": "fresh-reddit"
@@ -406,7 +534,8 @@
     "kind": "niche",
     "tags": [
       "delay",
-      "latency"
+      "latency",
+      "mail"
     ],
     "ups": 151,
     "source": "fresh-reddit"
@@ -439,7 +568,7 @@
     "subreddit": "r/iiiiiiitttttttttttt",
     "kind": "niche",
     "tags": [
-      "general"
+      "mail"
     ],
     "ups": 1104,
     "source": "fresh-reddit"
@@ -511,7 +640,11 @@
     "kind": "niche",
     "tags": [
       "routing",
-      "cli"
+      "cli",
+      "tcp",
+      "switch",
+      "mac",
+      "broadcast"
     ],
     "ups": 95,
     "source": "fresh-reddit"
@@ -559,7 +692,10 @@
     "kind": "niche",
     "tags": [
       "routing",
-      "cli"
+      "cli",
+      "switch",
+      "mac",
+      "broadcast"
     ],
     "ups": 2180,
     "source": "fresh-reddit"
@@ -594,7 +730,9 @@
     "kind": "niche",
     "tags": [
       "dns",
-      "routing"
+      "routing",
+      "bgp",
+      "tcp"
     ],
     "ups": 1840,
     "source": "local"
@@ -619,7 +757,11 @@
     "kind": "niche",
     "tags": [
       "subnet",
-      "cidr"
+      "cidr",
+      "ipv4",
+      "switch",
+      "mac",
+      "broadcast"
     ],
     "ups": 1620,
     "source": "local"
@@ -631,7 +773,8 @@
     "kind": "niche",
     "tags": [
       "tcp",
-      "udp"
+      "udp",
+      "cli"
     ],
     "ups": 1590,
     "source": "local"
@@ -643,7 +786,9 @@
     "kind": "niche",
     "tags": [
       "nat",
-      "subnet"
+      "subnet",
+      "cidr",
+      "ipv4"
     ],
     "ups": 1540,
     "source": "local"
@@ -655,7 +800,10 @@
     "kind": "niche",
     "tags": [
       "hub",
-      "broadcast"
+      "broadcast",
+      "switch",
+      "ethernet",
+      "mac"
     ],
     "ups": 1475,
     "source": "local"
@@ -667,7 +815,12 @@
     "kind": "exam",
     "tags": [
       "subnet",
-      "vlsm"
+      "vlsm",
+      "cidr",
+      "ipv4",
+      "media",
+      "topology",
+      "osi"
     ],
     "ups": 1510,
     "source": "local"
@@ -679,7 +832,12 @@
     "kind": "niche",
     "tags": [
       "nat",
-      "subnet"
+      "subnet",
+      "cidr",
+      "ipv4",
+      "media",
+      "topology",
+      "osi"
     ],
     "ups": 1430,
     "source": "local"
@@ -692,7 +850,9 @@
     "tags": [
       "vlsm",
       "nat",
-      "subnet"
+      "subnet",
+      "cidr",
+      "ipv4"
     ],
     "ups": 1690,
     "source": "local"
@@ -705,7 +865,11 @@
     "tags": [
       "delay",
       "wrong",
-      "latency"
+      "latency",
+      "tcp",
+      "wifi",
+      "wireless",
+      "http"
     ],
     "ups": 1640,
     "source": "local"
@@ -719,7 +883,8 @@
       "ospf",
       "rip",
       "routing",
-      "win"
+      "win",
+      "http"
     ],
     "ups": 1530,
     "source": "local"
@@ -746,7 +911,11 @@
     "tags": [
       "osi",
       "fragment",
-      "wrong"
+      "wrong",
+      "subnet",
+      "cidr",
+      "ipv4",
+      "http"
     ],
     "ups": 1580,
     "source": "local"
@@ -758,7 +927,9 @@
     "kind": "desi",
     "tags": [
       "routing",
-      "static"
+      "static",
+      "tcp",
+      "http"
     ],
     "ups": 1490,
     "source": "local"
@@ -771,7 +942,8 @@
     "tags": [
       "switch",
       "loop",
-      "broadcast"
+      "broadcast",
+      "mac"
     ],
     "ups": 1410,
     "source": "local"
@@ -783,7 +955,8 @@
     "kind": "niche",
     "tags": [
       "ip",
-      "cli"
+      "cli",
+      "tcp"
     ],
     "ups": 1465,
     "source": "local"
@@ -820,7 +993,8 @@
     "tags": [
       "tcp",
       "congestion",
-      "delay"
+      "delay",
+      "latency"
     ],
     "ups": 1495,
     "source": "local"
@@ -832,7 +1006,9 @@
     "kind": "desi",
     "tags": [
       "broadcast",
-      "ff:ff:ff:ff:ff:ff"
+      "ff:ff:ff:ff:ff:ff",
+      "switch",
+      "mac"
     ],
     "ups": 1520,
     "source": "local"
@@ -844,7 +1020,9 @@
     "kind": "desi",
     "tags": [
       "nat",
-      "cidr"
+      "cidr",
+      "subnet",
+      "ipv4"
     ],
     "ups": 1465,
     "source": "local"
@@ -857,7 +1035,8 @@
     "tags": [
       "osi",
       "tcp/ip",
-      "session"
+      "session",
+      "tcp"
     ],
     "ups": 1395,
     "source": "local"
@@ -869,7 +1048,8 @@
     "kind": "exam",
     "tags": [
       "subnet",
-      "cidr"
+      "cidr",
+      "ipv4"
     ],
     "ups": 1440,
     "source": "local"
@@ -906,7 +1086,8 @@
     "kind": "desi",
     "tags": [
       "udp",
-      "tcp"
+      "tcp",
+      "latency"
     ],
     "ups": 1390,
     "source": "local"
@@ -940,7 +1121,9 @@
     "kind": "desi",
     "tags": [
       "win",
-      "ospf"
+      "ospf",
+      "routing",
+      "tcp"
     ],
     "ups": 1450,
     "source": "local"
@@ -951,7 +1134,8 @@
     "subreddit": "Exam Pain",
     "kind": "desi",
     "tags": [
-      "wrong"
+      "wrong",
+      "cli"
     ],
     "ups": 1420,
     "source": "local"
@@ -964,7 +1148,10 @@
     "tags": [
       "ttl",
       "wrong",
-      "icmp"
+      "icmp",
+      "rip",
+      "routing",
+      "tcp"
     ],
     "ups": 1580,
     "source": "local"
@@ -987,7 +1174,8 @@
     "kind": "desi",
     "tags": [
       "wrong",
-      "cli"
+      "cli",
+      "tcp"
     ],
     "ups": 1380,
     "source": "local"
@@ -999,7 +1187,10 @@
     "kind": "exam",
     "tags": [
       "wrong",
-      "subnet"
+      "subnet",
+      "media",
+      "topology",
+      "osi"
     ],
     "ups": 1530,
     "source": "local"
@@ -1025,7 +1216,10 @@
       "optical",
       "guided",
       "media",
-      "physical"
+      "physical",
+      "topology",
+      "osi",
+      "http"
     ],
     "ups": 1650,
     "source": "local"
@@ -1040,7 +1234,10 @@
       "star",
       "bus",
       "ring",
-      "topology"
+      "topology",
+      "media",
+      "osi",
+      "http"
     ],
     "ups": 1650,
     "source": "local"
@@ -1054,7 +1251,8 @@
       "duplex",
       "simplex",
       "half-duplex",
-      "full-duplex"
+      "full-duplex",
+      "http"
     ],
     "ups": 1650,
     "source": "local"
@@ -1067,7 +1265,11 @@
     "tags": [
       "aloha",
       "slotted",
-      "throughput"
+      "throughput",
+      "http",
+      "switch",
+      "mac",
+      "broadcast"
     ],
     "ups": 1650,
     "source": "local"
@@ -1082,7 +1284,13 @@
       "wifi",
       "802.11",
       "wireless",
-      "collision"
+      "collision",
+      "http",
+      "cli",
+      "latency",
+      "switch",
+      "mac",
+      "broadcast"
     ],
     "ups": 1650,
     "source": "local"
@@ -1097,7 +1305,9 @@
       "hamming",
       "checksum",
       "parity",
-      "error"
+      "error",
+      "http",
+      "cli"
     ],
     "ups": 1650,
     "source": "local"
@@ -1110,7 +1320,8 @@
     "tags": [
       "stop-and-wait",
       "sliding window",
-      "flow control"
+      "flow control",
+      "http"
     ],
     "ups": 1650,
     "source": "local"
@@ -1124,7 +1335,10 @@
       "arp",
       "mac",
       "ethernet",
-      "broadcast"
+      "broadcast",
+      "http",
+      "cli",
+      "switch"
     ],
     "ups": 1650,
     "source": "local"
@@ -1138,7 +1352,10 @@
       "rip",
       "distance-vector",
       "count-to-infinity",
-      "hop"
+      "hop",
+      "routing",
+      "tcp",
+      "http"
     ],
     "ups": 1650,
     "source": "local"
@@ -1152,7 +1369,10 @@
       "ospf",
       "dijkstra",
       "link-state",
-      "shortest path"
+      "shortest path",
+      "routing",
+      "rip",
+      "http"
     ],
     "ups": 1650,
     "source": "local"
@@ -1166,7 +1386,10 @@
       "bgp",
       "dynamic routing",
       "static routing",
-      "autonomous"
+      "autonomous",
+      "routing",
+      "tcp",
+      "http"
     ],
     "ups": 1650,
     "source": "local"
@@ -1181,7 +1404,9 @@
       "icmp",
       "traceroute",
       "tracert",
-      "loop"
+      "loop",
+      "http",
+      "latency"
     ],
     "ups": 1650,
     "source": "local"
@@ -1195,7 +1420,9 @@
       "ipv6",
       "::1",
       "fe80",
-      "ff00"
+      "ff00",
+      "tcp",
+      "http"
     ],
     "ups": 1650,
     "source": "local"
@@ -1210,7 +1437,9 @@
       "identification",
       "offset",
       "ipv4",
-      "hlen"
+      "hlen",
+      "http",
+      "latency"
     ],
     "ups": 1650,
     "source": "local"
@@ -1224,7 +1453,10 @@
       "syn",
       "handshake",
       "three-way",
-      "3-way"
+      "3-way",
+      "tcp",
+      "http",
+      "cli"
     ],
     "ups": 1650,
     "source": "local"
@@ -1238,7 +1470,8 @@
       "smtp",
       "pop3",
       "imap",
-      "mail"
+      "mail",
+      "http"
     ],
     "ups": 1650,
     "source": "local"
@@ -1267,7 +1500,10 @@
       "bluetooth",
       "piconet",
       "802.15",
-      "mimo"
+      "mimo",
+      "wifi",
+      "wireless",
+      "http"
     ],
     "ups": 1650,
     "source": "local"
@@ -1283,7 +1519,11 @@
       "route",
       "ping",
       "nslookup",
-      "cli"
+      "cli",
+      "http",
+      "switch",
+      "mac",
+      "broadcast"
     ],
     "ups": 1650,
     "source": "local"
@@ -1298,7 +1538,13 @@
       "congestion",
       "cwnd",
       "ssthresh",
-      "duplicate"
+      "duplicate",
+      "tcp",
+      "media",
+      "topology",
+      "osi",
+      "http",
+      "latency"
     ],
     "ups": 1650,
     "source": "local"
@@ -1309,7 +1555,7 @@
     "subreddit": "r/networkingmemes",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 2309,
     "source": "scraped"
@@ -1320,7 +1566,7 @@
     "subreddit": "r/networkingmemes",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 599,
     "source": "scraped"
@@ -1331,7 +1577,7 @@
     "subreddit": "r/networkingmemes",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 0,
     "source": "scraped"
@@ -1342,7 +1588,7 @@
     "subreddit": "r/networkingmemes",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 512,
     "source": "scraped"
@@ -1353,7 +1599,8 @@
     "subreddit": "r/networkingmemes",
     "kind": "niche",
     "tags": [
-      "general"
+      "http",
+      "cli"
     ],
     "ups": 1125,
     "source": "scraped"
@@ -1364,7 +1611,8 @@
     "subreddit": "r/networkingmemes",
     "kind": "niche",
     "tags": [
-      "subnet"
+      "subnet",
+      "http"
     ],
     "ups": 420,
     "source": "scraped"
@@ -1375,7 +1623,10 @@
     "subreddit": "r/networkingmemes",
     "kind": "niche",
     "tags": [
-      "switch"
+      "switch",
+      "http",
+      "mac",
+      "broadcast"
     ],
     "ups": 1055,
     "source": "scraped"
@@ -1386,7 +1637,8 @@
     "subreddit": "r/networkingmemes",
     "kind": "niche",
     "tags": [
-      "dns"
+      "dns",
+      "http"
     ],
     "ups": 410,
     "source": "scraped"
@@ -1397,7 +1649,8 @@
     "subreddit": "r/networkingmemes",
     "kind": "niche",
     "tags": [
-      "nat"
+      "nat",
+      "http"
     ],
     "ups": 1356,
     "source": "scraped"
@@ -1408,7 +1661,9 @@
     "subreddit": "r/networkingmemes",
     "kind": "niche",
     "tags": [
-      "routing"
+      "routing",
+      "bgp",
+      "http"
     ],
     "ups": 519,
     "source": "scraped"
@@ -1419,7 +1674,11 @@
     "subreddit": "r/networkingmemes",
     "kind": "niche",
     "tags": [
-      "media"
+      "media",
+      "topology",
+      "osi",
+      "http",
+      "latency"
     ],
     "ups": 235,
     "source": "scraped"
@@ -1430,7 +1689,7 @@
     "subreddit": "r/iiiiiiitttttttttttt",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 280,
     "source": "scraped"
@@ -1441,7 +1700,7 @@
     "subreddit": "r/iiiiiiitttttttttttt",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 648,
     "source": "scraped"
@@ -1452,7 +1711,7 @@
     "subreddit": "r/iiiiiiitttttttttttt",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 147,
     "source": "scraped"
@@ -1463,7 +1722,8 @@
     "subreddit": "r/iiiiiiitttttttttttt",
     "kind": "niche",
     "tags": [
-      "routing"
+      "routing",
+      "http"
     ],
     "ups": 241,
     "source": "scraped"
@@ -1474,7 +1734,8 @@
     "subreddit": "r/iiiiiiitttttttttttt",
     "kind": "niche",
     "tags": [
-      "mail"
+      "mail",
+      "http"
     ],
     "ups": 148,
     "source": "scraped"
@@ -1485,7 +1746,7 @@
     "subreddit": "r/iiiiiiitttttttttttt",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 981,
     "source": "scraped"
@@ -1496,7 +1757,8 @@
     "subreddit": "r/iiiiiiitttttttttttt",
     "kind": "niche",
     "tags": [
-      "mail"
+      "mail",
+      "http"
     ],
     "ups": 83,
     "source": "scraped"
@@ -1507,7 +1769,7 @@
     "subreddit": "r/iiiiiiitttttttttttt",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 643,
     "source": "scraped"
@@ -1518,7 +1780,7 @@
     "subreddit": "r/iiiiiiitttttttttttt",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 282,
     "source": "scraped"
@@ -1529,7 +1791,7 @@
     "subreddit": "r/iiiiiiitttttttttttt",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 235,
     "source": "scraped"
@@ -1540,7 +1802,7 @@
     "subreddit": "r/iiiiiiitttttttttttt",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 123,
     "source": "scraped"
@@ -1551,7 +1813,9 @@
     "subreddit": "r/iiiiiiitttttttttttt",
     "kind": "niche",
     "tags": [
-      "nat"
+      "nat",
+      "tcp",
+      "http"
     ],
     "ups": 106,
     "source": "scraped"
@@ -1562,7 +1826,10 @@
     "subreddit": "r/sysadminhumor",
     "kind": "niche",
     "tags": [
-      "media"
+      "media",
+      "topology",
+      "osi",
+      "http"
     ],
     "ups": 118,
     "source": "scraped"
@@ -1573,7 +1840,7 @@
     "subreddit": "r/sysadminhumor",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 146,
     "source": "scraped"
@@ -1584,7 +1851,7 @@
     "subreddit": "r/sysadminhumor",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 1374,
     "source": "scraped"
@@ -1595,7 +1862,7 @@
     "subreddit": "r/sysadminhumor",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 310,
     "source": "scraped"
@@ -1606,7 +1873,7 @@
     "subreddit": "r/sysadminhumor",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 73,
     "source": "scraped"
@@ -1617,7 +1884,7 @@
     "subreddit": "r/sysadminhumor",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 194,
     "source": "scraped"
@@ -1628,7 +1895,8 @@
     "subreddit": "r/sysadminhumor",
     "kind": "niche",
     "tags": [
-      "nat"
+      "nat",
+      "http"
     ],
     "ups": 69,
     "source": "scraped"
@@ -1639,7 +1907,7 @@
     "subreddit": "r/sysadminhumor",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 3752,
     "source": "scraped"
@@ -1650,7 +1918,7 @@
     "subreddit": "r/sysadminhumor",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 215,
     "source": "scraped"
@@ -1661,7 +1929,8 @@
     "subreddit": "r/sysadminhumor",
     "kind": "niche",
     "tags": [
-      "nat"
+      "nat",
+      "http"
     ],
     "ups": 76,
     "source": "scraped"
@@ -1672,7 +1941,9 @@
     "subreddit": "r/homelab",
     "kind": "niche",
     "tags": [
-      "switch"
+      "switch",
+      "tcp",
+      "http"
     ],
     "ups": 186,
     "source": "scraped"
@@ -1683,7 +1954,8 @@
     "subreddit": "r/homelab",
     "kind": "niche",
     "tags": [
-      "switch"
+      "switch",
+      "http"
     ],
     "ups": 33,
     "source": "scraped"
@@ -1694,7 +1966,9 @@
     "subreddit": "r/ProgrammerHumor",
     "kind": "niche",
     "tags": [
-      "tcp"
+      "tcp",
+      "udp",
+      "http"
     ],
     "ups": 9663,
     "source": "scraped"
@@ -1705,7 +1979,8 @@
     "subreddit": "r/ProgrammerHumor",
     "kind": "niche",
     "tags": [
-      "general"
+      "http",
+      "error"
     ],
     "ups": 1905,
     "source": "scraped"
@@ -1716,7 +1991,7 @@
     "subreddit": "r/ProgrammerHumor",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 293,
     "source": "scraped"
@@ -1727,7 +2002,7 @@
     "subreddit": "r/ProgrammerHumor",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 285,
     "source": "scraped"
@@ -1738,7 +2013,7 @@
     "subreddit": "r/ProgrammerHumor",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 7286,
     "source": "scraped"
@@ -1749,7 +2024,7 @@
     "subreddit": "r/ProgrammerHumor",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 1148,
     "source": "scraped"
@@ -1760,7 +2035,7 @@
     "subreddit": "r/ProgrammerHumor",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 3309,
     "source": "scraped"
@@ -1771,7 +2046,7 @@
     "subreddit": "r/ProgrammerHumor",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 2324,
     "source": "scraped"
@@ -1782,7 +2057,7 @@
     "subreddit": "r/ProgrammerHumor",
     "kind": "niche",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 1372,
     "source": "scraped"
@@ -1793,7 +2068,7 @@
     "subreddit": "r/desimemes",
     "kind": "desi",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 93,
     "source": "scraped"
@@ -1804,7 +2079,7 @@
     "subreddit": "r/desimemes",
     "kind": "desi",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 285,
     "source": "scraped"
@@ -1815,7 +2090,7 @@
     "subreddit": "Indian Meme Templates",
     "kind": "desi",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 1400,
     "source": "scraped"
@@ -1826,7 +2101,7 @@
     "subreddit": "Indian Meme Templates",
     "kind": "desi",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 1400,
     "source": "scraped"
@@ -1837,7 +2112,7 @@
     "subreddit": "Indian Meme Templates",
     "kind": "desi",
     "tags": [
-      "general"
+      "http"
     ],
     "ups": 1400,
     "source": "scraped"

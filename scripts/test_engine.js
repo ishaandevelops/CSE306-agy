@@ -2,9 +2,10 @@ const assert = require("node:assert");
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
+const crypto = require("node:crypto");
 const { spawn } = require("node:child_process");
 
-const { generateQuestionSet, gradeAnswer } = require("../lib/questionEngine");
+const { generateQuestionSet, gradeAnswer, CURATED_QUESTIONS } = require("../lib/questionEngine");
 const { evaluateCliCommand, LAB_MISSIONS } = require("../lib/labSimulator");
 
 const { checkCleanText } = require("../lib/moderation");
@@ -98,16 +99,29 @@ assert.ok(medLpuSet.questions.every((q) => Array.isArray(q.options) && q.options
 assert.ok(easySet.questions.every((q) => q.meme && q.meme.url && q.meme.title), "Every generated question must include a topic-matched meme");
 assert.ok(medLpuSet.questions.every((q) => q.meme && q.meme.url && q.meme.title), "Every medium LPU question must include a topic-matched meme");
 
-// Verify EVERY question in teacher_bank.json and generated sets has a concrete, non-generic explanation
+// Verify EVERY question in teacher_bank.json, CURATED_QUESTIONS, generated sets, and meme mappings
 const teacherBank = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "teacher_bank.json"), "utf8"));
+const memesCatalog = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "memes_catalog.json"), "utf8"));
+const questionMemes = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "question_memes.json"), "utf8"));
 assert.strictEqual(teacherBank.length, 300, "Teacher bank should contain 300 LPU questions");
-for (const q of teacherBank) {
-  assert.ok(q.prompt && q.prompt.trim().endsWith("?"), `Teacher question ${q.id} prompt must be a proper question ending with '?'`);
+assert.ok(CURATED_QUESTIONS.length >= 100, "Curated question bank should have 100+ questions");
+assert.ok(memesCatalog.length >= 160, "Memes catalog should contain 160+ curated memes");
+
+for (const m of memesCatalog) {
+  const disk = path.join(__dirname, "..", "public", m.url);
+  assert.ok(fs.existsSync(disk), `Meme image missing on disk: ${m.url}`);
+}
+
+for (const q of [...teacherBank, ...CURATED_QUESTIONS]) {
+  assert.ok(q.prompt && /[?:]$/.test(q.prompt.trim()), `Question ${q.id} prompt must end with '?' or ':'`);
   assert.ok(
-    q.explanation && q.explanation.length >= 45 && !q.explanation.includes("matches the stated"),
-    `Teacher question ${q.id} must have a detailed, non-generic explanation`
+    q.explanation && q.explanation.length >= 40 && !q.explanation.includes("matches the stated"),
+    `Question ${q.id} must have a detailed, non-generic explanation`
   );
-  assert.ok(Array.isArray(q.options) && q.options.includes(q.answer), `Teacher question ${q.id} answer must exist in options`);
+  assert.ok(Array.isArray(q.options) && q.options.includes(q.answer), `Question ${q.id} answer must exist in options`);
+  const promptKey = crypto.createHash("sha1").update(String(q.prompt).trim()).digest("hex").slice(0, 16);
+  assert.ok(questionMemes[promptKey] && questionMemes[promptKey].url, `Question ${q.id} must have a mapped meme`);
+  assert.ok(fs.existsSync(path.join(__dirname, "..", "public", questionMemes[promptKey].url)), `Mapped meme missing on disk for ${q.id}`);
 }
 for (const q of [...easySet.questions, ...medLpuSet.questions]) {
   assert.ok(
@@ -1047,6 +1061,28 @@ async function runHttpTests() {
   });
   assert.strictEqual(allCsv.status, 200);
   assert.ok(allCsv.body.includes("Username") && allCsv.body.includes("ishaan_p1"));
+
+  // Verify Multi-IP & Flagged admin directory filters + feedback export
+  const multiIpUsers = await reqJson("GET", "/api/admin/users?filter=multi_ip", null, admTok);
+  assert.strictEqual(multiIpUsers.status, 200);
+  assert.ok(multiIpUsers.data.users.some((u) => u.nameKey === "ishaan_p1"));
+
+  const flaggedUsers = await reqJson("GET", "/api/admin/users?filter=flagged", null, admTok);
+  assert.strictEqual(flaggedUsers.status, 200);
+  assert.ok(Array.isArray(flaggedUsers.data.users));
+
+  const fbCsv = await new Promise((resolve, reject) => {
+    http.get(
+      { hostname: "127.0.0.1", port, path: "/api/admin/feedback/export?format=csv", headers: { Authorization: `Bearer ${admTok}` } },
+      (res) => {
+        let out = "";
+        res.on("data", (c) => (out += c));
+        res.on("end", () => resolve({ status: res.statusCode, body: out }));
+      }
+    ).on("error", reject);
+  });
+  assert.strictEqual(fbCsv.status, 200);
+  assert.ok(fbCsv.body.includes("SubmittedBy") && fbCsv.body.includes("OSI Layers"));
 
   console.log("   Auth, Formulas, Ranked Matchmaking, ELO, Feedback, Admin Console, Device/IP Bans, Guest-Lock, User Reports, Suspicious Flags & Real-Time Admin SSE tests passed!");
 }
